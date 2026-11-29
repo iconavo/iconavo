@@ -3,6 +3,32 @@
   "releases": [
     {
       "added": [
+        "baseball",
+        "basketball",
+        "beach-ball",
+        "bowling",
+        "football",
+        "football-helmet",
+        "golf-ball",
+        "ice-skate",
+        "shuttlecock",
+        "table-tennis",
+        "tennis-ball"
+      ],
+      "aliases": {
+        "ice-hockey": "hockey-stick"
+      },
+      "changed": [
+        "rugby-ball"
+      ],
+      "date": "2026-11-29T11:56:16Z",
+      "previous": "f9e59026",
+      "revision": "44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975",
+      "total": 2151,
+      "version": "3d78ee22"
+    },
+    {
+      "added": [
         "balcony",
         "boxing-glove",
         "chevrons-down-up-offset",

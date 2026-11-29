@@ -8302,6 +8302,19 @@
         "vineyard"
       ]
     },
+    "baseball": {
+      "fingerprint": "ae4871364481",
+      "tags": [
+        "home run",
+        "pitcher",
+        "bat",
+        "innings",
+        "rounders",
+        "softball",
+        "diamond",
+        "catcher"
+      ]
+    },
     "baseline": {
       "en": {
         "description": "Shows a letter A above a horizontal bar, usually meaning text color or text formatting in an editor.",
@@ -8341,6 +8354,21 @@
         "typography",
         "format",
         "color"
+      ]
+    },
+    "basketball": {
+      "fingerprint": "8a0dbd2141b7",
+      "tags": [
+        "bounce",
+        "hoop",
+        "netball",
+        "court",
+        "dribble",
+        "slam dunk",
+        "alley-oop",
+        "team",
+        "score",
+        "nba"
       ]
     },
     "bath": {
@@ -8686,6 +8714,21 @@
         "health",
         "maximum",
         "upgrade"
+      ]
+    },
+    "beach-ball": {
+      "fingerprint": "4e5a44c839e2",
+      "tags": [
+        "inflatable",
+        "summer",
+        "holiday",
+        "vacation",
+        "seaside",
+        "toys",
+        "kids",
+        "children",
+        "play",
+        "pool"
       ]
     },
     "beaker": {
@@ -14020,6 +14063,21 @@
         "brunch",
         "lunch",
         "dinner"
+      ]
+    },
+    "bowling": {
+      "fingerprint": "154b3fd6cffb",
+      "tags": [
+        "ten-pin",
+        "10 pin",
+        "pins",
+        "ball",
+        "lane",
+        "alley",
+        "strike",
+        "spare",
+        "score",
+        "indoor"
       ]
     },
     "box": {
@@ -44270,6 +44328,33 @@
         "directories"
       ]
     },
+    "football": {
+      "fingerprint": "19f45fe03b50",
+      "tags": [
+        "soccer",
+        "futbol",
+        "kick",
+        "pitch",
+        "goal",
+        "score",
+        "bounce"
+      ]
+    },
+    "football-helmet": {
+      "fingerprint": "d5b942749aa2",
+      "tags": [
+        "american",
+        "gridiron",
+        "team",
+        "protective equipment",
+        "protection",
+        "padding",
+        "headgear",
+        "safety",
+        "concussion",
+        "nfl"
+      ]
+    },
     "footprints": {
       "en": {
         "description": "Two outlined footprints side by side, usually representing walking, steps, or a trail.",
@@ -47170,6 +47255,25 @@
         "outcome",
         "objective",
         "okr"
+      ]
+    },
+    "golf-ball": {
+      "fingerprint": "82235544c2a4",
+      "tags": [
+        "score",
+        "club",
+        "course",
+        "tee",
+        "fairway",
+        "green",
+        "putting",
+        "putt",
+        "golfer",
+        "hole",
+        "tournament",
+        "recreation",
+        "leisure",
+        "outdoor"
       ]
     },
     "gpu": {
@@ -51468,6 +51572,19 @@
       "tags": [
         "gelato",
         "food"
+      ]
+    },
+    "ice-skate": {
+      "fingerprint": "e2aaa0162d5b",
+      "tags": [
+        "skates",
+        "ice rink",
+        "figure skating",
+        "speed skating",
+        "boots",
+        "shoes",
+        "footwear",
+        "winter"
       ]
     },
     "id-card": {
@@ -78910,50 +79027,23 @@
       ]
     },
     "rugby-ball": {
-      "en": {
-        "description": "An oval rugby or American football with crossed laces, representing ball sports and matches.",
-        "synonyms": [
-          "rugby",
-          "american football",
-          "football",
-          "oval ball",
-          "sport",
-          "game",
-          "touchdown",
-          "laces",
-          "ball",
-          "match"
-        ]
-      },
-      "fingerprint": "1eb0b8b2ba71",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Овальный мяч для регби или американского футбола с перекрестными швами, означает спорт и игру с мячом.",
-        "synonyms": [
-          "регби",
-          "американский футбол",
-          "мяч",
-          "овальный мяч",
-          "спорт",
-          "игра",
-          "тачдаун",
-          "шнуровка мяча",
-          "мячик",
-          "матч"
-        ]
-      },
+      "fingerprint": "f365389bfa76",
       "tags": [
         "rugby",
-        "football",
-        "ball",
+        "american football",
         "goal",
         "sport",
-        "american football",
+        "american",
+        "gridiron",
+        "pigskin",
+        "quarterback",
         "touchdown",
         "kick",
-        "pitch",
         "team",
         "score",
+        "super bowl",
+        "nfl",
+        "pitch",
         "bounce"
       ]
     },
@@ -85106,6 +85196,19 @@
         "music",
         "random",
         "reorder"
+      ]
+    },
+    "shuttlecock": {
+      "fingerprint": "01185688d35a",
+      "tags": [
+        "badminton",
+        "birdie",
+        "feather",
+        "racket",
+        "racquet",
+        "net",
+        "sports",
+        "equipment"
       ]
     },
     "sigma": {
@@ -97301,6 +97404,19 @@
         "segment"
       ]
     },
+    "table-tennis": {
+      "fingerprint": "528c74a3dc47",
+      "tags": [
+        "ping-pong",
+        "bat",
+        "paddle",
+        "racquet",
+        "racket",
+        "net",
+        "bounce",
+        "score"
+      ]
+    },
     "tablet": {
       "en": {
         "description": "A rounded rectangular outline with a dot near the bottom, representing a tablet device or tablet-sized screen.",
@@ -98000,6 +98116,18 @@
         "stargazing",
         "observe",
         "view"
+      ]
+    },
+    "tennis-ball": {
+      "fingerprint": "6e017abfd9ec",
+      "tags": [
+        "court",
+        "racquet",
+        "racket",
+        "net",
+        "deuce",
+        "love",
+        "bounce"
       ]
     },
     "tent": {
