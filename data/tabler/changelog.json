@@ -3,6 +3,36 @@
   "releases": [
     {
       "added": [
+        "brain-ai",
+        "brain-circuit",
+        "chart-gantt",
+        "columns-balanced",
+        "columns-unbalanced",
+        "drawbar-trailer",
+        "folder-arrow-right",
+        "parking-filled",
+        "photo-compare",
+        "photo-compare-filled",
+        "semi-trailer",
+        "snowflake-sun",
+        "sort-ascending-off",
+        "sort-descending-off",
+        "sort-off",
+        "text-height",
+        "text-width",
+        "utility-trailer"
+      ],
+      "changed": [
+        "unlink"
+      ],
+      "date": "2026-11-30T13:40:09Z",
+      "previous": "84e2c2a9",
+      "revision": "3.54.0",
+      "total": 6581,
+      "version": "b2524b8f"
+    },
+    {
+      "added": [
         "bed-pin",
         "bike-pin",
         "briefcase-pin",
