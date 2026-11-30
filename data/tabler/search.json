@@ -33087,6 +33087,40 @@
         "brain"
       ]
     },
+    "brain-ai": {
+      "fingerprint": "94fde385dfe0",
+      "tags": [
+        "mind",
+        "thinking",
+        "intelligence",
+        "idea",
+        "neuroscience",
+        "psychology",
+        "mental-health",
+        "organ",
+        "smart",
+        "brain",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "assistant",
+        "generative"
+      ]
+    },
+    "brain-circuit": {
+      "fingerprint": "def57d25e118",
+      "tags": [
+        "brain",
+        "circuit",
+        "ai",
+        "artificial-intelligence",
+        "neural-network",
+        "machine-learning",
+        "mind",
+        "technology",
+        "smart"
+      ]
+    },
     "brand-4chan": {
       "en": {
         "description": "Four outlined hearts arranged in a clover shape, the logo of the 4chan imageboard forum brand.",
@@ -65577,6 +65611,18 @@
         "visualization"
       ]
     },
+    "chart-gantt": {
+      "fingerprint": "fe62b7da82a2",
+      "tags": [
+        "chart",
+        "graph",
+        "gantt",
+        "timeline",
+        "schedule",
+        "planning",
+        "project"
+      ]
+    },
     "chart-grid-dots": {
       "en": {
         "description": "Shows a grid of crossed lines with dots at some intersections, representing a dot plot or data matrix in analytics.",
@@ -84500,6 +84546,23 @@
         "cards"
       ]
     },
+    "columns-balanced": {
+      "fingerprint": "05592dd82cee",
+      "tags": [
+        "columns",
+        "text-columns",
+        "layout",
+        "newspaper",
+        "multi-column",
+        "text",
+        "paragraph",
+        "typography",
+        "balanced",
+        "even",
+        "equal",
+        "column-balance"
+      ]
+    },
     "columns-off": {
       "en": {
         "description": "Text lines arranged in columns with a diagonal strike-through, meaning multi-column layout is turned off or disabled.",
@@ -84539,6 +84602,23 @@
         "typography",
         "off",
         "disabled"
+      ]
+    },
+    "columns-unbalanced": {
+      "fingerprint": "5a7d722e0b75",
+      "tags": [
+        "columns",
+        "text-columns",
+        "layout",
+        "newspaper",
+        "multi-column",
+        "text",
+        "paragraph",
+        "typography",
+        "unbalanced",
+        "uneven",
+        "unequal",
+        "column-balance"
       ]
     },
     "comet": {
@@ -109167,6 +109247,16 @@
         "fire"
       ]
     },
+    "drawbar-trailer": {
+      "fingerprint": "9c9f9aa10a19",
+      "tags": [
+        "drawbar trailer",
+        "trailer",
+        "drawbar",
+        "vehicle",
+        "transportation"
+      ]
+    },
     "drone": {
       "en": {
         "description": "Shows a quadcopter with four rotors around a central body, representing a drone or unmanned aerial vehicle.",
@@ -127840,6 +127930,19 @@
         "automation",
         "files",
         "assistant"
+      ]
+    },
+    "folder-arrow-right": {
+      "fingerprint": "3617af2a3a0d",
+      "tags": [
+        "folder",
+        "directory",
+        "dir",
+        "files",
+        "move",
+        "transfer",
+        "send",
+        "arrow-right"
       ]
     },
     "folder-bolt": {
@@ -191553,6 +191656,19 @@
         "parking"
       ]
     },
+    "parking-filled": {
+      "fingerprint": "2a352f5d62bf",
+      "tags": [
+        "parking-lot",
+        "car",
+        "park",
+        "sign",
+        "p",
+        "vehicle",
+        "garage",
+        "parking"
+      ]
+    },
     "parking-meter": {
       "en": {
         "description": "Draws a parking meter with a coin slot and keypad, meaning paid parking or parking fee payment.",
@@ -196622,6 +196738,34 @@
         "thumbnail",
         "landscape",
         "photo"
+      ]
+    },
+    "photo-compare": {
+      "fingerprint": "0375d01fde5c",
+      "tags": [
+        "image",
+        "picture",
+        "photography",
+        "before",
+        "after",
+        "comparison",
+        "split",
+        "slider",
+        "editing"
+      ]
+    },
+    "photo-compare-filled": {
+      "fingerprint": "ba8c9747a217",
+      "tags": [
+        "image",
+        "picture",
+        "photography",
+        "before",
+        "after",
+        "comparison",
+        "split",
+        "slider",
+        "editing"
       ]
     },
     "photo-dollar": {
@@ -216593,6 +216737,15 @@
         "selector"
       ]
     },
+    "semi-trailer": {
+      "fingerprint": "05cea7762ea3",
+      "tags": [
+        "semi-trailer",
+        "trailer",
+        "vehicle",
+        "transportation"
+      ]
+    },
     "send": {
       "en": {
         "description": "Outlined paper plane pointing up and right, commonly used to represent sending a message or submitting content.",
@@ -224964,6 +225117,23 @@
         "off"
       ]
     },
+    "snowflake-sun": {
+      "fingerprint": "2c411e194201",
+      "tags": [
+        "weather",
+        "cold",
+        "warm",
+        "winter",
+        "summer",
+        "all-season",
+        "temperature",
+        "climate",
+        "heating",
+        "cooling",
+        "tyre",
+        "tire"
+      ]
+    },
     "snowman": {
       "en": {
         "description": "Outlined snowman silhouette with two button dots and stick arms, representing winter, snow, and holiday seasons.",
@@ -225688,6 +225858,21 @@
         "arrange"
       ]
     },
+    "sort-ascending-off": {
+      "fingerprint": "e0314163aa2e",
+      "tags": [
+        "sort",
+        "ascending",
+        "asc",
+        "order",
+        "arrange",
+        "list",
+        "filter",
+        "off",
+        "disabled",
+        "remove"
+      ]
+    },
     "sort-ascending-shapes": {
       "en": {
         "description": "Shows a downward arrow beside a square and triangle, representing sorting or arranging shapes in ascending order.",
@@ -225948,6 +226133,21 @@
         "arrange"
       ]
     },
+    "sort-descending-off": {
+      "fingerprint": "23fc0e4c91a7",
+      "tags": [
+        "sort",
+        "descending",
+        "desc",
+        "order",
+        "arrange",
+        "list",
+        "filter",
+        "off",
+        "disabled",
+        "remove"
+      ]
+    },
     "sort-descending-shapes": {
       "en": {
         "description": "A downward arrow beside a triangle and square, meaning sort in descending order or arrange shapes.",
@@ -226039,6 +226239,21 @@
         "order",
         "size",
         "arrange"
+      ]
+    },
+    "sort-off": {
+      "fingerprint": "23fc0e4c91a7",
+      "tags": [
+        "sort",
+        "descending",
+        "desc",
+        "order",
+        "arrange",
+        "list",
+        "filter",
+        "off",
+        "disabled",
+        "remove"
       ]
     },
     "sort-z-a": {
@@ -243984,6 +244199,22 @@
         "text"
       ]
     },
+    "text-height": {
+      "fingerprint": "ef1302b904a2",
+      "tags": [
+        "text-height",
+        "vertical-scale",
+        "scale",
+        "height",
+        "stretch",
+        "condense",
+        "expand",
+        "typography",
+        "font",
+        "letter",
+        "text"
+      ]
+    },
     "text-increase": {
       "en": {
         "description": "Shows a large letter A followed by a plus sign, meaning increase text or font size.",
@@ -244640,6 +244871,22 @@
         "check",
         "abc",
         "formula",
+        "text"
+      ]
+    },
+    "text-width": {
+      "fingerprint": "c648b4c538c6",
+      "tags": [
+        "text-width",
+        "horizontal-scale",
+        "scale",
+        "width",
+        "stretch",
+        "condense",
+        "expand",
+        "typography",
+        "font",
+        "letter",
         "text"
       ]
     },
@@ -251804,37 +252051,7 @@
       ]
     },
     "unlink": {
-      "en": {
-        "description": "Two broken chain links with small radiating lines, usually meaning unlink, remove a hyperlink, or disconnect.",
-        "synonyms": [
-          "broken link",
-          "remove link",
-          "disconnect",
-          "detach",
-          "hyperlink off",
-          "chain break",
-          "url remove",
-          "split link",
-          "cut link"
-        ]
-      },
-      "fingerprint": "ecfa12378046",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена разорванная звеньевая цепочка с лучами вокруг, она означает отвязать ссылку или разорвать связь.",
-        "synonyms": [
-          "отвязать",
-          "разорвать ссылку",
-          "убрать ссылку",
-          "разорвать связь",
-          "сломанная ссылка",
-          "отсоединить",
-          "цепочка",
-          "гиперссылка",
-          "url",
-          "удалить ссылку"
-        ]
-      },
+      "fingerprint": "7e4cc945324f",
       "tags": [
         "unlink",
         "broken-link",
@@ -254561,6 +254778,15 @@
         "error",
         "clear",
         "x"
+      ]
+    },
+    "utility-trailer": {
+      "fingerprint": "3f68d92f0f82",
+      "tags": [
+        "utility trailer",
+        "trailer",
+        "vehicle",
+        "transportation"
       ]
     },
     "uv-index": {

@@ -4,6 +4,15 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 30 ноября 2026 · версия b2524b8f
+
+Прошлая версия: 84e2c2a9 · источник: 3.54.0 · иконок: 6 581.
+
+**Изменения**
+
+- Добавлены (18): `brain-ai`, `brain-circuit`, `chart-gantt`, `columns-balanced`, `columns-unbalanced`, `drawbar-trailer`, `folder-arrow-right`, `parking-filled`, `photo-compare`, `photo-compare-filled`, `semi-trailer`, `snowflake-sun`, `sort-ascending-off`, `sort-descending-off`, `sort-off`, `text-height`, `text-width`, `utility-trailer`
+- Изменены (1): `unlink`
+
 ## 25 ноября 2026 · версия 84e2c2a9
 
 Прошлая версия: 11c2a09a · источник: 3.53.0 · иконок: 6 563.
