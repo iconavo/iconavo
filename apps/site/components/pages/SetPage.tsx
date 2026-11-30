@@ -24,14 +24,14 @@ import { loadPageIcons } from "../../lib/icons";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
 import { Crumbs } from "../Crumbs";
 import { IconGrid } from "../catalog/IconGrid";
+import { SubscribeButton } from "../catalog/SubscribeButton";
 import { PageIcons } from "../PageIcons";
 import { PageLink } from "../PageLink";
-import { Soon } from "../shell/Soon";
 import { Tip } from "../shell/Tip";
 
 /**
  * Страница набора /{префикс} (ADR-0037) по макету «Icon Set Page» (Figma «Iconavo — Макеты»): крошки,
- * название, «Subscribe to updates» (подписок пока нет — «Soon»), строка сведений — число иконок, лицензия,
+ * название, «Subscribe to updates» (подписки — PR 5б, SubscribeButton), строка сведений — число иконок, лицензия,
  * автор, последний выпуск; ниже сетка по 96 карточек с поиском по набору, стилями (ADR-0052) и
  * категориями автора. Число иконок в шапке — все варианты, как у Iconify; в сетке — карточки. Скрытых
  * иконок нет: в /collection они отдельно (ADR-0018).
@@ -78,10 +78,7 @@ export async function SetPage({
           </PageLink>
           <h1 className="set-title">{info.name}</h1>
         </div>
-        <Soon lang={lang} className="subscribe">
-          <Icon icon="site:add-alert-light" className="pill-icon" />
-          <span>{t.setSubscribe}</span>
-        </Soon>
+        <SubscribeButton lang={lang} set={prefix} name={info.name} />
         <ul className="set-meta">
           <li>
             <Icon icon="site:set-count" className="set-meta-icon" />

@@ -66,6 +66,15 @@ export const MIGRATIONS: readonly Migration[] = [
       `create table "bag" ("userId" text not null primary key references "user" ("id") on delete cascade, "names" text not null, "version" integer not null, "updatedAt" integer not null)`,
     ],
   },
+  {
+    id: 5,
+    name: "Подписки на наборы: человек, набор, когда подписался",
+    // Строка на пару «человек — набор» (subscriptions.ts), до 100 у человека. Удалён человек — его
+    // подписки уходят с ним (каскад).
+    statements: [
+      `create table "subscriptions" ("userId" text not null references "user" ("id") on delete cascade, "set" text not null, "createdAt" integer not null, primary key ("userId", "set"))`,
+    ],
+  },
 ];
 
 const JOURNAL = `create table if not exists "iconavo_migrations" ("id" integer not null primary key, "name" text not null, "appliedAt" text not null)`;

@@ -105,6 +105,9 @@ export const BAG = {
   maxBodyBytes: 65_536,
 } as const;
 
+/** Подписки на наборы (PR 5б): не больше 100 наборов у человека — каталог к запуску до 25. */
+export const SUBSCRIPTIONS = { max: 100, setMax: 64 } as const;
+
 export const FEEDBACK = {
   maxBytes: 5 * 1024 * 1024,
   /** Тело формы целиком: скриншот и поля. */

@@ -99,6 +99,11 @@ import {
 } from "./panel.js";
 import { checkSearchPage, searchCanaryCaught } from "./search.js";
 import { checkSettings, GRID_KEY, settingsProblems } from "./settings.js";
+import {
+  checkSubscriptions,
+  intentProblems,
+  spoilSubscriptions,
+} from "./subscriptions.js";
 
 export const CHECKS = [
   [
@@ -209,6 +214,10 @@ export const CHECKS = [
   [
     "bagsync",
     "Рюкзак в аккаунте: вход — рюкзак браузера в аккаунте; второй браузер — тот же рюкзак, его изменение доходит до первого; выход — рюкзак браузера пуст, вход — снова тот же; больше 500 — «didn’t fit»",
+  ],
+  [
+    "subscriptions",
+    "Подписки: закрытый режим — «Soon»; гость — вход и подписка сама; раздел Subscribed — вкладки, карточки как в журнале, «New», превью и «+N», панель, группы, «Show earlier updates»; отписка и «Undo»; пустой экран; телефон, axe, CSP",
   ],
   ["canary", "Контрольный запуск: каждая подложенная поломка замечена"],
 ] as const;
@@ -1687,6 +1696,20 @@ async function checkCanary(
       if (caught.length === 0) missed.push(title);
       await ctx.close();
     }
+    // Подписки (PR 5б): ответ сервиса на подписку подменён «успехом» — после перезагрузки подписки нет.
+    {
+      const title = "подписка не сохранилась";
+      const ctx = await browser.newContext({ viewport: DESKTOP });
+      await spoilSubscriptions(ctx, o.account.origin, o.base);
+      const p = await ctx.newPage();
+      const caught = await intentProblems(
+        p,
+        o,
+        `canary-subs-${result.browser}@example.com`,
+      ).catch(stoppedBy(title));
+      if (caught.length === 0) missed.push(title);
+      await ctx.close();
+    }
   }
   if (
     zipProblems(
@@ -1733,7 +1756,7 @@ async function checkCanary(
   result.verdicts.canary =
     missed.length === 0
       ? pass(
-          `замечены все ${o.account === undefined ? "тридцать одна" : "тридцать семь"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки, рюкзак не слился с аккаунтом"}${stoppedNote}`,
+          `замечены все ${o.account === undefined ? "тридцать одна" : "тридцать восемь"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки, рюкзак не слился с аккаунтом, подписка не сохранилась"}${stoppedNote}`,
         )
       : fail(
           `проверка слепая: не замечено — ${missed.join(", ")}${stoppedNote}`,
@@ -1760,6 +1783,7 @@ export const SITE_STEPS = [
   "cabinet",
   "feedback",
   "bagsync",
+  "subscriptions",
   "canary",
 ] as const;
 export type SiteStep = (typeof SITE_STEPS)[number];
@@ -1784,6 +1808,7 @@ const STEP_ROWS: Record<SiteStep, readonly CheckId[]> = {
   cabinet: ["cabinet"],
   feedback: ["feedback"],
   bagsync: ["bagsync"],
+  subscriptions: ["subscriptions"],
   canary: ["canary"],
 };
 
@@ -1883,6 +1908,11 @@ export async function checkSite(o: SiteCheckOptions): Promise<SiteResult[]> {
           "bagsync",
           "рюкзак в аккаунте",
           async () => (v.bagsync = await checkBagSync(b, name, o)),
+        ],
+        [
+          "subscriptions",
+          "подписки",
+          async () => (v.subscriptions = await checkSubscriptions(b, name, o)),
         ],
         [
           "canary",
