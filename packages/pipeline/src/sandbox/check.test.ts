@@ -15,6 +15,7 @@ import {
   renderSandboxCheckPage,
 } from "./check-report.js";
 import {
+  isAbortedAccount,
   isAbortedPrefetch,
   isAbortedScript,
   isRequestFailure,
@@ -234,6 +235,28 @@ describe("разбор проверки в браузерах", () => {
       ),
     ).toBe(true);
     expect(isAbortedPrefetch("TypeError: Load failed")).toBe(false);
+    // WebKit: запрос к сервису аккаунтов, оборванный переходом, — консолью и ошибкой страницы — не
+    // ошибка; настоящий отказ CORS и та же запись о другом адресе — ошибка.
+    expect(
+      isRequestFailure(
+        "Fetch API cannot load http://127.0.0.1:38843/api/account/bag due to access control checks.",
+      ),
+    ).toBe(true);
+    expect(
+      isAbortedAccount(
+        "/127.0.0.1:38843/api/account/bag due to access control checks.",
+      ),
+    ).toBe(true);
+    expect(
+      isRequestFailure(
+        "Origin http://127.0.0.1:4284 is not allowed by Access-Control-Allow-Origin. Status code: 200",
+      ),
+    ).toBe(false);
+    expect(
+      isAbortedAccount(
+        "Fetch API cannot load http://127.0.0.1:38843/api/auth/get-session due to access control checks.",
+      ),
+    ).toBe(false);
   });
 });
 

@@ -48,7 +48,8 @@ export const isRequestFailure = (text: string) =>
   text.startsWith("Failed to load resource") ||
   text.includes("(Reason: CORS request did not succeed)") ||
   isAbortedPrefetch(text) ||
-  isAbortedStatic(text);
+  isAbortedStatic(text) ||
+  isAbortedAccount(text);
 
 /**
  * WebKit: запрос ядра к статике превью (`/_static/`), который отменило само ядро — пачка API успела, и
@@ -65,6 +66,16 @@ export const isAbortedStatic = (text: string) =>
  */
 export const isAbortedPrefetch = (text: string) =>
   /[?&]_rsc=\S* due to access control checks\.$/.test(text);
+
+/**
+ * WebKit: запрос сайта к сервису аккаунтов (`/api/account/…`), оборванный переходом, — например, чтение
+ * рюкзака после входа, когда проверка уже открывает следующую страницу (шаг 3 фазы 5, PR 5б: строка
+ * «Подписки» в WebKit). Записи — те же, что у статики (isAbortedStatic): консоль и ошибка страницы «due to
+ * access control checks»; настоящий отказ CORS приходит ещё и строкой «… is not allowed by
+ * Access-Control-Allow-Origin» и остаётся ошибкой.
+ */
+export const isAbortedAccount = (text: string) =>
+  /\/api\/account\/\S* due to access control checks\.$/.test(text);
 
 /**
  * Firefox: подгрузка скрипта Next.js с самого сайта (`/_next/static/`), оборванная перезагрузкой или
@@ -90,9 +101,14 @@ export function watch(page: Page) {
       errors.push(text);
     }
   });
-  // Отменённые запросы WebKit сообщает и ошибкой страницы с тем же текстом (isAbortedPrefetch, isAbortedStatic).
+  // Отменённые запросы WebKit сообщает и ошибкой страницы с тем же текстом (isAbortedPrefetch,
+  // isAbortedStatic, isAbortedAccount).
   page.on("pageerror", (error) => {
-    if (!isAbortedPrefetch(error.message) && !isAbortedStatic(error.message)) {
+    if (
+      !isAbortedPrefetch(error.message) &&
+      !isAbortedStatic(error.message) &&
+      !isAbortedAccount(error.message)
+    ) {
       errors.push(error.message);
     }
   });

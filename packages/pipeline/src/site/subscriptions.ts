@@ -97,14 +97,27 @@ async function setPage(page: Page, base: string, set: string) {
   await button(page).waitFor({ timeout: WAIT });
 }
 
-/** Раздел Subscribed: карточки или пустой экран. */
-async function feedPage(page: Page, base: string) {
+/** Состояния раздела, которых ждёт проверка: лента с вкладками, пустой экран, вход для гостя. */
+const FEED_STATES = {
+  feed: ".subscribed-tab-list",
+  empty: ".subscribed-empty",
+  guest: ".cabinet-note .cabinet-note-button",
+} as const;
+
+/**
+ * Раздел Subscribed в нужном состоянии. Сразу после гидратации он на миг — «скоро»: включены ли аккаунты,
+ * страница узнаёт уже после гидратации (useSyncExternalStore), и WebKit показывает проверке это мгновение.
+ * Не дождались — дальше это заметят сами строки проверки.
+ */
+async function feedPage(
+  page: Page,
+  base: string,
+  state: keyof typeof FEED_STATES = "feed",
+) {
   await page.goto(`${base}/subscribed`);
   await hydrated(page);
   await page
-    .locator(
-      ".subscribed-feed .update-card:not(.update-skeleton), .subscribed-none, .subscribed-empty, .cabinet-note",
-    )
+    .locator(FEED_STATES[state])
     .first()
     .waitFor({ timeout: WAIT })
     .catch(() => {});
@@ -189,7 +202,7 @@ async function feedProblems(
   const expected = await releasesOf(o.api, "lucide");
   await page.locator('.sidebar-nav a[href="/subscribed"]').click();
   await page.waitForURL(/\/subscribed/, { timeout: WAIT });
-  await shown(page, ".subscribed-feed .update-card:not(.update-skeleton)");
+  await shown(page, FEED_STATES.feed);
   const tabs = await page.locator(".subscribed-tab-list a").allTextContents();
   no(tabs.join(", ") === "All updates, Lucide", `вкладки: ${tabs.join(", ")}`);
   const count = await cards(page).count();
@@ -226,7 +239,11 @@ async function feedProblems(
     ] as const);
     await feedPage(page, o.base);
     const fresh = expected.filter((r) => Date.parse(r.date) > visit).length;
-    const badges = await page.locator(".update-new").count();
+    const badges = await until(
+      () => page.locator(".update-new").count(),
+      (n) => n === Math.min(fresh, FEED_PAGE),
+      3_000,
+    );
     no(
       badges === Math.min(fresh, FEED_PAGE),
       `«New» у ${badges} карточек, а после прошлого визита вышло ${fresh}`,
@@ -443,7 +460,7 @@ export async function checkSubscriptions(
         () => button(a.page).getAttribute("aria-pressed"),
         (v) => v === "false",
       );
-      await feedPage(a.page, o.base);
+      await feedPage(a.page, o.base, "empty");
       const empty =
         (await a.page.locator(".subscribed-empty").textContent()) ?? "";
       if (!empty.includes("No subscriptions yet")) {
@@ -466,7 +483,7 @@ export async function checkSubscriptions(
     await run("гость", async () => {
       const g = await open();
       await enable(g.page, o.base);
-      await feedPage(g.page, o.base);
+      await feedPage(g.page, o.base, "guest");
       const note = (await g.page.locator(".cabinet-note").textContent()) ?? "";
       return note.includes("Log in to follow icon sets")
         ? []

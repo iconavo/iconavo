@@ -6,6 +6,7 @@ import {
   type ReactNode,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
@@ -91,11 +92,14 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
   useEffect(() => {
     setSlot(document.getElementById(PAGE_PANEL_ID));
   }, []);
-  // «New» — от прошлого визита в этом браузере; этот визит запоминается сразу.
+  // «New» — от прошлого визита в этом браузере; этот визит запоминается сразу, один раз за показ раздела:
+  // в режиме разработки React запускает эффект дважды, и второй запуск прочитал бы только что записанное.
   const signedIn = enabled && session.status === "signed-in";
   const [lastVisit, setLastVisit] = useState<number | undefined>();
+  const visited = useRef(false);
   useEffect(() => {
-    if (!signedIn) return;
+    if (!signedIn || visited.current) return;
+    visited.current = true;
     setLastVisit(readVisit());
     writeVisit(Date.now());
   }, [signedIn]);
