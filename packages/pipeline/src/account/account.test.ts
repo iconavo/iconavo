@@ -156,10 +156,21 @@ describe("превью сервиса аккаунтов", () => {
       ["en@example.com", "КОД is your Iconavo password reset code"],
       ["ru@example.com", "КОД — код для регистрации в Iconavo"],
       ["ru@example.com", "КОД — код для нового пароля Iconavo"],
+      // Письма недели — в порядке номеров людей в базе, а номера случайные: порядок en и ru любой.
+      expect.anything(),
+      expect.anything(),
+    ]);
+    const digest = preview.mail().slice(4);
+    expect(
+      digest
+        .map((m) => [m.to, m.subject])
+        .sort(([a], [b]) => a.localeCompare(b)),
+    ).toEqual([
       ["en@example.com", "Iconavo: 3 new icons in Lucide and Phosphor"],
       ["ru@example.com", "Iconavo: 3 новые иконки в Lucide и Phosphor"],
     ]);
-    const [en, ru] = preview.mail().slice(4);
+    const en = digest.find((m) => m.to === "en@example.com");
+    const ru = digest.find((m) => m.to === "ru@example.com");
     expect(en?.html).toBeUndefined();
     expect(en?.text).toContain(
       "Updates in the icon sets you follow, 23–29 November.",

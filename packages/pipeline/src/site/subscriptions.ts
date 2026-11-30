@@ -90,8 +90,48 @@ const shown = (page: Page, selector: string) =>
       () => false,
     );
 
+/** Запросы страницы в пути: счёт — с trackRequests при её открытии. */
+const inFlight = new WeakMap<Page, { n: number }>();
+
+export function trackRequests(page: Page): void {
+  if (inFlight.has(page)) return;
+  const count = { n: 0 };
+  const done = () => {
+    count.n = Math.max(0, count.n - 1);
+  };
+  page.on("request", () => {
+    count.n += 1;
+  });
+  page.on("requestfinished", done);
+  page.on("requestfailed", done);
+  inFlight.set(page, count);
+}
+
+/**
+ * Перед переходом — пока у страницы нет заглушек иконок и запросов в пути: иначе оборвалась бы загрузка
+ * иконок превью ленты, и WebKit записал бы отмену ошибкой страницы («… due to access control checks»; так
+ * 30 ноября 2026 упала строка в CI PR #223). Счёт — как у рюкзака (bag.ts).
+ */
+async function quiet(page: Page): Promise<void> {
+  await page
+    .waitForFunction(
+      () => document.querySelector(".iconavo-loading") === null,
+      null,
+      { timeout: WAIT },
+    )
+    .catch(() => {});
+  const count = inFlight.get(page);
+  if (count === undefined) return;
+  let calm = 0;
+  for (let t = 0; t < WAIT && calm < 300; t += 100) {
+    calm = count.n === 0 ? calm + 100 : 0;
+    await page.waitForTimeout(100);
+  }
+}
+
 /** Страница набора с кнопкой подписки после гидратации. */
 async function setPage(page: Page, base: string, set: string) {
+  await quiet(page);
   await page.goto(`${base}/${set}`);
   await hydrated(page);
   await button(page).waitFor({ timeout: WAIT });
@@ -114,6 +154,7 @@ async function feedPage(
   base: string,
   state: keyof typeof FEED_STATES = "feed",
 ) {
+  await quiet(page);
   await page.goto(`${base}/subscribed`);
   await hydrated(page);
   await page
@@ -372,6 +413,7 @@ export async function checkSubscriptions(
     contexts.push(context);
     const page = await context.newPage();
     const seen = watch(page);
+    trackRequests(page);
     await recordViolations(page);
     return { context, page, seen };
   };
