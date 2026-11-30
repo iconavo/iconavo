@@ -2634,7 +2634,34 @@
       ]
     },
     "archive-arrow-down": {
+      "en": {
+        "description": "Shows an archive box with a lid and a downward arrow inside, meaning download or save to archive.",
+        "synonyms": [
+          "archive",
+          "box",
+          "download",
+          "storage",
+          "save",
+          "backup",
+          "lid",
+          "drop"
+        ]
+      },
       "fingerprint": "833943a0b694",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена коробка-архив с крышкой и стрелкой вниз внутри, означает загрузку или сохранение в архив.",
+        "synonyms": [
+          "архив",
+          "коробка",
+          "скачать",
+          "загрузка",
+          "сохранить",
+          "хранилище",
+          "папка",
+          "вниз"
+        ]
+      },
       "tags": [
         "index",
         "backup",
@@ -2648,7 +2675,36 @@
       ]
     },
     "archive-arrow-up": {
+      "en": {
+        "description": "A box-shaped archive with a lid and an upward arrow, meaning unarchive, restore, or move out of storage.",
+        "synonyms": [
+          "unarchive",
+          "extract",
+          "restore",
+          "box",
+          "storage",
+          "backup",
+          "upload",
+          "export",
+          "lid"
+        ]
+      },
       "fingerprint": "ffc2aca0c83b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена коробка-архив с крышкой и стрелкой вверх, что обозначает распаковку, восстановление или выгрузку из архива.",
+        "synonyms": [
+          "архив",
+          "распаковать",
+          "разархивировать",
+          "коробка",
+          "восстановить",
+          "выгрузить",
+          "хранилище",
+          "бэкап",
+          "загрузить"
+        ]
+      },
       "tags": [
         "index",
         "backup",
@@ -7571,7 +7627,36 @@
       ]
     },
     "balcony": {
+      "en": {
+        "description": "The drawing shows an arched-top frame with vertical bars and a horizontal railing, representing a balcony or outdoor terrace of a building.",
+        "synonyms": [
+          "terrace",
+          "veranda",
+          "railing",
+          "balustrade",
+          "patio",
+          "real estate",
+          "apartment",
+          "hotel",
+          "outdoor"
+        ]
+      },
       "fingerprint": "83042fcf4eb2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисунок показывает балкон с ограждением из вертикальных прутьев и перилами, обозначающий балкон или открытую террасу здания.",
+        "synonyms": [
+          "лоджия",
+          "терраса",
+          "веранда",
+          "перила",
+          "ограждение",
+          "недвижимость",
+          "квартира",
+          "отель",
+          "улица"
+        ]
+      },
       "tags": [
         "accommodation",
         "architecture",
@@ -8303,7 +8388,35 @@
       ]
     },
     "baseball": {
+      "en": {
+        "description": "A baseball drawn as a circle with curved stitched seams, representing baseball or ball sports in general.",
+        "synonyms": [
+          "ball",
+          "sport",
+          "bat",
+          "pitcher",
+          "home run",
+          "softball",
+          "catcher",
+          "innings"
+        ]
+      },
       "fingerprint": "ae4871364481",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение бейсбольного мяча с швами на чёрно-белом фоне; обозначает бейсбол или спортивную игру с битой.",
+        "synonyms": [
+          "бейсбол",
+          "мяч",
+          "спорт",
+          "бита",
+          "питчер",
+          "хоум-ран",
+          "софтбол",
+          "кэтчер",
+          "подача"
+        ]
+      },
       "tags": [
         "home run",
         "pitcher",
@@ -8357,7 +8470,37 @@
       ]
     },
     "basketball": {
+      "en": {
+        "description": "A basketball drawn as a circle with curved seam lines, representing basketball, sports, or a game.",
+        "synonyms": [
+          "ball",
+          "sport",
+          "hoop",
+          "court",
+          "dribble",
+          "team",
+          "score",
+          "game",
+          "match"
+        ]
+      },
       "fingerprint": "8a0dbd2141b7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён баскетбольный мяч с характерными изогнутыми линиями; обозначает баскетбол, спорт или игровой матч.",
+        "synonyms": [
+          "баскетбол",
+          "мяч",
+          "баскетбольный мяч",
+          "спорт",
+          "игра",
+          "кольцо",
+          "корзина",
+          "команда",
+          "площадка",
+          "очки"
+        ]
+      },
       "tags": [
         "bounce",
         "hoop",
@@ -8717,7 +8860,37 @@
       ]
     },
     "beach-ball": {
+      "en": {
+        "description": "A circle with a diagonal curved band, resembling a beach ball; it represents summer, vacation, and seaside play.",
+        "synonyms": [
+          "ball",
+          "inflatable ball",
+          "summer",
+          "vacation",
+          "seaside",
+          "toy",
+          "kids",
+          "pool",
+          "holiday"
+        ]
+      },
       "fingerprint": "4e5a44c839e2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён круг с диагональной изогнутой полосой, напоминающей пляжный мяч; обозначает отдых, лето и игры на море.",
+        "synonyms": [
+          "пляжный мяч",
+          "мяч",
+          "надувной мяч",
+          "лето",
+          "отпуск",
+          "море",
+          "игрушка",
+          "детские игрушки",
+          "бассейн",
+          "отдых"
+        ]
+      },
       "tags": [
         "inflatable",
         "summer",
@@ -14066,7 +14239,37 @@
       ]
     },
     "bowling": {
+      "en": {
+        "description": "Shows a bowling ball with three finger holes beside a bowling pin, representing bowling or ten-pin games.",
+        "synonyms": [
+          "ten pin",
+          "pins",
+          "ball",
+          "lane",
+          "alley",
+          "strike",
+          "spare",
+          "score",
+          "indoor games"
+        ]
+      },
       "fingerprint": "154b3fd6cffb",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены боулинговый шар с тремя отверстиями и кегля; значок обозначает боулинг и игру в кегли.",
+        "synonyms": [
+          "боулинг",
+          "кегли",
+          "шар",
+          "кегля",
+          "дорожка",
+          "страйк",
+          "спэа",
+          "счёт",
+          "игра в кегли",
+          "развлечения"
+        ]
+      },
       "tags": [
         "ten-pin",
         "10 pin",
@@ -14288,7 +14491,37 @@
       ]
     },
     "boxing-glove": {
+      "en": {
+        "description": "Outline of a boxing glove with a thumb on the side and a small lace line; it represents boxing, combat sports and training gear.",
+        "synonyms": [
+          "glove",
+          "boxing",
+          "combat",
+          "sport",
+          "fighter",
+          "punch",
+          "fist",
+          "training",
+          "mma"
+        ]
+      },
       "fingerprint": "be76e759dc56",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур боксерской перчатки с большим большим пальцем сбоку и полоской-шнуровкой; обозначает бокс, единоборства и спортивную защиту.",
+        "synonyms": [
+          "боксерская перчатка",
+          "перчатка",
+          "бокс",
+          "единоборства",
+          "спорт",
+          "боец",
+          "удар",
+          "кулак",
+          "тренировка",
+          "мма"
+        ]
+      },
       "tags": [
         "sports",
         "mma",
@@ -14352,7 +14585,38 @@
       ]
     },
     "braces-sigma": {
+      "en": {
+        "description": "Shows a sigma symbol enclosed in curly braces, representing a summation or a mathematical expression in code.",
+        "synonyms": [
+          "sigma",
+          "summation",
+          "formula",
+          "math",
+          "curly braces",
+          "expression",
+          "equation",
+          "symbol",
+          "syntax",
+          "latex"
+        ]
+      },
       "fingerprint": "8fc18f3d79a4",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена греческая буква сигма внутри фигурных скобок, обозначающая математическую сумму или выражение в коде.",
+        "synonyms": [
+          "сигма",
+          "сумма",
+          "формула",
+          "математика",
+          "фигурные скобки",
+          "выражение",
+          "уравнение",
+          "символ",
+          "текст",
+          "синтаксис"
+        ]
+      },
       "tags": [
         "alphabet",
         "character",
@@ -16268,7 +16532,38 @@
       ]
     },
     "calendar-arrow-down": {
+      "en": {
+        "description": "Draws a calendar with binder rings and a downward arrow in the corner, usually meaning scheduling down or exporting a date.",
+        "synonyms": [
+          "calendar",
+          "date",
+          "schedule",
+          "arrow down",
+          "download date",
+          "move event",
+          "sort by date",
+          "timeline",
+          "deadline",
+          "event"
+        ]
+      },
       "fingerprint": "2b06320c88d1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисует календарь с кольцами и стрелку вниз в углу; обычно означает скачивание или перенос события на более позднюю дату.",
+        "synonyms": [
+          "календарь",
+          "дата",
+          "расписание",
+          "стрелка вниз",
+          "скачать дату",
+          "перенести",
+          "сортировка",
+          "событие",
+          "день рождения",
+          "загрузка по дате"
+        ]
+      },
       "tags": [
         "day",
         "date",
@@ -16437,7 +16732,38 @@
       ]
     },
     "calendar-arrow-up": {
+      "en": {
+        "description": "Outlined calendar with binder rings and an upward arrow in the bottom right, meaning move or sort a date upward.",
+        "synonyms": [
+          "calendar",
+          "date",
+          "day",
+          "month",
+          "year",
+          "arrow up",
+          "upload date",
+          "sort",
+          "event",
+          "schedule"
+        ]
+      },
       "fingerprint": "11a566ffe74d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур календаря с верхними кольцами и стрелкой вверх в правом нижнем углу; обозначает перенос даты вперёд или отправку события выше.",
+        "synonyms": [
+          "календарь",
+          "дата",
+          "день",
+          "месяц",
+          "год",
+          "стрелка вверх",
+          "повышение",
+          "сортировка",
+          "событие",
+          "перенос даты"
+        ]
+      },
       "tags": [
         "day",
         "date",
@@ -21881,7 +22207,38 @@
       ]
     },
     "chevrons-down-up-offset": {
+      "en": {
+        "description": "Two offset chevrons, one pointing down and one pointing up, showing two-way vertical movement, swapping, or transfer.",
+        "synonyms": [
+          "up down arrows",
+          "direction",
+          "vertical movement",
+          "swap",
+          "switch",
+          "transfer",
+          "offset",
+          "two-way",
+          "input output",
+          "fluctuation"
+        ]
+      },
       "fingerprint": "690f855203a7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены два шеврона: верхний смотрит вниз, нижний вверх, со сдвигом; обозначает двустороннее движение, обмен или переключение направления.",
+        "synonyms": [
+          "стрелки вверх вниз",
+          "направление",
+          "вертикальное движение",
+          "обмен",
+          "переключить",
+          "перенос",
+          "сдвиг",
+          "двусторонний",
+          "вход выход",
+          "колебания"
+        ]
+      },
       "tags": [
         "direction",
         "movement",
@@ -22339,7 +22696,36 @@
       ]
     },
     "chevrons-right-left-offset": {
+      "en": {
+        "description": "Two offset chevrons pointing right and left, usually representing bidirectional exchange, switching, or horizontal movement.",
+        "synonyms": [
+          "arrows",
+          "left right",
+          "two way",
+          "exchange",
+          "switch",
+          "direction",
+          "transfer",
+          "swap",
+          "chevron"
+        ]
+      },
       "fingerprint": "1458c742278c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два шеврона, направленных вправо и влево, смещённых друг относительно друга; обозначают двунаправленный обмен, переключение или перемещение.",
+        "synonyms": [
+          "стрелки",
+          "влево вправо",
+          "двусторонние стрелки",
+          "обмен",
+          "переключить",
+          "направление",
+          "перемещение",
+          "синхронизация",
+          "шеврон"
+        ]
+      },
       "tags": [
         "direction",
         "movement",
@@ -27606,7 +27992,38 @@
       ]
     },
     "clipboard-copy": {
+      "en": {
+        "description": "A clipboard with a clip and a left-pointing arrow, usually meaning paste content from the clipboard.",
+        "synonyms": [
+          "clipboard",
+          "paste",
+          "insert",
+          "import",
+          "copy",
+          "arrow left",
+          "clip",
+          "notes board",
+          "undo paste",
+          "pasteboard"
+        ]
+      },
       "fingerprint": "e7e13ef04946",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён буфер обмена с клипом и стрелкой влево, означающий вставку содержимого из буфера.",
+        "synonyms": [
+          "буфер обмена",
+          "вставить",
+          "вставка",
+          "копировать",
+          "скопировать",
+          "клипборд",
+          "планшет",
+          "стрелка назад",
+          "импорт",
+          "зажим"
+        ]
+      },
       "tags": [
         "copy",
         "paste"
@@ -27710,7 +28127,34 @@
       ]
     },
     "clipboard-paste": {
+      "en": {
+        "description": "A clipboard with a right-pointing arrow entering its sheet, usually meaning paste content from the clipboard.",
+        "synonyms": [
+          "paste",
+          "clipboard",
+          "insert",
+          "paste text",
+          "copy paste",
+          "document",
+          "import",
+          "put in"
+        ]
+      },
       "fingerprint": "3b2339a50bb1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен буфер обмена с стрелкой, направленной вправо внутрь листа; означает вставку содержимого из буфера.",
+        "synonyms": [
+          "вставить",
+          "вставка",
+          "буфер обмена",
+          "буфер",
+          "скопировать и вставить",
+          "клипборд",
+          "документ",
+          "импорт"
+        ]
+      },
       "tags": [
         "copy",
         "paste"
@@ -28657,7 +29101,38 @@
       ]
     },
     "clock-arrow-down": {
+      "en": {
+        "description": "Shows a clock face with hands and a downward arrow at the lower right, meaning delayed time, pending deadline, or descending order.",
+        "synonyms": [
+          "clock",
+          "time",
+          "timer",
+          "pending",
+          "delay",
+          "schedule",
+          "deadline",
+          "sort descending",
+          "download time",
+          "history"
+        ]
+      },
       "fingerprint": "bf1ac0abf687",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Нарисованы циферблат часов со стрелками и стрелка вниз в правом нижнем углу; обозначает время с движением вниз, задержку или сортировку по убыванию.",
+        "synonyms": [
+          "часы",
+          "время",
+          "таймер",
+          "таймаут",
+          "ожидание",
+          "задержка",
+          "сортировка по убыванию",
+          "вниз",
+          "срок",
+          "история"
+        ]
+      },
       "tags": [
         "clock",
         "time",
@@ -28702,7 +29177,38 @@
       ]
     },
     "clock-arrow-left": {
+      "en": {
+        "description": "Draws a clock with a leftward arrow, usually meaning going back in time, history, or a past period.",
+        "synonyms": [
+          "clock",
+          "time",
+          "history",
+          "back",
+          "timer",
+          "schedule",
+          "deadline",
+          "rewind",
+          "past",
+          "undo"
+        ]
+      },
       "fingerprint": "5d93e6754561",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображает часы со стрелкой, направленной влево, что обычно означает возврат назад во времени, историю или прошедший период.",
+        "synonyms": [
+          "часы",
+          "время",
+          "история",
+          "назад",
+          "таймер",
+          "расписание",
+          "дедлайн",
+          "откат",
+          "прошлое",
+          "возврат"
+        ]
+      },
       "tags": [
         "clock",
         "time",
@@ -28732,7 +29238,38 @@
       ]
     },
     "clock-arrow-right": {
+      "en": {
+        "description": "A clock face with hands and a right-pointing arrow at its lower edge, usually meaning time, scheduling, or a pending action.",
+        "synonyms": [
+          "clock",
+          "time",
+          "timer",
+          "alarm",
+          "schedule",
+          "deadline",
+          "pending",
+          "delayed",
+          "duration",
+          "forward arrow"
+        ]
+      },
       "fingerprint": "19888c5c516d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена часовая стрелка внутри круга с стрелкой вправо на нижнем краю; обозначает время, переход или отложенное действие.",
+        "synonyms": [
+          "часы",
+          "время",
+          "таймер",
+          "будильник",
+          "расписание",
+          "дедлайн",
+          "отложено",
+          "срок",
+          "интервал",
+          "направление вправо"
+        ]
+      },
       "tags": [
         "clock",
         "time",
@@ -28762,7 +29299,38 @@
       ]
     },
     "clock-arrow-up": {
+      "en": {
+        "description": "A partial clock face with hands and an upward arrow at the bottom right, usually meaning ascending time, sorting, or upward movement.",
+        "synonyms": [
+          "clock",
+          "time",
+          "timer",
+          "alarm",
+          "sort ascending",
+          "arrow up",
+          "schedule",
+          "deadline",
+          "history",
+          "timestamp"
+        ]
+      },
       "fingerprint": "4fa5f0f7d5e1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена часть циферблата часов с обычными стрелками и стрелка вверх в правом нижнем углу; обычно означает увеличение времени, сортировку по возрастанию или прогресс.",
+        "synonyms": [
+          "часы",
+          "время",
+          "таймер",
+          "будильник",
+          "сортировка",
+          "по возрастанию",
+          "стрелка вверх",
+          "расписание",
+          "дедлайн",
+          "история"
+        ]
+      },
       "tags": [
         "clock",
         "time",
@@ -29304,7 +29872,34 @@
       ]
     },
     "cloud-download": {
+      "en": {
+        "description": "Outlined cloud with a downward arrow inside; usually means downloading or fetching files from the cloud.",
+        "synonyms": [
+          "download",
+          "cloud storage",
+          "arrow down",
+          "save",
+          "fetch",
+          "import",
+          "install",
+          "offline"
+        ]
+      },
       "fingerprint": "9fadee832591",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур облака со стрелкой вниз внутри; обычно означает загрузку или скачивание файлов из облака.",
+        "synonyms": [
+          "скачать",
+          "загрузка",
+          "загрузить",
+          "облако",
+          "стрелка вниз",
+          "импорт",
+          "установка",
+          "сохранить"
+        ]
+      },
       "tags": [
         "import",
         "install",
@@ -29886,7 +30481,35 @@
       ]
     },
     "cloud-upload": {
+      "en": {
+        "description": "Draws a cloud with an upward arrow inside, meaning uploading files to cloud storage.",
+        "synonyms": [
+          "upload",
+          "upload file",
+          "send to cloud",
+          "publish",
+          "export",
+          "arrow up",
+          "cloud storage",
+          "transfer"
+        ]
+      },
       "fingerprint": "805388f75e9f",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисует облако с стрелкой вверх внутри; обозначает загрузку файлов в облачное хранилище.",
+        "synonyms": [
+          "загрузить",
+          "загрузка",
+          "выгрузить",
+          "облако",
+          "отправить в облако",
+          "закачать",
+          "загрузить файл",
+          "стрелка вверх",
+          "облачная загрузка"
+        ]
+      },
       "tags": [
         "file",
         "deploy",
@@ -40023,7 +40646,34 @@
       ]
     },
     "file-input": {
+      "en": {
+        "description": "Shows a document page with a folded corner and an arrow pointing into it, meaning import or file input.",
+        "synonyms": [
+          "import",
+          "upload file",
+          "document",
+          "file",
+          "incoming file",
+          "insert document",
+          "load",
+          "paper"
+        ]
+      },
       "fingerprint": "1dd3d9c8bb9e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён лист документа с folded уголком и стрелкой, входящей внутрь; обозначает импорт или загрузку файла.",
+        "synonyms": [
+          "импорт",
+          "загрузить файл",
+          "документ",
+          "файл",
+          "входящий файл",
+          "вставить документ",
+          "загрузка",
+          "бумага"
+        ]
+      },
       "tags": [
         "document"
       ]
@@ -40285,7 +40935,38 @@
       ]
     },
     "file-output": {
+      "en": {
+        "description": "Outlined document page with a folded corner and a left arrow inside, usually meaning export or file output.",
+        "synonyms": [
+          "document",
+          "file",
+          "page",
+          "export",
+          "output",
+          "save out",
+          "arrow left",
+          "paper",
+          "sheet",
+          "download file"
+        ]
+      },
       "fingerprint": "97bbecfe2c8c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур листа документа с folded-уголком и стрелкой влево внутри; обычно означает экспорт или выход файла.",
+        "synonyms": [
+          "документ",
+          "файл",
+          "лист",
+          "экспорт",
+          "вывод файла",
+          "выгрузка",
+          "стрелка назад",
+          "выход",
+          "страница",
+          "бумага"
+        ]
+      },
       "tags": [
         "document"
       ]
@@ -43263,7 +43944,36 @@
       ]
     },
     "folder-input": {
+      "en": {
+        "description": "Outline of a folder with an arrow pointing into it, commonly representing importing files or incoming data.",
+        "synonyms": [
+          "folder",
+          "import",
+          "import files",
+          "incoming",
+          "directory",
+          "inbox",
+          "move into folder",
+          "upload",
+          "arrow in folder"
+        ]
+      },
       "fingerprint": "9083cf8c6add",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур папки с стрелкой, направленной внутрь папки; обозначает импорт файлов или входящие данные.",
+        "synonyms": [
+          "папка",
+          "импорт",
+          "импортировать",
+          "входящие",
+          "загрузить в папку",
+          "директория",
+          "каталог",
+          "стрелка внутрь",
+          "вход в папку"
+        ]
+      },
       "tags": [
         "directory",
         "import",
@@ -43620,7 +44330,36 @@
       ]
     },
     "folder-output": {
+      "en": {
+        "description": "Outline of a folder with a left-pointing arrow leaving it, usually meaning export or moving files out.",
+        "synonyms": [
+          "folder",
+          "directory",
+          "export",
+          "import",
+          "arrow left",
+          "output",
+          "move out",
+          "files",
+          "download"
+        ]
+      },
       "fingerprint": "53bd8ee5b94e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур папки со стрелкой, направленной влево из неё; обозначает импорт или выход файлов из папки.",
+        "synonyms": [
+          "папка",
+          "директория",
+          "импорт",
+          "экспорт",
+          "стрелка влево",
+          "выгрузка",
+          "вынос файлов",
+          "каталог",
+          "назад"
+        ]
+      },
       "tags": [
         "directory",
         "import",
@@ -44329,7 +45068,38 @@
       ]
     },
     "football": {
+      "en": {
+        "description": "A black and white soccer ball with pentagon and hexagon patches, representing football or sports matches.",
+        "synonyms": [
+          "soccer",
+          "ball",
+          "futbol",
+          "sport",
+          "game",
+          "kick",
+          "pitch",
+          "goal",
+          "score",
+          "match"
+        ]
+      },
       "fingerprint": "19f45fe03b50",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Черно-белый мяч с пятиугольными и шестиугольными секциями, обозначающий футбол или спортивную игру.",
+        "synonyms": [
+          "футбол",
+          "мяч",
+          "футбольный мяч",
+          "спорт",
+          "игра",
+          "гол",
+          "удар",
+          "поле",
+          "матч",
+          "счет"
+        ]
+      },
       "tags": [
         "soccer",
         "futbol",
@@ -44341,7 +45111,38 @@
       ]
     },
     "football-helmet": {
+      "en": {
+        "description": "Draws an American football helmet with a face guard; the icon represents football, team sports, or protective headgear.",
+        "synonyms": [
+          "helmet",
+          "american football",
+          "gridiron",
+          "sport",
+          "team",
+          "protection",
+          "headgear",
+          "safety",
+          "padding",
+          "sports gear"
+        ]
+      },
       "fingerprint": "d5b942749aa2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён American football шлем с решёткой на маске; значок обозначает спорт, командный матч или защитное снаряжение.",
+        "synonyms": [
+          "шлем",
+          "американский футбол",
+          "регби",
+          "спорт",
+          "команда",
+          "защита",
+          "каска",
+          "экипировка",
+          "матч",
+          "игрок"
+        ]
+      },
       "tags": [
         "american",
         "gridiron",
@@ -47258,7 +48059,35 @@
       ]
     },
     "golf-ball": {
+      "en": {
+        "description": "A circle with five dots inside represents a golf ball, usually signaling golf, sports, or outdoor recreation.",
+        "synonyms": [
+          "golf",
+          "sport",
+          "tournament",
+          "course",
+          "putt",
+          "tee",
+          "golfer",
+          "leisure"
+        ]
+      },
       "fingerprint": "82235544c2a4",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена круглая окружность с пятью точками внутри, это значок мяча для гольфа, обозначающий игру, спорт и отдых на поле.",
+        "synonyms": [
+          "гольф",
+          "мяч для гольфа",
+          "спорт",
+          "турнир",
+          "лунка",
+          "клюшка",
+          "отдых",
+          "досуг",
+          "поле для гольфа"
+        ]
+      },
       "tags": [
         "score",
         "club",
@@ -49171,7 +50000,38 @@
       ]
     },
     "hard-drive-download": {
+      "en": {
+        "description": "A downward arrow points at a rounded drive with two dots, meaning downloading or saving data to storage.",
+        "synonyms": [
+          "hard drive",
+          "download to disk",
+          "storage",
+          "save",
+          "disk",
+          "ssd",
+          "server",
+          "import",
+          "install",
+          "backup"
+        ]
+      },
       "fingerprint": "f3458c1991f9",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стрелка, направленная вниз к прямоугольному накопителю с двумя точками; обозначает загрузку или скачивание данных на диск.",
+        "synonyms": [
+          "жесткий диск",
+          "скачать на диск",
+          "загрузка",
+          "сохранить",
+          "накопитель",
+          "диск",
+          "хранилище",
+          "импорт",
+          "установка",
+          "бэкап"
+        ]
+      },
       "tags": [
         "computer",
         "server",
@@ -49193,7 +50053,38 @@
       ]
     },
     "hard-drive-upload": {
+      "en": {
+        "description": "Draws a drive with two dots and an upward arrow above it, meaning uploading or saving data to storage.",
+        "synonyms": [
+          "upload",
+          "hard disk",
+          "save to disk",
+          "storage",
+          "backup",
+          "server",
+          "drive upload",
+          "disk",
+          "ssd",
+          "data transfer"
+        ]
+      },
       "fingerprint": "7a3c4e7e44e9",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображает накопитель с двумя точками и стрелку вверх над ним; обозначает загрузку данных на диск или выгрузку на сервер.",
+        "synonyms": [
+          "жесткий диск",
+          "загрузить на диск",
+          "выгрузка",
+          "хранилище",
+          "сохранить",
+          "бэкап",
+          "накопитель",
+          "сервер",
+          "ssd",
+          "архив"
+        ]
+      },
       "tags": [
         "computer",
         "server",
@@ -51575,7 +52466,37 @@
       ]
     },
     "ice-skate": {
+      "en": {
+        "description": "Draws an ice skate boot with a blade underneath, representing ice skating, rinks, or winter sports.",
+        "synonyms": [
+          "skates",
+          "figure skating",
+          "ice rink",
+          "speed skating",
+          "skating boot",
+          "winter",
+          "blade",
+          "footwear",
+          "hockey"
+        ]
+      },
       "fingerprint": "e2aaa0162d5b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён коньок с ботинком и лезвием; значит зимний спорт, катание на коньках или каток.",
+        "synonyms": [
+          "коньки",
+          "фигурное катание",
+          "каток",
+          "конёк",
+          "лезвие",
+          "ботинок",
+          "зима",
+          "зимний спорт",
+          "обувь",
+          "скейт"
+        ]
+      },
       "tags": [
         "skates",
         "ice rink",
@@ -57733,7 +58654,38 @@
       ]
     },
     "list-clock": {
+      "en": {
+        "description": "Shows three list lines beside a round clock face, meaning a timed list, schedule, or event history.",
+        "synonyms": [
+          "timed list",
+          "schedule",
+          "clock",
+          "time",
+          "history",
+          "log",
+          "timer",
+          "deadline",
+          "pending",
+          "activity"
+        ]
+      },
       "fingerprint": "6d8ae3a8ad4a",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены три горизонтальные строки списка и круглые часы справа; обозначает список с временем, расписание или историю событий.",
+        "synonyms": [
+          "список со временем",
+          "расписание",
+          "часы",
+          "время",
+          "история",
+          "журнал",
+          "таймер",
+          "задачи по времени",
+          "дедлайн",
+          "лог"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -60134,7 +61086,38 @@
       ]
     },
     "mail-send": {
+      "en": {
+        "description": "Outlined envelope with a small paper-plane arrow in the corner, meaning send or resend an email.",
+        "synonyms": [
+          "send email",
+          "letter",
+          "envelope",
+          "mail",
+          "outbox",
+          "message",
+          "outgoing",
+          "resend",
+          "dispatch",
+          "submit"
+        ]
+      },
       "fingerprint": "5eca0deab072",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур конверта с маленькой стрелкой отправки в углу, означает отправку письма или сообщения.",
+        "synonyms": [
+          "отправить письмо",
+          "письмо",
+          "конверт",
+          "почта",
+          "отправить",
+          "сообщение",
+          "исходящие",
+          "переслать",
+          "отправка",
+          "email"
+        ]
+      },
       "tags": [
         "email",
         "message",
@@ -71541,7 +72524,38 @@
       ]
     },
     "party-popper": {
+      "en": {
+        "description": "A striped party popper with confetti bursting out of its cone; it signals celebration, congratulations, or success.",
+        "synonyms": [
+          "party",
+          "celebration",
+          "confetti",
+          "congratulations",
+          "tada",
+          "festive",
+          "hooray",
+          "popper",
+          "fun",
+          "achievement"
+        ]
+      },
       "fingerprint": "1182a161aa21",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён праздничный хлопушка с конфетти, вылетающим из конического корпуса; означает праздник, поздравление или успех.",
+        "synonyms": [
+          "праздник",
+          "поздравление",
+          "вечеринка",
+          "конфетти",
+          "хлопушка",
+          "торжество",
+          "ура",
+          "celebration",
+          "салют",
+          "радость"
+        ]
+      },
       "tags": [
         "emoji",
         "congratulations",
@@ -79027,7 +80041,38 @@
       ]
     },
     "rugby-ball": {
+      "en": {
+        "description": "An oval ball with crossed laces across its center, representing rugby or American football in sports contexts.",
+        "synonyms": [
+          "rugby",
+          "american football",
+          "football",
+          "pigskin",
+          "oval ball",
+          "sport",
+          "laces",
+          "touchdown",
+          "gridiron",
+          "ball game"
+        ]
+      },
       "fingerprint": "f365389bfa76",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Овальный мяч с перекрещенной шнуровкой по центру, означает регби, американский футбол или спорт вообще.",
+        "synonyms": [
+          "регби",
+          "американский футбол",
+          "мяч",
+          "овальный мяч",
+          "спорт",
+          "шнуровка",
+          "тачдаун",
+          "квотербек",
+          "ногомяч",
+          "спортивная игра"
+        ]
+      },
       "tags": [
         "rugby",
         "american football",
@@ -85199,7 +86244,37 @@
       ]
     },
     "shuttlecock": {
+      "en": {
+        "description": "A badminton shuttlecock with feathers and a rounded cork base, representing badminton or sports equipment.",
+        "synonyms": [
+          "badminton",
+          "birdie",
+          "feather",
+          "racket",
+          "racquet",
+          "net",
+          "sports",
+          "equipment",
+          "game"
+        ]
+      },
       "fingerprint": "01185688d35a",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён воланчик для бадминтона с перьями и пробковым основанием; обозначает бадминтон или спортивный инвентарь.",
+        "synonyms": [
+          "бадминтон",
+          "воланчик",
+          "волан",
+          "перо",
+          "ракетка",
+          "сетка",
+          "спорт",
+          "спортивный инвентарь",
+          "птичка",
+          "игра"
+        ]
+      },
       "tags": [
         "badminton",
         "birdie",
@@ -93907,7 +94982,36 @@
       ]
     },
     "square-text-align-bottom-center": {
+      "en": {
+        "description": "A rounded square containing two centered text lines near its bottom, indicating bottom-center text alignment within a box.",
+        "synonyms": [
+          "text align",
+          "align bottom",
+          "bottom center",
+          "text box",
+          "formatting",
+          "paragraph",
+          "vertical alignment",
+          "typography",
+          "cell alignment"
+        ]
+      },
       "fingerprint": "5ac8e32692aa",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными линиями текста, выровненными по центру в нижней части; обозначает выравнивание текста по низу блока.",
+        "synonyms": [
+          "выравнивание",
+          "выравнивание текста",
+          "текст",
+          "по низу",
+          "по центру",
+          "нижнее выравнивание",
+          "форматирование",
+          "абзац",
+          "вертикальное выравнивание"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -93937,7 +95041,38 @@
       ]
     },
     "square-text-align-bottom-left": {
+      "en": {
+        "description": "A rounded square containing two left-aligned text lines near the bottom, meaning bottom-left text alignment.",
+        "synonyms": [
+          "text align",
+          "align bottom left",
+          "text alignment",
+          "paragraph",
+          "formatting",
+          "typography",
+          "lines",
+          "text box",
+          "square",
+          "table cell"
+        ]
+      },
       "fingerprint": "19b75f439ba9",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными строками текста, выровненными по левому краю внизу; обозначает выравнивание текста по левому нижнему краю.",
+        "synonyms": [
+          "выравнивание",
+          "выравнивание текста",
+          "по левому краю",
+          "текст",
+          "абзац",
+          "форматирование",
+          "строки",
+          "нижнее выравнивание",
+          "квадрат",
+          "ячейка таблицы"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -93972,7 +95107,38 @@
       ]
     },
     "square-text-align-bottom-right": {
+      "en": {
+        "description": "A square outline containing two horizontal text lines offset to the right and bottom, meaning bottom-right text alignment.",
+        "synonyms": [
+          "text align",
+          "align right",
+          "align bottom",
+          "text formatting",
+          "paragraph",
+          "text lines",
+          "cell alignment",
+          "typography",
+          "bottom right",
+          "text box"
+        ]
+      },
       "fingerprint": "7309f0ca7cd8",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными линиями текста, смещёнными вправо и вниз; обозначает выравнивание текста по правому нижнему краю.",
+        "synonyms": [
+          "выравнивание текста",
+          "выравнивание по правому краю",
+          "выравнивание вниз",
+          "текст вправо",
+          "форматирование текста",
+          "абзац",
+          "строки текста",
+          "выравнивание ячейки",
+          "типографика",
+          "вёрстка"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94007,7 +95173,38 @@
       ]
     },
     "square-text-align-middle-center": {
+      "en": {
+        "description": "A rounded square containing two centered horizontal text lines of different lengths, representing middle-aligned text.",
+        "synonyms": [
+          "center text",
+          "align center",
+          "text alignment",
+          "text formatting",
+          "paragraph",
+          "text box",
+          "middle align",
+          "table cell",
+          "typography",
+          "text lines"
+        ]
+      },
       "fingerprint": "966e41f76949",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными линиями текста разной длины, выровненными по центру; означает выравнивание текста по центру.",
+        "synonyms": [
+          "выравнивание по центру",
+          "центрирование текста",
+          "выравнивание текста",
+          "текст по центру",
+          "форматирование",
+          "абзац",
+          "строки текста",
+          "середина",
+          "текстовый блок",
+          "ячейка таблицы"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94025,7 +95222,36 @@
       ]
     },
     "square-text-align-middle-left": {
+      "en": {
+        "description": "A rounded square containing two horizontal text lines aligned to the left, representing left text alignment in an editor.",
+        "synonyms": [
+          "text align left",
+          "left alignment",
+          "align left",
+          "text formatting",
+          "paragraph",
+          "text box",
+          "text lines",
+          "typography",
+          "left justify"
+        ]
+      },
       "fingerprint": "9d4de9d3215c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с закруглёнными углами и двумя горизонтальными линиями текста, выровненными по левому краю; обозначает выравнивание текста по левому краю.",
+        "synonyms": [
+          "выравнивание текста",
+          "выравнивание по левому краю",
+          "текст слева",
+          "абзац",
+          "форматирование",
+          "выровнять влево",
+          "строки текста",
+          "текстовый блок",
+          "типографика"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94053,7 +95279,38 @@
       ]
     },
     "square-text-align-middle-right": {
+      "en": {
+        "description": "A rounded square containing two horizontal lines shifted right, representing right or middle text alignment within a box.",
+        "synonyms": [
+          "text align",
+          "align right",
+          "text box",
+          "formatting",
+          "paragraph",
+          "justify",
+          "typography",
+          "alignment",
+          "square",
+          "text lines"
+        ]
+      },
       "fingerprint": "4f051bdaf851",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными линиями, сдвинутыми вправо; обозначает выравнивание текста по правому краю или середине внутри блока.",
+        "synonyms": [
+          "выравнивание",
+          "текст",
+          "выравнивание по правому краю",
+          "абзац",
+          "форматирование",
+          "квадрат",
+          "строки",
+          "выровнять вправо",
+          "текстовый блок",
+          "типографика"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94081,7 +95338,38 @@
       ]
     },
     "square-text-align-top-center": {
+      "en": {
+        "description": "A rounded square containing two centered text lines near the top, meaning top-center text alignment within a box.",
+        "synonyms": [
+          "text align",
+          "align top",
+          "top center",
+          "text alignment",
+          "formatting",
+          "paragraph",
+          "text box",
+          "table cell",
+          "vertical alignment",
+          "typography"
+        ]
+      },
       "fingerprint": "1cf79434efa6",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными линиями текста, выровненными по центру у верхнего края; означает выравнивание текста по верху и центру.",
+        "synonyms": [
+          "выравнивание",
+          "выравнивание текста",
+          "по центру",
+          "по верхнему краю",
+          "текст",
+          "форматирование",
+          "абзац",
+          "верх",
+          "вертикальное выравнивание",
+          "ячейка таблицы"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94111,7 +95399,38 @@
       ]
     },
     "square-text-align-top-left": {
+      "en": {
+        "description": "A rounded square containing two text lines aligned to the top left; it represents top-left text alignment.",
+        "synonyms": [
+          "text align",
+          "text alignment",
+          "align top left",
+          "paragraph",
+          "formatting",
+          "typography",
+          "text box",
+          "lines",
+          "left align",
+          "top align"
+        ]
+      },
       "fingerprint": "4732ec801e05",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с закруглёнными углами и двумя горизонтальными линиями текста, выровненными по верхнему левому краю; обозначает выравнивание текста.",
+        "synonyms": [
+          "выравнивание текста",
+          "текст",
+          "выровнять по левому краю",
+          "абзац",
+          "форматирование",
+          "верх",
+          "строки текста",
+          "блок текста",
+          "таблица",
+          "типографика"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94146,7 +95465,38 @@
       ]
     },
     "square-text-align-top-right": {
+      "en": {
+        "description": "A rounded square containing two right-aligned text lines near the top, representing top-right text alignment in an editor.",
+        "synonyms": [
+          "text align",
+          "align right",
+          "align top",
+          "paragraph",
+          "formatting",
+          "text box",
+          "typography",
+          "text lines",
+          "top right",
+          "table cell"
+        ]
+      },
       "fingerprint": "11c4f8d00802",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадрат с двумя горизонтальными строками текста, выровненными по правому верхнему углу; обозначает выравнивание текста в блоке.",
+        "synonyms": [
+          "выравнивание текста",
+          "выравнивание по правому краю",
+          "текст",
+          "абзац",
+          "форматирование",
+          "строки",
+          "верх",
+          "правый край",
+          "ячейка таблицы",
+          "текстовый блок"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -94633,7 +95983,38 @@
       ]
     },
     "stairs-arrow-down-left": {
+      "en": {
+        "description": "Shows a staircase with an arrow pointing down and left, indicating descending to a lower floor or downstairs.",
+        "synonyms": [
+          "staircase",
+          "stairs",
+          "descend",
+          "downstairs",
+          "down",
+          "steps",
+          "exit",
+          "floor",
+          "direction",
+          "emergency exit"
+        ]
+      },
       "fingerprint": "41884277403a",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение показывает ступеньки лестницы и стрелку, направленную вниз влево; обозначает спуск вниз или путь на нижний этаж.",
+        "synonyms": [
+          "лестница",
+          "спуск",
+          "вниз",
+          "ступеньки",
+          "выход",
+          "спуститься",
+          "этаж",
+          "навигация",
+          "указатель",
+          "эвакуация"
+        ]
+      },
       "tags": [
         "steps",
         "stairwell",
@@ -94653,7 +96034,38 @@
       ]
     },
     "stairs-arrow-up-right": {
+      "en": {
+        "description": "Draws a staircase rising to the right with an up-right arrow, meaning ascending stairs or going to an upper floor.",
+        "synonyms": [
+          "stairs",
+          "staircase",
+          "steps",
+          "upstairs",
+          "ascend",
+          "floor",
+          "level",
+          "up arrow",
+          "wayfinding",
+          "stairwell"
+        ]
+      },
       "fingerprint": "2a8aedbf0bc6",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена лестница с ступенями, ведущая вверх, и стрелка, направленная вправо вверх; обозначает подъём по лестнице или переход на верхний этаж.",
+        "synonyms": [
+          "лестница",
+          "ступеньки",
+          "подъём",
+          "наверх",
+          "этаж",
+          "вверх",
+          "стрелка вверх",
+          "переход на этаж",
+          "маршрут",
+          "навигация"
+        ]
+      },
       "tags": [
         "steps",
         "stairwell",
@@ -96685,7 +98097,37 @@
       ]
     },
     "sunrise": {
+      "en": {
+        "description": "Shows a half sun rising above a horizon line with an upward arrow and rays, meaning sunrise or morning.",
+        "synonyms": [
+          "dawn",
+          "sun",
+          "morning",
+          "weather",
+          "daybreak",
+          "up arrow",
+          "horizon",
+          "day",
+          "early"
+        ]
+      },
       "fingerprint": "c6a4fb6163ad",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена полусолнце над горизонтом со стрелкой вверх и лучами; обозначает восход солнца или утро.",
+        "synonyms": [
+          "восход",
+          "рассвет",
+          "солнце",
+          "утро",
+          "погода",
+          "встать",
+          "утренний",
+          "вверх",
+          "день",
+          "горизонт"
+        ]
+      },
       "tags": [
         "weather",
         "time",
@@ -96694,7 +98136,36 @@
       ]
     },
     "sunset": {
+      "en": {
+        "description": "A half sun setting below a horizon line with a downward arrow, meaning sunset or evening.",
+        "synonyms": [
+          "sunrise",
+          "dusk",
+          "evening",
+          "sun",
+          "weather",
+          "horizon",
+          "arrow down",
+          "twilight",
+          "time of day"
+        ]
+      },
       "fingerprint": "91eb74a80dd4",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Полусолнце над горизонтом со стрелкой, направленной вниз, обозначает закат или вечер.",
+        "synonyms": [
+          "закат",
+          "заход солнца",
+          "вечер",
+          "солнце",
+          "погода",
+          "сумерки",
+          "горизонт",
+          "стрелка вниз",
+          "время суток"
+        ]
+      },
       "tags": [
         "weather",
         "time",
@@ -97405,7 +98876,36 @@
       ]
     },
     "table-tennis": {
+      "en": {
+        "description": "Draws a table tennis paddle with a ball beside it, representing ping-pong or table tennis games.",
+        "synonyms": [
+          "ping pong",
+          "paddle",
+          "bat",
+          "racket",
+          "ball",
+          "sport",
+          "game",
+          "bounce",
+          "score"
+        ]
+      },
       "fingerprint": "528c74a3dc47",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена ракетка для настольного тенниса с круглым мячом рядом; обозначает пинг-понг или спортивную игру.",
+        "synonyms": [
+          "пинг-понг",
+          "настольный теннис",
+          "ракетка",
+          "весло",
+          "мяч",
+          "спорт",
+          "игра",
+          "теннис",
+          "счёт"
+        ]
+      },
       "tags": [
         "ping-pong",
         "bat",
@@ -98119,7 +99619,37 @@
       ]
     },
     "tennis-ball": {
+      "en": {
+        "description": "A circle with two curved seam lines, representing a tennis ball, used for sports, games, or court-related content.",
+        "synonyms": [
+          "ball",
+          "sport",
+          "tennis",
+          "court",
+          "racquet",
+          "game",
+          "bounce",
+          "play",
+          "athletics"
+        ]
+      },
       "fingerprint": "6e017abfd9ec",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Круг с двумя изогнутыми швами, это теннисный мяч, символизирующий спорт, игру и корт.",
+        "synonyms": [
+          "теннисный мяч",
+          "мяч",
+          "спорт",
+          "теннис",
+          "корт",
+          "ракетка",
+          "игра",
+          "мячик",
+          "тренировка",
+          "спортивный инвентарь"
+        ]
+      },
       "tags": [
         "court",
         "racquet",
@@ -107205,7 +108735,38 @@
       ]
     },
     "waves-arrow-down": {
+      "en": {
+        "description": "Two wavy lines beneath a downward arrow, usually indicating falling water level, low tide, or descending waves.",
+        "synonyms": [
+          "low tide",
+          "falling water",
+          "water level down",
+          "ocean",
+          "sea waves",
+          "arrow down",
+          "descend",
+          "decrease level",
+          "tide out",
+          "downward"
+        ]
+      },
       "fingerprint": "00e483ac61fe",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две волнистые линии под стрелкой, направленной вниз; обычно означает понижение уровня воды или отлив.",
+        "synonyms": [
+          "отлив",
+          "понижение уровня",
+          "волны",
+          "вода",
+          "море",
+          "стрелка вниз",
+          "спуск",
+          "падение уровня",
+          "океан",
+          "прилив вниз"
+        ]
+      },
       "tags": [
         "direction",
         "movement",
@@ -107231,7 +108792,34 @@
       ]
     },
     "waves-arrow-up": {
+      "en": {
+        "description": "Two wavy lines with an upward arrow above them, usually meaning rising water level, tide, or upward wave movement.",
+        "synonyms": [
+          "tide",
+          "rising water",
+          "ocean",
+          "sea waves",
+          "high tide",
+          "water level",
+          "flood",
+          "upload"
+        ]
+      },
       "fingerprint": "83819f81762c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две волнистые линии и стрелка вверх над ними; обозначает подъём уровня воды или прилив.",
+        "synonyms": [
+          "прилив",
+          "подъём воды",
+          "волны",
+          "море",
+          "океан",
+          "стрелка вверх",
+          "уровень воды",
+          "наводнение"
+        ]
+      },
       "tags": [
         "direction",
         "movement",
@@ -108410,7 +109998,38 @@
       ]
     },
     "wind-arrow-down": {
+      "en": {
+        "description": "Two curled horizontal lines suggesting wind with a downward arrow above, meaning air blowing downward or descending airflow.",
+        "synonyms": [
+          "wind",
+          "air",
+          "blow",
+          "downward",
+          "arrow down",
+          "airflow",
+          "weather",
+          "descend",
+          "pressure",
+          "direction"
+        ]
+      },
       "fingerprint": "16291c2d2f7f",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две горизонтальные линии с завитками, похожие на ветер, и стрелка вниз; обозначает ветер, направленный вниз или опускание воздуха.",
+        "synonyms": [
+          "ветер",
+          "воздух",
+          "дуновение",
+          "направление вниз",
+          "стрелка вниз",
+          "движение воздуха",
+          "погода",
+          "опускание",
+          "давление",
+          "спуск"
+        ]
+      },
       "tags": [
         "weather",
         "air",
@@ -108427,7 +110046,38 @@
       ]
     },
     "wind-arrow-up": {
+      "en": {
+        "description": "Two curved wind lines with an upward arrow above them, usually meaning upward wind, airflow or an increase.",
+        "synonyms": [
+          "wind",
+          "gust",
+          "air",
+          "weather",
+          "breeze",
+          "arrow up",
+          "upward",
+          "blow",
+          "ventilation",
+          "ascend"
+        ]
+      },
       "fingerprint": "c88bdbc7a778",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две изогнутые линии ветра и стрелка вверх; иконка обозначает ветер, направленный вверх, или повышение.",
+        "synonyms": [
+          "ветер",
+          "порыв ветра",
+          "воздух",
+          "погода",
+          "сквозняк",
+          "стрелка вверх",
+          "движение вверх",
+          "сортировка",
+          "увеличить",
+          "вентиляция"
+        ]
+      },
       "tags": [
         "weather",
         "air",
