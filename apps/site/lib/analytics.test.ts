@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { parseBatch, type SiteEvent } from "@iconavo-ui/analytics";
 import { describe, expect, it } from "vitest";
 import {
@@ -324,10 +325,35 @@ describe("раздел страницы и сигналы приватности
     ["/docs/reference", "docs"],
     ["/changelog", "changelog"],
     ["/licenses", "licenses"],
+    ["/account", "account"],
+    ["/ru/account", "account"],
+    ["/privacy", "privacy"],
+    ["/ru/terms", "terms"],
+    ["/account/x", "other"],
+    ["/search/x", "other"],
     ["/lucide/house/extra", "other"],
     ["/Lucide", "other"],
   ] as const)("%s → %s", (path, section) => {
     expect(sectionOf(path)).toBe(section);
+  });
+
+  it("у каждой страницы верхнего уровня — свой раздел, а не набор", () => {
+    // Папки маршрутов app/(en) и её групп вроде (find); [prefix] — наборы и иконки.
+    const routes: string[] = [];
+    const walk = (dir: URL) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (!entry.isDirectory() || entry.name.startsWith("[")) continue;
+        if (entry.name.startsWith("(")) walk(new URL(`${entry.name}/`, dir));
+        else routes.push(entry.name);
+      }
+    };
+    walk(new URL("../app/(en)/", import.meta.url));
+    expect(routes).toEqual(expect.arrayContaining(["account", "search"]));
+    for (const name of routes) {
+      for (const path of [`/${name}`, `/ru/${name}`]) {
+        expect(sectionOf(path), path).not.toMatch(/^(set|icon|other)$/);
+      }
+    }
   });
 
   it.each([

@@ -5754,6 +5754,26 @@
     }
   }
   /*
+   * «Privacy» и «Terms of Use» (PR 6б): раскладка документации без меню разделов — текст, а с 80rem справа
+   * «On this page». Дата обновления — под заголовком, вторичным цветом.
+   */
+  .legal-updated {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+  @media (min-width: 48rem) {
+    .legal-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 80rem) {
+    .legal-body {
+      grid-template-columns: minmax(0, 1fr) var(--width-toc);
+    }
+  }
+  /*
    * Виды сетки набора и выдачи (настройки сетки, ADR-0054; макета нет — собраны из Icon Card). Разметка
    * плиток у всех видов одна, вид выбирает data-grid-view у <html>. Крупная сетка: плитки шире (колонки —
    * --large-icon-cols), поля больше, имя — 14/18. Высота плитки — от размера иконки: у всех клеток страницы и
@@ -6559,7 +6579,7 @@
     font-size: var(--text-body-sm);
     line-height: var(--text-body-xs--line-height);
   }
-  /* «Terms of Use» и «Privacy Policy» — «Soon», пока страниц нет (PR 6): подчёркнуты, как в макете. */
+  /* «Terms of Use» и «Privacy Policy» — ссылки на страницы в новой вкладке (PR 6б): подчёркнуты, как в макете. */
   .auth-terms-link {
     display: inline;
     padding: 0;

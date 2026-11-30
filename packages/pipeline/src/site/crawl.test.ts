@@ -54,11 +54,11 @@ describe("обход сайта: ссылки и якоря", () => {
     expect([...idsOf(html)]).toEqual(["install"]);
   });
 
-  it("внутренние ссылки ведут на страницы и якоря, внешние — только https", () => {
+  it("внутренние ссылки ведут на страницы и якоря, внешние — только https и своя почта", () => {
     const pages = [
       page(
         "/",
-        '<a href="/docs#install">a</a><a href="https://github.com/iconavo/iconavo">b</a>',
+        '<a href="/docs#install">a</a><a href="https://github.com/iconavo/iconavo">b</a><a href="mailto:support@iconavo.dev">c</a>',
       ),
       page("/docs", '<h2 id="install">Install</h2><a href="#install">c</a>'),
     ];
@@ -67,14 +67,15 @@ describe("обход сайта: ссылки и якоря", () => {
       ...pages,
       page(
         "/x",
-        '<a href="/nowhere">1</a><a href="/docs#nope">2</a><a href="http://a.b">3</a><a href="https://stackblitz.com/edit/x">4</a>',
+        '<a href="/nowhere">1</a><a href="/docs#nope">2</a><a href="http://a.b">3</a><a href="https://stackblitz.com/edit/x">4</a><a href="mailto:someone@example.com">5</a>',
       ),
       page("/nowhere", "", 404),
     ]);
     expect(broken.ok).toBe(false);
     expect(broken.note).toContain("/nowhere — 404");
     expect(broken.note).toContain("якоря #nope нет на /docs");
-    expect(broken.note).toContain("не по https");
+    expect(broken.note).toContain("не по https — http://a.b");
+    expect(broken.note).toContain("не по https — mailto:someone@example.com");
     expect(broken.note).toContain("не из starters/links.ts");
   });
 });

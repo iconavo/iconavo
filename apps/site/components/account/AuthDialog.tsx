@@ -33,12 +33,11 @@ import {
   validEmail,
   withCaptcha,
 } from "../../lib/account";
-import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { PHONE, usePanelOpen } from "../../lib/panel-store";
 import { isDark } from "../../lib/theme";
 import { captchaToken } from "../../lib/turnstile";
 import { GoogleLogo } from "../shell/Logos";
-import { Soon } from "../shell/Soon";
 import { CodeField, Field, PasswordField } from "./fields";
 import { focusAccountButton } from "./ids";
 
@@ -615,15 +614,26 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
             {formError}
             {captcha}
             {primary(t.authContinue)}
+            {/* Условия и приватность — в новой вкладке: начатая регистрация в окне не пропадает (PR 6б). */}
             <p className="auth-terms">
               {t.authTermsBefore}
-              <Soon lang={lang} className="auth-terms-link">
+              <a
+                href={href(lang, "/terms")}
+                target="_blank"
+                rel="noopener"
+                className="auth-terms-link"
+              >
                 {t.authTerms}
-              </Soon>
+              </a>
               {t.authTermsAnd}
-              <Soon lang={lang} className="auth-terms-link">
+              <a
+                href={href(lang, "/privacy")}
+                target="_blank"
+                rel="noopener"
+                className="auth-terms-link"
+              >
                 {t.authPrivacy}
-              </Soon>
+              </a>
             </p>
           </form>
           {footer(t.authHaveAccount, t.authLogIn, "login")}

@@ -9,7 +9,8 @@ import { Soon } from "./shell/Soon";
 /**
  * Подвал по макету (Figma «Iconavo — Макеты»): слева расширения, GitHub и «For AI agents», справа
  * документация, инструменты, конфиденциальность, язык и сумка. Лента выпусков и лицензии остаются: там
- * тексты лицензий наборов, без них нельзя (ADR-0017). Чего в продукте нет — «Soon».
+ * тексты лицензий наборов, без них нельзя (ADR-0017). «Terms» рядом с «Privacy» — сверх макета (PR 6б,
+ * решение владельца 30 ноября 2026): на условия ссылается окно регистрации. Чего в продукте нет — «Soon».
  */
 export function Footer({
   lang,
@@ -53,9 +54,12 @@ export function Footer({
         <Soon lang={lang} className="footer-text" above>
           {t.navTools}
         </Soon>
-        <Soon lang={lang} className="footer-text" above>
+        <PageLink lang={lang} path="/privacy" className="footer-text">
           {t.privacy}
-        </Soon>
+        </PageLink>
+        <PageLink lang={lang} path="/terms" className="footer-text">
+          {t.terms}
+        </PageLink>
         <span className="topbar-divider" aria-hidden="true" />
         {languageSwitch ? (
           <LanguageSwitch variant="flag" className="top-circle" />

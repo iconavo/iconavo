@@ -24,7 +24,11 @@ export const TEST_HEADER = "x-iconavo-test";
 export const LANGS = ["en", "ru"] as const;
 export type Lang = (typeof LANGS)[number];
 
-/** Разделы сайта для просмотров: только раздел, без адреса и параметров (решение владельца). */
+/**
+ * Разделы сайта для просмотров: только раздел, без адреса и параметров (решение владельца). У каждой
+ * страницы верхнего уровня — свой раздел (кабинет, «Privacy» и «Terms» — с 30 ноября 2026): это сверяет
+ * тест сайта по папкам маршрутов.
+ */
 export const SECTIONS = [
   "home",
   "search",
@@ -34,6 +38,9 @@ export const SECTIONS = [
   "docs",
   "changelog",
   "licenses",
+  "account",
+  "privacy",
+  "terms",
   "other",
 ] as const;
 export type Section = (typeof SECTIONS)[number];
