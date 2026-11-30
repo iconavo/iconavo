@@ -34,7 +34,7 @@ If your browser sends Global Privacy Control or Do Not Track, nothing is recorde
 
 ### In your browser
 
-The site keeps your settings in your browser’s storage: the theme, the grid view, the contents of your backpack, the code formats you chose, and a mark that you have logged in on this browser. They stay on your device and aren’t sent to us — except the backpack while you’re logged in: then it is also kept in your account.
+The site keeps your settings in your browser’s storage: the theme, the grid view, the contents of your backpack, the code formats you chose, when you last opened Subscribed (to mark new updates), and a mark that you have logged in on this browser. They stay on your device and aren’t sent to us — except the backpack while you’re logged in: then it is also kept in your account.
 
 ## With an account
 
@@ -47,6 +47,7 @@ When you register, we store your email address. Then, as you use your account:
 - the language for our emails, English or Russian;
 - your email settings: update summaries and product news — news only if you turn it on;
 - the icons in your backpack, so that it is the same on all your devices; when you log out, the backpack leaves that browser and stays in your account;
+- the icon sets you follow and when you subscribed, to show their updates in Subscribed;
 - the dates the account was created and changed.
 
 Account data is stored in the European Union: in a Cloudflare database and file storage restricted to the EU.
@@ -83,7 +84,7 @@ We send emails from support@iconavo.dev through Cloudflare Email Service: codes,
 | Account | until you delete it |
 | Individual statistics records | 30 days; daily totals without query texts are kept |
 
-When you delete your account in [My account](/account), we delete everything at once: your profile, photo, backpack, sessions, feedback and screenshots. The database keeps automatic recovery points for up to 30 days, after which deleted data is gone for good. Copies of your feedback emails stay in our mailbox until we delete them; write to us, and we will.
+When you delete your account in [My account](/account), we delete everything at once: your profile, photo, backpack, subscriptions, sessions, feedback and screenshots. The database keeps automatic recovery points for up to 30 days, after which deleted data is gone for good. Copies of your feedback emails stay in our mailbox until we delete them; write to us, and we will.
 
 ## Why we process data
 

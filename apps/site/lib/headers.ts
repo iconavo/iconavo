@@ -75,6 +75,8 @@ export const NOINDEX_PATHS = [
   "/ru/search",
   "/account",
   "/ru/account",
+  "/subscribed",
+  "/ru/subscribed",
 ];
 
 /**

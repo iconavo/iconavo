@@ -1929,6 +1929,11 @@
     font-size: var(--text-body-base);
     line-height: var(--text-body-base--line-height);
   }
+  /* Подписан (PR 5б; состояния нет в макете): тише — поверхность и основной текст, с галочкой. */
+  .subscribe[aria-pressed="true"] {
+    background: var(--color-bg-surface-strong);
+    color: var(--color-text-primary);
+  }
   .set-meta {
     display: flex;
     flex-wrap: wrap;
@@ -2800,7 +2805,7 @@
    * Панель появляется своей анимацией (.icon-panel ниже), уходит копией (PanelLayout).
    */
   @media (min-width: 64rem) {
-    :is(.set-page, .find-page) {
+    :is(.set-page, .find-page, .subscribed-page) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 0px;
       grid-template-rows: auto 1fr;
@@ -2827,18 +2832,35 @@
       grid-column: 1;
       grid-row: 4;
     }
-    :is(.set-page, .find-page) > :is(.set-head, .set-body, .hero, .find-body) {
+    :is(.set-page, .find-page, .subscribed-page)
+      > :is(
+        .set-head,
+        .set-body,
+        .hero,
+        .find-body,
+        .subscribed-head,
+        .subscribed-body
+      ) {
       grid-column: 1;
       min-width: 0;
     }
     /* Правое поле левой колонки — полные 40 px, как в кадре: дорожка полосы прокрутки стоит у края окна,
        за панелью, а не у сетки. */
     .app-column:has(> main > .page-panel > .icon-panel) > .site-footer,
-    :is(.set-page, .find-page):has(> .page-panel > .icon-panel)
-      > :is(.set-head, .set-body, .hero, .find-body) {
+    :is(.set-page, .find-page, .subscribed-page):has(
+        > .page-panel > .icon-panel
+      )
+      > :is(
+        .set-head,
+        .set-body,
+        .hero,
+        .find-body,
+        .subscribed-head,
+        .subscribed-body
+      ) {
       --page-x-end: var(--page-x);
     }
-    :is(.set-page, .find-page) > .page-panel {
+    :is(.set-page, .find-page, .subscribed-page) > .page-panel {
       grid-column: 2;
       grid-row: 1 / -1;
       align-self: stretch;
@@ -2849,7 +2871,8 @@
        самой панели, а не её места: место с полем шире своей колонки, пока та уже 28 px, и страница
        становилась шире окна — мелькала горизонтальная полоса, а фокус на заголовке панели прокручивал
        страницу вбок (18 ноября 2026). Панель шире колонки обрезает overflow-x: clip места. */
-    :is(.set-page, .find-page) > .page-panel:has(> .icon-panel) {
+    :is(.set-page, .find-page, .subscribed-page)
+      > .page-panel:has(> .icon-panel) {
       padding: 1.5rem 0;
     }
     /* Высота панели — постоянная: окно без двух отступов. При прокрутке браузер только двигает прилипшую
@@ -2860,14 +2883,16 @@
        от прокрутки до 50 px за кадр (замер кадров Chrome 23 ноября 2026). Отступ прокрутки снизу — та же
        высота: элемент, на который перешёл фокус с клавиатуры, панель докручивает выше полоски, а не под
        неё (WCAG 2.2, 2.4.11). */
-    :is(.set-page, .find-page) > .page-panel > .icon-panel {
+    :is(.set-page, .find-page, .subscribed-page) > .page-panel > .icon-panel {
       width: var(--width-panel);
       height: calc(100vh - 3rem);
       margin-right: var(--page-x-end);
       margin-left: auto;
       scroll-padding-bottom: 3.125rem;
     }
-    :is(.set-page, .find-page) > .page-panel > .icon-panel::after {
+    :is(.set-page, .find-page, .subscribed-page)
+      > .page-panel
+      > .icon-panel::after {
       content: "";
       flex: none;
       height: 3.125rem;
@@ -7347,5 +7372,365 @@
   }
   .toast-success {
     color: var(--color-status-success);
+  }
+  /*
+   * Раздел Subscribed (шаг 3 фазы 5, PR 5б; макет «Подписки (Subscribed)», компонент «Set Update»): шапка как
+   * у кабинета, вкладки наборов, под ними черта и лента карточек; на телефоне вкладки прокручиваются вбок,
+   * карточка — с полями 16 px, строка сведений переносится без разделителей.
+   */
+  .subscribed-head {
+    display: grid;
+    gap: 0.5rem;
+    padding: 2rem var(--page-x-end) 0 var(--page-x);
+    min-width: 0;
+  }
+  .subscribed-title {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 500;
+    line-height: var(--text-display--line-height);
+  }
+  .subscribed-lead {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-base);
+    line-height: var(--text-body-base--line-height);
+  }
+  .subscribed-body {
+    min-width: 0;
+    padding-top: 1.5rem;
+  }
+  .subscribed-tabs {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -1px;
+  }
+  .subscribed-tab-list {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0 var(--page-x-end) 0 var(--page-x);
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+  .subscribed-tabs a {
+    display: inline-flex;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .subscribed-tabs a:hover {
+    color: var(--color-text-primary);
+  }
+  .subscribed-tabs a[aria-current="page"] {
+    border-bottom-color: var(--color-text-primary);
+    color: var(--color-text-primary);
+  }
+  .subscribed-feed,
+  .subscribed-body .cabinet-note,
+  .subscribed-empty {
+    border-top: 1px solid var(--color-border-secondary-20);
+  }
+  .subscribed-feed {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem var(--page-x-end) 2.5rem var(--page-x);
+  }
+  .subscribed-none {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+  .subscribed-earlier {
+    justify-self: center;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface-strong);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+    cursor: pointer;
+  }
+  .subscribed-empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 9rem var(--page-x-end) 9rem var(--page-x);
+    text-align: center;
+  }
+  .subscribed-empty-icon {
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+  }
+  .subscribed-empty-title {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-heading-md);
+    font-weight: 600;
+    line-height: var(--text-heading-md--line-height);
+  }
+  .subscribed-empty-text {
+    max-width: 26rem;
+    margin: 0 0 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+  .subscribed-browse {
+    display: inline-flex;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-accent-lemon);
+    color: var(--color-text-on-accent);
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+    text-decoration: none;
+  }
+  .update-card {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-surface);
+  }
+  .update-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .update-info {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .update-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: var(--text-heading-md);
+    font-weight: 600;
+    line-height: var(--text-heading-md--line-height);
+  }
+  .update-new {
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-highlight);
+    color: var(--color-text-on-accent);
+    font-size: var(--text-body-xs);
+    font-weight: 400;
+    line-height: var(--text-body-xs--line-height);
+  }
+  .update-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: var(--text-body-sm--line-height);
+  }
+  .update-meta > span + span {
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-border-secondary-20);
+  }
+  .update-label {
+    color: var(--color-text-secondary);
+  }
+  .update-open {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface-strong);
+    color: var(--color-text-primary);
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+    text-decoration: none;
+  }
+  .update-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--color-border-secondary-20);
+    list-style: none;
+  }
+  .update-card:not(:has(.update-changes)) .update-preview {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .update-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 1.5rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .update-icon:hover {
+    background: var(--color-bg-surface-strong);
+  }
+  .update-more {
+    background: var(--color-bg-surface-muted);
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: var(--text-body-sm--line-height);
+  }
+  .update-changes {
+    display: grid;
+    gap: 1rem;
+  }
+  .update-group {
+    display: grid;
+    gap: 0.625rem;
+  }
+  .update-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .update-group-toggle,
+  .update-copy {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .update-group-toggle {
+    gap: 0.5rem;
+    color: var(--color-text-primary);
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+  }
+  .update-chevron {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+  }
+  .update-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: var(--color-text-success);
+  }
+  .update-group[data-kind="changed"] .update-dot {
+    background: var(--color-link-unicode);
+  }
+  .update-group[data-kind="renamed"] .update-dot {
+    background: var(--color-status-badge);
+  }
+  .update-group[data-kind="removed"] .update-dot {
+    background: var(--color-text-danger);
+  }
+  .update-count {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+  .update-copy {
+    gap: 0.25rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-xs);
+    line-height: var(--text-body-xs--line-height);
+  }
+  .update-copy:hover {
+    color: var(--color-text-primary);
+  }
+  .update-copy-icon {
+    font-size: 1rem;
+  }
+  .update-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    list-style: none;
+  }
+  .update-names[hidden] {
+    display: none;
+  }
+  .update-name {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6.25rem;
+    background: var(--color-bg-surface-muted);
+    font-size: var(--text-body-xs);
+    line-height: var(--text-body-xs--line-height);
+    overflow-wrap: anywhere;
+  }
+  .update-skeleton {
+    align-content: start;
+    min-height: 11rem;
+  }
+  .update-skeleton-title,
+  .update-skeleton-line,
+  .update-skeleton-icons {
+    display: block;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-surface-muted);
+  }
+  .update-skeleton-title {
+    width: 10rem;
+    height: 1.25rem;
+  }
+  .update-skeleton-line {
+    width: 18rem;
+    max-width: 100%;
+    height: 1rem;
+  }
+  .update-skeleton-icons {
+    width: 100%;
+    height: 2.5rem;
+  }
+  @media (max-width: 47.99rem) {
+    .subscribed-head {
+      padding-top: 1.5rem;
+    }
+    .subscribed-feed {
+      padding-top: 1rem;
+    }
+    .update-card {
+      padding: 1rem;
+    }
+    /* Строка сведений: дата и выпуск — первой строкой, Total — второй, без разделителей (кадр телефона). */
+    .update-meta > span + span {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .update-total {
+      flex-basis: 100%;
+    }
+    .subscribed-empty {
+      padding-block: 6rem;
+    }
   }
 }

@@ -294,6 +294,7 @@ const SECTION_PATHS: Readonly<Record<string, Section>> = {
   account: "account",
   privacy: "privacy",
   terms: "terms",
+  subscribed: "subscribed",
 };
 
 /** Раздел по адресу страницы — без самого адреса и параметров (решение владельца 26 ноября 2026). */

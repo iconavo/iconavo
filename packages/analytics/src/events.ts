@@ -41,6 +41,7 @@ export const SECTIONS = [
   "account",
   "privacy",
   "terms",
+  "subscribed",
   "other",
 ] as const;
 export type Section = (typeof SECTIONS)[number];

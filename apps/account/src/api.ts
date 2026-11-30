@@ -58,6 +58,7 @@ import {
   PROFILE_PATH,
   servePhoto,
 } from "./profile.js";
+import { handleSubscriptions, SUBSCRIPTIONS_PATH } from "./subscriptions.js";
 import { verifyTurnstile } from "./turnstile.js";
 
 export interface Route {
@@ -152,6 +153,8 @@ export const ROUTES: Readonly<Record<string, Route>> = {
     fields: ["names", "version"],
     maxBytes: BAG.maxBodyBytes,
   },
+  // Подписки на наборы (PR 5б): список и подписка или отписка от набора, только вошедшим.
+  [SUBSCRIPTIONS_PATH]: { methods: ["GET", "POST"], fields: ["set", "on"] },
 };
 
 /** Свои адреса кабинета — profile.ts. */
@@ -506,7 +509,16 @@ export async function handleApi(
           })
         : url.pathname === BAG_PATH
           ? await handleBag(request, body, env, auth, { now })
-          : await handleAccount(url.pathname, forwarded, body, env, auth, now);
+          : url.pathname === SUBSCRIPTIONS_PATH
+            ? await handleSubscriptions(request, body, env, auth, { now })
+            : await handleAccount(
+                url.pathname,
+                forwarded,
+                body,
+                env,
+                auth,
+                now,
+              );
   const extra: Record<string, string> = { ...cors };
   if (failureKey !== undefined) {
     if (res.status === 401) {

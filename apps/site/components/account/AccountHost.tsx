@@ -7,6 +7,7 @@ import { startBagSync } from "../../lib/bag-sync";
 import { feedbackPanelStore } from "../../lib/feedback";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { usePanelOpen } from "../../lib/panel-store";
+import { startSubscriptions } from "../../lib/subscriptions";
 import { TOAST_MS, toastStore, useToast } from "../../lib/toast";
 import { loadAuthDialog, loadFeedbackDialog } from "./load";
 
@@ -45,6 +46,25 @@ export function AccountHost({ lang }: { lang: Lang }) {
           DICTIONARIES[lang].bagOverflow.replace("{count}", String(count)),
         ),
       ),
+    [lang],
+  );
+
+  // Подписки (PR 5б): гость нажал «Subscribe» и вошёл — подписка оформляется сама, с сообщением.
+  useEffect(
+    () =>
+      startSubscriptions((name, code) => {
+        const t = DICTIONARIES[lang];
+        if (code === "UNAUTHORIZED") return;
+        toastStore.show(
+          code === ""
+            ? t.subscribeToast.replace("{set}", () => name)
+            : code === "TOO_MANY_SUBSCRIPTIONS"
+              ? t.subscribeTooMany
+              : t.subscribeError,
+          undefined,
+          code === "" ? "success" : undefined,
+        );
+      }),
     [lang],
   );
 

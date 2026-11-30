@@ -31,3 +31,12 @@ export function accountMetadata(lang: Lang): Metadata {
     robots: { index: false, follow: false },
   };
 }
+
+/** Раздел Subscribed: личная лента подписок — не индексируется никогда (шаг 3 фазы 5, PR 5б). */
+export function subscribedMetadata(lang: Lang): Metadata {
+  return {
+    title: DICTIONARIES[lang].subscribedTitle,
+    description: DICTIONARIES[lang].subscribedDescription,
+    robots: { index: false, follow: false },
+  };
+}

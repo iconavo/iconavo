@@ -108,6 +108,14 @@ describe("поиск и кабинет не индексируются нико�
         source: "/ru/account",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      {
+        source: "/subscribed",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/ru/subscribed",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ]);
   });
 });
