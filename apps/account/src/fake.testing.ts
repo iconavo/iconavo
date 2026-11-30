@@ -48,6 +48,91 @@ export function memoryBucket(): R2Like & {
   };
 }
 
+/** Заголовки, которые пропускает Cloudflare Email Service (страница Email headers), кроме любых X-. */
+const MAIL_HEADERS = new Set([
+  "in-reply-to",
+  "references",
+  "thread-index",
+  "thread-topic",
+  "list-unsubscribe",
+  "list-unsubscribe-post",
+  "list-id",
+  "list-archive",
+  "list-help",
+  "list-owner",
+  "list-post",
+  "list-subscribe",
+  "precedence",
+  "auto-submitted",
+  "content-language",
+  "keywords",
+  "comments",
+  "importance",
+  "priority",
+  "sensitivity",
+  "organization",
+  "require-recipient-valid-since",
+  "expires",
+  "reply-by",
+  "archived-at",
+  "otp-token",
+]);
+
+/**
+ * Что отклонил бы Cloudflare Email Service: письмо без текста и HTML, чужой заголовок (вся отправка, не
+ * только он), List-Unsubscribe не в угловых скобках или не https, List-Unsubscribe-Post не дословно. В тестах
+ * и превью сервис живёт на http://127.0.0.1 — такой адрес отписки подделка принимает.
+ */
+export function mailRejection(m: MailMessage): string | undefined {
+  if (!m.text && !m.html) return "E_VALIDATION_ERROR";
+  for (const [name, value] of Object.entries(m.headers ?? {})) {
+    const lower = name.toLowerCase();
+    if (!lower.startsWith("x-") && !MAIL_HEADERS.has(lower)) {
+      return "E_HEADER_NOT_ALLOWED";
+    }
+    if (
+      lower === "list-unsubscribe" &&
+      !/^<(https:\/\/|mailto:|http:\/\/127\.0\.0\.1:)[^<>\s]+>$/.test(value)
+    ) {
+      return "E_VALIDATION_ERROR";
+    }
+    if (
+      lower === "list-unsubscribe-post" &&
+      value !== "List-Unsubscribe=One-Click"
+    ) {
+      return "E_VALIDATION_ERROR";
+    }
+  }
+  return undefined;
+}
+
+/** Подделка edge API для письма раз в неделю: /changelog и /collections; ответ можно сломать. */
+export function fakeApi(
+  releases: readonly Record<string, unknown>[],
+  names: Readonly<Record<string, string>>,
+): NonNullable<Env["API"]> & { calls: string[]; status: number } {
+  const api = {
+    calls: [] as string[],
+    status: 200,
+    async fetch(request: Request): Promise<Response> {
+      const url = new URL(request.url);
+      api.calls.push(`${url.pathname}${url.search}`);
+      if (api.status !== 200)
+        return new Response("сбой", { status: api.status });
+      if (url.pathname === "/changelog") return Response.json({ releases });
+      if (url.pathname === "/collections") {
+        return Response.json(
+          Object.fromEntries(
+            Object.entries(names).map(([id, name]) => [id, { name }]),
+          ),
+        );
+      }
+      return new Response("нет", { status: 404 });
+    },
+  };
+  return api;
+}
+
 /** Лимит, который пропускает limit вызовов на ключ. */
 export function counter(limit: number): RateLimiter & { calls: string[] } {
   const seen = new Map<string, number>();
@@ -115,6 +200,10 @@ export function world(over: Partial<Env> = {}): World {
     ACCOUNT_ACCESS: "open",
     EMAIL: {
       send: async (m) => {
+        const rejected = mailRejection(m);
+        if (rejected !== undefined) {
+          throw Object.assign(new Error(rejected), { code: rejected });
+        }
         mail.push(m);
         return { messageId: String(mail.length) };
       },

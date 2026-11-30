@@ -20,6 +20,7 @@ import { canonicalJson, type Json } from "../build/json.js";
 import { writeIfChanged } from "../cdn/write.js";
 import {
   ACCOUNT_ACCESS,
+  ACCOUNT_API_SERVICE,
   ACCOUNT_COMPATIBILITY_FLAGS,
   ACCOUNT_CONDITIONS,
   ACCOUNT_CPU_MS,
@@ -53,7 +54,8 @@ const ratelimit = (name: keyof typeof ACCOUNT_LIMIT_NAMESPACES): Json => ({
 
 /**
  * metadata загрузки: модуль, дата совместимости и nodejs_compat, база D1 iconavo-account, письма только от
- * support@iconavo.dev, три лимита частоты, закрытый режим, предел процессора; журналы — только наши
+ * support@iconavo.dev, три лимита частоты, привязка сервиса edge API (письмо раз в неделю, PR 5в), закрытый
+ * режим, предел процессора; журналы — только наши
  * сообщения, без журнала запросов с IP (ADR-0028).
  */
 export function accountMetadata(): Json {
@@ -77,6 +79,8 @@ export function accountMetadata(): Json {
       ratelimit("AUTH_LIMIT"),
       ratelimit("CODE_LIMIT"),
       ratelimit("CODE_IP_LIMIT"),
+      // Письмо раз в неделю (PR 5в): журнал выпусков и названия наборов — прямо у функции edge API.
+      { type: "service", name: "API", service: ACCOUNT_API_SERVICE },
       { type: "plain_text", name: "ACCOUNT_ACCESS", text: ACCOUNT_ACCESS },
     ],
     limits: { cpu_ms: ACCOUNT_CPU_MS },

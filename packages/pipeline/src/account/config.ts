@@ -60,8 +60,26 @@ export const ACCOUNT_LIMIT_NAMESPACES = {
  */
 export const ACCOUNT_CPU_MS = 1_000;
 
-/** Расписание функции — уборка просроченного раз в сутки. */
-export const ACCOUNT_SCHEDULES = [{ cron: "47 3 * * *" }] as const;
+/**
+ * Письмо раз в неделю (PR 5в): по понедельникам в 07:00 UTC и повторы до 10:00 — для тех, кому не успели или
+ * не смогли отправить. Строка — та же, что DIGEST.cron сервиса: по ней функция отличает письмо от уборки.
+ */
+export const ACCOUNT_DIGEST_CRON = "0 7-10 * * 1";
+
+/**
+ * Расписание функции: уборка просроченного раз в сутки (CLEANUP_CRON сервиса) и письмо раз в неделю; тест
+ * сверяет строки с apps/account/src/config.ts.
+ */
+export const ACCOUNT_SCHEDULES = [
+  { cron: "47 3 * * *" },
+  { cron: ACCOUNT_DIGEST_CRON },
+] as const;
+
+/** edge API для письма раз в неделю — привязка сервиса API: выпуски и названия наборов без интернета. */
+export const ACCOUNT_API_SERVICE = "iconavo-api";
+
+/** Превью (pnpm account preview, pnpm site --account): письма недели — из живого журнала выпусков. */
+export const ACCOUNT_PREVIEW_API = "https://api.iconavo.dev";
 
 /** Ключ подставного Google превью: по нему проверка сайта видит, что адрес Google собрал сервис. */
 export const PREVIEW_GOOGLE_CLIENT = "preview-google-client";

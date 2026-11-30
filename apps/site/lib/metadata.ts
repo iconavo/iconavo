@@ -40,3 +40,12 @@ export function subscribedMetadata(lang: Lang): Metadata {
     robots: { index: false, follow: false },
   };
 }
+
+/** Отписка от письма раз в неделю (PR 5в): ссылка из письма, всегда noindex. */
+export function unsubscribeMetadata(lang: Lang): Metadata {
+  return {
+    title: DICTIONARIES[lang].unsubscribeTitle,
+    description: DICTIONARIES[lang].unsubscribeDescription,
+    robots: { index: false, follow: false },
+  };
+}

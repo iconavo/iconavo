@@ -295,6 +295,8 @@ const SECTION_PATHS: Readonly<Record<string, Section>> = {
   privacy: "privacy",
   terms: "terms",
   subscribed: "subscribed",
+  // Отписка от письма (PR 5в) — страница аккаунта: свой раздел приёму /event не нужен.
+  unsubscribe: "account",
 };
 
 /** Раздел по адресу страницы — без самого адреса и параметров (решение владельца 26 ноября 2026). */

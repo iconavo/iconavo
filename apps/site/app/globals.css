@@ -6770,6 +6770,17 @@
     width: auto;
     min-width: 8rem;
   }
+  /* Отписка от письма раз в неделю (PR 5в): шапка без вкладок; итог получает фокус после кнопки. */
+  .unsubscribe-head {
+    padding-bottom: 1.5rem;
+  }
+  .unsubscribe-note {
+    min-height: 7.5rem;
+    align-content: start;
+  }
+  .unsubscribe-note:focus {
+    outline: none;
+  }
   .cabinet-skeleton {
     height: 40rem;
     margin: 1.75rem var(--page-x-end) 3.5rem var(--page-x);

@@ -5,7 +5,9 @@
 // Host сверяется, как у других превью.
 //
 // - /__preview/mail — письма по порядку: тема, кому, текст и само письмо в рамке;
-// - /__preview/mail.json — те же письма для проверок (коды);
+// - /__preview/mail.json — те же письма для проверок (коды, заголовки отписки);
+// - POST /__preview/digest?at=… — письмо раз в неделю сейчас, как в понедельник at (мс): расписание функции
+//   с её строкой (PR 5в); выпуски — у edge API по адресу api (живого или превью проверки сайта);
 // - /__preview/turnstile.js — подставной скрипт Turnstile для сайта (проверка сайта, pnpm site --account);
 // - остальное отвечает функция; несколько Set-Cookie доходят до браузера по отдельности;
 // - файл фото (/api/account/photo/…) — с `Cross-Origin-Resource-Policy: cross-origin` вместо `same-site`:
@@ -23,7 +25,7 @@ import { WORKER_FILE } from "../api/config.js";
 import { allowedHost } from "../api/local.js";
 import { esc } from "../report/html.js";
 import { buildAccount } from "./build.js";
-import { PREVIEW_GOOGLE_CLIENT } from "./config.js";
+import { ACCOUNT_DIGEST_CRON, PREVIEW_GOOGLE_CLIENT } from "./config.js";
 
 /** Ответ тестового виджета Turnstile (ключ сайта 1x00000000000000000000AA). */
 export const PREVIEW_CAPTCHA = "XXXX.DUMMY.TOKEN.XXXX";
@@ -42,8 +44,11 @@ export interface PreviewMail {
   to: string;
   subject: string;
   text: string;
-  html: string;
+  /** Письмо раз в неделю — только текст (PR 5в). */
+  html?: string;
   replyTo?: string;
+  /** Заголовки письма: List-Unsubscribe и List-Unsubscribe-Post у письма раз в неделю. */
+  headers?: Record<string, string>;
   /** Вложения — имя, тип и размер (скриншот обратной связи, PR 6а). */
   attachments?: { filename: string; type: string; size: number }[];
 }
@@ -53,8 +58,9 @@ interface SentMail {
   to: string;
   subject: string;
   text: string;
-  html: string;
+  html?: string;
   replyTo?: string;
+  headers?: Record<string, string>;
   attachments?: {
     filename: string;
     type: string;
@@ -69,7 +75,10 @@ const sizeOf = (c: Uint8Array | ArrayBuffer | string): number =>
 interface WorkerModule {
   default: {
     fetch(request: Request, env: unknown, ctx: unknown): Promise<Response>;
-    scheduled(controller: unknown, env: unknown): Promise<void>;
+    scheduled(
+      controller: { cron?: string; scheduledTime?: number },
+      env: unknown,
+    ): Promise<void>;
   };
 }
 
@@ -81,8 +90,16 @@ export interface AccountPreviewOptions {
   port: number;
   /** Страница, которой сервис отвечает с cookie; проверка сайта даёт свою. */
   siteOrigin?: string;
-  /** Пройти регистрацию и восстановление на двух языках — четыре письма для глаз. */
+  /**
+   * Пройти регистрацию и восстановление на двух языках — четыре письма для глаз; с api — ещё два письма
+   * недели (en и ru) из настоящих выпусков Lucide и Phosphor.
+   */
   samples?: boolean;
+  /**
+   * edge API для письма раз в неделю (привязка API функции): живой https://api.iconavo.dev или превью
+   * проверки сайта. Без него письма недели нет — расписание остановится «нет привязки API».
+   */
+  api?: string;
   /**
    * Подставной Google — ключ PREVIEW_GOOGLE_CLIENT: сервис собирает адрес Google, а проверка сайта
    * перехватывает переход к нему и возвращается с ответом Google. Без него вход через Google выключен.
@@ -150,7 +167,10 @@ function mailPage(mail: readonly PreviewMail[]): string {
       (m, i) => `<section>
 <h2>${i + 1}. ${esc(m.subject)}</h2>
 <p class="muted">Кому: ${esc(m.to)}${m.replyTo === undefined ? "" : `, ответ — ${esc(m.replyTo)}`}${m.attachments === undefined ? "" : `; вложения: ${m.attachments.map((a) => `${esc(a.filename)} (${esc(a.type)}, ${a.size} байт)`).join(", ")}`}</p>
-<iframe sandbox title="${esc(m.subject)}" src="/__preview/mail/${i + 1}.html"></iframe>
+${Object.entries(m.headers ?? {})
+  .map(([name, value]) => `<p class="muted">${esc(name)}: ${esc(value)}</p>`)
+  .join("\n")}
+${m.html === undefined ? `<p class="muted">Только текст.</p>` : `<iframe sandbox title="${esc(m.subject)}" src="/__preview/mail/${i + 1}.html"></iframe>`}
 <pre>${esc(m.text)}</pre>
 </section>`,
     )
@@ -238,8 +258,9 @@ export async function startAccountPreview(
           to: m.to,
           subject: m.subject,
           text: m.text,
-          html: m.html,
+          ...(m.html === undefined ? {} : { html: m.html }),
           ...(m.replyTo === undefined ? {} : { replyTo: m.replyTo }),
+          ...(m.headers === undefined ? {} : { headers: { ...m.headers } }),
           ...(m.attachments === undefined
             ? {}
             : {
@@ -261,6 +282,17 @@ export async function startAccountPreview(
     SERVICE_ORIGIN: origin(),
     COOKIE_MODE: "plain",
     ACCOUNT_ACCESS: "open",
+    ...(o.api === undefined
+      ? {}
+      : {
+          // Привязка сервиса: запрос функции к edge API — к живому или к превью проверки сайта.
+          API: {
+            fetch: (request: Request) => {
+              const url = new URL(request.url);
+              return fetch(`${o.api}${url.pathname}${url.search}`);
+            },
+          },
+        }),
     ...(o.google
       ? {
           GOOGLE_CLIENT_ID: PREVIEW_GOOGLE_CLIENT,
@@ -304,6 +336,18 @@ export async function startAccountPreview(
       });
     }
     if (url.pathname === "/__preview/mail.json") return Response.json(mail);
+    if (url.pathname === "/__preview/digest") {
+      if (req.method !== "POST") {
+        return new Response("Только POST", { status: 405 });
+      }
+      const at = Number(url.searchParams.get("at") ?? Date.now());
+      const before = mail.length;
+      await worker.scheduled(
+        { cron: ACCOUNT_DIGEST_CRON, scheduledTime: at },
+        fixedEnv,
+      );
+      return Response.json({ sent: mail.length - before });
+    }
     if (url.pathname === "/__preview/mail") {
       return new Response(mailPage(mail), {
         headers: { "content-type": "text/html; charset=utf-8" },
@@ -312,8 +356,8 @@ export async function startAccountPreview(
     const one = /^\/__preview\/mail\/(\d+)\.html$/.exec(url.pathname);
     if (one !== null) {
       const m = mail[Number(one[1]) - 1];
-      return m === undefined
-        ? new Response("Нет такого письма", { status: 404 })
+      return m?.html === undefined
+        ? new Response("Нет такого письма HTML", { status: 404 })
         : new Response(m.html, {
             headers: {
               "content-type": "text/html; charset=utf-8",
@@ -373,7 +417,20 @@ export async function startAccountPreview(
   port = (server.address() as AddressInfo).port;
   fixedEnv = env();
   await worker.scheduled({}, fixedEnv);
-  if (o.samples) await sendSamples(origin(), site);
+  if (o.samples) {
+    const cookies = await sendSamples(origin(), site);
+    if (o.api !== undefined) {
+      // Журнал выпусков — по сети (живой edge API): без неё превью работает, только без писем недели.
+      await digestSamples(origin(), site, cookies, o.api, (at) =>
+        worker.scheduled(
+          { cron: ACCOUNT_DIGEST_CRON, scheduledTime: at },
+          fixedEnv,
+        ),
+      ).catch((e: Error) =>
+        o.log?.(`превью: письма недели не собраны — ${e.message}`),
+      );
+    }
+  }
   return {
     server,
     port,
@@ -390,38 +447,130 @@ export async function startAccountPreview(
   };
 }
 
-/** Регистрация и восстановление на английском и русском — четыре письма для страницы /__preview/mail. */
-async function sendSamples(service: string, site: string): Promise<void> {
-  const post = async (path: string, payload: unknown, locale: string) => {
-    const res = await fetch(`${service}${path}`, {
-      method: "POST",
-      headers: {
-        origin: site,
-        "content-type": "application/json",
-        "x-captcha-response": PREVIEW_CAPTCHA,
-        "x-iconavo-locale": locale,
-      },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      throw new Error(
-        `превью: ${path} ответил ${res.status} ${await res.text()}`,
-      );
-    }
-    return res;
-  };
+/** POST JSON в превью со страницы сайта: с Turnstile, языком и cookie; не 2xx — ошибка запуска. */
+async function postJson(
+  service: string,
+  site: string,
+  path: string,
+  payload: unknown,
+  o: { locale: string; cookie?: string },
+): Promise<Response> {
+  const res = await fetch(`${service}${path}`, {
+    method: "POST",
+    headers: {
+      origin: site,
+      "content-type": "application/json",
+      "x-captcha-response": PREVIEW_CAPTCHA,
+      "x-iconavo-locale": o.locale,
+      ...(o.cookie === undefined ? {} : { cookie: o.cookie }),
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(
+      `превью: ${path} ответил ${res.status} ${await res.text()}`,
+    );
+  }
+  return res;
+}
+
+/**
+ * Регистрация и восстановление на английском и русском — четыре письма для страницы /__preview/mail. Ответ —
+ * cookie сеансов en@ и ru@ для писем недели.
+ */
+async function sendSamples(
+  service: string,
+  site: string,
+): Promise<Map<string, string>> {
+  const cookies = new Map<string, string>();
   for (const locale of ["en", "ru"]) {
     const email = `${locale}@example.com`;
-    await post("/api/account/sign-up", { email, locale }, locale);
+    await postJson(
+      service,
+      site,
+      "/api/account/sign-up",
+      { email, locale },
+      {
+        locale,
+      },
+    );
     const codes = (await (
       await fetch(`${service}/__preview/mail.json`)
     ).json()) as PreviewMail[];
     const code = /\b\d{6}\b/.exec(codes.at(-1)?.subject ?? "")?.[0] ?? "";
-    await post(
+    const signIn = await postJson(
+      service,
+      site,
       "/api/auth/sign-in/email-otp",
       { email, otp: code, locale },
-      locale,
+      { locale },
     );
-    await post("/api/auth/email-otp/request-password-reset", { email }, locale);
+    cookies.set(
+      locale,
+      signIn.headers
+        .getSetCookie()
+        .map((c) => c.split(";")[0] ?? "")
+        .join("; "),
+    );
+    await postJson(
+      service,
+      site,
+      "/api/auth/email-otp/request-password-reset",
+      { email },
+      { locale },
+    );
   }
+  return cookies;
+}
+
+/** Понедельник 07:00 UTC после самого позднего из моментов — письмо недели, в которую они вошли. */
+export function digestTimeAfter(times: readonly number[]): number {
+  const d = new Date(Math.max(...times));
+  const days = (8 - d.getUTCDay()) % 7 || 7;
+  return Date.UTC(
+    d.getUTCFullYear(),
+    d.getUTCMonth(),
+    d.getUTCDate() + days,
+    7,
+  );
+}
+
+/** Наборы примеров письма недели: у обоих выпуски бывают часто. */
+const DIGEST_SAMPLE_SETS = ["lucide", "ph"] as const;
+
+/**
+ * Два письма недели для глаз (en и ru, PR 5в): en@ и ru@ подписываются на Lucide и Phosphor, расписание
+ * функции идёт в понедельник после их последнего выпуска — в письмо попадает неделя с ним.
+ */
+async function digestSamples(
+  service: string,
+  site: string,
+  cookies: ReadonlyMap<string, string>,
+  api: string,
+  run: (at: number) => Promise<void>,
+): Promise<void> {
+  for (const [locale, cookie] of cookies) {
+    for (const set of DIGEST_SAMPLE_SETS) {
+      await postJson(
+        service,
+        site,
+        "/api/account/subscriptions",
+        { set, on: true },
+        { locale, cookie },
+      );
+    }
+  }
+  const res = await fetch(`${api}/changelog`);
+  if (!res.ok) throw new Error(`превью: журнал выпусков ответил ${res.status}`);
+  const { releases } = (await res.json()) as {
+    releases: { prefix: string; previous?: string; date: string }[];
+  };
+  const times = releases
+    .filter(
+      (r) =>
+        (DIGEST_SAMPLE_SETS as readonly string[]).includes(r.prefix) &&
+        r.previous !== undefined,
+    )
+    .map((r) => Date.parse(r.date));
+  if (times.length > 0) await run(digestTimeAfter(times));
 }

@@ -75,6 +75,18 @@ export const MIGRATIONS: readonly Migration[] = [
       `create table "subscriptions" ("userId" text not null references "user" ("id") on delete cascade, "set" text not null, "createdAt" integer not null, primary key ("userId", "set"))`,
     ],
   },
+  {
+    id: 6,
+    name: "Письмо раз в неделю: неделя последнего письма и ключ отписки",
+    // Неделя (дата понедельника отправки) ставится до отправки — больше одного письма в неделю не уйдёт
+    // (digest.ts). Ключ отписки — случайный, только для ссылки и заголовка List-Unsubscribe; один на все
+    // письма человека, удаляется вместе с ним (unsubscribe.ts).
+    statements: [
+      `alter table "user" add column "digestWeek" text`,
+      `alter table "user" add column "digestToken" text`,
+      `create unique index "user_digestToken_idx" on "user" ("digestToken")`,
+    ],
+  },
 ];
 
 const JOURNAL = `create table if not exists "iconavo_migrations" ("id" integer not null primary key, "name" text not null, "appliedAt" text not null)`;
