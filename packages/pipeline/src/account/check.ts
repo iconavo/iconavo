@@ -1,7 +1,7 @@
 // Проверка живого сервиса аккаунтов (шаг 3 фазы 5, ADR-0055) — pnpm account check: только открытые адреса,
 // без ключей и без писем. Страница и её метка сборки (ждёт до 3 минут новую сборку), robots.txt, CORS
 // только для iconavo.dev, сеанс без cookie, отказы без Turnstile и с чужой страницы, закрытые адреса Better
-// Auth, кабинет, фото и обратная связь без входа — 401, вход через Google (ключи на месте и база пишет), переход с http.
+// Auth, кабинет, фото, обратная связь и рюкзак без входа — 401, вход через Google (ключи на месте и база пишет), переход с http.
 // Каждое «да» — ответ живого
 // адреса, а не наш вывод.
 
@@ -251,6 +251,21 @@ export async function checkAccount(
     { method: "POST", headers: { origin: site }, body: feedback },
     async (res, p) => {
       await expect(p, res, 401);
+    },
+  );
+  // Рюкзак в аккаунте (PR 5а): без входа — ни чтения, ни записи.
+  await probe(
+    "рюкзак без входа",
+    "/api/account/bag",
+    { headers: { origin: site } },
+    async (res, p) => {
+      if (await expect(p, res, 401)) {
+        headers(p, res, {
+          ...SECURITY,
+          "cache-control": "no-store",
+          "access-control-allow-origin": site,
+        });
+      }
     },
   );
   // Своя почта на каждый запуск: лимит писем на одну почту — раз в минуту.

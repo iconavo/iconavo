@@ -13,8 +13,10 @@ import {
   SIGN_UP_PATH,
 } from "./account.js";
 import { createAuth } from "./auth.js";
+import { BAG_PATH, handleBag } from "./bag.js";
 import {
   AUTH_PATH,
+  BAG,
   CAPTCHA_HEADER,
   FEEDBACK,
   LOGIN_FAILURES,
@@ -72,6 +74,8 @@ export interface Route {
   image?: boolean;
   /** Тело — форма multipart: поля fields строками и файл скриншота (обратная связь, PR 6а). */
   form?: boolean;
+  /** Предел тела JSON, если нужен больше MAX_BODY_BYTES (рюкзак — до 500 имён, PR 5а). */
+  maxBytes?: number;
 }
 
 export const ROUTES: Readonly<Record<string, Route>> = {
@@ -142,6 +146,12 @@ export const ROUTES: Readonly<Record<string, Route>> = {
   [DELETE_PATH]: { methods: ["POST"], fields: ["email", "password"] },
   // Обратная связь (PR 6а): форма со скриншотом, только вошедшим.
   [FEEDBACK_PATH]: { methods: ["POST"], form: true, fields: FEEDBACK_FIELDS },
+  // Рюкзак в аккаунте (PR 5а): прочитать и записать весь рюкзак, только вошедшим.
+  [BAG_PATH]: {
+    methods: ["GET", "POST"],
+    fields: ["names", "version"],
+    maxBytes: BAG.maxBodyBytes,
+  },
 };
 
 /** Свои адреса кабинета — profile.ts. */
@@ -345,12 +355,13 @@ export async function handleApi(
       if (!type.startsWith("application/json")) {
         return failure(415, "UNSUPPORTED_MEDIA_TYPE", "Send JSON", cors);
       }
-      const text = await readCapped(request, MAX_BODY_BYTES);
+      const cap = route.maxBytes ?? MAX_BODY_BYTES;
+      const text = await readCapped(request, cap);
       if (text === null) {
         return failure(
           413,
           "TOO_LARGE",
-          `Body is larger than ${MAX_BODY_BYTES} bytes`,
+          `Body is larger than ${cap} bytes`,
           cors,
         );
       }
@@ -493,7 +504,9 @@ export async function handleApi(
             now,
             log: deps.log,
           })
-        : await handleAccount(url.pathname, forwarded, body, env, auth, now);
+        : url.pathname === BAG_PATH
+          ? await handleBag(request, body, env, auth, { now })
+          : await handleAccount(url.pathname, forwarded, body, env, auth, now);
   const extra: Record<string, string> = { ...cors };
   if (failureKey !== undefined) {
     if (res.status === 401) {
