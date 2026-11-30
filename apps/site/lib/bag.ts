@@ -1,6 +1,7 @@
 // Сумка (шаг 5 фазы 4, ADR-0042; решения владельца 3 ноября 2026): иконки, собранные для ZIP или
-// спрайта. Имена — в localStorage браузера (iconavo-bag) в порядке добавления, не больше 500; на сервер
-// они не уходят. Сумка переживает перезагрузку и видна во всех вкладках (событие storage). Чужое или
+// спрайта. Имена — в localStorage браузера (iconavo-bag) в порядке добавления, не больше 500. У гостя они
+// на сервер не уходят; у вошедшего рюкзак браузера — копия рюкзака аккаунта (шаг 3 фазы 5, PR 5а,
+// lib/bag-sync.ts). Сумка переживает перезагрузку и видна во всех вкладках (событие storage). Чужое или
 // неверное имя из хранилища отбрасывается. На сервере и при гидратации сумка пуста — число в шапке
 // появляется после гидратации.
 
@@ -48,6 +49,46 @@ export function restored(
   previous: readonly string[],
 ): readonly string[] {
   return [...new Set([...previous, ...bag])].slice(0, BAG_LIMIT);
+}
+
+/** Рюкзак после слияния и сколько иконок не поместилось в предел. */
+export interface Merged {
+  bag: readonly string[];
+  overflow: number;
+}
+
+const capped = (names: readonly string[]): Merged => {
+  const all = [...new Set(names)];
+  return {
+    bag: all.slice(0, BAG_LIMIT),
+    overflow: Math.max(0, all.length - BAG_LIMIT),
+  };
+};
+
+/**
+ * Рюкзак при входе (шаг 3 фазы 5, PR 5а): сначала иконки аккаунта, за ними новые из браузера; всего — не
+ * больше предела, остальные не поместились.
+ */
+export const mergedAtLogin = (
+  account: readonly string[],
+  browser: readonly string[],
+): Merged => capped([...account, ...browser]);
+
+/**
+ * Свои изменения поверх чужих (PR 5а): base — рюкзак, от которого браузер считал изменения, mine — рюкзак
+ * браузера сейчас, theirs — рюкзак аккаунта сейчас. Убранное здесь убирается и там, положенное здесь
+ * встаёт в конец; изменения другого устройства остаются.
+ */
+export function mergedChanges(
+  base: readonly string[],
+  mine: readonly string[],
+  theirs: readonly string[],
+): Merged {
+  const before = new Set(base);
+  const now = new Set(mine);
+  const removed = new Set(base.filter((n) => !now.has(n)));
+  const added = mine.filter((n) => !before.has(n));
+  return capped([...theirs.filter((n) => !removed.has(n)), ...added]);
 }
 
 /** Сколько имён назвать в сообщении о не вошедших в файл; остальные — числом. */
@@ -113,6 +154,10 @@ export const bagStore = {
   },
   restore(previous: readonly string[]) {
     write(restored(bagStore.get(), previous));
+  },
+  /** Рюкзак целиком — после слияния с аккаунтом и при выходе (PR 5а). */
+  replace(next: readonly string[]) {
+    write(parseBag(JSON.stringify(next)));
   },
   subscribe(listener: () => void): () => void {
     listeners.add(listener);

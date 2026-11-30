@@ -576,10 +576,27 @@ export function patchUser(patch: Partial<AccountUser>): void {
   sessionStore.set({ status: "signed-in", user });
 }
 
-/** Аккаунт удалён: сеанса у сервиса больше нет, браузер забывает пометку (PR 4). */
-export function forgetSession(): void {
+/**
+ * Выход и удаление аккаунта (PR 5а): before — до выхода (рюкзак отправляет в аккаунт несохранённое, не
+ * дольше SIGN_OUT_WAIT_MS), after — после (рюкзак браузера очищается). Модули добавляют сюда свои дела,
+ * а этот модуль их не знает.
+ */
+export const signOutHooks = {
+  before: new Set<() => Promise<void>>(),
+  after: new Set<() => void>(),
+};
+
+export const SIGN_OUT_WAIT_MS = 3_000;
+
+function signedOut(): void {
   storageSet(SIGNED_KEY, null);
   sessionStore.set(GUEST);
+  for (const hook of signOutHooks.after) hook();
+}
+
+/** Аккаунт удалён: сеанса у сервиса больше нет, браузер забывает пометку (PR 4). */
+export function forgetSession(): void {
+  signedOut();
 }
 
 /**
@@ -587,10 +604,13 @@ export function forgetSession(): void {
  * даже если сеанса у сервиса уже не было.
  */
 export async function signOut(): Promise<boolean> {
+  await Promise.race([
+    Promise.allSettled([...signOutHooks.before].map((hook) => hook())),
+    new Promise((resolve) => setTimeout(resolve, SIGN_OUT_WAIT_MS)),
+  ]);
   const reply = await accountApi.signOut();
   if (reply.status === 0) return false;
-  storageSet(SIGNED_KEY, null);
-  sessionStore.set(GUEST);
+  signedOut();
   return true;
 }
 

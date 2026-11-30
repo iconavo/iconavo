@@ -40,6 +40,11 @@ import {
 import { analyticsProblems, checkAnalytics, spoilEvents } from "./analytics.js";
 import { BAG_KEY, bagProblems, checkBag, zipProblems } from "./bag.js";
 import {
+  checkBagSync,
+  loginMergeProblems,
+  spoilBagSync,
+} from "./bag-account.js";
+import {
   cabinetCanaryProblems,
   checkCabinet,
   spoilPasswordCookie,
@@ -200,6 +205,10 @@ export const CHECKS = [
   [
     "feedback",
     "Обратная связь: окна из меню аккаунта — ошибка со скриншотом, иконки с набором, функция, отзыв со звёздами; ошибки полей; письмо в поддержку с ответом человеку и вложением; Esc и фокус; телефон, axe, CSP",
+  ],
+  [
+    "bagsync",
+    "Рюкзак в аккаунте: вход — рюкзак браузера в аккаунте; второй браузер — тот же рюкзак, его изменение доходит до первого; выход — рюкзак браузера пуст, вход — снова тот же; больше 500 — «didn’t fit»",
   ],
   ["canary", "Контрольный запуск: каждая подложенная поломка замечена"],
 ] as const;
@@ -1664,6 +1673,20 @@ async function checkCanary(
       if (caught.length === 0) missed.push(title);
       await ctx.close();
     }
+    // Рюкзак в аккаунте (PR 5а): запись рюкзака не доходит до сервиса — аккаунт после входа пуст.
+    {
+      const title = "рюкзак не слился с аккаунтом";
+      const ctx = await browser.newContext({ viewport: DESKTOP });
+      await spoilBagSync(ctx, o.account.origin);
+      const p = await ctx.newPage();
+      const caught = await loginMergeProblems(
+        p,
+        o,
+        `canary-bag-${result.browser}@example.com`,
+      ).catch(stoppedBy(title));
+      if (caught.length === 0) missed.push(title);
+      await ctx.close();
+    }
   }
   if (
     zipProblems(
@@ -1710,7 +1733,7 @@ async function checkCanary(
   result.verdicts.canary =
     missed.length === 0
       ? pass(
-          `замечены все ${o.account === undefined ? "тридцать одна" : "тридцать шесть"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки"}${stoppedNote}`,
+          `замечены все ${o.account === undefined ? "тридцать одна" : "тридцать семь"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки, рюкзак не слился с аккаунтом"}${stoppedNote}`,
         )
       : fail(
           `проверка слепая: не замечено — ${missed.join(", ")}${stoppedNote}`,
@@ -1736,6 +1759,7 @@ export const SITE_STEPS = [
   "account",
   "cabinet",
   "feedback",
+  "bagsync",
   "canary",
 ] as const;
 export type SiteStep = (typeof SITE_STEPS)[number];
@@ -1759,6 +1783,7 @@ const STEP_ROWS: Record<SiteStep, readonly CheckId[]> = {
   account: ["account"],
   cabinet: ["cabinet"],
   feedback: ["feedback"],
+  bagsync: ["bagsync"],
   canary: ["canary"],
 };
 
@@ -1853,6 +1878,11 @@ export async function checkSite(o: SiteCheckOptions): Promise<SiteResult[]> {
           "обратная связь",
           async () =>
             (v.feedback = await checkFeedback(b, name, o, result.shots)),
+        ],
+        [
+          "bagsync",
+          "рюкзак в аккаунте",
+          async () => (v.bagsync = await checkBagSync(b, name, o)),
         ],
         [
           "canary",

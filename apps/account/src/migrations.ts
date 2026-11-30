@@ -57,6 +57,15 @@ export const MIGRATIONS: readonly Migration[] = [
       `create index "feedback_createdAt_idx" on "feedback" ("createdAt")`,
     ],
   },
+  {
+    id: 4,
+    name: "Рюкзак в аккаунте: одна строка на человека — имена и версия",
+    // Имена — JSON одним полем (до 500, bag.ts); версия растёт с каждой записью: сайт присылает ту, от
+    // которой считал, и чужая запись между ними даёт 409. Удалён человек — строка уходит с ним (каскад).
+    statements: [
+      `create table "bag" ("userId" text not null primary key references "user" ("id") on delete cascade, "names" text not null, "version" integer not null, "updatedAt" integer not null)`,
+    ],
+  },
 ];
 
 const JOURNAL = `create table if not exists "iconavo_migrations" ("id" integer not null primary key, "name" text not null, "appliedAt" text not null)`;

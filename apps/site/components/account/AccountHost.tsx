@@ -3,6 +3,7 @@
 import { Icon } from "@iconavo-ui/react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { authPanelStore, startAccount } from "../../lib/account";
+import { startBagSync } from "../../lib/bag-sync";
 import { feedbackPanelStore } from "../../lib/feedback";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { usePanelOpen } from "../../lib/panel-store";
@@ -33,6 +34,17 @@ export function AccountHost({ lang }: { lang: Lang }) {
               : t.cabinetErrorGoogle,
         );
       }),
+    [lang],
+  );
+
+  // Рюкзак в аккаунте (PR 5а): вошли — один рюкзак на всех устройствах, вышли — рюкзак браузера пуст.
+  useEffect(
+    () =>
+      startBagSync((count) =>
+        toastStore.show(
+          DICTIONARIES[lang].bagOverflow.replace("{count}", String(count)),
+        ),
+      ),
     [lang],
   );
 
