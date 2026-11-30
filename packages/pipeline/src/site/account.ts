@@ -322,6 +322,22 @@ export async function signUpProblems(
   await openLogIn(page);
   await footerLink(page).click();
   await screenIs(page, "signup");
+  // Строка об условиях (PR 6б): обе ссылки — на страницы сайта, в новой вкладке.
+  const terms = await page
+    .locator(`${open} .auth-terms a`)
+    .evaluateAll((links) =>
+      links.map((a) =>
+        [
+          a.getAttribute("href"),
+          a.getAttribute("target"),
+          a.getAttribute("rel"),
+        ].join(" "),
+      ),
+    );
+  no(
+    terms.join(", ") === "/terms _blank noopener, /privacy _blank noopener",
+    `ссылки «Terms of Use» и «Privacy Policy» в окне: ${terms.join(", ") || "нет"}`,
+  );
   await emailInput(page).fill(email);
   const mailBefore = account.mail().length;
   const renders = await turnstileRenders(page);
@@ -792,7 +808,7 @@ export async function checkAccount(
   await run("axe", () => accessProblems(browser, o));
   return problems.length === 0
     ? pass(
-        "закрытый режим — «Soon» без запросов; ?accounts=on — «Log In», гость сервис не спрашивает; окно: фокус в поле, Esc; регистрация: Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
+        "закрытый режим — «Soon» без запросов; ?accounts=on — «Log In», гость сервис не спрашивает; окно: фокус в поле, Esc; регистрация: ссылки на условия и приватность в новой вкладке, Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

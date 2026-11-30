@@ -279,6 +279,11 @@ export function createTracker(deps: TrackerDeps) {
 export type Tracker = ReturnType<typeof createTracker>;
 
 const SET_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/**
+ * Страницы верхнего уровня. Имя страницы из одного слова похоже на имя набора, поэтому каждую новую
+ * страницу — сюда, иначе её просмотры станут просмотрами набора (так было с /account до 30 ноября 2026);
+ * это сверяет тест по папкам маршрутов app/(en).
+ */
 const SECTION_PATHS: Readonly<Record<string, Section>> = {
   "": "home",
   search: "search",
@@ -286,6 +291,9 @@ const SECTION_PATHS: Readonly<Record<string, Section>> = {
   docs: "docs",
   changelog: "changelog",
   licenses: "licenses",
+  account: "account",
+  privacy: "privacy",
+  terms: "terms",
 };
 
 /** Раздел по адресу страницы — без самого адреса и параметров (решение владельца 26 ноября 2026). */
@@ -293,10 +301,10 @@ export function sectionOf(path: string): Section {
   const parts = path.split("/").filter((p) => p !== "");
   if (parts[0] === "ru") parts.shift();
   const [first = "", second, third] = parts;
-  if (parts.length <= 1 && Object.hasOwn(SECTION_PATHS, first)) {
-    return SECTION_PATHS[first] as Section;
-  }
   if (first === "docs") return "docs";
+  if (Object.hasOwn(SECTION_PATHS, first)) {
+    return parts.length <= 1 ? (SECTION_PATHS[first] as Section) : "other";
+  }
   if (third === undefined && SET_ID.test(first)) {
     if (second === undefined) return "set";
     if (SET_ID.test(second)) return "icon";

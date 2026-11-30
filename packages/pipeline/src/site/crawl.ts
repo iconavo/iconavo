@@ -87,10 +87,14 @@ export async function crawl(
   return pages;
 }
 
+/** Почта для писем — только своего домена: её дают страницы «Privacy» и «Terms» (PR 6б). */
+const SUPPORT_MAILTO = /^mailto:[a-z0-9.+-]+@iconavo\.dev$/;
+
 /**
  * Ссылки: каждая внутренняя ведёт на страницу, которая ответила 200, а якорь — на id этой страницы;
- * внешние — только https; ссылки на StackBlitz — ровно из starters/links.ts. Адреса, по которым обход
- * не ходил (shape — страницы иконок вне выборки), проверяются только по форме адреса.
+ * внешние — только https или почта `@iconavo.dev`; ссылки на StackBlitz — ровно из starters/links.ts.
+ * Адреса, по которым обход не ходил (shape — страницы иконок вне выборки), проверяются только по форме
+ * адреса.
  */
 export function linksVerdict(
   pages: CrawledPage[],
@@ -127,6 +131,7 @@ export function linksVerdict(
         continue;
       }
       external++;
+      if (SUPPORT_MAILTO.test(href)) continue;
       if (!href.startsWith("https://")) {
         problems.push(`${page.path}: внешняя ссылка не по https — ${href}`);
       } else if (

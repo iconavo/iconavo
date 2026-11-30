@@ -52,6 +52,12 @@ const en = {
   figmaPlugin: "Figma Plugin",
   vscodeExtension: "VS Code extension",
   privacy: "Privacy",
+  terms: "Terms",
+  privacyDescription:
+    "What Iconavo stores, why, for how long and who processes it.",
+  termsDescription:
+    "The rules for using Iconavo: the site, accounts, the API, the CDN and the MCP server.",
+  onThisPage: "On this page",
   homeTitle: "Icons that actually match",
   homeSubtitle: "{icons} in {families}. Download or copy as SVG or PNG.",
   groupAll: "All",
@@ -597,6 +603,12 @@ const ru: Dictionary = {
   figmaPlugin: "Плагин для Figma",
   vscodeExtension: "Расширение для VS Code",
   privacy: "Приватность",
+  terms: "Условия",
+  privacyDescription:
+    "Что Iconavo хранит, зачем, как долго и кто обрабатывает данные.",
+  termsDescription:
+    "Правила пользования Iconavo: сайт, аккаунты, API, CDN и MCP-сервер.",
+  onThisPage: "На этой странице",
   homeTitle: "Иконки, которые действительно подходят",
   homeSubtitle:
     "{icons} в {families}. Скачивайте или копируйте как SVG или PNG.",
