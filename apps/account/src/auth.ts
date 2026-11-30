@@ -61,6 +61,26 @@ const TOKEN = /[A-Za-z0-9_-]{24,}/g;
 export const redact = (text: string): string =>
   text.replace(EMAIL, "<почта>").replace(TOKEN, "<…>").slice(0, 300);
 
+/** Поля способа входа с ключами доступа провайдера: сервису они не нужны (6в, ADR-0055). */
+export const TOKEN_FIELDS = [
+  "accessToken",
+  "refreshToken",
+  "idToken",
+  "accessTokenExpiresAt",
+  "refreshTokenExpiresAt",
+] as const;
+
+/** Способ входа без ключей Google: присланные поля — null, остальные — как есть. */
+export function withoutTokens<T extends Record<string, unknown>>(
+  account: T,
+): T {
+  const data: Record<string, unknown> = { ...account };
+  for (const field of TOKEN_FIELDS) {
+    if (field in data) data[field] = null;
+  }
+  return data as T;
+}
+
 export function createAuth(env: Env, o: AuthOptions) {
   const site = env.SITE_ORIGIN ?? SITE_ORIGIN;
   const host = env.COOKIE_MODE !== "plain";
@@ -103,6 +123,9 @@ export function createAuth(env: Env, o: AuthOptions) {
         trustedProviders: ["google"],
         allowUnlinkingAll: false,
       },
+      // Ключи Google не храним (6в, ADR-0055): вход — по ответу Google, фото копируется сразу. Новый вход
+      // их не переписывает, а запись способа входа их теряет (databaseHooks.account).
+      updateAccountOnSignIn: false,
     },
     session: {
       expiresIn: SESSION.expiresInSeconds,
@@ -138,6 +161,15 @@ export function createAuth(env: Env, o: AuthOptions) {
       backgroundTasks: { handler: o.waitUntil },
     },
     databaseHooks: {
+      // Ключи доступа Google в базу не попадают ни при создании способа входа, ни при его обновлении.
+      account: {
+        create: {
+          before: async (account) => ({ data: withoutTokens(account) }),
+        },
+        update: {
+          before: async (account) => ({ data: withoutTokens(account) }),
+        },
+      },
       user: {
         create: {
           before: async (user) => {

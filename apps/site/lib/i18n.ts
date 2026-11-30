@@ -59,7 +59,8 @@ const en = {
     "The rules for using Iconavo: the site, accounts, the API, the CDN and the MCP server.",
   onThisPage: "On this page",
   homeTitle: "Icons that actually match",
-  homeSubtitle: "{icons} in {families}. Download or copy as SVG or PNG.",
+  homeSubtitle:
+    "Iconavo is a free catalog of {icons} from {families}. Find an icon by meaning in any language and copy it as SVG, PNG or code.",
   groupAll: "All",
   groupSeeAll: "See all",
   groupShowLess: "Show less",
@@ -661,7 +662,7 @@ const ru: Dictionary = {
   onThisPage: "На этой странице",
   homeTitle: "Иконки, которые действительно подходят",
   homeSubtitle:
-    "{icons} в {families}. Скачивайте или копируйте как SVG или PNG.",
+    "Iconavo — бесплатный каталог из {icons} {families}. Найдите иконку по смыслу на любом языке и скопируйте её как SVG, PNG или код.",
   groupAll: "Все",
   groupSeeAll: "Все наборы",
   groupShowLess: "Свернуть",

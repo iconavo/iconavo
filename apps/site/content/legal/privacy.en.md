@@ -53,9 +53,17 @@ When you register, we store your email address. Then, as you use your account:
 
 Account data is stored in the European Union: in a Cloudflare database and file storage restricted to the EU.
 
-### Sign-in with Google
+### Google user data
 
-If you sign in with Google, we receive your name, email address, Google account ID and profile photo, and Google gives us sign-in tokens, which we store with the account ID. We copy the photo once, when you first sign in, and don’t keep a link to Google. We don’t use the tokens to access your Google account.
+If you sign in with Google or connect Google in My account, Google shares with us:
+
+- your name and email address — to create your Iconavo account, sign you in and send you codes and the emails you chose;
+- your Google account ID — to recognize you the next time you sign in with Google;
+- your profile photo — we copy it once, when you first sign in, to show it in your account, and don’t keep a link to Google.
+
+We don’t keep Google’s access tokens: Google sends them at sign-in, and we don’t store them. We don’t use your Google data for advertising or to train AI models, don’t sell it and don’t share it with anyone except the services listed below that run Iconavo for us. It is stored with your account until you delete it. To stop signing in with Google, disconnect it in My account or remove Iconavo in your Google Account: Security → Your connections to third-party apps & services.
+
+Iconavo’s use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 ### Sessions and security
 

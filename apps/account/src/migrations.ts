@@ -87,6 +87,15 @@ export const MIGRATIONS: readonly Migration[] = [
       `create unique index "user_digestToken_idx" on "user" ("digestToken")`,
     ],
   },
+  {
+    id: 7,
+    name: "Ключи Google не храним: стереть сохранённые",
+    // Ключи доступа, обновления и id-токен Google сервису не нужны (6в, ADR-0055): новые не пишутся
+    // (auth.ts, databaseHooks.account), сохранённые раньше — стираются.
+    statements: [
+      `update "account" set "accessToken" = null, "refreshToken" = null, "idToken" = null, "accessTokenExpiresAt" = null, "refreshTokenExpiresAt" = null where "providerId" <> 'credential'`,
+    ],
+  },
 ];
 
 const JOURNAL = `create table if not exists "iconavo_migrations" ("id" integer not null primary key, "name" text not null, "appliedAt" text not null)`;
