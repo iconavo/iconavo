@@ -4,7 +4,6 @@ import { Icon } from "@iconavo-ui/react";
 import { DropdownMenu as Primitive } from "radix-ui";
 import { type DragEvent, useEffect, useId, useRef, useState } from "react";
 import type { MessageKey } from "../../lib/account";
-import { useSession } from "../../lib/account";
 import { getSets, orderSets } from "../../lib/catalog";
 import {
   browserOf,
@@ -61,7 +60,6 @@ export default function FeedbackDialog({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
   const open = usePanelOpen(feedbackPanelStore);
   const request = useFeedbackRequest();
-  const session = useSession();
   const kind = request.kind;
   const opener = useRef<HTMLElement | null>(null);
   const ids = {
@@ -155,8 +153,6 @@ export default function FeedbackDialog({ lang }: { lang: Lang }) {
       setBusy(false);
     }
   }
-
-  const email = session.status === "signed-in" ? session.user.email : "";
 
   return (
     <CabinetDialog
@@ -274,10 +270,9 @@ export default function FeedbackDialog({ lang }: { lang: Lang }) {
           {t[errors.form]}
         </p>
       )}
-      {/* «We’ll reply to …» — только у ошибки, как в кадре K2; ответить владелец может на любое письмо. */}
-      {kind !== "bug" || email === "" ? null : (
-        <p className="auth-note">{t.feedbackReply.replace("{email}", email)}</p>
-      )}
+      {/* «We’ll reply from support@iconavo.dev» — только у ошибки, как в кадре K2; адрес поддержки вместо почты
+          человека — решение владельца 30 ноября 2026 (ADR-0055). Ответить владелец может на любое письмо. */}
+      {kind !== "bug" ? null : <p className="auth-note">{t.feedbackReply}</p>}
     </CabinetDialog>
   );
 }

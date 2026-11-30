@@ -2,7 +2,7 @@
 // сервиса аккаунтов — письма превью собирает в памяти, вместе с Reply-To и вложениями.
 //
 // Сценарий на компьютере: «Report a bug» — фокус в поле, пустое — «Describe what went wrong», GIF —
-// «This file can’t be used…», PNG — имя файла, «We’ll reply to почта»; «Send report» — окно закрылось,
+// «This file can’t be used…», PNG — имя файла, «We’ll reply from support@…»; «Send report» — окно закрылось,
 // «Thanks! We got your report», фокус на кнопке аккаунта, письмо на support@ с Reply-To человека,
 // скриншотом вложением, страницей и браузером. «Request new icons» — набор из меню внутри окна (Esc
 // закрывает только меню), письмо с набором. «Request a feature» — письмо. «Send feedback» — без оценки —
@@ -136,10 +136,12 @@ export async function bugProblems(
     .locator(".feedback-shot", { hasText: "screen.png" })
     .waitFor({ timeout: WAIT })
     .catch(() => problems.push("выбранного скриншота не видно в окне"));
+  const note = (await box.textContent()) ?? "";
   no(
-    ((await box.textContent()) ?? "").includes(`We’ll reply to ${email}`),
-    "в окне нет «We’ll reply to почта»",
+    note.includes(`We’ll reply from ${SUPPORT}`),
+    `в окне нет «We’ll reply from ${SUPPORT}»`,
   );
+  no(!note.includes(email), "в окне видна почта человека");
   if (shots !== undefined && seen !== undefined) {
     await photo(page, seen, shots, "Обратная связь: ошибка со скриншотом");
   }
@@ -420,7 +422,7 @@ export async function checkFeedback(
   await run("axe", () => accessProblems(browser, o, name));
   return problems.length === 0
     ? pass(
-        "ошибка — фокус в поле, пустое и GIF — ошибки, PNG — имя файла, «We’ll reply to», «Thanks! We got your report» с галочкой, фокус на кнопке аккаунта, письмо на support@ с Reply-To, скриншотом, страницей и браузером; иконки — набор из меню в окне, Esc закрывает только меню, письмо с набором; функция; отзыв — без оценки ошибка, звёзды стрелками, письмо со звёздами; Esc и фокус; телефон — шторки; axe в обеих темах; CSP",
+        "ошибка — фокус в поле, пустое и GIF — ошибки, PNG — имя файла, «We’ll reply from support@» без почты человека, «Thanks! We got your report» с галочкой, фокус на кнопке аккаунта, письмо на support@ с Reply-To, скриншотом, страницей и браузером; иконки — набор из меню в окне, Esc закрывает только меню, письмо с набором; функция; отзыв — без оценки ошибка, звёзды стрелками, письмо со звёздами; Esc и фокус; телефон — шторки; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

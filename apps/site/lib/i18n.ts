@@ -524,7 +524,7 @@ const en = {
   feedbackShotAdd: "Add a screenshot",
   feedbackShotHint: "PNG or JPG, up to 5 MB",
   feedbackShotRemove: "Remove screenshot",
-  feedbackReply: "We’ll reply to {email}",
+  feedbackReply: "We’ll reply from support@iconavo.dev",
   feedbackSendReport: "Send report",
   feedbackIconsTitle: "Request New Icons",
   feedbackIconsText:
@@ -1058,7 +1058,7 @@ const ru: Dictionary = {
   feedbackShotAdd: "Добавить скриншот",
   feedbackShotHint: "PNG или JPG, до 5 МБ",
   feedbackShotRemove: "Убрать скриншот",
-  feedbackReply: "Ответим на {email}",
+  feedbackReply: "Ответим с адреса support@iconavo.dev",
   feedbackSendReport: "Отправить",
   feedbackIconsTitle: "Попросить иконки",
   feedbackIconsText:
