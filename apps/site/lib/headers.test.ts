@@ -28,6 +28,8 @@ describe("заголовки сайта", () => {
     ]);
     expect(AI_CRAWLER_AGENTS).toContain("GPTBot");
     expect(new Set(AI_CRAWLER_AGENTS).size).toBe(AI_CRAWLER_AGENTS.length);
+    // Google-Extended открыт: проверка бренда Google для окна входа читает сайт (30 ноября 2026).
+    expect(AI_CRAWLER_AGENTS).not.toContain("Google-Extended");
     // Поисковики в список не попадают: они должны видеть метку noindex.
     for (const engine of ["Googlebot", "Bingbot", "YandexBot", "*"]) {
       expect(AI_CRAWLER_AGENTS).not.toContain(engine);

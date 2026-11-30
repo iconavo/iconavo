@@ -24,6 +24,8 @@ export const AI_CRAWLERS = false;
 /**
  * ИИ-обходчики, которым robots.txt закрывает сайт, пока AI_CRAWLERS = false: обучение моделей, ИИ-поиск
  * и запросы ассистентов от имени человека. Полный и свежий список ведёт правило AI Bots Vercel.
+ * Google-Extended не закрыт (решение владельца 30 ноября 2026, ADR-0055): проверка бренда Google для окна
+ * входа читала сайт как пустой; это не обходчик, а разрешение Google использовать страницы, — нагрузки нет.
  */
 export const AI_CRAWLER_AGENTS = [
   "GPTBot",
@@ -33,7 +35,6 @@ export const AI_CRAWLER_AGENTS = [
   "Claude-SearchBot",
   "Claude-User",
   "anthropic-ai",
-  "Google-Extended",
   "Applebot-Extended",
   "PerplexityBot",
   "Perplexity-User",

@@ -42,8 +42,56 @@ export const SET_FORMS: Record<Lang, Forms> = {
   ru: { one: "набор", few: "набора", many: "наборов", other: "набора" },
 };
 
-/** «в 5 наборах» — подзаголовок главной: у русского — предложный падеж. */
+/** «из 5 наборов» — подзаголовок главной: у русского — родительный падеж. */
 export const FAMILY_FORMS: Record<Lang, Forms> = {
   en: { one: "open-source family", other: "open-source families" },
-  ru: { one: "открытом наборе", other: "открытых наборах" },
+  ru: { one: "открытого набора", other: "открытых наборов" },
 };
+
+/** «из 36 782 иконок» — у русского после «из» родительный падеж. */
+const ICON_GENITIVE: Forms = { one: "иконки", other: "иконок" };
+
+/** До десяти наборов по-русски — словом, как в утверждённом тексте: «пяти открытых наборов». */
+const RU_GENITIVE_WORDS = [
+  "",
+  "одного",
+  "двух",
+  "трёх",
+  "четырёх",
+  "пяти",
+  "шести",
+  "семи",
+  "восьми",
+  "девяти",
+  "десяти",
+];
+
+/**
+ * Подзаголовок главной (решение владельца 30 ноября 2026, проверка бренда Google): что такое Iconavo — с
+ * названием и настоящими числами каталога.
+ */
+export function homeSubtitle(
+  lang: Lang,
+  template: string,
+  icons: number,
+  sets: number,
+): string {
+  const ruSets = () => {
+    const rule = new Intl.PluralRules(LOCALES.ru).select(sets);
+    const word = RU_GENITIVE_WORDS[sets] ?? formatNumber("ru", sets);
+    return `${word} ${FAMILY_FORMS.ru[rule === "one" ? "one" : "other"]}`;
+  };
+  const ruIcons = () => {
+    const rule = new Intl.PluralRules(LOCALES.ru).select(icons);
+    return `${formatNumber("ru", icons)} ${ICON_GENITIVE[rule === "one" ? "one" : "other"]}`;
+  };
+  return template
+    .replace(
+      "{icons}",
+      lang === "ru" ? ruIcons() : countOf(lang, icons, ICON_FORMS[lang]),
+    )
+    .replace(
+      "{families}",
+      lang === "ru" ? ruSets() : countOf(lang, sets, FAMILY_FORMS[lang]),
+    );
+}
