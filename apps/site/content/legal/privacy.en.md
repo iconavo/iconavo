@@ -56,7 +56,7 @@ If you sign in with Google, we receive your name, email address, Google account 
 
 ### Sessions and security
 
-- After you log in, account.iconavo.dev sets one cookie that keeps you logged in for 30 days after your last visit. With each session we store the IP address and browser it was opened from, to protect your account.
+- After you log in, account.iconavo.dev sets a cookie that keeps you logged in for 30 days after your last visit. With each session we store the IP address and browser it was opened from, to protect your account.
 - Codes from our emails have 6 digits, are stored only as a hash and expire after 10 minutes.
 - To stop password guessing, we count failed log-in attempts for 15 minutes under a fingerprint of the email address, not the address itself.
 - The number of requests from one IP address is counted for a minute to stop abuse; we don’t store the address.
@@ -105,7 +105,7 @@ Some of these providers are based outside the European Union, for example in the
 
 ## Cookies
 
-The site iconavo.dev doesn’t set cookies. Our only cookie is the session cookie of account.iconavo.dev, set after you log in. It is needed for your account to work, so we don’t ask for consent.
+The site iconavo.dev doesn’t set cookies, and our statistics don’t use them. account.iconavo.dev sets two cookies, both needed for your account to work: the session cookie, which keeps you logged in, and, while you sign in with Google or connect it, a security cookie that protects this step and is deleted within 5 minutes. That’s why we don’t ask for consent and don’t show a cookie banner.
 
 ## Your rights
 
