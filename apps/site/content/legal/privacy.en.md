@@ -48,6 +48,7 @@ When you register, we store your email address. Then, as you use your account:
 - your email settings: update summaries and product news — news only if you turn it on;
 - the icons in your backpack, so that it is the same on all your devices; when you log out, the backpack leaves that browser and stays in your account;
 - the icon sets you follow and when you subscribed, to show their updates in Subscribed;
+- for the weekly email: the week of the last email and a random key for its unsubscribe link;
 - the dates the account was created and changed.
 
 Account data is stored in the European Union: in a Cloudflare database and file storage restricted to the EU.
@@ -70,7 +71,7 @@ When you report a bug, request icons or features or leave a review, we store wha
 
 ### Emails
 
-We send emails from support@iconavo.dev through Cloudflare Email Service: codes, notices when your email address or password changes, and the emails you turn on in your settings. Replies to support@iconavo.dev reach the same mailbox hosted by Google.
+We send emails from support@iconavo.dev through Cloudflare Email Service: codes, notices when your email address or password changes, and the emails in your settings. If you follow icon sets, every Monday we email what changed in them during the past week. This email is on by default; you can turn it off in My account or with one click — the link at the bottom of the email or your mail app’s Unsubscribe button. Your subscriptions stay. Replies to support@iconavo.dev reach the same mailbox hosted by Google.
 
 ## How long we keep data
 

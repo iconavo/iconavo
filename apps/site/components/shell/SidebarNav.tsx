@@ -14,6 +14,7 @@ const OTHER_SECTIONS = [
   "/licenses",
   "/subscribed",
   "/account",
+  "/unsubscribe",
   "/privacy",
   "/terms",
 ];

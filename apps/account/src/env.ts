@@ -9,12 +9,16 @@ export interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
-/** Письмо — часть сообщения env.EMAIL.send() Cloudflare Email Service. */
+/**
+ * Письмо — часть сообщения env.EMAIL.send() Cloudflare Email Service. html и text — хотя бы одно: письмо раз в
+ * неделю — только текстом (PR 5в). Заголовки — только из списка Email Service (List-Unsubscribe и
+ * List-Unsubscribe-Post в нём есть); чужой заголовок отклоняет всю отправку.
+ */
 export interface MailMessage {
   from: { email: string; name: string };
   to: string;
   subject: string;
-  html: string;
+  html?: string;
   text: string;
   replyTo?: string;
   headers?: Record<string, string>;
@@ -53,9 +57,16 @@ export interface R2Like {
   delete(keys: string | string[]): Promise<void>;
 }
 
+/** Привязка сервиса (service binding) — запрос прямо в другую функцию, без интернета. */
+export interface ServiceBinding {
+  fetch(request: Request): Promise<Response>;
+}
+
 export interface Env {
   /** База iconavo-account (D1, ЕС). */
   DB: D1Like;
+  /** edge API iconavo-api: выпуски наборов и их названия для письма раз в неделю (PR 5в). */
+  API?: ServiceBinding;
   /** Закрытый бакет iconavo-account-files (R2, ЕС): фото профиля, со временем — скриншоты отзывов. */
   FILES?: R2Like;
   EMAIL?: MailBinding;

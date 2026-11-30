@@ -4,6 +4,8 @@
 //
 // Порядок: CORS → адрес и метод → у POST: страница сайта (Origin), JSON до 8 КБ, только поля адреса →
 // лимиты частоты → таблицы → Turnstile → Better Auth или свои адреса (account.ts) → счёт неудачных входов.
+// Исключение — отписка из письма (oneClick, PR 5в): её POST шлют и почтовые сервисы, без Origin сайта, ключ
+// — в адресе, тело не читается.
 // Адрес человека — только ключ лимита (ADR-0028), почта — только отпечатком: в ключе лимита и в счётчике.
 
 import {
@@ -60,6 +62,7 @@ import {
 } from "./profile.js";
 import { handleSubscriptions, SUBSCRIPTIONS_PATH } from "./subscriptions.js";
 import { verifyTurnstile } from "./turnstile.js";
+import { handleUnsubscribe, UNSUBSCRIBE_PATH } from "./unsubscribe.js";
 
 export interface Route {
   methods: readonly ("GET" | "POST")[];
@@ -77,6 +80,11 @@ export interface Route {
   form?: boolean;
   /** Предел тела JSON, если нужен больше MAX_BODY_BYTES (рюкзак — до 500 имён, PR 5а). */
   maxBytes?: number;
+  /**
+   * Отписка из письма в один щелчок (PR 5в, RFC 8058): POST шлют и почтовые сервисы — без Origin сайта и
+   * с телом формы; ключ — в адресе, тело не читается. Лимит частоты — общий.
+   */
+  oneClick?: boolean;
 }
 
 export const ROUTES: Readonly<Record<string, Route>> = {
@@ -155,6 +163,8 @@ export const ROUTES: Readonly<Record<string, Route>> = {
   },
   // Подписки на наборы (PR 5б): список и подписка или отписка от набора, только вошедшим.
   [SUBSCRIPTIONS_PATH]: { methods: ["GET", "POST"], fields: ["set", "on"] },
+  // Отписка от письма раз в неделю (PR 5в): ключ в адресе, вход не нужен; GET — переход на страницу сайта.
+  [UNSUBSCRIBE_PATH]: { methods: ["GET", "POST"], oneClick: true },
 };
 
 /** Свои адреса кабинета — profile.ts. */
@@ -282,8 +292,9 @@ export async function handleApi(
   let body: Record<string, unknown> = {};
   let bytes: Uint8Array | undefined;
   if (method === "POST") {
-    // Изменения — только со страниц сайта: Better Auth проверяет Origin не у всех адресов.
-    if (origin !== site) {
+    // Изменения — только со страниц сайта: Better Auth проверяет Origin не у всех адресов. Отписку из
+    // письма шлют и почтовые сервисы — её ключ в адресе.
+    if (origin !== site && !route.oneClick) {
       return failure(
         403,
         "FORBIDDEN_ORIGIN",
@@ -291,7 +302,9 @@ export async function handleApi(
       );
     }
     const type = (request.headers.get("content-type") ?? "").toLowerCase();
-    if (route.image) {
+    if (route.oneClick) {
+      // Тело — «List-Unsubscribe=One-Click» или пусто: не нужно.
+    } else if (route.image) {
       // Фото профиля — сами байты картинки, до PHOTO.maxBytes.
       if (!IMAGE_TYPES.has(type.split(";")[0]?.trim() ?? "")) {
         return failure(
@@ -483,6 +496,9 @@ export async function handleApi(
         ...cors,
       });
     }
+  }
+  if (url.pathname === UNSUBSCRIBE_PATH) {
+    return decorate(await handleUnsubscribe(request, url, env), cors);
   }
   const auth = createAuth(env, {
     waitUntil: deps.waitUntil,

@@ -2,8 +2,9 @@
 // в Node, проверка живого адреса гоняется против превью (без Google и перехода с http — их нет у
 // 127.0.0.1).
 
-import { mkdtemp, rm } from "node:fs/promises";
-import { request } from "node:http";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { createServer, request, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,8 +15,10 @@ import {
   checkAccount,
   formatAccountCheck,
 } from "./check.js";
+import { ACCOUNT_DIGEST_CRON, ACCOUNT_SCHEDULES } from "./config.js";
 import {
   type AccountPreview,
+  digestTimeAfter,
   PREVIEW_CAPTCHA,
   startAccountPreview,
 } from "./preview.js";
@@ -25,20 +28,56 @@ const SITE = "http://127.0.0.1:4284";
 
 let dir: string;
 let preview: AccountPreview;
+let api: Server;
+
+/** Выпуски подставного edge API: последний — в среду 25 ноября 2026, письмо недели — 30 ноября. */
+const RELEASES = [
+  {
+    prefix: "lucide",
+    version: "l2",
+    previous: "l1",
+    date: "2026-11-25T03:30:00Z",
+    added: ["house-plus", "rocket"],
+    changed: ["house"],
+  },
+  {
+    prefix: "ph",
+    version: "p2",
+    previous: "p1",
+    date: "2026-11-24T10:00:00Z",
+    added: ["seal-warning"],
+  },
+];
 
 beforeAll(async () => {
   dir = await mkdtemp(join(tmpdir(), "iconavo-account-"));
+  // Подставной edge API для письма недели: /changelog и /collections, без сети.
+  api = createServer((req, res) => {
+    const body =
+      req.url === "/changelog"
+        ? { releases: RELEASES }
+        : req.url === "/collections"
+          ? { lucide: { name: "Lucide" }, ph: { name: "Phosphor" } }
+          : undefined;
+    res.writeHead(body === undefined ? 404 : 200, {
+      "content-type": "application/json",
+    });
+    res.end(JSON.stringify(body ?? {}));
+  });
+  await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
   preview = await startAccountPreview({
     root: ROOT,
     outDir: dir,
     port: 0,
     siteOrigin: SITE,
     samples: true,
+    api: `http://127.0.0.1:${(api.address() as AddressInfo).port}`,
   });
 }, 120_000);
 
 afterAll(async () => {
   await preview?.close();
+  await new Promise((resolve) => api?.close(resolve));
   await rm(dir, { recursive: true, force: true });
 });
 
@@ -76,9 +115,28 @@ describe("сборка сервиса аккаунтов", () => {
       name: "ACCOUNT_ACCESS",
       text: "closed",
     });
+    // Письмо раз в неделю (PR 5в): журнал выпусков — у функции edge API привязкой сервиса.
+    expect(m.bindings).toContainEqual({
+      type: "service",
+      name: "API",
+      service: "iconavo-api",
+    });
     // Секретов в metadata нет: их вписывает выкладка.
     expect(m.bindings.some((b) => b.type === "secret_text")).toBe(false);
     expect(m.observability.logs.invocation_logs).toBe(false);
+  });
+
+  it("расписание: уборка и письмо раз в неделю — те же строки, по которым их различает сервис", async () => {
+    expect(ACCOUNT_SCHEDULES.map((s) => s.cron)).toEqual([
+      "47 3 * * *",
+      "0 7-10 * * 1",
+    ]);
+    const service = await readFile(
+      join(ROOT, "apps/account/src/config.ts"),
+      "utf8",
+    );
+    expect(service).toContain(`CLEANUP_CRON = "${ACCOUNT_SCHEDULES[0].cron}"`);
+    expect(service).toContain(`cron: "${ACCOUNT_DIGEST_CRON}"`);
   });
 
   it("повтор без изменений не пишет ни байта и даёт ту же метку", async () => {
@@ -90,7 +148,7 @@ describe("сборка сервиса аккаунтов", () => {
 });
 
 describe("превью сервиса аккаунтов", () => {
-  it("четыре письма для примера: регистрация и восстановление на двух языках", () => {
+  it("шесть писем для примера: регистрация и восстановление на двух языках и письмо недели на двух языках", () => {
     expect(
       preview.mail().map((m) => [m.to, m.subject.replace(/^\d{6}/, "КОД")]),
     ).toEqual([
@@ -98,13 +156,57 @@ describe("превью сервиса аккаунтов", () => {
       ["en@example.com", "КОД is your Iconavo password reset code"],
       ["ru@example.com", "КОД — код для регистрации в Iconavo"],
       ["ru@example.com", "КОД — код для нового пароля Iconavo"],
+      ["en@example.com", "Iconavo: 3 new icons in Lucide and Phosphor"],
+      ["ru@example.com", "Iconavo: 3 новые иконки в Lucide и Phosphor"],
     ]);
+    const [en, ru] = preview.mail().slice(4);
+    expect(en?.html).toBeUndefined();
+    expect(en?.text).toContain(
+      "Updates in the icon sets you follow, 23–29 November.",
+    );
+    expect(en?.text).toContain(`${SITE}/subscribed?set=lucide`);
+    expect(ru?.text).toContain(`${SITE}/ru/unsubscribe#t=`);
+    const header = en?.headers?.["List-Unsubscribe"] ?? "";
+    expect(
+      header.startsWith(`<${preview.origin}/api/account/unsubscribe?token=`),
+    ).toBe(true);
+    expect(header.endsWith("&lang=en>")).toBe(true);
+    expect(en?.headers?.["List-Unsubscribe-Post"]).toBe(
+      "List-Unsubscribe=One-Click",
+    );
+  });
+
+  it("письмо недели сейчас: одно в неделю, неделя без выпусков — без письма; только POST", async () => {
+    const at = digestTimeAfter([Date.parse("2026-11-25T03:30:00Z")]);
+    expect(new Date(at).toISOString()).toBe("2026-11-30T07:00:00.000Z");
+    const run = (when: number) =>
+      fetch(`${preview.origin}/__preview/digest?at=${when}`, {
+        method: "POST",
+      });
+    expect(await (await run(at)).json()).toEqual({ sent: 0 });
+    expect(await (await run(at + 7 * 86_400_000)).json()).toEqual({ sent: 0 });
+    expect((await fetch(`${preview.origin}/__preview/digest`)).status).toBe(
+      405,
+    );
+    // Выпуск в понедельник — в письмо через неделю.
+    expect(
+      new Date(
+        digestTimeAfter([Date.parse("2026-11-30T03:30:00Z")]),
+      ).toISOString(),
+    ).toBe("2026-12-07T07:00:00.000Z");
   });
 
   it("страница писем и каждое письмо — с политикой без скриптов", async () => {
     const page = await fetch(`${preview.origin}/__preview/mail`);
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain("Писем: 4.");
+    const html = await page.text();
+    expect(html).toContain("Писем: 6.");
+    expect(html).toContain("List-Unsubscribe-Post: List-Unsubscribe=One-Click");
+    expect(html).toContain("Только текст.");
+    // У письма только текстом нет страницы HTML.
+    expect(
+      (await fetch(`${preview.origin}/__preview/mail/5.html`)).status,
+    ).toBe(404);
     const one = await fetch(`${preview.origin}/__preview/mail/1.html`);
     expect(one.headers.get("content-security-policy")).toBe(
       "default-src 'none'; style-src 'unsafe-inline'",
@@ -191,6 +293,9 @@ describe("проверка живого адреса — против превь
       "обратная связь без входа",
       "рюкзак без входа",
       "подписки без входа",
+      "отписка без ключа",
+      "отписка с чужим ключом",
+      "отписка: ссылка — на страницу сайта",
       "регистрация без Turnstile",
       "восстановление без Turnstile",
       "вход с чужой страницы",

@@ -33,7 +33,7 @@ describe("миграции", () => {
   it("повтор ничего не делает; другая копия успела раньше — не ошибка", async () => {
     const e = env();
     const [a, b] = await Promise.all([migrate(e.DB), migrate(e.DB)]);
-    expect([...(a ?? []), ...(b ?? [])].sort()).toEqual([1, 2, 3, 4, 5]);
+    expect([...(a ?? []), ...(b ?? [])].sort()).toEqual([1, 2, 3, 4, 5, 6]);
     expect(await migrate(e.DB)).toEqual([]);
     const tables = (
       await e.DB.prepare(

@@ -39,7 +39,11 @@ import {
   checkAccount,
   formatAccountCheck,
 } from "./account/check.js";
-import { ACCOUNT_OUT_DIR, ACCOUNT_PREVIEW_PORT } from "./account/config.js";
+import {
+  ACCOUNT_OUT_DIR,
+  ACCOUNT_PREVIEW_API,
+  ACCOUNT_PREVIEW_PORT,
+} from "./account/config.js";
 import { startAccountPreview } from "./account/preview.js";
 import { formatAnalytics, renderAnalyticsPage } from "./analytics/page.js";
 import { apiReader } from "./analytics/reader.js";
@@ -2117,6 +2121,8 @@ try {
         port: 0,
         siteOrigin: `http://127.0.0.1:${sitePort}`,
         google: true,
+        // Письмо раз в неделю (PR 5в): выпуски — у превью API этой проверки.
+        api,
       });
       const env = {
         NEXT_PUBLIC_ICONAVO_API: api,
@@ -2212,6 +2218,7 @@ try {
           outDir: distAccountDir,
           port: ACCOUNT_PREVIEW_PORT,
           siteOrigin: `http://127.0.0.1:${port}`,
+          api: ACCOUNT_PREVIEW_API,
         })
       : undefined;
     const accountEnv: Record<string, string> =
@@ -2887,6 +2894,9 @@ try {
       outDir: distAccountDir,
       port,
       samples: true,
+      // Письма недели для примера — из живого журнала выпусков; POST /__preview/digest — ещё раз.
+      api: ACCOUNT_PREVIEW_API,
+      log: (line) => console.log(line),
     });
     console.log(
       `Превью сервиса аккаунтов: ${preview.origin}/ — сборка ${preview.build}; база в памяти, письма — ${preview.origin}/__preview/mail (${preview.mail().length} для примера). Остановить — Ctrl+C.`,

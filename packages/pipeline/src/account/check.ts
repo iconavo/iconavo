@@ -1,7 +1,8 @@
 // Проверка живого сервиса аккаунтов (шаг 3 фазы 5, ADR-0055) — pnpm account check: только открытые адреса,
 // без ключей и без писем. Страница и её метка сборки (ждёт до 3 минут новую сборку), robots.txt, CORS
 // только для iconavo.dev, сеанс без cookie, отказы без Turnstile и с чужой страницы, закрытые адреса Better
-// Auth, кабинет, фото, обратная связь, рюкзак и подписки без входа — 401, вход через Google (ключи на месте и база пишет), переход с http.
+// Auth, кабинет, фото, обратная связь, рюкзак и подписки без входа — 401, отписка от письма раз в неделю без
+// ключа и с чужим ключом, вход через Google (ключи на месте и база пишет), переход с http.
 // Каждое «да» — ответ живого
 // адреса, а не наш вывод.
 
@@ -268,6 +269,43 @@ export async function checkAccount(
       }
     });
   }
+  // Отписка от письма раз в неделю (PR 5в): ключ в адресе, вход не нужен. Кнопка почты шлёт POST без
+  // Origin — без ключа 400, с чужим ключом 404; открытая ссылка ведёт на страницу сайта с кнопкой. Ничего
+  // не меняют: случайного ключа ни у кого нет.
+  const oneClick = {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: "List-Unsubscribe=One-Click",
+  };
+  const stranger = `check${now().toString(36).padStart(27, "0")}`.slice(0, 32);
+  await probe(
+    "отписка без ключа",
+    "/api/account/unsubscribe",
+    oneClick,
+    async (res, p) => {
+      if (await expect(p, res, 400, "INVALID_TOKEN")) {
+        headers(p, res, { ...SECURITY, "cache-control": "no-store" });
+      }
+    },
+  );
+  await probe(
+    "отписка с чужим ключом",
+    `/api/account/unsubscribe?token=${stranger}&lang=en`,
+    oneClick,
+    async (res, p) => {
+      await expect(p, res, 404, "UNKNOWN_TOKEN");
+    },
+  );
+  await probe(
+    "отписка: ссылка — на страницу сайта",
+    `/api/account/unsubscribe?token=${stranger}&lang=ru`,
+    {},
+    async (res, p) => {
+      if (await expect(p, res, 303)) {
+        headers(p, res, { location: `${site}/ru/unsubscribe#t=${stranger}` });
+      }
+    },
+  );
   // Своя почта на каждый запуск: лимит писем на одну почту — раз в минуту.
   const email = `check-${now().toString(36)}@example.com`;
   await probe(

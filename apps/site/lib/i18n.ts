@@ -108,6 +108,23 @@ const en = {
   subscribedGuest: "Log in to follow icon sets and see their updates here.",
   subscribedLoadError: "Couldn’t load updates.",
   subscribedLoading: "Loading updates…",
+  unsubscribeTitle: "Weekly email",
+  unsubscribeDescription:
+    "Stop the weekly email with updates of the icon sets you follow.",
+  unsubscribeLead: "Every Monday we email updates of the icon sets you follow.",
+  unsubscribeAsk:
+    "Stop the weekly email? You’ll stay subscribed to your icon sets.",
+  unsubscribeButton: "Unsubscribe",
+  unsubscribeBusy: "Unsubscribing…",
+  unsubscribeDone:
+    "Done. You won’t get the weekly email anymore. Your subscriptions stay — you can turn the email back on in My account.",
+  unsubscribeUnknown:
+    "This link no longer works. To stop the email, turn it off in My account.",
+  unsubscribeMissing:
+    "This link is incomplete. Open it from the email again, or turn the email off in My account.",
+  unsubscribeError:
+    "Couldn’t unsubscribe. Check your connection and try again.",
+  unsubscribeSettings: "Email settings",
   setCommercialHint: "Can be used in commercial projects",
   setSearch: "Search in {set}",
   setNothing: "Nothing in {set} matches “{q}”.",
@@ -694,6 +711,24 @@ const ru: Dictionary = {
     "Войдите, чтобы подписываться на наборы и видеть здесь их обновления.",
   subscribedLoadError: "Не удалось загрузить обновления.",
   subscribedLoading: "Загружаем обновления…",
+  unsubscribeTitle: "Письмо раз в неделю",
+  unsubscribeDescription:
+    "Отписка от письма с обновлениями наборов, на которые вы подписаны.",
+  unsubscribeLead:
+    "По понедельникам мы присылаем обновления наборов, на которые вы подписаны.",
+  unsubscribeAsk:
+    "Больше не присылать письмо раз в неделю? Подписки на наборы останутся.",
+  unsubscribeButton: "Отписаться",
+  unsubscribeBusy: "Отписываем…",
+  unsubscribeDone:
+    "Готово. Письмо раз в неделю больше не придёт. Подписки на наборы остались — снова включить письмо можно в аккаунте.",
+  unsubscribeUnknown:
+    "Эта ссылка больше не работает. Чтобы не получать письмо, выключите его в настройках аккаунта.",
+  unsubscribeMissing:
+    "Ссылка неполная. Откройте её из письма ещё раз или выключите письмо в настройках аккаунта.",
+  unsubscribeError:
+    "Не получилось отписаться. Проверьте соединение и попробуйте ещё раз.",
+  unsubscribeSettings: "Настройки писем",
   setCommercialHint: "Можно использовать в коммерческих проектах",
   setSearch: "Искать в {set}",
   setNothing: "В наборе {set} нет иконок с «{q}» в имени.",

@@ -1,10 +1,12 @@
 // Точка входа функции `iconavo-account` на account.iconavo.dev (шаг 3 фазы 5, ADR-0055): страница для людей,
 // robots.txt и /api — вход, регистрация и восстановление (api.ts). Расписание — уборка просроченного
-// (cleanup.ts). Журнал — только наши сообщения об ошибках, без почт и адресов (ADR-0028).
+// (cleanup.ts) и письмо раз в неделю (digest.ts). Журнал — только наши сообщения об ошибках, без почт и
+// адресов (ADR-0028).
 
 import { handleApi } from "./api.js";
 import { cleanup } from "./cleanup.js";
-import { BUILD, SITE_ORIGIN } from "./config.js";
+import { BUILD, DIGEST, SITE_ORIGIN } from "./config.js";
+import { sendDigest } from "./digest.js";
 import type { Context, Env } from "./env.js";
 import { failure, SECURITY_HEADERS } from "./http.js";
 import { ensureSchema } from "./migrations.js";
@@ -66,13 +68,26 @@ export default {
     return failure(404, "NOT_FOUND", "Not found");
   },
 
-  /** Расписание (раз в сутки): уборка. Сбой — строка журнала и ошибка запуска, её видно в панели. */
-  async scheduled(_controller: unknown, env: Env): Promise<void> {
+  /**
+   * Расписание: раз в сутки — уборка, по понедельникам — письмо раз в неделю (digest.ts, PR 5в). Сбой —
+   * строка журнала и ошибка запуска, её видно в панели.
+   */
+  async scheduled(
+    controller: { cron?: string; scheduledTime?: number },
+    env: Env,
+  ): Promise<void> {
+    const digest = controller.cron === DIGEST.cron;
     try {
       await ensureSchema(env.DB);
-      await cleanup(env.DB, Date.now(), env.FILES);
+      if (digest) {
+        await sendDigest(env, controller.scheduledTime ?? Date.now(), log);
+      } else {
+        await cleanup(env.DB, Date.now(), env.FILES);
+      }
     } catch (e) {
-      log(`аккаунты: уборка не прошла: ${(e as Error).message.slice(0, 200)}`);
+      log(
+        `аккаунты: ${digest ? "письмо недели" : "уборка"} не прошла: ${(e as Error).message.slice(0, 200)}`,
+      );
       throw e;
     }
   },
