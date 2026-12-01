@@ -19,7 +19,7 @@
   },
   "tabler": {
     "type": "npm",
-    "version": "3.54.0",
-    "integrity": "sha512-Qak+rt5Q89k2fa5yQOE8IulUDoUJneuzEHMJ3NOQf5mvSnmlCY5xARiCi60ba4Doxqv+KbYOhzWtCauehEitBA=="
+    "version": "3.55.0",
+    "integrity": "sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg=="
   }
 }
