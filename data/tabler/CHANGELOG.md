@@ -4,6 +4,15 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 1 декабря 2026 · версия eac0fd6e
+
+Прошлая версия: b2524b8f · источник: 3.55.0 · иконок: 6 898.
+
+**Изменения**
+
+- Добавлены (317): `air-conditioning-disabled-filled`, `album-filled`, `align-box-center-bottom-filled`, `align-box-center-stretch-filled`, `align-box-center-top-filled`, `align-box-left-stretch-filled`, `align-box-right-stretch-filled`, `aperture-filled`, `avocado-filled`, `badge-2k-filled`, `badge-5k-filled`, `ball-american-football-filled`, `ball-basketball-filled`, `ball-tennis-filled`, `ball-volleyball-filled`, `ban-filled`, `banana-filled`, `bat-filled`, `battery-vertical-charging-filled`, `bleach-chlorine-filled`, `blur-filled`, `book-2-filled`, `box-filled`, `box-model-2-filled`, `brightness-2-filled`, `brightness-half-filled`, `browser-check-filled`, `browser-filled`, `browser-x-filled`, `building-castle-filled`, `camera-rotate-filled`, `camera-selfie-filled`, `car-door-filled`, `category-2-filled`, `cell-signal-1-filled`, `chart-donut-2-filled`, `chart-donut-3-filled`, `chart-treemap-filled`, `chocolate-filled`, `circle-asterisk-filled`, `circle-half-2-filled`, `circle-heart-filled`, `circle-minus-filled`, `circle-pause-filled`, `circle-play-filled`, `circle-plus-minus-filled`, `circle-stop-filled`, `circle-triangle-filled`, `clock-2-filled`, `components-filled` … и ещё 267 — полный список в changelog.json
+- Изменены (17): `bike-off`, `blind`, `dumbbell`, `fall`, `gymnastics`, `massage`, `old`, `parking-filled`, `physiotherapist`, `pray`, `scuba-diving`, `snowboarding`, `stretching`, `swimming`, `treadmill`, `trekking`, `walk`
+
 ## 30 ноября 2026 · версия b2524b8f
 
 Прошлая версия: 84e2c2a9 · источник: 3.54.0 · иконок: 6 581.

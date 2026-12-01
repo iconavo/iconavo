@@ -2749,6 +2749,26 @@
         "disabled"
       ]
     },
+    "air-conditioning-disabled-filled": {
+      "fingerprint": "b76f4a9f2797",
+      "tags": [
+        "ac",
+        "air-conditioner",
+        "aircon",
+        "cooling",
+        "cold",
+        "climate",
+        "hvac",
+        "temperature",
+        "home",
+        "appliance",
+        "off",
+        "inactive",
+        "air",
+        "conditioning",
+        "disabled"
+      ]
+    },
     "air-traffic-control": {
       "en": {
         "description": "Airport control tower with a glass cabin and supports, usually meaning airport traffic control or aviation.",
@@ -3301,6 +3321,21 @@
           "архив"
         ]
       },
+      "tags": [
+        "photos",
+        "gallery",
+        "images",
+        "pictures",
+        "music",
+        "collection",
+        "playlist",
+        "cd",
+        "media",
+        "album"
+      ]
+    },
+    "album-filled": {
+      "fingerprint": "5023e4c6949e",
       "tags": [
         "photos",
         "gallery",
@@ -4305,6 +4340,24 @@
         "bottom"
       ]
     },
+    "align-box-center-bottom-filled": {
+      "fingerprint": "1ff96d0377ee",
+      "tags": [
+        "alignment",
+        "layout",
+        "position",
+        "text-align",
+        "flexbox",
+        "justify",
+        "container",
+        "anchor",
+        "middle",
+        "centered",
+        "align",
+        "center",
+        "bottom"
+      ]
+    },
     "align-box-center-middle": {
       "en": {
         "description": "A square frame containing three centered horizontal lines of different lengths, meaning center alignment of content within a container.",
@@ -4420,6 +4473,25 @@
         "stretch"
       ]
     },
+    "align-box-center-stretch-filled": {
+      "fingerprint": "40f59b0ef66d",
+      "tags": [
+        "alignment",
+        "layout",
+        "position",
+        "text-align",
+        "flexbox",
+        "justify",
+        "container",
+        "anchor",
+        "fill",
+        "middle",
+        "centered",
+        "align",
+        "center",
+        "stretch"
+      ]
+    },
     "align-box-center-top": {
       "en": {
         "description": "A rounded square containing three centered horizontal bars of decreasing length, meaning content aligned to the center top of a container.",
@@ -4453,6 +4525,24 @@
           "разметка"
         ]
       },
+      "tags": [
+        "alignment",
+        "layout",
+        "position",
+        "text-align",
+        "flexbox",
+        "justify",
+        "container",
+        "anchor",
+        "middle",
+        "centered",
+        "align",
+        "center",
+        "top"
+      ]
+    },
+    "align-box-center-top-filled": {
+      "fingerprint": "4f6d87dd9f32",
       "tags": [
         "alignment",
         "layout",
@@ -4634,6 +4724,21 @@
           "заполнить"
         ]
       },
+      "tags": [
+        "alignment",
+        "layout",
+        "position",
+        "text-align",
+        "flexbox",
+        "justify",
+        "container",
+        "anchor",
+        "fill",
+        "align"
+      ]
+    },
+    "align-box-left-stretch-filled": {
+      "fingerprint": "b856afa3e47d",
       "tags": [
         "alignment",
         "layout",
@@ -4877,6 +4982,21 @@
           "квадрат"
         ]
       },
+      "tags": [
+        "alignment",
+        "layout",
+        "position",
+        "text-align",
+        "flexbox",
+        "justify",
+        "container",
+        "anchor",
+        "fill",
+        "align"
+      ]
+    },
+    "align-box-right-stretch-filled": {
+      "fingerprint": "2c1d6ac80dff",
       "tags": [
         "alignment",
         "layout",
@@ -7069,6 +7189,20 @@
           "ирис"
         ]
       },
+      "tags": [
+        "camera",
+        "lens",
+        "shutter",
+        "photography",
+        "photo",
+        "iris",
+        "diaphragm",
+        "focus",
+        "aperture"
+      ]
+    },
+    "aperture-filled": {
+      "fingerprint": "ec3c5ad14572",
       "tags": [
         "camera",
         "lens",
@@ -18560,6 +18694,18 @@
         "vegan"
       ]
     },
+    "avocado-filled": {
+      "fingerprint": "1ae32e2f12b6",
+      "tags": [
+        "fruit",
+        "food",
+        "vegetable",
+        "guacamole",
+        "healthy",
+        "diet",
+        "vegan"
+      ]
+    },
     "award": {
       "en": {
         "description": "A medal with two ribbon tails below a circle; usually means an award, achievement, or badge of honor.",
@@ -19269,6 +19415,22 @@
         "badge"
       ]
     },
+    "badge-2k-filled": {
+      "fingerprint": "9597e681938a",
+      "tags": [
+        "resolution",
+        "video",
+        "quality",
+        "screen",
+        "display",
+        "video-quality",
+        "hd",
+        "uhd",
+        "label",
+        "tag",
+        "badge"
+      ]
+    },
     "badge-3d": {
       "en": {
         "description": "A rounded badge frame containing the text \"3D\", indicating three-dimensional content or a 3D format.",
@@ -19468,6 +19630,21 @@
           "hd"
         ]
       },
+      "tags": [
+        "resolution",
+        "video",
+        "quality",
+        "screen",
+        "display",
+        "video-quality",
+        "hd",
+        "uhd",
+        "label",
+        "tag"
+      ]
+    },
+    "badge-5k-filled": {
+      "fingerprint": "dc08bdf00c4f",
       "tags": [
         "resolution",
         "video",
@@ -20395,6 +20572,24 @@
         "football"
       ]
     },
+    "ball-american-football-filled": {
+      "fingerprint": "35d43fcb4b30",
+      "tags": [
+        "american-football",
+        "rugby",
+        "nfl",
+        "sport",
+        "game",
+        "sports",
+        "team-sport",
+        "play",
+        "match",
+        "athletics",
+        "ball",
+        "american",
+        "football"
+      ]
+    },
     "ball-american-football-off": {
       "en": {
         "description": "An American football with a diagonal line crossing it out, meaning sports disabled, unavailable, or turned off.",
@@ -20522,6 +20717,22 @@
           "игровой мяч"
         ]
       },
+      "tags": [
+        "nba",
+        "hoop",
+        "sport",
+        "game",
+        "sports",
+        "team-sport",
+        "play",
+        "match",
+        "athletics",
+        "ball",
+        "basketball"
+      ]
+    },
+    "ball-basketball-filled": {
+      "fingerprint": "687842a3b107",
       "tags": [
         "nba",
         "hoop",
@@ -20742,6 +20953,22 @@
         "tennis"
       ]
     },
+    "ball-tennis-filled": {
+      "fingerprint": "4e948d8bcec6",
+      "tags": [
+        "padel",
+        "sport",
+        "game",
+        "racket",
+        "sports",
+        "team-sport",
+        "play",
+        "match",
+        "athletics",
+        "ball",
+        "tennis"
+      ]
+    },
     "ball-volleyball": {
       "en": {
         "description": "A volleyball with its curved panel seams, representing volleyball or a sports ball in an interface.",
@@ -20775,6 +21002,21 @@
           "играть"
         ]
       },
+      "tags": [
+        "beach-volleyball",
+        "sport",
+        "game",
+        "sports",
+        "team-sport",
+        "play",
+        "match",
+        "athletics",
+        "ball",
+        "volleyball"
+      ]
+    },
+    "ball-volleyball-filled": {
+      "fingerprint": "fe251e645187",
       "tags": [
         "beach-volleyball",
         "sport",
@@ -21035,6 +21277,21 @@
         "ban"
       ]
     },
+    "ban-filled": {
+      "fingerprint": "33f27080d317",
+      "tags": [
+        "block",
+        "forbidden",
+        "prohibited",
+        "banned",
+        "not-allowed",
+        "denied",
+        "no-entry",
+        "restricted",
+        "cancel",
+        "ban"
+      ]
+    },
     "banana": {
       "en": {
         "description": "Outlined curved banana with a short stem at the top; represents fruit, food, or grocery items.",
@@ -21068,6 +21325,20 @@
           "веганство"
         ]
       },
+      "tags": [
+        "fruit",
+        "food",
+        "healthy",
+        "tropical",
+        "snack",
+        "yellow",
+        "potassium",
+        "vegan",
+        "banana"
+      ]
+    },
+    "banana-filled": {
+      "fingerprint": "deb26c4245df",
       "tags": [
         "fruit",
         "food",
@@ -22939,6 +23210,21 @@
         "bat"
       ]
     },
+    "bat-filled": {
+      "fingerprint": "a65e2dc2f599",
+      "tags": [
+        "animal",
+        "halloween",
+        "vampire",
+        "night",
+        "spooky",
+        "nocturnal",
+        "animal-bat",
+        "vampire-bat",
+        "batman",
+        "bat"
+      ]
+    },
     "bath": {
       "en": {
         "description": "A bathtub on short feet with a curved faucet above it; it represents a bathroom, bathing or hygiene.",
@@ -24027,6 +24313,22 @@
           "заряд"
         ]
       },
+      "tags": [
+        "power",
+        "energy",
+        "charge",
+        "level",
+        "phone",
+        "mobile",
+        "plug-in",
+        "recharge",
+        "battery",
+        "vertical",
+        "charging"
+      ]
+    },
+    "battery-vertical-charging-filled": {
+      "fingerprint": "30ff2b8c5156",
       "tags": [
         "power",
         "energy",
@@ -26182,35 +26484,7 @@
       ]
     },
     "bike-off": {
-      "en": {
-        "description": "A cyclist on a bicycle crossed out by a diagonal line, meaning cycling is disabled or not allowed.",
-        "synonyms": [
-          "bicycle",
-          "no bike",
-          "cycling forbidden",
-          "no cycling",
-          "bike disabled",
-          "cyclist",
-          "ride off",
-          "bicycle ban"
-        ]
-      },
-      "fingerprint": "ecd7464f8d46",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Велосипедист на велосипеде, перечёркнутый диагональной линией; означает запрет на езду на велосипеде или его отсутствие.",
-        "synonyms": [
-          "велосипед",
-          "запрет велосипеда",
-          "нельзя на велосипеде",
-          "велосипедист",
-          "катание",
-          "выключить велосипед",
-          "езда запрещена",
-          "без велосипеда",
-          "перечеркнутый велосипед"
-        ]
-      },
+      "fingerprint": "dbf1b15314d7",
       "tags": [
         "bicycle",
         "cycling",
@@ -26789,6 +27063,22 @@
         "chlorine"
       ]
     },
+    "bleach-chlorine-filled": {
+      "fingerprint": "37b7a101ce27",
+      "tags": [
+        "laundry",
+        "washing",
+        "clothes",
+        "care-label",
+        "textile",
+        "laundry-symbol",
+        "washing-instructions",
+        "cleaning",
+        "chemical",
+        "bleach",
+        "chlorine"
+      ]
+    },
     "bleach-no-chlorine": {
       "en": {
         "description": "Draws a triangle with three diagonal stripes, the laundry care symbol for non-chlorine bleach or no bleaching.",
@@ -26978,35 +27268,7 @@
       ]
     },
     "blind": {
-      "en": {
-        "description": "A stick figure walking with a long cane; it usually signals blindness, low vision, or accessibility for visually impaired people.",
-        "synonyms": [
-          "visually impaired",
-          "white cane",
-          "walking stick",
-          "low vision",
-          "disability",
-          "accessibility",
-          "a11y",
-          "sight loss"
-        ]
-      },
-      "fingerprint": "484e48025abd",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Силуэт человека с белой тростью, идущего вперёд; обозначает слепоту, нарушение зрения и доступность для незрячих.",
-        "synonyms": [
-          "слепой",
-          "незрячий",
-          "слабовидящий",
-          "трость",
-          "белая трость",
-          "инвалидность",
-          "доступность",
-          "нарушение зрения",
-          "человек с тростью"
-        ]
-      },
+      "fingerprint": "43eca5a0c6ab",
       "tags": [
         "blindness",
         "visually-impaired",
@@ -27410,6 +27672,20 @@
           "эффекты фото"
         ]
       },
+      "tags": [
+        "gaussian",
+        "soft",
+        "focus",
+        "filter",
+        "effect",
+        "photo",
+        "blurry",
+        "defocus",
+        "blur"
+      ]
+    },
+    "blur-filled": {
+      "fingerprint": "46837af13e52",
       "tags": [
         "gaussian",
         "soft",
@@ -28089,6 +28365,20 @@
           "электронная книга"
         ]
       },
+      "tags": [
+        "read",
+        "reading",
+        "library",
+        "education",
+        "study",
+        "literature",
+        "novel",
+        "ebook",
+        "book"
+      ]
+    },
+    "book-2-filled": {
+      "fingerprint": "60e2a2214fc9",
       "tags": [
         "read",
         "reading",
@@ -31771,6 +32061,19 @@
         "right"
       ]
     },
+    "box-filled": {
+      "fingerprint": "abd924477ff2",
+      "tags": [
+        "package",
+        "parcel",
+        "delivery",
+        "shipping",
+        "3d",
+        "cube",
+        "product",
+        "box"
+      ]
+    },
     "box-margin": {
       "en": {
         "description": "A bold square surrounded by a ring of dots, representing outer spacing or margin around a box in layouts.",
@@ -31891,6 +32194,21 @@
           "css"
         ]
       },
+      "tags": [
+        "box-model",
+        "css",
+        "layout",
+        "margin",
+        "padding",
+        "border",
+        "spacing",
+        "whitespace",
+        "box",
+        "model"
+      ]
+    },
+    "box-model-2-filled": {
+      "fingerprint": "bf00b2d826d3",
       "tags": [
         "box-model",
         "css",
@@ -50266,6 +50584,20 @@
         "settings"
       ]
     },
+    "brightness-2-filled": {
+      "fingerprint": "d34b8b292818",
+      "tags": [
+        "brightness",
+        "light",
+        "display",
+        "screen",
+        "sun",
+        "luminosity",
+        "contrast",
+        "theme",
+        "settings"
+      ]
+    },
     "brightness-auto": {
       "en": {
         "description": "An eight-pointed star with a letter A inside, usually meaning automatic brightness adjustment for a screen.",
@@ -50438,6 +50770,22 @@
           "освещённость"
         ]
       },
+      "tags": [
+        "brightness",
+        "light",
+        "display",
+        "screen",
+        "sun",
+        "luminosity",
+        "contrast",
+        "half",
+        "theme",
+        "dark-mode",
+        "light-mode"
+      ]
+    },
+    "brightness-half-filled": {
+      "fingerprint": "2ab2faf8c923",
       "tags": [
         "brightness",
         "light",
@@ -50743,6 +51091,38 @@
         "app"
       ]
     },
+    "browser-check-filled": {
+      "fingerprint": "27d221730b2a",
+      "tags": [
+        "browser",
+        "window",
+        "web",
+        "internet",
+        "webpage",
+        "website",
+        "tab",
+        "check",
+        "done",
+        "success",
+        "confirmed",
+        "approved",
+        "verified",
+        "app"
+      ]
+    },
+    "browser-filled": {
+      "fingerprint": "a9e0df10cab7",
+      "tags": [
+        "browser",
+        "window",
+        "web",
+        "internet",
+        "webpage",
+        "website",
+        "tab",
+        "app"
+      ]
+    },
     "browser-maximize": {
       "en": {
         "description": "Draws a browser window with an outward diagonal arrow in the corner, usually meaning maximize or expand the window.",
@@ -51015,6 +51395,26 @@
           "крестик"
         ]
       },
+      "tags": [
+        "browser",
+        "window",
+        "web",
+        "internet",
+        "webpage",
+        "website",
+        "tab",
+        "close",
+        "remove",
+        "delete",
+        "cancel",
+        "dismiss",
+        "close-tab",
+        "error",
+        "app"
+      ]
+    },
+    "browser-x-filled": {
+      "fingerprint": "20d4660a7188",
       "tags": [
         "browser",
         "window",
@@ -52278,6 +52678,20 @@
           "здание"
         ]
       },
+      "tags": [
+        "castle",
+        "fortress",
+        "palace",
+        "medieval",
+        "kingdom",
+        "royal",
+        "tower",
+        "fort",
+        "building"
+      ]
+    },
+    "building-castle-filled": {
+      "fingerprint": "65e6768004e2",
       "tags": [
         "castle",
         "fortress",
@@ -57897,6 +58311,23 @@
         "selfie"
       ]
     },
+    "camera-rotate-filled": {
+      "fingerprint": "8375a401abca",
+      "tags": [
+        "camera",
+        "photo",
+        "photography",
+        "picture",
+        "video",
+        "lens",
+        "image",
+        "rotate",
+        "switch-camera",
+        "flip",
+        "front-camera",
+        "selfie"
+      ]
+    },
     "camera-search": {
       "en": {
         "description": "A camera outline with a lens circle and a magnifier overlay, meaning searching for images or photos.",
@@ -57972,6 +58403,23 @@
           "смайлик"
         ]
       },
+      "tags": [
+        "camera",
+        "photo",
+        "photography",
+        "picture",
+        "video",
+        "lens",
+        "image",
+        "selfie",
+        "front-camera",
+        "portrait",
+        "face",
+        "smartphone"
+      ]
+    },
+    "camera-selfie-filled": {
+      "fingerprint": "eee91bb7bb62",
       "tags": [
         "camera",
         "photo",
@@ -59224,6 +59672,19 @@
           "автомобиль"
         ]
       },
+      "tags": [
+        "car-door",
+        "door",
+        "car",
+        "vehicle",
+        "open-door",
+        "automobile",
+        "entry",
+        "auto"
+      ]
+    },
+    "car-door-filled": {
+      "fingerprint": "2163d834561d",
       "tags": [
         "car-door",
         "door",
@@ -63398,6 +63859,20 @@
         "layout"
       ]
     },
+    "category-2-filled": {
+      "fingerprint": "985c9a0ecc5b",
+      "tags": [
+        "category",
+        "categories",
+        "grid",
+        "apps",
+        "menu",
+        "dashboard",
+        "tiles",
+        "shapes",
+        "layout"
+      ]
+    },
     "category-filled": {
       "fingerprint": "5046b1859105",
       "tags": [
@@ -63675,6 +64150,23 @@
           "покрытие сети"
         ]
       },
+      "tags": [
+        "signal",
+        "cell-signal",
+        "mobile-signal",
+        "reception",
+        "bars",
+        "network",
+        "cellular",
+        "weak",
+        "low",
+        "strength",
+        "phone",
+        "cell"
+      ]
+    },
+    "cell-signal-1-filled": {
+      "fingerprint": "142a386d51ab",
       "tags": [
         "signal",
         "cell-signal",
@@ -65238,6 +65730,24 @@
         "donut"
       ]
     },
+    "chart-donut-2-filled": {
+      "fingerprint": "a79b92283b9e",
+      "tags": [
+        "chart",
+        "graph",
+        "statistics",
+        "analytics",
+        "data",
+        "report",
+        "diagram",
+        "donut-chart",
+        "doughnut",
+        "ring",
+        "pie",
+        "visualization",
+        "donut"
+      ]
+    },
     "chart-donut-3": {
       "en": {
         "description": "A ring-shaped donut chart split into three segments, used to represent statistics, analytics or data distribution.",
@@ -65271,6 +65781,24 @@
           "визуализация"
         ]
       },
+      "tags": [
+        "chart",
+        "graph",
+        "statistics",
+        "analytics",
+        "data",
+        "report",
+        "diagram",
+        "donut-chart",
+        "doughnut",
+        "ring",
+        "pie",
+        "visualization",
+        "donut"
+      ]
+    },
+    "chart-donut-3-filled": {
+      "fingerprint": "982577f4b963",
       "tags": [
         "chart",
         "graph",
@@ -66396,6 +66924,22 @@
           "иерархия"
         ]
       },
+      "tags": [
+        "chart",
+        "graph",
+        "statistics",
+        "analytics",
+        "data",
+        "report",
+        "diagram",
+        "treemap",
+        "hierarchy",
+        "blocks",
+        "visualization"
+      ]
+    },
+    "chart-treemap-filled": {
+      "fingerprint": "c25fd7628b39",
       "tags": [
         "chart",
         "graph",
@@ -68329,6 +68873,21 @@
         "chocolate"
       ]
     },
+    "chocolate-filled": {
+      "fingerprint": "7cf49ad345e7",
+      "tags": [
+        "chocolate-bar",
+        "candy",
+        "sweet",
+        "dessert",
+        "cocoa",
+        "snack",
+        "treat",
+        "sugar",
+        "food",
+        "chocolate"
+      ]
+    },
     "christmas-ball": {
       "en": {
         "description": "A round bauble ornament with a hanging loop on top and wavy stripes; it represents Christmas decorations or the holiday season.",
@@ -69059,6 +69618,20 @@
           "пометка"
         ]
       },
+      "tags": [
+        "asterisk",
+        "required",
+        "mandatory",
+        "star",
+        "wildcard",
+        "symbol",
+        "footnote",
+        "circle",
+        "round"
+      ]
+    },
+    "circle-asterisk-filled": {
+      "fingerprint": "527726fd3506",
       "tags": [
         "asterisk",
         "required",
@@ -73204,6 +73777,20 @@
         "shape"
       ]
     },
+    "circle-half-2-filled": {
+      "fingerprint": "c448dd6ae8d6",
+      "tags": [
+        "contrast",
+        "dark-mode",
+        "theme",
+        "half",
+        "striped",
+        "hatched",
+        "split",
+        "circle",
+        "shape"
+      ]
+    },
     "circle-half-vertical": {
       "en": {
         "description": "A circle split by a horizontal line into two halves, often meaning contrast or light and dark theme switching.",
@@ -73277,6 +73864,20 @@
           "круг"
         ]
       },
+      "tags": [
+        "heart",
+        "love",
+        "like",
+        "favorite",
+        "care",
+        "health",
+        "circle",
+        "round",
+        "badge"
+      ]
+    },
+    "circle-heart-filled": {
+      "fingerprint": "0d88af2d8e1d",
       "tags": [
         "heart",
         "love",
@@ -75064,6 +75665,21 @@
         "button"
       ]
     },
+    "circle-minus-filled": {
+      "fingerprint": "1d9503799c9d",
+      "tags": [
+        "minus",
+        "remove",
+        "subtract",
+        "less",
+        "delete",
+        "collapse",
+        "negative",
+        "circle",
+        "round",
+        "button"
+      ]
+    },
     "circle-number-0": {
       "en": {
         "description": "A zero digit drawn inside a circle, usually marking a zero value, a numbered step, or a count of none.",
@@ -75940,6 +76556,20 @@
         "circle"
       ]
     },
+    "circle-pause-filled": {
+      "fingerprint": "11a41ca94693",
+      "tags": [
+        "pause",
+        "player",
+        "media",
+        "video",
+        "music",
+        "audio",
+        "control",
+        "button",
+        "circle"
+      ]
+    },
     "circle-percentage": {
       "en": {
         "description": "A circle containing a percent sign; it usually represents a discount, percentage, or rate.",
@@ -76034,6 +76664,22 @@
           "кнопка play"
         ]
       },
+      "tags": [
+        "play",
+        "start",
+        "player",
+        "media",
+        "video",
+        "music",
+        "audio",
+        "control",
+        "button",
+        "circle",
+        "resume"
+      ]
+    },
+    "circle-play-filled": {
+      "fingerprint": "598d51d25667",
       "tags": [
         "play",
         "start",
@@ -76187,6 +76833,22 @@
           "изменить"
         ]
       },
+      "tags": [
+        "plus-minus",
+        "add",
+        "remove",
+        "toggle",
+        "expand",
+        "collapse",
+        "difference",
+        "tolerance",
+        "circle",
+        "plus",
+        "minus"
+      ]
+    },
+    "circle-plus-minus-filled": {
+      "fingerprint": "83b0d30e4216",
       "tags": [
         "plus-minus",
         "add",
@@ -76388,6 +77050,21 @@
         "circle"
       ]
     },
+    "circle-stop-filled": {
+      "fingerprint": "d9f064958905",
+      "tags": [
+        "stop",
+        "end",
+        "player",
+        "media",
+        "video",
+        "music",
+        "audio",
+        "control",
+        "button",
+        "circle"
+      ]
+    },
     "circle-triangle": {
       "en": {
         "description": "A downward-pointing triangle inside a circle, usually meaning a dropdown menu or expand-down control.",
@@ -76421,6 +77098,19 @@
           "предупреждение"
         ]
       },
+      "tags": [
+        "triangle",
+        "caret",
+        "shape",
+        "geometry",
+        "circle",
+        "dropdown",
+        "down",
+        "warning"
+      ]
+    },
+    "circle-triangle-filled": {
+      "fingerprint": "e72ceff502ac",
       "tags": [
         "triangle",
         "caret",
@@ -78603,6 +79293,20 @@
           "история"
         ]
       },
+      "tags": [
+        "time",
+        "watch",
+        "hour",
+        "schedule",
+        "timer",
+        "clock-face",
+        "history",
+        "pending",
+        "clock"
+      ]
+    },
+    "clock-2-filled": {
+      "fingerprint": "74ce25bd02b4",
       "tags": [
         "time",
         "watch",
@@ -84900,6 +85604,20 @@
         "blocks"
       ]
     },
+    "components-filled": {
+      "fingerprint": "9f692784b3b7",
+      "tags": [
+        "components",
+        "component",
+        "design-system",
+        "figma",
+        "ui-kit",
+        "library",
+        "instance",
+        "symbols",
+        "blocks"
+      ]
+    },
     "components-off": {
       "en": {
         "description": "Four component fragments crossed out by a diagonal line, meaning components are disabled or detached.",
@@ -85753,6 +86471,20 @@
           "бытовая техника"
         ]
       },
+      "tags": [
+        "cooker",
+        "pot",
+        "rice-cooker",
+        "pressure-cooker",
+        "kitchen",
+        "cooking",
+        "stove",
+        "appliance",
+        "chef"
+      ]
+    },
+    "cooker-filled": {
+      "fingerprint": "00c71eca6e9c",
       "tags": [
         "cooker",
         "pot",
@@ -87512,6 +88244,38 @@
         "commons"
       ]
     },
+    "creative-commons-by-filled": {
+      "fingerprint": "9ab678b351ec",
+      "tags": [
+        "by",
+        "attribution",
+        "credit",
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "legal",
+        "creative",
+        "commons"
+      ]
+    },
+    "creative-commons-filled": {
+      "fingerprint": "d55bd2ffc6d3",
+      "tags": [
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "attribution",
+        "legal",
+        "open-content",
+        "free",
+        "creative",
+        "commons"
+      ]
+    },
     "creative-commons-nc": {
       "en": {
         "description": "A dollar sign crossed out inside a circle, meaning non-commercial use only or no commercial use allowed.",
@@ -87541,6 +88305,23 @@
           "без рекламы"
         ]
       },
+      "tags": [
+        "nc",
+        "non-commercial",
+        "noncommercial",
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "attribution",
+        "legal",
+        "creative",
+        "commons"
+      ]
+    },
+    "creative-commons-nc-filled": {
+      "fingerprint": "a45348963e68",
       "tags": [
         "nc",
         "non-commercial",
@@ -87587,6 +88368,23 @@
           "равно"
         ]
       },
+      "tags": [
+        "nd",
+        "no-derivatives",
+        "no-derivs",
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "attribution",
+        "legal",
+        "creative",
+        "commons"
+      ]
+    },
+    "creative-commons-nd-filled": {
+      "fingerprint": "e27bbbf50713",
       "tags": [
         "nd",
         "no-derivatives",
@@ -87688,6 +88486,23 @@
         "commons"
       ]
     },
+    "creative-commons-sa-filled": {
+      "fingerprint": "a3da8bbf2049",
+      "tags": [
+        "sa",
+        "share-alike",
+        "sharealike",
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "attribution",
+        "legal",
+        "creative",
+        "commons"
+      ]
+    },
     "creative-commons-zero": {
       "en": {
         "description": "A circle enclosing an ellipse with a diagonal slash, representing Creative Commons Zero, meaning public domain or waived copyright.",
@@ -87720,6 +88535,24 @@
           "юридический"
         ]
       },
+      "tags": [
+        "cc0",
+        "zero",
+        "public-domain",
+        "no-rights-reserved",
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "open",
+        "attribution",
+        "legal",
+        "creative",
+        "commons"
+      ]
+    },
+    "creative-commons-zero-filled": {
+      "fingerprint": "abe4cd0ae461",
       "tags": [
         "cc0",
         "zero",
@@ -89325,6 +90158,20 @@
           "макет"
         ]
       },
+      "tags": [
+        "cube",
+        "unfolded",
+        "net",
+        "unwrapped",
+        "box",
+        "3d",
+        "packaging",
+        "template",
+        "geometry"
+      ]
+    },
+    "cube-unfolded-filled": {
+      "fingerprint": "5e59093e4034",
       "tags": [
         "cube",
         "unfolded",
@@ -94497,6 +95344,19 @@
         "seal"
       ]
     },
+    "decagram-filled": {
+      "fingerprint": "4059ce4035c0",
+      "tags": [
+        "decagram",
+        "star",
+        "ten-pointed-star",
+        "shape",
+        "geometry",
+        "polygon",
+        "badge",
+        "seal"
+      ]
+    },
     "decimal": {
       "en": {
         "description": "Shows a dot followed by two zeros, representing a decimal point and decimal number formatting.",
@@ -94716,6 +95576,35 @@
         "toothache",
         "medical",
         "broken"
+      ]
+    },
+    "dental-broken-filled": {
+      "fingerprint": "5506a7613ea2",
+      "tags": [
+        "dental",
+        "tooth",
+        "broken-tooth",
+        "teeth",
+        "dentist",
+        "cavity",
+        "caries",
+        "toothache",
+        "medical",
+        "broken"
+      ]
+    },
+    "dental-filled": {
+      "fingerprint": "9019c465c323",
+      "tags": [
+        "dental",
+        "tooth",
+        "teeth",
+        "dentist",
+        "dentistry",
+        "oral",
+        "mouth",
+        "health",
+        "medical"
       ]
     },
     "dental-off": {
@@ -94978,6 +95867,21 @@
         "3d"
       ]
     },
+    "device-3d-camera-filled": {
+      "fingerprint": "49f089af0110",
+      "tags": [
+        "3d-camera",
+        "depth-camera",
+        "3d-scanner",
+        "scanner",
+        "lidar",
+        "sensor",
+        "camera",
+        "device",
+        "hardware",
+        "3d"
+      ]
+    },
     "device-3d-lens": {
       "en": {
         "description": "Two half-circle lenses separated by a vertical line with a small highlight, representing a 3D lens or stereo depth camera.",
@@ -95109,6 +96013,36 @@
         "device"
       ]
     },
+    "device-airpods-case-filled": {
+      "fingerprint": "9b39aff153d9",
+      "tags": [
+        "airpods-case",
+        "airpods",
+        "earbuds",
+        "case",
+        "charging-case",
+        "apple",
+        "wireless",
+        "audio",
+        "bluetooth",
+        "device"
+      ]
+    },
+    "device-airpods-filled": {
+      "fingerprint": "653d375c5476",
+      "tags": [
+        "airpods",
+        "earbuds",
+        "earphones",
+        "headphones",
+        "wireless",
+        "apple",
+        "audio",
+        "music",
+        "bluetooth",
+        "device"
+      ]
+    },
     "device-airtag": {
       "en": {
         "description": "A circle containing a dot with curved signal arcs, resembling a broadcast symbol. It usually signals wireless transmission or a tracker tag locating items.",
@@ -95140,6 +96074,21 @@
           "потерянные вещи"
         ]
       },
+      "tags": [
+        "airtag",
+        "tracker",
+        "tag",
+        "find-my",
+        "locate",
+        "apple",
+        "bluetooth",
+        "lost-item",
+        "gps",
+        "device"
+      ]
+    },
+    "device-airtag-filled": {
+      "fingerprint": "2d079d0c647b",
       "tags": [
         "airtag",
         "tracker",
@@ -99039,6 +99988,20 @@
         "landscape"
       ]
     },
+    "device-ipad-horizontal-filled": {
+      "fingerprint": "90061285721c",
+      "tags": [
+        "ipad",
+        "tablet",
+        "apple",
+        "ios",
+        "mobile",
+        "landscape",
+        "horizontal",
+        "device",
+        "touchscreen"
+      ]
+    },
     "device-ipad-horizontal-flame": {
       "en": {
         "description": "A horizontal tablet outline with a flame in its lower right corner, indicating hot, trending, or overheating device content.",
@@ -100655,6 +101618,22 @@
         "mobile"
       ]
     },
+    "device-mobile-charging-filled": {
+      "fingerprint": "21273a6501c3",
+      "tags": [
+        "charging",
+        "charge",
+        "battery",
+        "phone",
+        "smartphone",
+        "iphone",
+        "power",
+        "wireless-charging",
+        "cable",
+        "device",
+        "mobile"
+      ]
+    },
     "device-mobile-check": {
       "en": {
         "description": "A smartphone outline with a checkmark beside it, meaning a verified, confirmed, or successful mobile device.",
@@ -101483,6 +102462,22 @@
         "rotated"
       ]
     },
+    "device-mobile-rotated-filled": {
+      "fingerprint": "88333c2988ec",
+      "tags": [
+        "landscape",
+        "rotate",
+        "horizontal",
+        "phone",
+        "smartphone",
+        "iphone",
+        "orientation",
+        "cellphone",
+        "device",
+        "mobile",
+        "rotated"
+      ]
+    },
     "device-mobile-search": {
       "en": {
         "description": "A smartphone outline with a notch and a magnifying glass at the bottom right, meaning search on a mobile device.",
@@ -102057,6 +103052,20 @@
         "device"
       ]
     },
+    "device-screen-filled": {
+      "fingerprint": "8519413c202b",
+      "tags": [
+        "screen",
+        "display",
+        "monitor",
+        "broken-screen",
+        "cracked",
+        "damaged",
+        "repair",
+        "defect",
+        "device"
+      ]
+    },
     "device-sd-card": {
       "en": {
         "description": "Outline of an SD memory card with a cut corner and three contacts, representing removable storage or flash media.",
@@ -102088,6 +103097,22 @@
           "носитель данных"
         ]
       },
+      "tags": [
+        "sd-card",
+        "memory-card",
+        "microsd",
+        "storage",
+        "flash",
+        "camera",
+        "memory",
+        "data",
+        "card",
+        "device",
+        "sd"
+      ]
+    },
+    "device-sd-card-filled": {
+      "fingerprint": "95b2e3274f70",
       "tags": [
         "sd-card",
         "memory-card",
@@ -102193,6 +103218,21 @@
         "device"
       ]
     },
+    "device-sim-1-filled": {
+      "fingerprint": "d1b01765032f",
+      "tags": [
+        "sim-card",
+        "sim",
+        "sim-1",
+        "dual-sim",
+        "first",
+        "mobile",
+        "carrier",
+        "phone",
+        "cellular",
+        "device"
+      ]
+    },
     "device-sim-2": {
       "en": {
         "description": "Outline of a SIM card with the number 2 inside, indicating a second SIM or second phone line.",
@@ -102226,6 +103266,21 @@
           "сотовая связь"
         ]
       },
+      "tags": [
+        "sim-card",
+        "sim",
+        "sim-2",
+        "dual-sim",
+        "second",
+        "mobile",
+        "carrier",
+        "phone",
+        "cellular",
+        "device"
+      ]
+    },
+    "device-sim-2-filled": {
+      "fingerprint": "361776766c2b",
       "tags": [
         "sim-card",
         "sim",
@@ -102280,6 +103335,35 @@
         "mobile",
         "carrier",
         "phone",
+        "cellular",
+        "device"
+      ]
+    },
+    "device-sim-3-filled": {
+      "fingerprint": "258dc70ac31e",
+      "tags": [
+        "sim-card",
+        "sim",
+        "sim-3",
+        "third",
+        "mobile",
+        "carrier",
+        "phone",
+        "cellular",
+        "device"
+      ]
+    },
+    "device-sim-filled": {
+      "fingerprint": "a306dc78badf",
+      "tags": [
+        "sim-card",
+        "sim",
+        "esim",
+        "mobile",
+        "carrier",
+        "network",
+        "phone",
+        "card",
         "cellular",
         "device"
       ]
@@ -108703,6 +109787,21 @@
         "hanger"
       ]
     },
+    "door-hanger-filled": {
+      "fingerprint": "71735c637751",
+      "tags": [
+        "door-hanger",
+        "do-not-disturb",
+        "hotel",
+        "room-service",
+        "sign",
+        "privacy",
+        "hospitality",
+        "tag",
+        "door",
+        "hanger"
+      ]
+    },
     "door-off": {
       "en": {
         "description": "A door outline crossed by a diagonal slash, meaning the entrance is unavailable, disabled, or turned off.",
@@ -108828,6 +109927,22 @@
           "кнопка меню"
         ]
       },
+      "tags": [
+        "more",
+        "options",
+        "ellipsis",
+        "meatballs",
+        "menu",
+        "dots",
+        "overflow",
+        "three-dots",
+        "actions",
+        "circle",
+        "horizontal"
+      ]
+    },
+    "dots-circle-horizontal-filled": {
+      "fingerprint": "ae1ffad7e61f",
       "tags": [
         "more",
         "options",
@@ -110815,36 +111930,7 @@
       ]
     },
     "dumbbell": {
-      "en": {
-        "description": "Outline of a kettlebell with a handle and a horizontal stripe on its body, meaning strength training, gym or fitness.",
-        "synonyms": [
-          "kettlebell",
-          "weight",
-          "gym",
-          "fitness",
-          "workout",
-          "strength training",
-          "exercise",
-          "bodybuilding",
-          "sport"
-        ]
-      },
-      "fingerprint": "5bb83ab7c093",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Контур гири с ручкой и горизонтальной полоской на корпусе; обозначает силовые тренировки, спорт и фитнес.",
-        "synonyms": [
-          "гиря",
-          "гиря для тренировок",
-          "спорт",
-          "фитнес",
-          "зал",
-          "тренировка",
-          "силовые упражнения",
-          "атлетика",
-          "штанга"
-        ]
-      },
+      "fingerprint": "101cdfd73020",
       "tags": [
         "dumbbell",
         "gym",
@@ -110992,6 +112078,21 @@
           "электронный документ"
         ]
       },
+      "tags": [
+        "e-passport",
+        "passport",
+        "biometric-passport",
+        "travel",
+        "id",
+        "identity",
+        "document",
+        "border",
+        "immigration",
+        "electronic"
+      ]
+    },
+    "e-passport-filled": {
+      "fingerprint": "876cb693fcfd",
       "tags": [
         "e-passport",
         "passport",
@@ -112183,6 +113284,20 @@
         "postal"
       ]
     },
+    "email-stamp-filled": {
+      "fingerprint": "d96910308d92",
+      "tags": [
+        "postage-stamp",
+        "stamp",
+        "mail",
+        "email",
+        "letter",
+        "postmark",
+        "post",
+        "envelope",
+        "postal"
+      ]
+    },
     "emergency-bed": {
       "en": {
         "description": "Shows a wheeled gurney with a plus sign above it, meaning emergency medical care or a hospital bed.",
@@ -112258,6 +113373,20 @@
           "человек"
         ]
       },
+      "tags": [
+        "empathize",
+        "empathy",
+        "care",
+        "support",
+        "understanding",
+        "compassion",
+        "people",
+        "listen",
+        "mental-health"
+      ]
+    },
+    "empathize-filled": {
+      "fingerprint": "30ad8846e0d6",
       "tags": [
         "empathize",
         "empathy",
@@ -115647,36 +116776,7 @@
       ]
     },
     "fall": {
-      "en": {
-        "description": "A black stick figure losing balance with legs kicked out, meaning a fall, slip, or accident.",
-        "synonyms": [
-          "falling",
-          "slip",
-          "trip",
-          "accident",
-          "injury",
-          "stumble",
-          "fall detection",
-          "person falling",
-          "danger"
-        ]
-      },
-      "fingerprint": "f389aea92e15",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Чёрная фигура человечка, теряющего равновесие и падающего; обозначает падение, падение человека или происшествие.",
-        "synonyms": [
-          "падение",
-          "упасть",
-          "поскользнуться",
-          "спотыкаться",
-          "травма",
-          "несчастный случай",
-          "авария",
-          "риск падения",
-          "опасность"
-        ]
-      },
+      "fingerprint": "daaef38d15bb",
       "tags": [
         "fall",
         "falling",
@@ -116260,6 +117360,20 @@
         "exclamation"
       ]
     },
+    "file-alert-filled": {
+      "fingerprint": "d953b7cf41e8",
+      "tags": [
+        "alert",
+        "warning",
+        "error",
+        "attention",
+        "document",
+        "file",
+        "caution",
+        "problem",
+        "exclamation"
+      ]
+    },
     "file-analytics": {
       "en": {
         "description": "Outlined document page with a folded corner and three bar chart columns, meaning an analytics report or statistics file.",
@@ -116370,6 +117484,22 @@
         "left"
       ]
     },
+    "file-arrow-left-filled": {
+      "fingerprint": "b377e968e09b",
+      "tags": [
+        "import",
+        "move",
+        "document",
+        "file",
+        "arrow-left",
+        "back",
+        "previous",
+        "incoming",
+        "transfer",
+        "arrow",
+        "left"
+      ]
+    },
     "file-arrow-right": {
       "en": {
         "description": "Outlined document page with a folded corner and a right arrow inside, meaning export, send, or move a file.",
@@ -116417,6 +117547,22 @@
         "right"
       ]
     },
+    "file-arrow-right-filled": {
+      "fingerprint": "2229f5d09ff3",
+      "tags": [
+        "export",
+        "move",
+        "document",
+        "file",
+        "arrow-right",
+        "next",
+        "outgoing",
+        "transfer",
+        "send",
+        "arrow",
+        "right"
+      ]
+    },
     "file-barcode": {
       "en": {
         "description": "File outline with folded corner and three rounded bars inside, representing a document with a barcode.",
@@ -116448,6 +117594,20 @@
           "наклейка"
         ]
       },
+      "tags": [
+        "barcode",
+        "qr-code",
+        "ticket",
+        "scan",
+        "label",
+        "document",
+        "file",
+        "product",
+        "inventory"
+      ]
+    },
+    "file-barcode-filled": {
+      "fingerprint": "c49d6bdd2212",
       "tags": [
         "barcode",
         "qr-code",
@@ -116623,6 +117783,21 @@
           "метрики"
         ]
       },
+      "tags": [
+        "chart",
+        "report",
+        "graph",
+        "analytics",
+        "statistics",
+        "data",
+        "document",
+        "pie-chart",
+        "metrics",
+        "file"
+      ]
+    },
+    "file-chart-filled": {
+      "fingerprint": "773bffcea687",
       "tags": [
         "chart",
         "report",
@@ -117488,6 +118663,21 @@
           "неверный файл"
         ]
       },
+      "tags": [
+        "excel",
+        "spreadsheet",
+        "xls",
+        "xlsx",
+        "microsoft",
+        "office",
+        "table",
+        "sheet",
+        "document",
+        "data"
+      ]
+    },
+    "file-excel-filled": {
+      "fingerprint": "786b2f018a94",
       "tags": [
         "excel",
         "spreadsheet",
@@ -118557,6 +119747,20 @@
         "blank"
       ]
     },
+    "file-plus-filled": {
+      "fingerprint": "9006af776bdd",
+      "tags": [
+        "add",
+        "new",
+        "create",
+        "new-file",
+        "document",
+        "file",
+        "plus",
+        "insert",
+        "blank"
+      ]
+    },
     "file-power": {
       "en": {
         "description": "A document with a folded corner and a lightning bolt inside, indicating power or energy-related file.",
@@ -119168,6 +120372,22 @@
           "лист"
         ]
       },
+      "tags": [
+        "spreadsheet",
+        "excel",
+        "sheet",
+        "table",
+        "csv",
+        "xls",
+        "google-sheets",
+        "document",
+        "data",
+        "grid",
+        "file"
+      ]
+    },
+    "file-spreadsheet-filled": {
+      "fingerprint": "d88263370489",
       "tags": [
         "spreadsheet",
         "excel",
@@ -121861,6 +123081,20 @@
           "word файл"
         ]
       },
+      "tags": [
+        "word",
+        "microsoft-word",
+        "doc",
+        "docx",
+        "text-document",
+        "office",
+        "writing",
+        "document",
+        "file"
+      ]
+    },
+    "file-word-filled": {
+      "fingerprint": "659427a356d7",
       "tags": [
         "word",
         "microsoft-word",
@@ -127129,6 +128363,22 @@
         "flops"
       ]
     },
+    "flip-flops-filled": {
+      "fingerprint": "3a333f3bdd91",
+      "tags": [
+        "flip-flops",
+        "sandals",
+        "slippers",
+        "beach",
+        "summer",
+        "vacation",
+        "holiday",
+        "footwear",
+        "shoes",
+        "flip",
+        "flops"
+      ]
+    },
     "flip-horizontal": {
       "en": {
         "description": "It shows two mirrored triangles on either side of a vertical line, meaning a horizontal flip or mirror transform.",
@@ -128911,6 +130161,20 @@
         "dir"
       ]
     },
+    "folder-root-filled": {
+      "fingerprint": "0ad061d80e06",
+      "tags": [
+        "folder",
+        "root",
+        "root-directory",
+        "home",
+        "base",
+        "top-level",
+        "directory",
+        "tree",
+        "dir"
+      ]
+    },
     "folder-search": {
       "en": {
         "description": "Shows a folder with a magnifying glass at its lower right; it usually means searching for files or folders.",
@@ -129519,6 +130783,21 @@
         "path"
       ]
     },
+    "footsteps-filled": {
+      "fingerprint": "03391af1004c",
+      "tags": [
+        "footsteps",
+        "footprints",
+        "steps",
+        "walk",
+        "walking",
+        "pedometer",
+        "track",
+        "trail",
+        "fitness",
+        "path"
+      ]
+    },
     "forbid": {
       "en": {
         "description": "A circle with a diagonal slash inside, meaning prohibited, not allowed, or blocked action.",
@@ -129962,6 +131241,19 @@
         "rights"
       ]
     },
+    "free-rights-filled": {
+      "fingerprint": "60a30ee032c4",
+      "tags": [
+        "free-rights",
+        "copyright-free",
+        "royalty-free",
+        "public-domain",
+        "creative-commons",
+        "license",
+        "free",
+        "rights"
+      ]
+    },
     "freeze-column": {
       "en": {
         "description": "A rounded square split by a vertical line, with the left column hatched, meaning freeze or pin a table column.",
@@ -129990,6 +131282,20 @@
           "закрепление области"
         ]
       },
+      "tags": [
+        "freeze-column",
+        "freeze-pane",
+        "lock-column",
+        "pin-column",
+        "spreadsheet",
+        "excel",
+        "table",
+        "sticky",
+        "column"
+      ]
+    },
+    "freeze-column-filled": {
+      "fingerprint": "63a258de42c1",
       "tags": [
         "freeze-column",
         "freeze-pane",
@@ -130086,6 +131392,35 @@
         "sticky"
       ]
     },
+    "freeze-row-column-filled": {
+      "fingerprint": "85ed57940588",
+      "tags": [
+        "freeze-panes",
+        "freeze",
+        "lock",
+        "pin",
+        "row",
+        "column",
+        "spreadsheet",
+        "excel",
+        "table",
+        "sticky"
+      ]
+    },
+    "freeze-row-filled": {
+      "fingerprint": "0a0e275eee2e",
+      "tags": [
+        "freeze-row",
+        "freeze-pane",
+        "lock-row",
+        "pin-row",
+        "spreadsheet",
+        "excel",
+        "table",
+        "sticky",
+        "header-row"
+      ]
+    },
     "fridge": {
       "en": {
         "description": "Shows a two-door refrigerator with handles on each door, representing kitchen appliances for keeping food cold.",
@@ -130118,6 +131453,20 @@
           "дверца"
         ]
       },
+      "tags": [
+        "fridge",
+        "refrigerator",
+        "freezer",
+        "kitchen",
+        "appliance",
+        "cold",
+        "food",
+        "cooler",
+        "home"
+      ]
+    },
+    "fridge-filled": {
+      "fingerprint": "94fedad6b028",
       "tags": [
         "fridge",
         "refrigerator",
@@ -130304,6 +131653,18 @@
           "форма"
         ]
       },
+      "tags": [
+        "frustum",
+        "truncated-cone",
+        "cone",
+        "3d",
+        "geometry",
+        "shape",
+        "solid"
+      ]
+    },
+    "frustum-filled": {
+      "fingerprint": "d0dcf5e275bd",
       "tags": [
         "frustum",
         "truncated-cone",
@@ -131001,6 +132362,19 @@
           "гендер"
         ]
       },
+      "tags": [
+        "agender",
+        "genderless",
+        "gender",
+        "non-binary",
+        "identity",
+        "lgbt",
+        "lgbtq",
+        "symbol"
+      ]
+    },
+    "gender-agender-filled": {
+      "fingerprint": "e0b98649880b",
       "tags": [
         "agender",
         "genderless",
@@ -134868,38 +136242,7 @@
       ]
     },
     "gymnastics": {
-      "en": {
-        "description": "A stick figure in an acrobatic pose with one leg and one arm raised, meaning gymnastics or athletic exercise.",
-        "synonyms": [
-          "acrobatics",
-          "gymnast",
-          "sport",
-          "fitness",
-          "exercise",
-          "flexibility",
-          "stretching",
-          "athlete",
-          "olympics",
-          "workout"
-        ]
-      },
-      "fingerprint": "eee7f28afdda",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Фигура человека в акробатической позе с поднятыми ногой и рукой, обозначает гимнастику и физическую активность.",
-        "synonyms": [
-          "гимнастика",
-          "гимнаст",
-          "акробатика",
-          "спорт",
-          "фитнес",
-          "зарядка",
-          "растяжка",
-          "спортзал",
-          "олимпиада",
-          "спортсмен"
-        ]
-      },
+      "fingerprint": "a59f0ba34209",
       "tags": [
         "gymnastics",
         "gymnast",
@@ -139174,6 +140517,20 @@
         "footnote"
       ]
     },
+    "hexagon-asterisk-filled": {
+      "fingerprint": "b7f2590b5810",
+      "tags": [
+        "asterisk",
+        "hexagon",
+        "required",
+        "mandatory",
+        "star",
+        "symbol",
+        "important",
+        "wildcard",
+        "footnote"
+      ]
+    },
     "hexagon-filled": {
       "fingerprint": "0408546eef8f",
       "tags": [
@@ -141833,6 +143190,20 @@
         "object"
       ]
     },
+    "hexagonal-pyramid-filled": {
+      "fingerprint": "be170b6eb90e",
+      "tags": [
+        "pyramid",
+        "hexagonal",
+        "3d",
+        "shape",
+        "geometry",
+        "solid",
+        "polyhedron",
+        "math",
+        "object"
+      ]
+    },
     "hexagonal-pyramid-off": {
       "en": {
         "description": "A pyramid drawn with a diagonal slash through it, indicating a disabled or unavailable 3D shape state.",
@@ -142220,6 +143591,20 @@
           "пометка"
         ]
       },
+      "tags": [
+        "highlight",
+        "highlighter",
+        "marker",
+        "pen",
+        "text-editor",
+        "emphasize",
+        "mark",
+        "annotate",
+        "typography"
+      ]
+    },
+    "highlight-filled": {
+      "fingerprint": "524c4bb02e2a",
       "tags": [
         "highlight",
         "highlighter",
@@ -144225,6 +145610,18 @@
         "fortune"
       ]
     },
+    "horseshoe-filled": {
+      "fingerprint": "3f381464de2d",
+      "tags": [
+        "horseshoe",
+        "luck",
+        "lucky",
+        "horse",
+        "good-luck",
+        "charm",
+        "fortune"
+      ]
+    },
     "hospital": {
       "en": {
         "description": "A rounded square frame containing a bold letter H, commonly used to mark a hospital or medical facility.",
@@ -144325,6 +145722,19 @@
         "circle"
       ]
     },
+    "hospital-filled": {
+      "fingerprint": "7e4158329b78",
+      "tags": [
+        "hospital",
+        "medical",
+        "clinic",
+        "health",
+        "healthcare",
+        "emergency",
+        "building",
+        "doctor"
+      ]
+    },
     "hotel-service": {
       "en": {
         "description": "Outline of a hanging door sign with a hook at the top, used for hotel room service or do not disturb.",
@@ -144356,6 +145766,20 @@
           "сервис"
         ]
       },
+      "tags": [
+        "bell",
+        "service-bell",
+        "hotel",
+        "reception",
+        "concierge",
+        "front-desk",
+        "hospitality",
+        "call",
+        "service"
+      ]
+    },
+    "hotel-service-filled": {
+      "fingerprint": "accd42347654",
       "tags": [
         "bell",
         "service-bell",
@@ -144454,6 +145878,19 @@
         "ended"
       ]
     },
+    "hourglass-empty-filled": {
+      "fingerprint": "39fd93ade725",
+      "tags": [
+        "hourglass",
+        "sand-timer",
+        "timer",
+        "time",
+        "empty",
+        "expired",
+        "timeout",
+        "ended"
+      ]
+    },
     "hourglass-filled": {
       "fingerprint": "4e3bb0a9736a",
       "tags": [
@@ -144510,6 +145947,20 @@
         "high"
       ]
     },
+    "hourglass-high-filled": {
+      "fingerprint": "0287173768bf",
+      "tags": [
+        "hourglass",
+        "sand-timer",
+        "timer",
+        "time",
+        "start",
+        "full",
+        "beginning",
+        "wait",
+        "high"
+      ]
+    },
     "hourglass-low": {
       "en": {
         "description": "An hourglass with little sand in the bottom bulb, usually meaning time is running out or waiting.",
@@ -144541,6 +145992,20 @@
           "обратный отсчет"
         ]
       },
+      "tags": [
+        "hourglass",
+        "sand-timer",
+        "timer",
+        "time",
+        "almost-done",
+        "running-out",
+        "ending",
+        "wait",
+        "low"
+      ]
+    },
+    "hourglass-low-filled": {
+      "fingerprint": "ae909fd5bba0",
       "tags": [
         "hourglass",
         "sand-timer",
@@ -146218,6 +147683,21 @@
         "id"
       ]
     },
+    "id-badge-filled": {
+      "fingerprint": "71d54e446d06",
+      "tags": [
+        "id-badge",
+        "badge",
+        "employee",
+        "identity",
+        "identification",
+        "pass",
+        "lanyard",
+        "name-tag",
+        "access-card",
+        "id"
+      ]
+    },
     "id-badge-off": {
       "en": {
         "description": "A crossed-out ID badge with a portrait and text lines, meaning an identity badge is disabled or unavailable.",
@@ -146439,6 +147919,19 @@
           "конверт"
         ]
       },
+      "tags": [
+        "inbox",
+        "mail",
+        "email",
+        "tray",
+        "messages",
+        "received",
+        "incoming",
+        "mailbox"
+      ]
+    },
+    "inbox-filled": {
+      "fingerprint": "b0aa34c2cf26",
       "tags": [
         "inbox",
         "mail",
@@ -148379,6 +149872,20 @@
           "форма"
         ]
       },
+      "tags": [
+        "polyhedron",
+        "irregular",
+        "3d",
+        "shape",
+        "geometry",
+        "solid",
+        "polygon",
+        "math",
+        "object"
+      ]
+    },
+    "irregular-polyhedron-filled": {
+      "fingerprint": "5b03de300cfe",
       "tags": [
         "polyhedron",
         "irregular",
@@ -150882,6 +152389,20 @@
         "design"
       ]
     },
+    "layers-difference-filled": {
+      "fingerprint": "2a6712d2430d",
+      "tags": [
+        "layers",
+        "difference",
+        "exclude",
+        "boolean",
+        "pathfinder",
+        "overlap",
+        "shape",
+        "vector",
+        "design"
+      ]
+    },
     "layers-intersect": {
       "en": {
         "description": "Two overlapping rounded squares, representing layers or a shape intersection in design tools.",
@@ -151220,6 +152741,21 @@
           "комбинировать"
         ]
       },
+      "tags": [
+        "layers",
+        "union",
+        "merge",
+        "combine",
+        "unite",
+        "boolean",
+        "pathfinder",
+        "shape",
+        "vector",
+        "design"
+      ]
+    },
+    "layers-union-filled": {
+      "fingerprint": "c47d9c96bc7f",
       "tags": [
         "layers",
         "union",
@@ -151983,6 +153519,18 @@
         "disabled"
       ]
     },
+    "layout-bottombar-inactive-filled": {
+      "fingerprint": "238b95a1c89b",
+      "tags": [
+        "bottom-bar",
+        "footer",
+        "panel",
+        "layout",
+        "ui",
+        "inactive",
+        "disabled"
+      ]
+    },
     "layout-cards": {
       "en": {
         "description": "Two vertical rounded rectangles of different sizes, representing card-style layout or card view mode.",
@@ -152075,6 +153623,18 @@
         "ui"
       ]
     },
+    "layout-collage-filled": {
+      "fingerprint": "9ce8d0c81d48",
+      "tags": [
+        "collage",
+        "layout",
+        "grid",
+        "photo-grid",
+        "masonry",
+        "gallery",
+        "ui"
+      ]
+    },
     "layout-columns": {
       "en": {
         "description": "A rounded square split by a vertical line into two columns, usually representing a two-column layout or split view.",
@@ -152106,6 +153666,17 @@
           "разметка"
         ]
       },
+      "tags": [
+        "columns",
+        "two-columns",
+        "split-view",
+        "layout",
+        "grid",
+        "ui"
+      ]
+    },
+    "layout-columns-filled": {
+      "fingerprint": "e36a136a47de",
       "tags": [
         "columns",
         "two-columns",
@@ -152747,6 +154318,19 @@
         "disabled"
       ]
     },
+    "layout-navbar-inactive-filled": {
+      "fingerprint": "ca317240e51d",
+      "tags": [
+        "navbar",
+        "header",
+        "top-bar",
+        "navigation",
+        "layout",
+        "ui",
+        "inactive",
+        "disabled"
+      ]
+    },
     "layout-off": {
       "en": {
         "description": "A layout grid of blocks crossed out by a diagonal line, indicating a disabled or unavailable layout view.",
@@ -152822,6 +154406,17 @@
           "ряды"
         ]
       },
+      "tags": [
+        "rows",
+        "layout",
+        "split",
+        "horizontal",
+        "grid",
+        "ui"
+      ]
+    },
+    "layout-rows-filled": {
+      "fingerprint": "da1748a9d9b5",
       "tags": [
         "rows",
         "layout",
@@ -152915,6 +154510,19 @@
           "интерфейс"
         ]
       },
+      "tags": [
+        "sidebar",
+        "side-panel",
+        "drawer",
+        "layout",
+        "ui",
+        "navigation",
+        "inactive",
+        "disabled"
+      ]
+    },
+    "layout-sidebar-inactive-filled": {
+      "fingerprint": "e9fd5605ccf2",
       "tags": [
         "sidebar",
         "side-panel",
@@ -153241,6 +154849,19 @@
           "отключено"
         ]
       },
+      "tags": [
+        "sidebar",
+        "side-panel",
+        "drawer",
+        "right",
+        "layout",
+        "ui",
+        "inactive",
+        "disabled"
+      ]
+    },
+    "layout-sidebar-right-inactive-filled": {
+      "fingerprint": "27f04fc0f8f6",
       "tags": [
         "sidebar",
         "side-panel",
@@ -153677,6 +155298,19 @@
         "refraction"
       ]
     },
+    "lens-concave-filled": {
+      "fingerprint": "f7b78e3562fd",
+      "tags": [
+        "lens",
+        "concave",
+        "diverging",
+        "optics",
+        "physics",
+        "glass",
+        "light",
+        "refraction"
+      ]
+    },
     "lens-convex": {
       "en": {
         "description": "A vertical lens shape with flat top and bottom edges, representing a convex lens in optics or physics.",
@@ -153708,6 +155342,20 @@
           "собирающая линза"
         ]
       },
+      "tags": [
+        "lens",
+        "convex",
+        "converging",
+        "optics",
+        "physics",
+        "glass",
+        "light",
+        "refraction",
+        "magnifying"
+      ]
+    },
+    "lens-convex-filled": {
+      "fingerprint": "c04866bc5e97",
       "tags": [
         "lens",
         "convex",
@@ -156482,6 +158130,19 @@
           "альбом"
         ]
       },
+      "tags": [
+        "photo-library",
+        "gallery",
+        "album",
+        "photos",
+        "pictures",
+        "images",
+        "collection",
+        "library"
+      ]
+    },
+    "library-photo-filled": {
+      "fingerprint": "9dd357a30758",
       "tags": [
         "photo-library",
         "gallery",
@@ -161391,6 +163052,18 @@
         "square"
       ]
     },
+    "lock-square-filled": {
+      "fingerprint": "3a1f46b1cafc",
+      "tags": [
+        "lock",
+        "padlock",
+        "locked",
+        "secure",
+        "private",
+        "protected",
+        "square"
+      ]
+    },
     "lock-square-rounded": {
       "en": {
         "description": "A padlock inside a rounded square outline, usually signaling locked content, security, or privacy settings.",
@@ -164849,6 +166522,18 @@
         "cardinal"
       ]
     },
+    "map-east-filled": {
+      "fingerprint": "8d81512d472d",
+      "tags": [
+        "map",
+        "east",
+        "compass",
+        "direction",
+        "east-arrow",
+        "navigation",
+        "cardinal"
+      ]
+    },
     "map-exclamation": {
       "en": {
         "description": "A folded map with an exclamation mark beside it indicates a map-related warning or alert about location or route.",
@@ -164895,6 +166580,18 @@
         "error",
         "important",
         "attention"
+      ]
+    },
+    "map-filled": {
+      "fingerprint": "facb472adc8c",
+      "tags": [
+        "map",
+        "navigation",
+        "location",
+        "travel",
+        "geography",
+        "directions",
+        "atlas"
       ]
     },
     "map-flame": {
@@ -165162,6 +166859,18 @@
           "указатель севера"
         ]
       },
+      "tags": [
+        "map",
+        "north",
+        "compass",
+        "direction",
+        "north-arrow",
+        "navigation",
+        "cardinal"
+      ]
+    },
+    "map-north-filled": {
+      "fingerprint": "fb7c42bce5cd",
       "tags": [
         "map",
         "north",
@@ -166563,6 +168272,19 @@
         "destinations"
       ]
     },
+    "map-pins-filled": {
+      "fingerprint": "50e69a335c1c",
+      "tags": [
+        "pins",
+        "markers",
+        "locations",
+        "places",
+        "multiple",
+        "map",
+        "navigation",
+        "destinations"
+      ]
+    },
     "map-pins-off": {
       "en": {
         "description": "Two chain links crossed out by a diagonal line, usually meaning a link is disabled or disconnected.",
@@ -166729,6 +168451,19 @@
           "карта маршрута"
         ]
       },
+      "tags": [
+        "route",
+        "path",
+        "directions",
+        "trip",
+        "itinerary",
+        "navigation",
+        "map",
+        "journey"
+      ]
+    },
+    "map-route-filled": {
+      "fingerprint": "2911bb0118a9",
       "tags": [
         "route",
         "path",
@@ -167094,6 +168829,18 @@
         "cardinal"
       ]
     },
+    "map-west-filled": {
+      "fingerprint": "1142c390a591",
+      "tags": [
+        "map",
+        "west",
+        "compass",
+        "direction",
+        "west-arrow",
+        "navigation",
+        "cardinal"
+      ]
+    },
     "map-x": {
       "en": {
         "description": "A folded map with an X in the bottom-right corner, usually meaning map unavailable, removed, or closed.",
@@ -167170,6 +168917,20 @@
           "редактирование текста"
         ]
       },
+      "tags": [
+        "md",
+        "markup",
+        "text-format",
+        "formatting",
+        "syntax",
+        "readme",
+        "document",
+        "writing",
+        "markdown"
+      ]
+    },
+    "markdown-filled": {
+      "fingerprint": "f3c42659393c",
       "tags": [
         "md",
         "markup",
@@ -167447,6 +169208,20 @@
         "mask"
       ]
     },
+    "mask-filled": {
+      "fingerprint": "c09075919b6d",
+      "tags": [
+        "layer-mask",
+        "clipping",
+        "masking",
+        "design",
+        "photoshop",
+        "edit",
+        "layer",
+        "image-editing",
+        "mask"
+      ]
+    },
     "mask-off": {
       "en": {
         "description": "A square with a diagonal slash and a shape inside, showing a layer mask that is turned off or disabled.",
@@ -167587,37 +169362,7 @@
       ]
     },
     "massage": {
-      "en": {
-        "description": "A person giving a massage to another lying on a table, representing massage, spa treatment and relaxation services.",
-        "synonyms": [
-          "spa",
-          "relax",
-          "physiotherapy",
-          "therapy",
-          "wellness",
-          "back massage",
-          "body care",
-          "masseur",
-          "treatment"
-        ]
-      },
-      "fingerprint": "90f6f7031dca",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображён человек, делающий массаж другому, лежащему на массажном столе; обозначает массаж, спа и расслабление.",
-        "synonyms": [
-          "массаж",
-          "спа",
-          "релакс",
-          "физиотерапия",
-          "расслабление",
-          "отдых",
-          "лечение спины",
-          "массажист",
-          "wellness",
-          "велнес"
-        ]
-      },
+      "fingerprint": "bb75b5e2f21b",
       "tags": [
         "spa",
         "physiotherapy",
@@ -169778,6 +171523,20 @@
         "round"
       ]
     },
+    "medical-cross-circle-filled": {
+      "fingerprint": "aa5b8f3adbcf",
+      "tags": [
+        "health",
+        "hospital",
+        "first-aid",
+        "medicine",
+        "healthcare",
+        "doctor",
+        "emergency",
+        "badge",
+        "round"
+      ]
+    },
     "medical-cross-filled": {
       "fingerprint": "31e9c3943932",
       "tags": [
@@ -170392,6 +172151,20 @@
           "сеть"
         ]
       },
+      "tags": [
+        "wireframe",
+        "3d",
+        "grid",
+        "polygon",
+        "lattice",
+        "net",
+        "model",
+        "topology",
+        "mesh"
+      ]
+    },
+    "mesh-filled": {
+      "fingerprint": "4f8fd5b7347d",
       "tags": [
         "wireframe",
         "3d",
@@ -173494,6 +175267,23 @@
         "dots"
       ]
     },
+    "message-dots-filled": {
+      "fingerprint": "3995c1f3529c",
+      "tags": [
+        "chat",
+        "typing",
+        "ellipsis",
+        "speech-bubble",
+        "comment",
+        "conversation",
+        "more",
+        "waiting",
+        "writing",
+        "pending",
+        "message",
+        "dots"
+      ]
+    },
     "message-down": {
       "en": {
         "description": "A speech bubble with text lines and a downward arrow, usually meaning downloading a message or conversation.",
@@ -173712,6 +175502,22 @@
         "message"
       ]
     },
+    "message-forward-filled": {
+      "fingerprint": "fdfc25cec55f",
+      "tags": [
+        "forward",
+        "send",
+        "share",
+        "chat",
+        "speech-bubble",
+        "arrow-right",
+        "redirect",
+        "email",
+        "mail",
+        "reply",
+        "message"
+      ]
+    },
     "message-heart": {
       "en": {
         "description": "A speech bubble with text lines and a heart in the corner, usually meaning a liked or favorite message in a chat.",
@@ -173847,6 +175653,21 @@
           "выбор языка"
         ]
       },
+      "tags": [
+        "translate",
+        "translation",
+        "language",
+        "chat",
+        "multilingual",
+        "i18n",
+        "localization",
+        "speech-bubble",
+        "foreign",
+        "message"
+      ]
+    },
+    "message-language-filled": {
+      "fingerprint": "f0cd084398d1",
       "tags": [
         "translate",
         "translation",
@@ -174183,6 +176004,20 @@
           "отклик"
         ]
       },
+      "tags": [
+        "reply",
+        "respond",
+        "answer",
+        "chat",
+        "comment",
+        "speech-bubble",
+        "feedback",
+        "response",
+        "conversation"
+      ]
+    },
+    "message-reply-filled": {
+      "fingerprint": "6ba1ca9633ae",
       "tags": [
         "reply",
         "respond",
@@ -176820,6 +178655,40 @@
         "mood"
       ]
     },
+    "mood-annoyed-2-filled": {
+      "fingerprint": "45edd7831559",
+      "tags": [
+        "annoyed",
+        "irritated",
+        "upset",
+        "frustrated",
+        "unhappy",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-annoyed-filled": {
+      "fingerprint": "60722504afa7",
+      "tags": [
+        "annoyed",
+        "irritated",
+        "upset",
+        "frustrated",
+        "unhappy",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-bitcoin": {
       "en": {
         "description": "A smiley face with a smile and a bitcoin symbol beside it, usually meaning crypto sentiment or happy about bitcoin.",
@@ -177569,6 +179438,23 @@
         "reaction"
       ]
     },
+    "mood-look-down-filled": {
+      "fingerprint": "ced4c92a6681",
+      "tags": [
+        "look-down",
+        "looking-down",
+        "sad",
+        "shy",
+        "downcast",
+        "eyes",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction"
+      ]
+    },
     "mood-look-left": {
       "en": {
         "description": "A round smiley face with a dot eye looking left and a flat mouth line, expressing a sideways glance or wary mood.",
@@ -177602,6 +179488,25 @@
           "подозрение"
         ]
       },
+      "tags": [
+        "look-left",
+        "looking-left",
+        "side-eye",
+        "eyes",
+        "glance",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood",
+        "look",
+        "left"
+      ]
+    },
+    "mood-look-left-filled": {
+      "fingerprint": "d057ee8c8a27",
       "tags": [
         "look-left",
         "looking-left",
@@ -177669,6 +179574,25 @@
         "right"
       ]
     },
+    "mood-look-right-filled": {
+      "fingerprint": "044885293eb5",
+      "tags": [
+        "look-right",
+        "looking-right",
+        "side-eye",
+        "eyes",
+        "glance",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood",
+        "look",
+        "right"
+      ]
+    },
     "mood-look-up": {
       "en": {
         "description": "Round smiley face with two dot eyes and a small flat oval mouth, usually meaning neutral, thoughtful or unimpressed mood.",
@@ -177701,6 +179625,22 @@
           "эмоция"
         ]
       },
+      "tags": [
+        "look-up",
+        "looking-up",
+        "eye-roll",
+        "thinking",
+        "eyes",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction"
+      ]
+    },
+    "mood-look-up-filled": {
+      "fingerprint": "27acdb4b7b8f",
       "tags": [
         "look-up",
         "looking-up",
@@ -177840,6 +179780,23 @@
           "беспокойство"
         ]
       },
+      "tags": [
+        "nervous",
+        "anxious",
+        "stressed",
+        "worried",
+        "tense",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-nervous-filled": {
+      "fingerprint": "6885cf8ddad8",
       "tags": [
         "nervous",
         "anxious",
@@ -178199,6 +180156,23 @@
         "mood"
       ]
     },
+    "mood-sad-2-filled": {
+      "fingerprint": "d767cb9b3b2e",
+      "tags": [
+        "sad",
+        "unhappy",
+        "frown",
+        "upset",
+        "down",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-sad-dizzy": {
       "en": {
         "description": "Round face with X-shaped eyes and a frowning mouth, usually meaning dizziness, being knocked out, or sadness.",
@@ -178232,6 +180206,23 @@
           "обморок"
         ]
       },
+      "tags": [
+        "dizzy",
+        "sad",
+        "dead",
+        "knocked-out",
+        "unhappy",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-sad-dizzy-filled": {
+      "fingerprint": "e3e8d29bb262",
       "tags": [
         "dizzy",
         "sad",
@@ -178297,6 +180288,23 @@
           "настроение"
         ]
       },
+      "tags": [
+        "sad",
+        "squint",
+        "unhappy",
+        "frown",
+        "pain",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-sad-squint-filled": {
+      "fingerprint": "a550732b1a1b",
       "tags": [
         "sad",
         "squint",
@@ -178450,6 +180458,23 @@
         "mood"
       ]
     },
+    "mood-sick-filled": {
+      "fingerprint": "8c77fa08d1c2",
+      "tags": [
+        "sick",
+        "ill",
+        "unwell",
+        "nausea",
+        "disease",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-silence": {
       "en": {
         "description": "Round smiley face with dot eyes and a row of dots across the mouth, meaning silence or keeping a secret.",
@@ -178499,6 +180524,24 @@
         "mood"
       ]
     },
+    "mood-silence-filled": {
+      "fingerprint": "e9e2a8e4a27a",
+      "tags": [
+        "silence",
+        "quiet",
+        "mute",
+        "shush",
+        "zipped",
+        "secret",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-sing": {
       "en": {
         "description": "A round smiley face with two dot eyes and an open circular mouth, usually meaning singing or a cheerful mood.",
@@ -178532,6 +180575,24 @@
           "эмоция"
         ]
       },
+      "tags": [
+        "singing",
+        "song",
+        "music",
+        "karaoke",
+        "melody",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood",
+        "sing"
+      ]
+    },
+    "mood-sing-filled": {
+      "fingerprint": "ff406e13edc3",
       "tags": [
         "singing",
         "song",
@@ -178645,6 +180706,24 @@
         "beam"
       ]
     },
+    "mood-smile-beam-filled": {
+      "fingerprint": "6a509858c149",
+      "tags": [
+        "beaming",
+        "grin",
+        "happy",
+        "smile",
+        "big-smile",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood",
+        "beam"
+      ]
+    },
     "mood-smile-dizzy": {
       "en": {
         "description": "A round smiling face with cross-shaped eyes, usually meaning dizzy, giddy, or silly mood.",
@@ -178678,6 +180757,23 @@
           "счастье"
         ]
       },
+      "tags": [
+        "dizzy",
+        "happy",
+        "smile",
+        "giddy",
+        "silly",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-smile-dizzy-filled": {
+      "fingerprint": "52808af2033a",
       "tags": [
         "dizzy",
         "happy",
@@ -178806,6 +180902,23 @@
         "mood"
       ]
     },
+    "mood-surprised-filled": {
+      "fingerprint": "a1b5556b4149",
+      "tags": [
+        "surprised",
+        "shocked",
+        "wow",
+        "astonished",
+        "amazed",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-tongue": {
       "en": {
         "description": "A round smiley face sticking its tongue out, usually meaning playful, silly, or teasing mood.",
@@ -178837,6 +180950,23 @@
           "рожица"
         ]
       },
+      "tags": [
+        "tongue",
+        "playful",
+        "silly",
+        "cheeky",
+        "tease",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-tongue-filled": {
+      "fingerprint": "05df4739d16c",
       "tags": [
         "tongue",
         "playful",
@@ -178950,6 +181080,42 @@
         "mood"
       ]
     },
+    "mood-tongue-wink-2-filled": {
+      "fingerprint": "29f49b6c59ec",
+      "tags": [
+        "tongue",
+        "wink",
+        "playful",
+        "silly",
+        "joke",
+        "cheeky",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-tongue-wink-filled": {
+      "fingerprint": "3a2f4179d83e",
+      "tags": [
+        "tongue",
+        "wink",
+        "playful",
+        "silly",
+        "joke",
+        "cheeky",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
     "mood-unamused": {
       "en": {
         "description": "A round face with half-closed eyes and a flat, tilted mouth, meaning unimpressed, bored, or annoyed.",
@@ -178981,6 +181147,23 @@
           "ну такое"
         ]
       },
+      "tags": [
+        "unamused",
+        "bored",
+        "annoyed",
+        "unimpressed",
+        "meh",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-unamused-filled": {
+      "fingerprint": "11dd07a222b0",
       "tags": [
         "unamused",
         "bored",
@@ -179126,6 +181309,40 @@
           "реакция"
         ]
       },
+      "tags": [
+        "wink",
+        "playful",
+        "flirt",
+        "joke",
+        "smile",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-wink-2-filled": {
+      "fingerprint": "bbe4c565032a",
+      "tags": [
+        "wink",
+        "playful",
+        "flirt",
+        "joke",
+        "smile",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-wink-filled": {
+      "fingerprint": "46369998c375",
       "tags": [
         "wink",
         "playful",
@@ -179289,6 +181506,24 @@
           "реакция"
         ]
       },
+      "tags": [
+        "laughing",
+        "lol",
+        "funny",
+        "joke",
+        "xd",
+        "laugh",
+        "emoji",
+        "smiley",
+        "face",
+        "emotion",
+        "feeling",
+        "reaction",
+        "mood"
+      ]
+    },
+    "mood-xd-filled": {
+      "fingerprint": "1e51bed90fa0",
       "tags": [
         "laughing",
         "lol",
@@ -179833,6 +182068,19 @@
         "mouse"
       ]
     },
+    "mouse-2-filled": {
+      "fingerprint": "f478f8c295c7",
+      "tags": [
+        "computer-mouse",
+        "pointer",
+        "click",
+        "cursor",
+        "peripheral",
+        "device",
+        "scroll",
+        "mouse"
+      ]
+    },
     "mouse-filled": {
       "fingerprint": "6298579a4f8d",
       "tags": [
@@ -179933,6 +182181,19 @@
         "moustache"
       ]
     },
+    "moustache-filled": {
+      "fingerprint": "2926efbaf498",
+      "tags": [
+        "mustache",
+        "facial-hair",
+        "beard",
+        "man",
+        "gentleman",
+        "movember",
+        "hipster",
+        "moustache"
+      ]
+    },
     "movie": {
       "en": {
         "description": "A square filmstrip with two frames and sprocket holes on both sides, representing movies or video content.",
@@ -179964,6 +182225,20 @@
           "фильмы"
         ]
       },
+      "tags": [
+        "film",
+        "video",
+        "cinema",
+        "movies",
+        "clapperboard",
+        "filmstrip",
+        "theater",
+        "media",
+        "movie"
+      ]
+    },
+    "movie-filled": {
+      "fingerprint": "c6d7e0083c8b",
       "tags": [
         "film",
         "video",
@@ -183174,6 +185449,19 @@
         "needle"
       ]
     },
+    "needle-filled": {
+      "fingerprint": "148732d54a5c",
+      "tags": [
+        "sewing",
+        "pin",
+        "tailor",
+        "craft",
+        "stitch",
+        "sew",
+        "injection",
+        "needle"
+      ]
+    },
     "needle-thread": {
       "en": {
         "description": "Draws a sewing needle with thread looped through its eye, representing sewing, stitching, and handcraft work.",
@@ -183485,6 +185773,19 @@
         "nfc"
       ]
     },
+    "nfc-filled": {
+      "fingerprint": "3ebac5cd0553",
+      "tags": [
+        "contactless",
+        "tap",
+        "payment",
+        "near-field-communication",
+        "rfid",
+        "wireless",
+        "card",
+        "nfc"
+      ]
+    },
     "nfc-off": {
       "en": {
         "description": "Draws two stacked contactless wave shapes crossed by a diagonal slash, meaning NFC is turned off or disabled.",
@@ -183569,6 +185870,20 @@
         "copyright"
       ]
     },
+    "no-copyright-filled": {
+      "fingerprint": "64ce41c6c902",
+      "tags": [
+        "copyright-free",
+        "public-domain",
+        "copyleft",
+        "license",
+        "rights",
+        "cc0",
+        "creative-commons",
+        "no",
+        "copyright"
+      ]
+    },
     "no-creative-commons": {
       "en": {
         "description": "A circle with the letters \"cc\" crossed by a diagonal gap, usually meaning Creative Commons license does not apply.",
@@ -183600,6 +185915,23 @@
           "права"
         ]
       },
+      "tags": [
+        "creative-commons",
+        "cc",
+        "license",
+        "copyright",
+        "rights",
+        "restricted",
+        "no-cc",
+        "all-rights-reserved",
+        "proprietary",
+        "no",
+        "creative",
+        "commons"
+      ]
+    },
+    "no-creative-commons-filled": {
+      "fingerprint": "ce50c8e5d248",
       "tags": [
         "creative-commons",
         "cc",
@@ -183661,6 +185993,22 @@
         "derivatives"
       ]
     },
+    "no-derivatives-filled": {
+      "fingerprint": "e27bbbf50713",
+      "tags": [
+        "creative-commons",
+        "cc",
+        "nd",
+        "license",
+        "copyright",
+        "rights",
+        "no-modifications",
+        "no-adaptations",
+        "by-nd",
+        "no",
+        "derivatives"
+      ]
+    },
     "noise-reduction": {
       "en": {
         "description": "A circle filled with scattered dots, representing noise reduction or cleaning up audio or image grain.",
@@ -183692,6 +186040,21 @@
           "шумодав"
         ]
       },
+      "tags": [
+        "denoise",
+        "noise-cancelling",
+        "audio",
+        "filter",
+        "photo-editing",
+        "clean",
+        "grain",
+        "anc",
+        "noise",
+        "reduction"
+      ]
+    },
+    "noise-reduction-filled": {
+      "fingerprint": "3ea4249524d0",
       "tags": [
         "denoise",
         "noise-cancelling",
@@ -184000,6 +186363,20 @@
           "записи"
         ]
       },
+      "tags": [
+        "notepad",
+        "memo",
+        "document",
+        "list",
+        "text",
+        "to-do",
+        "writing",
+        "page",
+        "notes"
+      ]
+    },
+    "notes-filled": {
+      "fingerprint": "d3e0d800592f",
       "tags": [
         "notepad",
         "memo",
@@ -189288,6 +191665,19 @@
         "tool"
       ]
     },
+    "nut-filled": {
+      "fingerprint": "66547dc027ea",
+      "tags": [
+        "hex-nut",
+        "bolt",
+        "screw",
+        "hardware",
+        "fastener",
+        "mechanic",
+        "hexagon",
+        "tool"
+      ]
+    },
     "object-scan": {
       "en": {
         "description": "Four corner brackets framing a central square show object scanning or detection within a viewfinder.",
@@ -189757,36 +192147,7 @@
       ]
     },
     "old": {
-      "en": {
-        "description": "A stick figure walking with a curved cane, usually representing elderly people or old age.",
-        "synonyms": [
-          "elderly",
-          "senior",
-          "old man",
-          "grandfather",
-          "walking stick",
-          "cane",
-          "aged",
-          "pensioner",
-          "retirement"
-        ]
-      },
-      "fingerprint": "1bd97f49ef64",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображён пожилой человек, идущий с тростью с изогнутой ручкой; обычно означает пожилых людей или старость.",
-        "synonyms": [
-          "пожилой",
-          "старик",
-          "старость",
-          "трость",
-          "дедушка",
-          "инвалид",
-          "пенсионер",
-          "палка",
-          "ходьба"
-        ]
-      },
+      "fingerprint": "e9ec42d22e5d",
       "tags": [
         "elderly",
         "senior",
@@ -189832,6 +192193,19 @@
           "горение"
         ]
       },
+      "tags": [
+        "torch",
+        "flame",
+        "fire",
+        "olympics",
+        "olympic-games",
+        "sport",
+        "champion",
+        "relay"
+      ]
+    },
+    "olympic-torch-filled": {
+      "fingerprint": "50f992eefd8a",
       "tags": [
         "torch",
         "flame",
@@ -190057,6 +192431,20 @@
         "blend"
       ]
     },
+    "opacity-filled": {
+      "fingerprint": "c1ce7db6246b",
+      "tags": [
+        "opacity",
+        "transparency",
+        "alpha",
+        "transparent",
+        "fade",
+        "overlap",
+        "layers",
+        "design",
+        "blend"
+      ]
+    },
     "option": {
       "en": {
         "description": "Draws the Option key symbol from a Mac keyboard, showing a horizontal stroke, a diagonal, and a bottom stroke, meaning the Option modifier key.",
@@ -190259,6 +192647,19 @@
           "значок стрелки в круге"
         ]
       },
+      "tags": [
+        "outbound-link",
+        "external",
+        "arrow-up-right",
+        "export",
+        "outgoing",
+        "exit",
+        "circle",
+        "outbound"
+      ]
+    },
+    "outbound-filled": {
+      "fingerprint": "c7969cef830a",
       "tags": [
         "outbound-link",
         "external",
@@ -190557,6 +192958,20 @@
         "dispatch",
         "outbound",
         "arrow",
+        "package"
+      ]
+    },
+    "package-filled": {
+      "fingerprint": "2c07cd59fb30",
+      "tags": [
+        "box",
+        "parcel",
+        "delivery",
+        "shipping",
+        "product",
+        "cube",
+        "container",
+        "3d",
         "package"
       ]
     },
@@ -191657,7 +194072,7 @@
       ]
     },
     "parking-filled": {
-      "fingerprint": "2a352f5d62bf",
+      "fingerprint": "d832c19f9794",
       "tags": [
         "parking-lot",
         "car",
@@ -192201,6 +194616,19 @@
         "peace"
       ]
     },
+    "peace-filled": {
+      "fingerprint": "e44a95e458aa",
+      "tags": [
+        "peace-sign",
+        "pacifism",
+        "no-war",
+        "love",
+        "hippie",
+        "symbol",
+        "harmony",
+        "peace"
+      ]
+    },
     "pencil": {
       "en": {
         "description": "A diagonal outlined pencil with an eraser end, usually meaning edit, write, or modify content.",
@@ -192382,6 +194810,24 @@
           "нельзя редактировать"
         ]
       },
+      "tags": [
+        "edit",
+        "write",
+        "draw",
+        "modify",
+        "pen",
+        "compose",
+        "cancelled",
+        "stop",
+        "abort",
+        "blocked",
+        "forbidden",
+        "update",
+        "change"
+      ]
+    },
+    "pencil-cancel-filled": {
+      "fingerprint": "cb833ab290a0",
       "tags": [
         "edit",
         "write",
@@ -193097,6 +195543,23 @@
         "change"
       ]
     },
+    "pencil-pin-filled": {
+      "fingerprint": "329ab86ac83e",
+      "tags": [
+        "edit",
+        "write",
+        "draw",
+        "modify",
+        "pen",
+        "compose",
+        "pinned",
+        "location",
+        "map-pin",
+        "marker",
+        "update",
+        "change"
+      ]
+    },
     "pencil-plus": {
       "en": {
         "description": "A pencil with a plus sign at its lower right, meaning add, create, or write something new.",
@@ -193373,6 +195836,27 @@
           "заметка"
         ]
       },
+      "tags": [
+        "edit",
+        "write",
+        "draw",
+        "modify",
+        "pen",
+        "compose",
+        "update",
+        "change",
+        "rename",
+        "sketch",
+        "annotate",
+        "pencil",
+        "spark",
+        "sparkle",
+        "magic",
+        "shine"
+      ]
+    },
+    "pencil-spark-filled": {
+      "fingerprint": "0bf557289fd2",
       "tags": [
         "edit",
         "write",
@@ -193889,6 +196373,19 @@
         "count"
       ]
     },
+    "pentagon-number-0-filled": {
+      "fingerprint": "c7104f5d45b1",
+      "tags": [
+        "zero",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-1": {
       "en": {
         "description": "Outlined pentagon containing the numeral 1; it marks first place, a first item, or a numbered badge.",
@@ -193932,6 +196429,19 @@
         "count"
       ]
     },
+    "pentagon-number-1-filled": {
+      "fingerprint": "f9d66fc340bd",
+      "tags": [
+        "one",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-2": {
       "en": {
         "description": "An outlined pentagon containing the digit 2; it usually marks a second item, level, or numbered badge.",
@@ -193963,6 +196473,19 @@
           "нумерация"
         ]
       },
+      "tags": [
+        "two",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
+    "pentagon-number-2-filled": {
+      "fingerprint": "8d30e6ec6795",
       "tags": [
         "two",
         "number",
@@ -194018,6 +196541,19 @@
         "count"
       ]
     },
+    "pentagon-number-3-filled": {
+      "fingerprint": "df8b5be7df97",
+      "tags": [
+        "three",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-4": {
       "en": {
         "description": "A rounded pentagon outline containing the numeral 4; it usually marks number four or a numeric badge.",
@@ -194062,6 +196598,19 @@
         "count"
       ]
     },
+    "pentagon-number-4-filled": {
+      "fingerprint": "157780a1e1c1",
+      "tags": [
+        "four",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-5": {
       "en": {
         "description": "Outlined pentagon containing the digit 5; it usually signals number five, a fifth item, or a count badge.",
@@ -194093,6 +196642,19 @@
           "счётчик"
         ]
       },
+      "tags": [
+        "five",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
+    "pentagon-number-5-filled": {
+      "fingerprint": "a99d63746736",
       "tags": [
         "five",
         "number",
@@ -194148,6 +196710,19 @@
         "count"
       ]
     },
+    "pentagon-number-6-filled": {
+      "fingerprint": "640719c957b4",
+      "tags": [
+        "six",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-7": {
       "en": {
         "description": "Outlined pentagon containing the digit 7; it usually marks a number, count, or numbered badge.",
@@ -194177,6 +196752,19 @@
           "метка"
         ]
       },
+      "tags": [
+        "seven",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
+    "pentagon-number-7-filled": {
+      "fingerprint": "4f8a37d2315e",
       "tags": [
         "seven",
         "number",
@@ -194232,6 +196820,19 @@
         "count"
       ]
     },
+    "pentagon-number-8-filled": {
+      "fingerprint": "db22765c62b2",
+      "tags": [
+        "eight",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
     "pentagon-number-9": {
       "en": {
         "description": "A pentagon outline containing the digit nine; it represents numbering, a count, or a numbered badge.",
@@ -194265,6 +196866,19 @@
           "счетчик"
         ]
       },
+      "tags": [
+        "nine",
+        "number",
+        "digit",
+        "pentagon",
+        "shape",
+        "badge",
+        "numeral",
+        "count"
+      ]
+    },
+    "pentagon-number-9-filled": {
+      "fingerprint": "cf782e71e128",
       "tags": [
         "nine",
         "number",
@@ -194398,6 +197012,20 @@
           "фигура"
         ]
       },
+      "tags": [
+        "close",
+        "remove",
+        "delete",
+        "cancel",
+        "shape",
+        "polygon",
+        "clear",
+        "five-sided",
+        "geometry"
+      ]
+    },
+    "pentagon-x-filled": {
+      "fingerprint": "168b1745dc72",
       "tags": [
         "close",
         "remove",
@@ -195339,6 +197967,19 @@
           "скос"
         ]
       },
+      "tags": [
+        "3d",
+        "perspective-transform",
+        "skew",
+        "distort",
+        "depth",
+        "transform",
+        "design",
+        "perspective"
+      ]
+    },
+    "perspective-filled": {
+      "fingerprint": "db9e7fbd23e7",
       "tags": [
         "3d",
         "perspective-transform",
@@ -196550,6 +199191,21 @@
         "photo"
       ]
     },
+    "photo-circle-filled": {
+      "fingerprint": "8a94b25cad8a",
+      "tags": [
+        "image",
+        "picture",
+        "round",
+        "gallery",
+        "img",
+        "media",
+        "thumbnail",
+        "avatar",
+        "circle-image",
+        "photo"
+      ]
+    },
     "photo-circle-minus": {
       "en": {
         "description": "A circular frame with mountains, a sun and a minus bar below, meaning remove or subtract an image.",
@@ -197119,6 +199775,20 @@
         "nft"
       ]
     },
+    "photo-hexagon-filled": {
+      "fingerprint": "9fae84d91b02",
+      "tags": [
+        "image",
+        "picture",
+        "hexagon",
+        "gallery",
+        "img",
+        "media",
+        "thumbnail",
+        "shape",
+        "nft"
+      ]
+    },
     "photo-key": {
       "en": {
         "description": "A picture frame with mountains, a sun and a key at the lower right, meaning protected or private image access.",
@@ -197336,6 +200006,20 @@
           "пятиугольник"
         ]
       },
+      "tags": [
+        "image",
+        "picture",
+        "pentagon",
+        "gallery",
+        "img",
+        "media",
+        "thumbnail",
+        "shape",
+        "photo"
+      ]
+    },
+    "photo-pentagon-filled": {
+      "fingerprint": "fcb90edc17b8",
       "tags": [
         "image",
         "picture",
@@ -197896,6 +200580,19 @@
         "thumbnail"
       ]
     },
+    "photo-square-rounded-filled": {
+      "fingerprint": "8c04ea968e36",
+      "tags": [
+        "image",
+        "picture",
+        "rounded",
+        "squircle",
+        "gallery",
+        "img",
+        "media",
+        "thumbnail"
+      ]
+    },
     "photo-star": {
       "en": {
         "description": "A picture frame with mountains, a sun and a star in the corner, meaning a favorite or featured image.",
@@ -198086,35 +200783,7 @@
       ]
     },
     "physiotherapist": {
-      "en": {
-        "description": "A stick figure bending over a lying figure with a ball beside it, usually representing physiotherapy or massage treatment.",
-        "synonyms": [
-          "massage",
-          "rehabilitation",
-          "therapy",
-          "physio",
-          "treatment",
-          "healthcare",
-          "recovery",
-          "therapist"
-        ]
-      },
-      "fingerprint": "8204ffb7cd8d",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена фигура человека, склонившегося над ногой или телом другого человека, что обозначает физиотерапию или массаж.",
-        "synonyms": [
-          "физиотерапевт",
-          "массаж",
-          "реабилитация",
-          "лечение",
-          "терапия",
-          "массажист",
-          "здоровье",
-          "восстановление",
-          "медицина"
-        ]
-      },
+      "fingerprint": "dcbadf638af6",
       "tags": [
         "physiotherapy",
         "rehabilitation",
@@ -198157,6 +200826,18 @@
           "нота"
         ]
       },
+      "tags": [
+        "keyboard",
+        "music",
+        "instrument",
+        "keys",
+        "musician",
+        "play",
+        "synthesizer"
+      ]
+    },
+    "piano-filled": {
+      "fingerprint": "6a3cbf53d2a3",
       "tags": [
         "keyboard",
         "music",
@@ -198898,6 +201579,19 @@
         "pillow"
       ]
     },
+    "pillow-filled": {
+      "fingerprint": "2173878e397b",
+      "tags": [
+        "cushion",
+        "sleep",
+        "bed",
+        "rest",
+        "bedroom",
+        "pillowcase",
+        "comfort",
+        "pillow"
+      ]
+    },
     "pills": {
       "en": {
         "description": "Two black circles with diagonal slashes, usually meaning prohibited, forbidden, or not allowed in an interface.",
@@ -198929,6 +201623,20 @@
           "знак запрета"
         ]
       },
+      "tags": [
+        "medicine",
+        "capsules",
+        "drugs",
+        "pharmacy",
+        "medication",
+        "tablets",
+        "vitamins",
+        "health",
+        "pills"
+      ]
+    },
+    "pills-filled": {
+      "fingerprint": "94e1e298aa44",
       "tags": [
         "medicine",
         "capsules",
@@ -202184,6 +204892,20 @@
         "sony"
       ]
     },
+    "playstation-circle-filled": {
+      "fingerprint": "dad807652ba5",
+      "tags": [
+        "playstation",
+        "ps",
+        "controller",
+        "gamepad",
+        "button",
+        "circle",
+        "console",
+        "gaming",
+        "sony"
+      ]
+    },
     "playstation-square": {
       "en": {
         "description": "A rounded square inside a circle, the square button symbol of a game controller, usually meaning a gaming button or control.",
@@ -202217,6 +204939,20 @@
           "управление"
         ]
       },
+      "tags": [
+        "playstation",
+        "ps",
+        "controller",
+        "gamepad",
+        "button",
+        "square",
+        "console",
+        "gaming",
+        "sony"
+      ]
+    },
+    "playstation-square-filled": {
+      "fingerprint": "a0e6bb7c8ee2",
       "tags": [
         "playstation",
         "ps",
@@ -202274,6 +205010,20 @@
         "sony"
       ]
     },
+    "playstation-triangle-filled": {
+      "fingerprint": "9e411ef9f605",
+      "tags": [
+        "playstation",
+        "ps",
+        "controller",
+        "gamepad",
+        "button",
+        "triangle",
+        "console",
+        "gaming",
+        "sony"
+      ]
+    },
     "playstation-x": {
       "en": {
         "description": "An X inside a circle, usually meaning close, cancel, or dismiss in an interface.",
@@ -202304,6 +205054,21 @@
           "нет"
         ]
       },
+      "tags": [
+        "playstation",
+        "ps",
+        "controller",
+        "gamepad",
+        "button",
+        "cross",
+        "x",
+        "console",
+        "gaming",
+        "sony"
+      ]
+    },
+    "playstation-x-filled": {
+      "fingerprint": "06e11ebe062a",
       "tags": [
         "playstation",
         "ps",
@@ -203056,6 +205821,19 @@
           "локация"
         ]
       },
+      "tags": [
+        "cursor",
+        "mouse-pointer",
+        "mouse",
+        "arrow",
+        "click",
+        "select",
+        "cursor-arrow",
+        "pointer"
+      ]
+    },
+    "pointer-2-filled": {
+      "fingerprint": "1c2d7e56b961",
       "tags": [
         "cursor",
         "mouse-pointer",
@@ -204273,6 +207051,20 @@
         "pokeball"
       ]
     },
+    "pokeball-filled": {
+      "fingerprint": "5dfb8886fd04",
+      "tags": [
+        "pokemon",
+        "pokemon-go",
+        "poke-ball",
+        "catch",
+        "game",
+        "gaming",
+        "nintendo",
+        "ball",
+        "pokeball"
+      ]
+    },
     "pokeball-off": {
       "en": {
         "description": "A Poké Ball crossed out with a diagonal line, indicating catching or the Pokémon feature is disabled or unavailable.",
@@ -204717,38 +207509,7 @@
       ]
     },
     "pray": {
-      "en": {
-        "description": "A figure kneeling with one arm raised, usually representing prayer, worship, or religious devotion.",
-        "synonyms": [
-          "prayer",
-          "praying",
-          "worship",
-          "religion",
-          "faith",
-          "devotion",
-          "kneeling",
-          "namaste",
-          "thanks",
-          "meditation"
-        ]
-      },
-      "fingerprint": "9d4694280c1a",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Фигура человека, стоящего на коленях с поднятой рукой, символизирует молитву, религию и поклонение.",
-        "synonyms": [
-          "молитва",
-          "молиться",
-          "религия",
-          "вера",
-          "поклонение",
-          "благодарность",
-          "намаste",
-          "коленопреклонение",
-          "пожалуйста",
-          "медитация"
-        ]
-      },
+      "fingerprint": "2828f778587a",
       "tags": [
         "prayer",
         "praying",
@@ -204793,6 +207554,20 @@
           "валюта"
         ]
       },
+      "tags": [
+        "royalties",
+        "copyright",
+        "licensing",
+        "premium",
+        "rights",
+        "money",
+        "dollar",
+        "payment",
+        "intellectual-property"
+      ]
+    },
+    "premium-rights-filled": {
+      "fingerprint": "2463db1c657c",
       "tags": [
         "royalties",
         "copyright",
@@ -205970,6 +208745,20 @@
           "аддон"
         ]
       },
+      "tags": [
+        "jigsaw",
+        "extension",
+        "plugin",
+        "add-on",
+        "addon",
+        "piece",
+        "solution",
+        "game",
+        "puzzle"
+      ]
+    },
+    "puzzle-2-filled": {
+      "fingerprint": "454b7a40445d",
       "tags": [
         "jigsaw",
         "extension",
@@ -207239,6 +210028,22 @@
         "plus"
       ]
     },
+    "rating-12-plus-filled": {
+      "fingerprint": "353d18db2ffc",
+      "tags": [
+        "age-rating",
+        "age-limit",
+        "age-restriction",
+        "12-plus",
+        "adult",
+        "pegi",
+        "movie",
+        "film",
+        "content-rating",
+        "rating",
+        "plus"
+      ]
+    },
     "rating-14-plus": {
       "en": {
         "description": "Shows the numbers 14 and a plus sign inside a circle, indicating content rated suitable for ages 14 and up.",
@@ -207270,6 +210075,22 @@
           "возраст 14"
         ]
       },
+      "tags": [
+        "age-rating",
+        "age-limit",
+        "age-restriction",
+        "14-plus",
+        "adult",
+        "pegi",
+        "movie",
+        "film",
+        "content-rating",
+        "rating",
+        "plus"
+      ]
+    },
+    "rating-14-plus-filled": {
+      "fingerprint": "1b9500d62e90",
       "tags": [
         "age-rating",
         "age-limit",
@@ -207331,6 +210152,22 @@
         "plus"
       ]
     },
+    "rating-16-plus-filled": {
+      "fingerprint": "fabc60f5ceb2",
+      "tags": [
+        "age-rating",
+        "age-limit",
+        "age-restriction",
+        "16-plus",
+        "adult",
+        "pegi",
+        "movie",
+        "film",
+        "content-rating",
+        "rating",
+        "plus"
+      ]
+    },
     "rating-18-plus": {
       "en": {
         "description": "A circle containing the bold text \"18+\" indicating content restricted to viewers aged eighteen and older.",
@@ -207375,6 +210212,23 @@
         "plus"
       ]
     },
+    "rating-18-plus-filled": {
+      "fingerprint": "d9bcade651b0",
+      "tags": [
+        "age-rating",
+        "age-limit",
+        "age-restriction",
+        "18-plus",
+        "nsfw",
+        "adult",
+        "pegi",
+        "movie",
+        "film",
+        "content-rating",
+        "rating",
+        "plus"
+      ]
+    },
     "rating-21-plus": {
       "en": {
         "description": "A black circle enclosing the number 21 with a plus sign, indicating an age restriction for adults aged 21 and over.",
@@ -207404,6 +210258,22 @@
           "для взрослых"
         ]
       },
+      "tags": [
+        "age-rating",
+        "age-limit",
+        "age-restriction",
+        "21-plus",
+        "adult",
+        "pegi",
+        "movie",
+        "film",
+        "content-rating",
+        "rating",
+        "plus"
+      ]
+    },
+    "rating-21-plus-filled": {
+      "fingerprint": "f1109c475a43",
       "tags": [
         "age-rating",
         "age-limit",
@@ -207600,6 +210470,22 @@
         "receipt"
       ]
     },
+    "receipt-2-filled": {
+      "fingerprint": "5fa99c6eff39",
+      "tags": [
+        "bill",
+        "invoice",
+        "payment",
+        "purchase",
+        "transaction",
+        "money",
+        "shopping",
+        "paper",
+        "total",
+        "tax",
+        "receipt"
+      ]
+    },
     "receipt-bitcoin": {
       "en": {
         "description": "A receipt with a zigzag bottom and a Bitcoin symbol, meaning a cryptocurrency payment or transaction record.",
@@ -207633,6 +210519,21 @@
           "деньги"
         ]
       },
+      "tags": [
+        "receipt",
+        "bill",
+        "invoice",
+        "bitcoin",
+        "btc",
+        "crypto",
+        "payment",
+        "currency",
+        "money",
+        "transaction"
+      ]
+    },
+    "receipt-bitcoin-filled": {
+      "fingerprint": "952459b02dac",
       "tags": [
         "receipt",
         "bill",
@@ -207917,6 +210818,19 @@
           "покупка назад"
         ]
       },
+      "tags": [
+        "refund",
+        "return",
+        "money-back",
+        "bill",
+        "invoice",
+        "receipt",
+        "payment",
+        "reimbursement"
+      ]
+    },
+    "receipt-refund-filled": {
+      "fingerprint": "a59bd7575e79",
       "tags": [
         "refund",
         "return",
@@ -208382,6 +211296,19 @@
         "rounded"
       ]
     },
+    "rectangle-rounded-bottom-filled": {
+      "fingerprint": "63ea8b7150a0",
+      "tags": [
+        "rectangle",
+        "shape",
+        "rounded-corners",
+        "border-radius",
+        "bottom",
+        "tab",
+        "ui",
+        "rounded"
+      ]
+    },
     "rectangle-rounded-top": {
       "en": {
         "description": "Outline of a rectangle with rounded top corners and a flat bottom, typically representing a tab or a top-rounded shape.",
@@ -208413,6 +211340,19 @@
           "интерфейс"
         ]
       },
+      "tags": [
+        "rectangle",
+        "shape",
+        "rounded-corners",
+        "border-radius",
+        "top",
+        "tab",
+        "ui",
+        "rounded"
+      ]
+    },
+    "rectangle-rounded-top-filled": {
+      "fingerprint": "5d5719ea4d0f",
       "tags": [
         "rectangle",
         "shape",
@@ -211228,6 +214168,18 @@
         "road"
       ]
     },
+    "road-sign-filled": {
+      "fingerprint": "a6a735293387",
+      "tags": [
+        "traffic-sign",
+        "signpost",
+        "street-sign",
+        "direction",
+        "sign",
+        "warning",
+        "road"
+      ]
+    },
     "robot": {
       "en": {
         "description": "A simple robot figure with a square head, two eyes, an antenna and arms; it usually represents a bot, AI assistant or automation.",
@@ -211546,6 +214498,18 @@
         "roller"
       ]
     },
+    "roller-skating-filled": {
+      "fingerprint": "cf126f28c60a",
+      "tags": [
+        "roller-skates",
+        "skates",
+        "skating",
+        "rollerblade",
+        "sport",
+        "hobby",
+        "roller"
+      ]
+    },
     "rollercoaster": {
       "en": {
         "description": "Shows a roller coaster track with supports and two cars on top; it usually means an amusement park ride.",
@@ -211722,6 +214686,18 @@
           "знак качества"
         ]
       },
+      "tags": [
+        "badge",
+        "asterisk",
+        "required",
+        "award",
+        "seal",
+        "certificate",
+        "rosette"
+      ]
+    },
+    "rosette-asterisk-filled": {
+      "fingerprint": "0bedb1365915",
       "tags": [
         "badge",
         "asterisk",
@@ -212001,6 +214977,18 @@
         "numeral"
       ]
     },
+    "rosette-number-0-filled": {
+      "fingerprint": "ed75a7e98b35",
+      "tags": [
+        "number",
+        "0",
+        "zero",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
     "rosette-number-1": {
       "en": {
         "description": "Drawn as a scalloped rosette badge containing the digit 1; it usually signals first place, a number one rank, or a badge.",
@@ -212032,6 +215020,18 @@
           "единица"
         ]
       },
+      "tags": [
+        "number",
+        "1",
+        "one",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
+    "rosette-number-1-filled": {
+      "fingerprint": "8365ecf0f01a",
       "tags": [
         "number",
         "1",
@@ -212085,6 +215085,18 @@
         "numeral"
       ]
     },
+    "rosette-number-2-filled": {
+      "fingerprint": "584891445acc",
+      "tags": [
+        "number",
+        "2",
+        "two",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
     "rosette-number-3": {
       "en": {
         "description": "Shows the digit 3 inside a scalloped rosette badge, usually indicating third place, a rating, or a numbered award.",
@@ -212118,6 +215130,18 @@
           "номер"
         ]
       },
+      "tags": [
+        "number",
+        "3",
+        "three",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
+    "rosette-number-3-filled": {
+      "fingerprint": "adfb1da86f11",
       "tags": [
         "number",
         "3",
@@ -212171,6 +215195,18 @@
         "numeral"
       ]
     },
+    "rosette-number-4-filled": {
+      "fingerprint": "bef263b6f2d9",
+      "tags": [
+        "number",
+        "4",
+        "four",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
     "rosette-number-5": {
       "en": {
         "description": "A digit 5 inside a wavy rosette badge; usually marks the fifth item, a top rating, or a five-star level.",
@@ -212200,6 +215236,18 @@
           "число пять"
         ]
       },
+      "tags": [
+        "number",
+        "5",
+        "five",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
+    "rosette-number-5-filled": {
+      "fingerprint": "7517a422bcbd",
       "tags": [
         "number",
         "5",
@@ -212253,6 +215301,18 @@
         "numeral"
       ]
     },
+    "rosette-number-6-filled": {
+      "fingerprint": "a4e62eb9dbeb",
+      "tags": [
+        "number",
+        "6",
+        "six",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
     "rosette-number-7": {
       "en": {
         "description": "Shows the digit 7 inside a scalloped rosette badge, usually meaning a number, rating, or seventh item.",
@@ -212286,6 +215346,18 @@
           "рейтинг"
         ]
       },
+      "tags": [
+        "number",
+        "7",
+        "seven",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
+    "rosette-number-7-filled": {
+      "fingerprint": "f4731ec25e7a",
       "tags": [
         "number",
         "7",
@@ -212339,6 +215411,18 @@
         "numeral"
       ]
     },
+    "rosette-number-8-filled": {
+      "fingerprint": "96ab1b69eb6a",
+      "tags": [
+        "number",
+        "8",
+        "eight",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
     "rosette-number-9": {
       "en": {
         "description": "Shows the digit 9 inside a wavy rosette badge, usually meaning a ninth item, number, or rating badge.",
@@ -212372,6 +215456,18 @@
           "рейтинг"
         ]
       },
+      "tags": [
+        "number",
+        "9",
+        "nine",
+        "digit",
+        "badge",
+        "rosette",
+        "numeral"
+      ]
+    },
+    "rosette-number-9-filled": {
+      "fingerprint": "9f7467bd7b5e",
       "tags": [
         "number",
         "9",
@@ -213666,6 +216762,19 @@
         "ruler"
       ]
     },
+    "ruler-2-filled": {
+      "fingerprint": "2480a90a8174",
+      "tags": [
+        "measure",
+        "measurement",
+        "dimensions",
+        "size",
+        "length",
+        "width",
+        "scale",
+        "ruler"
+      ]
+    },
     "ruler-2-off": {
       "en": {
         "description": "A ruler with tick marks crossed out by a diagonal line, usually meaning measurement tool is off or unavailable.",
@@ -213748,6 +216857,32 @@
           "габариты"
         ]
       },
+      "tags": [
+        "measure",
+        "measurement",
+        "dimensions",
+        "size",
+        "length",
+        "width",
+        "scale",
+        "ruler"
+      ]
+    },
+    "ruler-3-filled": {
+      "fingerprint": "2f43772efa69",
+      "tags": [
+        "measure",
+        "measurement",
+        "dimensions",
+        "size",
+        "length",
+        "width",
+        "scale",
+        "ruler"
+      ]
+    },
+    "ruler-filled": {
+      "fingerprint": "a46288f9946a",
       "tags": [
         "measure",
         "measurement",
@@ -214761,6 +217896,20 @@
           "шкала"
         ]
       },
+      "tags": [
+        "weight",
+        "weighing-scale",
+        "bathroom-scale",
+        "weigh",
+        "diet",
+        "fitness",
+        "measurement",
+        "scale",
+        "outline"
+      ]
+    },
+    "scale-outline-filled": {
+      "fingerprint": "531a6189e2a9",
       "tags": [
         "weight",
         "weighing-scale",
@@ -216005,34 +219154,7 @@
       ]
     },
     "scuba-diving": {
-      "en": {
-        "description": "A stick-figure diver swimming horizontally, representing scuba diving or underwater swimming activities.",
-        "synonyms": [
-          "diving",
-          "scuba",
-          "diver",
-          "underwater",
-          "snorkeling",
-          "swimming",
-          "sea",
-          "aqualung"
-        ]
-      },
-      "fingerprint": "a1dd6d661ad1",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Нарисован силуэт ныряльщика в горизонтальном положении, символ дайвинга и подводного плавания.",
-        "synonyms": [
-          "дайвинг",
-          "аквалангист",
-          "подводное плавание",
-          "ныряние",
-          "под водой",
-          "море",
-          "плавание",
-          "снорклинг"
-        ]
-      },
+      "fingerprint": "f038a8c58889",
       "tags": [
         "diving",
         "diver",
@@ -216375,6 +219497,20 @@
         "security"
       ]
     },
+    "secret-phrases-filled": {
+      "fingerprint": "9262904622d6",
+      "tags": [
+        "seed-phrase",
+        "recovery-phrase",
+        "mnemonic",
+        "wallet",
+        "crypto",
+        "backup",
+        "password",
+        "words",
+        "security"
+      ]
+    },
     "section": {
       "en": {
         "description": "Shows a rounded rectangle framed by rows of dots above and below, representing a page section or content block.",
@@ -216694,6 +219830,19 @@
         "all"
       ]
     },
+    "select-filled": {
+      "fingerprint": "e591c9f51c61",
+      "tags": [
+        "dropdown",
+        "select-box",
+        "combobox",
+        "picker",
+        "chevron-down",
+        "input",
+        "form",
+        "select"
+      ]
+    },
     "selector": {
       "en": {
         "description": "Two chevrons pointing up and down, indicating a dropdown selector or a control for choosing a value.",
@@ -216818,6 +219967,17 @@
           "кнопка отправки"
         ]
       },
+      "tags": [
+        "paper-plane",
+        "submit",
+        "message",
+        "email",
+        "mail",
+        "post"
+      ]
+    },
+    "send-2-filled": {
+      "fingerprint": "098b31b1beba",
       "tags": [
         "paper-plane",
         "submit",
@@ -217129,6 +220289,19 @@
         "server"
       ]
     },
+    "server-2-filled": {
+      "fingerprint": "88787316adca",
+      "tags": [
+        "database",
+        "hosting",
+        "datacenter",
+        "backend",
+        "storage",
+        "rack",
+        "cloud",
+        "server"
+      ]
+    },
     "server-bolt": {
       "en": {
         "description": "Shows a two-tier server rack with indicator dots and a lightning bolt, meaning fast server or power supply.",
@@ -217224,6 +220397,19 @@
         "rack",
         "server",
         "cog"
+      ]
+    },
+    "server-filled": {
+      "fingerprint": "fe8eb42c9e02",
+      "tags": [
+        "database",
+        "hosting",
+        "datacenter",
+        "backend",
+        "storage",
+        "rack",
+        "cloud",
+        "server"
       ]
     },
     "server-off": {
@@ -217495,6 +220681,20 @@
         "settings"
       ]
     },
+    "settings-2-filled": {
+      "fingerprint": "e07c78d405c3",
+      "tags": [
+        "cog",
+        "gear",
+        "preferences",
+        "configuration",
+        "options",
+        "config",
+        "setup",
+        "control",
+        "settings"
+      ]
+    },
     "settings-ai": {
       "en": {
         "description": "A wavy badge-shaped outline with the letters AI inside, meaning artificial intelligence settings or options.",
@@ -217542,6 +220742,22 @@
         "settings"
       ]
     },
+    "settings-ai-filled": {
+      "fingerprint": "fb6e998a5c9b",
+      "tags": [
+        "cog",
+        "gear",
+        "preferences",
+        "ai",
+        "artificial-intelligence",
+        "machine-learning",
+        "smart",
+        "configuration",
+        "options",
+        "config",
+        "settings"
+      ]
+    },
     "settings-automation": {
       "en": {
         "description": "A scalloped gear-like outline containing a play triangle, usually representing automation or running settings.",
@@ -217575,6 +220791,23 @@
           "авто"
         ]
       },
+      "tags": [
+        "cog",
+        "gear",
+        "preferences",
+        "automation",
+        "automate",
+        "workflow",
+        "auto",
+        "play",
+        "configuration",
+        "options",
+        "config",
+        "settings"
+      ]
+    },
+    "settings-automation-filled": {
+      "fingerprint": "b46b9a7d6b66",
       "tags": [
         "cog",
         "gear",
@@ -218698,6 +221931,19 @@
         "shadow"
       ]
     },
+    "shadow-filled": {
+      "fingerprint": "47a2df0d43ae",
+      "tags": [
+        "drop-shadow",
+        "box-shadow",
+        "shade",
+        "effect",
+        "css",
+        "dark",
+        "light",
+        "shadow"
+      ]
+    },
     "shadow-off": {
       "en": {
         "description": "A circle with horizontal bars inside, crossed by a diagonal line, meaning shadow is turned off or unavailable.",
@@ -219044,6 +222290,17 @@
           "репост"
         ]
       },
+      "tags": [
+        "forward",
+        "reply-all",
+        "redirect",
+        "send",
+        "arrow",
+        "share"
+      ]
+    },
+    "share-3-filled": {
+      "fingerprint": "4028ab763857",
       "tags": [
         "forward",
         "reply-all",
@@ -219434,6 +222691,20 @@
           "военный"
         ]
       },
+      "tags": [
+        "security",
+        "protection",
+        "shield",
+        "badge",
+        "rank",
+        "military",
+        "crest",
+        "guard",
+        "chevron"
+      ]
+    },
+    "shield-chevron-filled": {
+      "fingerprint": "dc9228257e70",
       "tags": [
         "security",
         "protection",
@@ -220748,6 +224019,20 @@
           "спорт"
         ]
       },
+      "tags": [
+        "jersey",
+        "sports-shirt",
+        "kit",
+        "team",
+        "football",
+        "soccer",
+        "clothes",
+        "shirt",
+        "sport"
+      ]
+    },
+    "shirt-sport-filled": {
+      "fingerprint": "eddbd80e5bbd",
       "tags": [
         "jersey",
         "sports-shirt",
@@ -224427,6 +227712,18 @@
         "oblique"
       ]
     },
+    "skew-x-filled": {
+      "fingerprint": "360afde6ad49",
+      "tags": [
+        "skew",
+        "horizontal",
+        "slant",
+        "distort",
+        "transform",
+        "italic",
+        "oblique"
+      ]
+    },
     "skew-y": {
       "en": {
         "description": "Outline of a trapezoid with slanted sides, representing vertical skew or distortion of an object.",
@@ -224460,6 +227757,17 @@
           "геометрия"
         ]
       },
+      "tags": [
+        "skew",
+        "vertical",
+        "slant",
+        "distort",
+        "transform",
+        "oblique"
+      ]
+    },
+    "skew-y-filled": {
+      "fingerprint": "1f4f1f90717f",
       "tags": [
         "skew",
         "vertical",
@@ -224542,6 +227850,19 @@
           "токсично"
         ]
       },
+      "tags": [
+        "death",
+        "dead",
+        "danger",
+        "poison",
+        "pirate",
+        "halloween",
+        "skeleton",
+        "skull"
+      ]
+    },
+    "skull-filled": {
+      "fingerprint": "4a8c92418f6e",
       "tags": [
         "death",
         "dead",
@@ -224717,6 +228038,17 @@
         "slice"
       ]
     },
+    "slice-filled": {
+      "fingerprint": "a73e09994c81",
+      "tags": [
+        "cut",
+        "knife",
+        "crop",
+        "slice-tool",
+        "design",
+        "slice"
+      ]
+    },
     "slideshow": {
       "en": {
         "description": "A framed picture with mountains and a sun, plus three dots below, indicating a slideshow or image carousel.",
@@ -224791,6 +228123,19 @@
           "смарт хаус"
         ]
       },
+      "tags": [
+        "home-automation",
+        "smart-house",
+        "iot",
+        "connected-home",
+        "house",
+        "home",
+        "wifi",
+        "smart"
+      ]
+    },
+    "smart-home-filled": {
+      "fingerprint": "67990b30bb03",
       "tags": [
         "home-automation",
         "smart-house",
@@ -224984,37 +228329,7 @@
       ]
     },
     "snowboarding": {
-      "en": {
-        "description": "A stick figure riding a snowboard sideways down a slope, representing snowboarding and winter sports.",
-        "synonyms": [
-          "snowboard",
-          "winter",
-          "snow",
-          "mountain",
-          "sport",
-          "extreme",
-          "board",
-          "slope",
-          "ski resort"
-        ]
-      },
-      "fingerprint": "5cdbbf6c4f62",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображён человек на сноуборде, стоящий боком на склоне; значок обозначает сноубординг и зимний спорт.",
-        "synonyms": [
-          "сноуборд",
-          "сноубординг",
-          "зима",
-          "снег",
-          "горы",
-          "спорт",
-          "экстрим",
-          "зимний спорт",
-          "доска",
-          "склон"
-        ]
-      },
+      "fingerprint": "1520b7eb9750",
       "tags": [
         "snowboard",
         "winter",
@@ -226831,6 +230146,34 @@
         "sparkle"
       ]
     },
+    "sparkle-2-filled": {
+      "fingerprint": "145be5192f17",
+      "tags": [
+        "star",
+        "shine",
+        "glitter",
+        "magic",
+        "highlight",
+        "glow",
+        "ai",
+        "new",
+        "sparkle"
+      ]
+    },
+    "sparkle-filled": {
+      "fingerprint": "900551cb9e65",
+      "tags": [
+        "star",
+        "shine",
+        "glitter",
+        "magic",
+        "highlight",
+        "glow",
+        "ai",
+        "new",
+        "sparkle"
+      ]
+    },
     "sparkle-highlight": {
       "en": {
         "description": "A four-pointed sparkle with small rays around it, usually meaning shine, magic, highlight, or AI enhancement.",
@@ -227201,6 +230544,32 @@
           "орбита"
         ]
       },
+      "tags": [
+        "ball",
+        "globe",
+        "orb",
+        "3d",
+        "shape",
+        "geometry",
+        "solid",
+        "sphere"
+      ]
+    },
+    "sphere-2-filled": {
+      "fingerprint": "3fb4f95a2ad0",
+      "tags": [
+        "ball",
+        "globe",
+        "orb",
+        "3d",
+        "shape",
+        "geometry",
+        "solid",
+        "sphere"
+      ]
+    },
+    "sphere-filled": {
+      "fingerprint": "2dac685d5dd8",
       "tags": [
         "ball",
         "globe",
@@ -229287,6 +232656,32 @@
         "forbid"
       ]
     },
+    "square-forbid-2-filled": {
+      "fingerprint": "a2b3de392613",
+      "tags": [
+        "forbidden",
+        "block",
+        "ban",
+        "disabled",
+        "stop",
+        "square",
+        "box",
+        "forbid"
+      ]
+    },
+    "square-forbid-filled": {
+      "fingerprint": "4c4f941e86c6",
+      "tags": [
+        "forbidden",
+        "block",
+        "ban",
+        "disabled",
+        "stop",
+        "square",
+        "box",
+        "forbid"
+      ]
+    },
     "square-half": {
       "en": {
         "description": "A rounded square split vertically into a plain half and a hatched half, usually meaning split or half view.",
@@ -229328,6 +232723,16 @@
         "shape"
       ]
     },
+    "square-half-filled": {
+      "fingerprint": "52da64d9c91f",
+      "tags": [
+        "half",
+        "square",
+        "split",
+        "box",
+        "shape"
+      ]
+    },
     "square-key": {
       "en": {
         "description": "A key inside a rounded square frame, usually representing access, password, or security settings.",
@@ -229359,6 +232764,16 @@
           "квадрат"
         ]
       },
+      "tags": [
+        "key",
+        "password",
+        "access",
+        "lock",
+        "square"
+      ]
+    },
+    "square-key-filled": {
+      "fingerprint": "7958dddcf098",
       "tags": [
         "key",
         "password",
@@ -231480,6 +234895,21 @@
         "badge"
       ]
     },
+    "square-percentage-filled": {
+      "fingerprint": "8f555348b977",
+      "tags": [
+        "percent",
+        "percentage",
+        "discount",
+        "sale",
+        "ratio",
+        "proportion",
+        "statistic",
+        "square",
+        "box",
+        "badge"
+      ]
+    },
     "square-plus": {
       "en": {
         "description": "A rounded square outline containing a plus sign, usually meaning add, create, or insert a new item.",
@@ -231565,6 +234995,20 @@
         "box",
         "expand",
         "new-item"
+      ]
+    },
+    "square-plus-filled": {
+      "fingerprint": "e7d5394d8c98",
+      "tags": [
+        "add",
+        "create",
+        "new",
+        "insert",
+        "plus",
+        "button",
+        "square",
+        "box",
+        "expand"
       ]
     },
     "square-root": {
@@ -231751,6 +235195,22 @@
         "rotated"
       ]
     },
+    "square-rotated-asterisk-filled": {
+      "fingerprint": "6f6523d11665",
+      "tags": [
+        "diamond",
+        "asterisk",
+        "star",
+        "required",
+        "mandatory",
+        "wildcard",
+        "symbol",
+        "rhombus",
+        "shape",
+        "square",
+        "rotated"
+      ]
+    },
     "square-rotated-filled": {
       "fingerprint": "39dedb129d22",
       "tags": [
@@ -231845,6 +235305,40 @@
           "фигура"
         ]
       },
+      "tags": [
+        "diamond",
+        "forbidden",
+        "ban",
+        "blocked",
+        "restricted",
+        "prohibited",
+        "no-entry",
+        "rhombus",
+        "shape",
+        "square",
+        "rotated",
+        "forbid"
+      ]
+    },
+    "square-rotated-forbid-2-filled": {
+      "fingerprint": "97a8562ed913",
+      "tags": [
+        "diamond",
+        "forbidden",
+        "ban",
+        "blocked",
+        "restricted",
+        "prohibited",
+        "no-entry",
+        "rhombus",
+        "shape",
+        "square",
+        "rotated",
+        "forbid"
+      ]
+    },
+    "square-rotated-forbid-filled": {
+      "fingerprint": "e980a69aed46",
       "tags": [
         "diamond",
         "forbidden",
@@ -235190,6 +238684,22 @@
         "badge"
       ]
     },
+    "square-rounded-percentage-filled": {
+      "fingerprint": "46ff6de2f7e3",
+      "tags": [
+        "percent",
+        "percentage",
+        "discount",
+        "sale",
+        "ratio",
+        "proportion",
+        "statistic",
+        "squircle",
+        "rounded",
+        "square",
+        "badge"
+      ]
+    },
     "square-rounded-plus": {
       "en": {
         "description": "A rounded square containing a plus sign, usually meaning add, create, or insert new item.",
@@ -237382,36 +240892,7 @@
       ]
     },
     "stretching": {
-      "en": {
-        "description": "Silhouette of a person in a lunge stretch, representing stretching exercises, flexibility, and warm-up routines.",
-        "synonyms": [
-          "lunge",
-          "warm up",
-          "fitness",
-          "exercise",
-          "yoga",
-          "flexibility",
-          "workout",
-          "gym",
-          "sport"
-        ]
-      },
-      "fingerprint": "1141dcc5bab1",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Силуэт человека в растяжке с выпадом вперёд, обозначает упражнения на растяжку, фитнес и разминку.",
-        "synonyms": [
-          "растяжка",
-          "разминка",
-          "фитнес",
-          "спорт",
-          "упражнения",
-          "гибкость",
-          "йога",
-          "тренировка",
-          "зал"
-        ]
-      },
+      "fingerprint": "81e45adc7f73",
       "tags": [
         "exercise",
         "yoga",
@@ -237904,6 +241385,19 @@
         "video",
         "accessibility",
         "subtitles"
+      ]
+    },
+    "subtitles-filled": {
+      "fingerprint": "75755bbb606c",
+      "tags": [
+        "captions",
+        "closed-captions",
+        "cc",
+        "accessibility",
+        "a11y",
+        "video",
+        "text",
+        "transcript"
       ]
     },
     "subtitles-off": {
@@ -238700,38 +242194,7 @@
       ]
     },
     "swimming": {
-      "en": {
-        "description": "Shows a swimmer stroking through waves; it usually means swimming, a pool, or water sports.",
-        "synonyms": [
-          "swim",
-          "swimmer",
-          "pool",
-          "water",
-          "sport",
-          "summer",
-          "athlete",
-          "waves",
-          "sea",
-          "olympics"
-        ]
-      },
-      "fingerprint": "aea7416c9d64",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображает плывущего человека над волнами; обозначает плавание, бассейн или водный спорт.",
-        "synonyms": [
-          "плавание",
-          "пловец",
-          "бассейн",
-          "вода",
-          "спорт",
-          "плавать",
-          "волны",
-          "лето",
-          "море",
-          "спортсмен"
-        ]
-      },
+      "fingerprint": "9e9be358d832",
       "tags": [
         "swim",
         "swimmer",
@@ -239796,6 +243259,20 @@
         "tabular"
       ]
     },
+    "table-column-filled": {
+      "fingerprint": "c0f67fe54690",
+      "tags": [
+        "column",
+        "spreadsheet",
+        "grid",
+        "data",
+        "table",
+        "excel",
+        "cells",
+        "sheet",
+        "tabular"
+      ]
+    },
     "table-dashed": {
       "en": {
         "description": "A dashed square outline with a plus sign in the center, representing a placeholder table or empty cells.",
@@ -240491,6 +243968,20 @@
           "режиссура"
         ]
       },
+      "tags": [
+        "row",
+        "spreadsheet",
+        "grid",
+        "data",
+        "table",
+        "excel",
+        "cells",
+        "sheet",
+        "tabular"
+      ]
+    },
+    "table-row-filled": {
+      "fingerprint": "9c3da6a7a934",
       "tags": [
         "row",
         "spreadsheet",
@@ -241884,6 +245375,22 @@
         "starred"
       ]
     },
+    "tag-starred-filled": {
+      "fingerprint": "77040d1f35b6",
+      "tags": [
+        "label",
+        "price-tag",
+        "favorite",
+        "featured",
+        "star",
+        "bookmark",
+        "price",
+        "sale",
+        "shopping",
+        "tag",
+        "starred"
+      ]
+    },
     "tag-up": {
       "en": {
         "description": "An outlined price tag with a hole and an upward arrow at the bottom right, usually meaning a price increase or uploading a tag.",
@@ -242075,6 +245582,21 @@
         "down"
       ]
     },
+    "tags-chevron-down-filled": {
+      "fingerprint": "685cd458a0b2",
+      "tags": [
+        "labels",
+        "tags",
+        "chevron",
+        "caret",
+        "dropdown",
+        "expand",
+        "categories",
+        "filter",
+        "select",
+        "down"
+      ]
+    },
     "tags-chevron-left": {
       "en": {
         "description": "Three overlapping left-pointing chevrons, usually signaling going back, previous item, or rewinding.",
@@ -242104,6 +245626,21 @@
           "двойная стрелка"
         ]
       },
+      "tags": [
+        "labels",
+        "tags",
+        "chevron",
+        "caret",
+        "dropdown",
+        "previous",
+        "categories",
+        "filter",
+        "select",
+        "left"
+      ]
+    },
+    "tags-chevron-left-filled": {
+      "fingerprint": "c1cba6b62def",
       "tags": [
         "labels",
         "tags",
@@ -242161,6 +245698,21 @@
         "right"
       ]
     },
+    "tags-chevron-right-filled": {
+      "fingerprint": "36c83f7d8682",
+      "tags": [
+        "labels",
+        "tags",
+        "chevron",
+        "caret",
+        "dropdown",
+        "next",
+        "categories",
+        "filter",
+        "select",
+        "right"
+      ]
+    },
     "tags-chevron-up": {
       "en": {
         "description": "Two stacked upward chevrons forming an outlined shape, usually meaning collapse, scroll up, or ascending sort.",
@@ -242194,6 +245746,21 @@
           "фильтр"
         ]
       },
+      "tags": [
+        "labels",
+        "tags",
+        "chevron",
+        "caret",
+        "dropdown",
+        "collapse",
+        "categories",
+        "filter",
+        "select",
+        "up"
+      ]
+    },
+    "tags-chevron-up-filled": {
+      "fingerprint": "d16b5167296c",
       "tags": [
         "labels",
         "tags",
@@ -242717,6 +246284,19 @@
         "arrow"
       ]
     },
+    "target-filled": {
+      "fingerprint": "a4838ff60d89",
+      "tags": [
+        "bullseye",
+        "aim",
+        "goal",
+        "focus",
+        "objective",
+        "crosshair",
+        "target",
+        "goals"
+      ]
+    },
     "target-off": {
       "en": {
         "description": "A concentric bullseye target crossed out by a diagonal line, meaning a disabled or inactive target.",
@@ -242851,6 +246431,34 @@
         "invoice"
       ]
     },
+    "tax-euro-filled": {
+      "fingerprint": "fdc5ed70cb1c",
+      "tags": [
+        "tax",
+        "taxes",
+        "vat",
+        "fee",
+        "duty",
+        "euro",
+        "eur",
+        "finance",
+        "invoice"
+      ]
+    },
+    "tax-filled": {
+      "fingerprint": "2e89153f1ce7",
+      "tags": [
+        "tax",
+        "taxes",
+        "vat",
+        "fee",
+        "duty",
+        "finance",
+        "government",
+        "percentage",
+        "invoice"
+      ]
+    },
     "tax-pound": {
       "en": {
         "description": "A money bag marked with a pound sign, representing taxes or fees paid in British pounds.",
@@ -242884,6 +246492,21 @@
           "деньги"
         ]
       },
+      "tags": [
+        "tax",
+        "taxes",
+        "vat",
+        "fee",
+        "duty",
+        "pound",
+        "gbp",
+        "sterling",
+        "finance",
+        "invoice"
+      ]
+    },
+    "tax-pound-filled": {
+      "fingerprint": "36af805c173c",
       "tags": [
         "tax",
         "taxes",
@@ -243159,6 +246782,20 @@
         "imperial",
         "forecast",
         "unit"
+      ]
+    },
+    "temperature-filled": {
+      "fingerprint": "9d77aca64f15",
+      "tags": [
+        "temperature",
+        "thermometer",
+        "weather",
+        "celsius",
+        "fahrenheit",
+        "degrees",
+        "heat",
+        "cold",
+        "forecast"
       ]
     },
     "temperature-minus": {
@@ -243727,6 +247364,22 @@
           "окно команд"
         ]
       },
+      "tags": [
+        "console",
+        "command-line",
+        "cli",
+        "shell",
+        "prompt",
+        "bash",
+        "cmd",
+        "command",
+        "window",
+        "code",
+        "terminal"
+      ]
+    },
+    "terminal-2-filled": {
+      "fingerprint": "50e76bcb41c7",
       "tags": [
         "console",
         "command-line",
@@ -246122,6 +249775,19 @@
         "clock"
       ]
     },
+    "time-duration-60-filled": {
+      "fingerprint": "9a42e12cab77",
+      "tags": [
+        "duration",
+        "sixty",
+        "60-minutes",
+        "hour",
+        "one-hour",
+        "timer",
+        "time",
+        "clock"
+      ]
+    },
     "time-duration-90": {
       "en": {
         "description": "A black circle enclosing the number 90, indicating a duration of ninety minutes or an hour and a half.",
@@ -247013,6 +250679,19 @@
         "tools"
       ]
     },
+    "tool-filled": {
+      "fingerprint": "08a8d5e9423c",
+      "tags": [
+        "wrench",
+        "spanner",
+        "tool",
+        "repair",
+        "fix",
+        "settings",
+        "maintenance",
+        "tools"
+      ]
+    },
     "tools": {
       "en": {
         "description": "Two crossed tools, resembling a pencil and a ruler, usually meaning tools, repair, or settings in an interface.",
@@ -247414,6 +251093,20 @@
           "совет"
         ]
       },
+      "tags": [
+        "tooltip",
+        "hint",
+        "popover",
+        "info",
+        "help",
+        "hover",
+        "callout",
+        "tools",
+        "tip"
+      ]
+    },
+    "tooltip-filled": {
+      "fingerprint": "1f78eb57cfc7",
       "tags": [
         "tooltip",
         "hint",
@@ -248180,6 +251873,19 @@
         "fort"
       ]
     },
+    "tower-filled": {
+      "fingerprint": "cc9ce1d86063",
+      "tags": [
+        "tower",
+        "castle",
+        "fortress",
+        "rook",
+        "chess",
+        "building",
+        "turret",
+        "fort"
+      ]
+    },
     "tower-off": {
       "en": {
         "description": "A crenellated tower crossed out by a diagonal line, indicating a turned-off or unavailable tower.",
@@ -248476,6 +252182,19 @@
           "перекрёсток"
         ]
       },
+      "tags": [
+        "traffic-light",
+        "stoplight",
+        "signal",
+        "semaphore",
+        "road",
+        "red",
+        "yellow",
+        "green"
+      ]
+    },
+    "traffic-lights-filled": {
+      "fingerprint": "911b7bcb0876",
       "tags": [
         "traffic-light",
         "stoplight",
@@ -249725,36 +253444,7 @@
       ]
     },
     "treadmill": {
-      "en": {
-        "description": "A black silhouette of a person running on a treadmill machine, representing running, cardio workouts, or gym exercise.",
-        "synonyms": [
-          "exercise machine",
-          "jogging",
-          "sprint",
-          "workout",
-          "cardio machine",
-          "gym",
-          "fitness",
-          "running machine",
-          "physical activity"
-        ]
-      },
-      "fingerprint": "55cfad969d57",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Черный силуэт человека, бегущего по беговой дорожке тренажера; обозначает бег, кардио и фитнес-зал.",
-        "synonyms": [
-          "беговая дорожка",
-          "тренажер",
-          "бег",
-          "бегун",
-          "кардио",
-          "фитнес",
-          "спортзал",
-          "тренировка",
-          "спорт"
-        ]
-      },
+      "fingerprint": "30996dd2312b",
       "tags": [
         "treadmill",
         "running",
@@ -249799,6 +253489,19 @@
           "приз"
         ]
       },
+      "tags": [
+        "treasure",
+        "chest",
+        "loot",
+        "reward",
+        "gold",
+        "pirate",
+        "game",
+        "box"
+      ]
+    },
+    "treasure-chest-filled": {
+      "fingerprint": "7df79713f9e7",
       "tags": [
         "treasure",
         "chest",
@@ -249898,34 +253601,7 @@
       ]
     },
     "trekking": {
-      "en": {
-        "description": "A black pictogram of a person walking with a trekking pole, usually meaning hiking or outdoor activity.",
-        "synonyms": [
-          "hiking",
-          "hiker",
-          "hike",
-          "walking stick",
-          "backpacking",
-          "trail",
-          "outdoor",
-          "adventure"
-        ]
-      },
-      "fingerprint": "6b0d12ae6879",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Чёрная фигура человека, идущего с палкой для трекинга в руке; обозначает пеший поход и активный отдых на природе.",
-        "synonyms": [
-          "поход",
-          "туризм",
-          "турист",
-          "пеший поход",
-          "прогулка",
-          "активный отдых",
-          "палка для ходьбы",
-          "природа"
-        ]
-      },
+      "fingerprint": "2bfc071d0844",
       "tags": [
         "hiking",
         "trekking",
@@ -250480,6 +254156,19 @@
         "triangular"
       ]
     },
+    "triangle-minus-filled": {
+      "fingerprint": "e0db29d09114",
+      "tags": [
+        "triangle",
+        "shape",
+        "remove",
+        "subtract",
+        "delete",
+        "delta",
+        "polygon",
+        "triangular"
+      ]
+    },
     "triangle-off": {
       "en": {
         "description": "An outlined triangle crossed out by a diagonal line, indicating a disabled or inactive triangle shape.",
@@ -250594,6 +254283,19 @@
           "создать"
         ]
       },
+      "tags": [
+        "triangle",
+        "shape",
+        "add",
+        "create",
+        "new",
+        "delta",
+        "polygon",
+        "triangular"
+      ]
+    },
+    "triangle-plus-filled": {
+      "fingerprint": "1f7d1ce86d16",
       "tags": [
         "triangle",
         "shape",
@@ -251329,6 +255031,19 @@
           "шрифты"
         ]
       },
+      "tags": [
+        "typeface",
+        "font",
+        "typography",
+        "letter",
+        "text",
+        "glyph",
+        "fonts",
+        "glyphs"
+      ]
+    },
+    "typeface-filled": {
+      "fingerprint": "9f781cc3ae70",
       "tags": [
         "typeface",
         "font",
@@ -253118,6 +256833,19 @@
         "shape"
       ]
     },
+    "user-pentagon-filled": {
+      "fingerprint": "f2fa4f6dceaf",
+      "tags": [
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "member",
+        "pentagon",
+        "badge",
+        "shape"
+      ]
+    },
     "user-pin": {
       "en": {
         "description": "A person silhouette with a location map pin at bottom right, meaning a user's location or address.",
@@ -253574,6 +257302,19 @@
         "frame"
       ]
     },
+    "user-square-filled": {
+      "fingerprint": "df0ffbe19b11",
+      "tags": [
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "member",
+        "square",
+        "badge",
+        "frame"
+      ]
+    },
     "user-square-rounded": {
       "en": {
         "description": "Outlined person inside a rounded square, commonly representing a user, profile, or account.",
@@ -253605,6 +257346,21 @@
           "квадрат"
         ]
       },
+      "tags": [
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "member",
+        "square",
+        "rounded",
+        "squircle",
+        "badge",
+        "frame"
+      ]
+    },
+    "user-square-rounded-filled": {
+      "fingerprint": "585a733ec9f9",
       "tags": [
         "person",
         "account",
@@ -254873,6 +258629,20 @@
         "design-thinking"
       ]
     },
+    "ux-circle-filled": {
+      "fingerprint": "68795996ddc3",
+      "tags": [
+        "ux",
+        "user-experience",
+        "design",
+        "circle",
+        "user",
+        "ui",
+        "user-interface",
+        "usability",
+        "design-thinking"
+      ]
+    },
     "vaccine": {
       "en": {
         "description": "A diagonal syringe with plunger and needle; it represents a vaccine, vaccination, or injection.",
@@ -255095,6 +258865,19 @@
         "cleaner"
       ]
     },
+    "vacuum-cleaner-filled": {
+      "fingerprint": "59a0c422577a",
+      "tags": [
+        "vacuum",
+        "hoover",
+        "robot-vacuum",
+        "roomba",
+        "cleaning",
+        "housework",
+        "home",
+        "cleaner"
+      ]
+    },
     "variable": {
       "en": {
         "description": "The picture shows the letter x inside parentheses, representing a variable in math and programming.",
@@ -255301,6 +259084,19 @@
           "деньги"
         ]
       },
+      "tags": [
+        "vault",
+        "safe",
+        "security",
+        "bank",
+        "lock",
+        "secure",
+        "storage",
+        "money"
+      ]
+    },
+    "vault-filled": {
+      "fingerprint": "375eb6057a86",
       "tags": [
         "vault",
         "safe",
@@ -256281,6 +260077,19 @@
         "frame"
       ]
     },
+    "viewfinder-filled": {
+      "fingerprint": "0ea4f9036414",
+      "tags": [
+        "viewfinder",
+        "crosshair",
+        "target",
+        "aim",
+        "focus",
+        "camera",
+        "focus-frame",
+        "frame"
+      ]
+    },
     "viewfinder-off": {
       "en": {
         "description": "A crossed-out circular crosshair with four tick marks, meaning viewfinder or focus mode is turned off.",
@@ -256521,6 +260330,19 @@
           "точки по кругу"
         ]
       },
+      "tags": [
+        "vignette",
+        "photo",
+        "effect",
+        "filter",
+        "edge",
+        "darken",
+        "image",
+        "editing"
+      ]
+    },
+    "vignette-filled": {
+      "fingerprint": "b316d053761a",
       "tags": [
         "vignette",
         "photo",
@@ -256914,6 +260736,19 @@
         "glossary"
       ]
     },
+    "vocabulary-filled": {
+      "fingerprint": "45094d3b2d51",
+      "tags": [
+        "vocabulary",
+        "dictionary",
+        "translate",
+        "translation",
+        "language",
+        "book",
+        "words",
+        "glossary"
+      ]
+    },
     "vocabulary-off": {
       "en": {
         "description": "Shows an open book with two dots on its pages crossed by a diagonal line, meaning vocabulary or translation is turned off.",
@@ -257261,6 +261096,19 @@
         "speaker-low"
       ]
     },
+    "volume-4-filled": {
+      "fingerprint": "7fa39c461bb1",
+      "tags": [
+        "volume",
+        "sound",
+        "speaker",
+        "audio",
+        "lowest",
+        "quiet",
+        "loudness",
+        "speaker-low"
+      ]
+    },
     "volume-off": {
       "en": {
         "description": "A speaker with sound waves crossed out by a diagonal line, usually meaning sound is muted or turned off.",
@@ -257347,38 +261195,7 @@
       ]
     },
     "walk": {
-      "en": {
-        "description": "A black stick figure of a person mid-stride, commonly representing walking, pedestrians or a walking mode.",
-        "synonyms": [
-          "pedestrian",
-          "walking",
-          "stroll",
-          "person",
-          "steps",
-          "hiking",
-          "walker",
-          "on foot",
-          "go walking",
-          "footpath"
-        ]
-      },
-      "fingerprint": "1edf5fcff917",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Чёрная фигура человека в движении, идущего шагом; обозначает пешеходный режим, прогулку или ходьбу.",
-        "synonyms": [
-          "пешеход",
-          "ходьба",
-          "прогулка",
-          "идти пешком",
-          "человек",
-          "шаг",
-          "поход",
-          "пешком",
-          "гулять",
-          "походка"
-        ]
-      },
+      "fingerprint": "0973abd7eef2",
       "tags": [
         "walk",
         "walking",
@@ -257421,6 +261238,19 @@
           "фаервол"
         ]
       },
+      "tags": [
+        "wall",
+        "brick",
+        "firewall",
+        "construction",
+        "building",
+        "bricks",
+        "brickwall",
+        "barrier"
+      ]
+    },
+    "wall-filled": {
+      "fingerprint": "2cdfdf4c278a",
       "tags": [
         "wall",
         "brick",
@@ -257693,6 +261523,20 @@
         "wand"
       ]
     },
+    "wand-filled": {
+      "fingerprint": "50680adc02d1",
+      "tags": [
+        "magic",
+        "magic-wand",
+        "wizard",
+        "auto",
+        "ai",
+        "sparkle",
+        "tool",
+        "magic-trick",
+        "wand"
+      ]
+    },
     "wand-off": {
       "en": {
         "description": "A magic wand crossed out by a diagonal line with sparkles, usually meaning magic or effects are turned off.",
@@ -257870,6 +261714,21 @@
         "wash"
       ]
     },
+    "wash-dry-1-filled": {
+      "fingerprint": "d6db3fa47873",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry",
+        "drying",
+        "low-heat",
+        "laundry-symbol",
+        "garment",
+        "wash"
+      ]
+    },
     "wash-dry-2": {
       "en": {
         "description": "Rounded square with a circle and two dots inside, the laundry care symbol for tumble drying at medium heat.",
@@ -257901,6 +261760,21 @@
           "стирка"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry",
+        "drying",
+        "medium-heat",
+        "laundry-symbol",
+        "garment",
+        "wash"
+      ]
+    },
+    "wash-dry-2-filled": {
+      "fingerprint": "6204faba94d5",
       "tags": [
         "laundry",
         "care-label",
@@ -257956,6 +261830,21 @@
         "wash"
       ]
     },
+    "wash-dry-3-filled": {
+      "fingerprint": "e59d6610ca0e",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry",
+        "drying",
+        "high-heat",
+        "laundry-symbol",
+        "garment",
+        "wash"
+      ]
+    },
     "wash-dry-a": {
       "en": {
         "description": "Draws a letter A inside a circle, a garment care symbol meaning the item can be dry-cleaned with any solvent.",
@@ -257987,6 +261876,22 @@
           "символ стирки"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry-clean",
+        "any-solvent",
+        "laundry-symbol",
+        "garment",
+        "textile",
+        "wash",
+        "dry"
+      ]
+    },
+    "wash-dry-a-filled": {
+      "fingerprint": "d225a81c3a7b",
       "tags": [
         "laundry",
         "care-label",
@@ -258048,6 +261953,22 @@
         "dip"
       ]
     },
+    "wash-dry-dip-filled": {
+      "fingerprint": "2417776be15d",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "drip-dry",
+        "dry",
+        "drying",
+        "laundry-symbol",
+        "garment",
+        "wash",
+        "dip"
+      ]
+    },
     "wash-dry-f": {
       "en": {
         "description": "A letter F inside a circle, a garment care label symbol meaning dry cleaning with petroleum solvent.",
@@ -258081,6 +262002,22 @@
           "ткань"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry-clean",
+        "petroleum-solvent",
+        "laundry-symbol",
+        "garment",
+        "textile",
+        "wash",
+        "dry"
+      ]
+    },
+    "wash-dry-f-filled": {
+      "fingerprint": "501a1cddf62f",
       "tags": [
         "laundry",
         "care-label",
@@ -258136,6 +262073,20 @@
         "garment"
       ]
     },
+    "wash-dry-flat-filled": {
+      "fingerprint": "4c2a7ee82787",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry-flat",
+        "dry",
+        "drying",
+        "laundry-symbol",
+        "garment"
+      ]
+    },
     "wash-dry-hang": {
       "en": {
         "description": "Draws a rounded square with a curved line near the top, meaning laundry care, hang or line drying.",
@@ -258167,6 +262118,21 @@
           "бельё"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "line-dry",
+        "hang-dry",
+        "dry",
+        "drying",
+        "wash",
+        "hang"
+      ]
+    },
+    "wash-dry-hang-filled": {
+      "fingerprint": "88b99520f876",
       "tags": [
         "laundry",
         "care-label",
@@ -258273,6 +262239,22 @@
         "dry"
       ]
     },
+    "wash-dry-p-filled": {
+      "fingerprint": "5c29f8ed5f27",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry-clean",
+        "perchloroethylene",
+        "laundry-symbol",
+        "garment",
+        "textile",
+        "wash",
+        "dry"
+      ]
+    },
     "wash-dry-shade": {
       "en": {
         "description": "A square with diagonal stripes in its upper-left area, the care-label symbol for drying garments in shade.",
@@ -258318,6 +262300,22 @@
         "shade"
       ]
     },
+    "wash-dry-shade-filled": {
+      "fingerprint": "ffc51269d524",
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "dry-in-shade",
+        "dry",
+        "drying",
+        "laundry-symbol",
+        "garment",
+        "wash",
+        "shade"
+      ]
+    },
     "wash-dry-w": {
       "en": {
         "description": "A bold letter W inside a circle, a care-label symbol meaning professional wet cleaning for garments.",
@@ -258349,6 +262347,22 @@
           "ткань"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "wet-clean",
+        "professional",
+        "laundry-symbol",
+        "garment",
+        "textile",
+        "wash",
+        "dry"
+      ]
+    },
+    "wash-dry-w-filled": {
+      "fingerprint": "206e17a9240c",
       "tags": [
         "laundry",
         "care-label",
@@ -258618,6 +262632,22 @@
           "барабан"
         ]
       },
+      "tags": [
+        "washing-machine",
+        "washer",
+        "laundry",
+        "appliance",
+        "clothes",
+        "laundry-symbol",
+        "garment",
+        "textile",
+        "washing",
+        "wash",
+        "machine"
+      ]
+    },
+    "wash-machine-filled": {
+      "fingerprint": "a4eea9ae9763",
       "tags": [
         "washing-machine",
         "washer",
@@ -259025,6 +263055,23 @@
           "символ сушки"
         ]
       },
+      "tags": [
+        "laundry",
+        "care-label",
+        "clothes",
+        "washing",
+        "tumble-dry",
+        "dryer",
+        "drying",
+        "laundry-symbol",
+        "garment",
+        "wash",
+        "tumble",
+        "dry"
+      ]
+    },
+    "wash-tumble-dry-filled": {
+      "fingerprint": "04eda5bae55c",
       "tags": [
         "laundry",
         "care-label",
@@ -259595,6 +263642,19 @@
           "резина"
         ]
       },
+      "tags": [
+        "wheel",
+        "tire",
+        "tyre",
+        "car",
+        "rim",
+        "spin",
+        "wheels",
+        "tyres"
+      ]
+    },
+    "wheel-filled": {
+      "fingerprint": "10b67fea0b63",
       "tags": [
         "wheel",
         "tire",
@@ -260251,6 +264311,19 @@
           "застеклённый проём"
         ]
       },
+      "tags": [
+        "window",
+        "house",
+        "home",
+        "glass",
+        "frame",
+        "building",
+        "gust",
+        "windows"
+      ]
+    },
+    "window-filled": {
+      "fingerprint": "ce0a42493a71",
       "tags": [
         "window",
         "house",
@@ -261299,6 +265372,19 @@
           "сетка"
         ]
       },
+      "tags": [
+        "latitude",
+        "parallels",
+        "globe",
+        "earth",
+        "world",
+        "geography",
+        "coordinates",
+        "planet"
+      ]
+    },
+    "world-latitude-filled": {
+      "fingerprint": "2cf29cdcfbda",
       "tags": [
         "latitude",
         "parallels",
@@ -262432,6 +266518,21 @@
           "стереть"
         ]
       },
+      "tags": [
+        "close",
+        "cancel",
+        "remove",
+        "delete",
+        "dismiss",
+        "exit",
+        "clear",
+        "cross",
+        "times",
+        "x"
+      ]
+    },
+    "x-mark-filled": {
+      "fingerprint": "586b18aec12a",
       "tags": [
         "close",
         "cancel",
@@ -264511,6 +268612,23 @@
           "cli"
         ]
       },
+      "tags": [
+        "zsh",
+        "z-shell",
+        "shell",
+        "terminal",
+        "command-line",
+        "cli",
+        "console",
+        "prompt",
+        "bash",
+        "unix",
+        "macos",
+        "linux"
+      ]
+    },
+    "zsh-filled": {
+      "fingerprint": "e1e5b227a777",
       "tags": [
         "zsh",
         "z-shell",
