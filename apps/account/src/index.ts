@@ -5,7 +5,7 @@
 
 import { handleApi } from "./api.js";
 import { cleanup } from "./cleanup.js";
-import { BUILD, DIGEST, SITE_ORIGIN } from "./config.js";
+import { BUILD, CLEANUP_CRON, SITE_ORIGIN } from "./config.js";
 import { sendDigest } from "./digest.js";
 import type { Context, Env } from "./env.js";
 import { failure, SECURITY_HEADERS } from "./http.js";
@@ -76,7 +76,10 @@ export default {
     controller: { cron?: string; scheduledTime?: number },
     env: Env,
   ): Promise<void> {
-    const digest = controller.cron === DIGEST.cron;
+    // Расписаний два: уборка и письмо (DIGEST.cron). Письмо — всё, что не уборка: если Cloudflare вернёт
+    // строку письма в своём написании (регистр, номер дня вместо «MON»), письмо всё равно уйдёт.
+    const digest =
+      controller.cron !== undefined && controller.cron !== CLEANUP_CRON;
     try {
       await ensureSchema(env.DB);
       if (digest) {

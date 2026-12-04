@@ -409,6 +409,15 @@ describe("рассылка недели", () => {
     expect(lettersTo(w.mail, "ann@example.com")).toHaveLength(1);
   });
 
+  it("расписание письма в написании Cloudflare (регистр, номер дня) — всё равно письмо, а не уборка", async () => {
+    for (const cron of ["0 7-10 * * mon", "0 7-10 * * 2"]) {
+      const { w, follow } = await people();
+      await follow("ann@example.com", ["lucide"]);
+      await worker.scheduled({ cron, scheduledTime: MONDAY }, w.env);
+      expect(lettersTo(w.mail, "ann@example.com")).toHaveLength(1);
+    }
+  });
+
   it("первый запуск записывает историю по датам выпусков: в письмо — только неделя письма, утро понедельника — через неделю", async () => {
     const { w, follow } = await people();
     await follow("ann@example.com", ["lucide", "tabler"]);
