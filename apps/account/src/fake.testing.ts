@@ -45,6 +45,21 @@ export function memoryBucket(): R2Like & {
       for (const key of Array.isArray(keys) ? keys : [keys])
         objects.delete(key);
     },
+    // Как R2: до 1000 ключей за раз, по алфавиту; продолжение — cursor (здесь — последний отданный ключ).
+    async list({ prefix, cursor }) {
+      const keys = [...objects.keys()]
+        .filter(
+          (k) => k.startsWith(prefix) && (cursor === undefined || k > cursor),
+        )
+        .sort();
+      const page = keys.slice(0, 1000);
+      const truncated = keys.length > page.length;
+      return {
+        objects: page.map((key) => ({ key })),
+        truncated,
+        ...(truncated ? { cursor: page[page.length - 1] } : {}),
+      };
+    },
   };
 }
 

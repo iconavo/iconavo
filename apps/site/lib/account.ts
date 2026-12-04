@@ -55,6 +55,12 @@ const CAPTCHA_HEADER = "x-captcha-response";
 const LOCALE_HEADER = "x-iconavo-locale";
 const CAPTCHA_STATE_HEADER = "x-iconavo-captcha";
 
+/** Коды 429 сервиса с долгой паузой: у них свои тексты, а не «попробуйте через минуту». */
+export const LONG_WAITS: ReadonlySet<string> = new Set([
+  "TOO_MANY_ATTEMPTS",
+  "TOO_MANY_MESSAGES",
+]);
+
 /** Пределы сервиса: код — 6 цифр, повтор письма — через минуту, пароль — 8…128 знаков. */
 export const CODE_LENGTH = 6;
 export const RESEND_SECONDS = 60;
@@ -279,7 +285,11 @@ export async function request<T = unknown>(
     code: res.ok
       ? ""
       : res.status === 429
-        ? "RATE_LIMITED"
+        ? // Свои паузы сервиса — со своими текстами: 15 минут после неверных паролей, до суток у обратной
+          // связи; остальные 429 — «через минуту» (ревизия 6в).
+          typeof own === "string" && LONG_WAITS.has(own)
+          ? own
+          : "RATE_LIMITED"
         : typeof own === "string"
           ? own
           : `HTTP_${res.status}`,
@@ -393,8 +403,8 @@ export const cabinetApi = {
     request<{ url?: unknown }>("/api/auth/link-social", {
       body: { provider: "google", ...urls },
     }),
-  disconnectGoogle: () =>
-    request("/api/account/google/disconnect", { body: {} }),
+  disconnectGoogle: (password: string) =>
+    request("/api/account/google/disconnect", { body: { password } }),
   deleteAccount: (email: string, password: string) =>
     request("/api/account/delete", { body: { email, password } }),
 };

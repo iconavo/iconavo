@@ -7,7 +7,7 @@
 import type { D1Like } from "@iconavo-ui/d1";
 import { FEEDBACK, UNVERIFIED_TTL_MS } from "./config.js";
 import type { R2Like } from "./env.js";
-import { deleteObjects } from "./photos.js";
+import { deleteObjects, deleteUserFiles } from "./photos.js";
 
 export interface CleanupResult {
   codes: number;
@@ -34,6 +34,13 @@ export async function cleanup(
 ): Promise<CleanupResult> {
   const iso = new Date(now).toISOString();
   const stale = new Date(now - UNVERIFIED_TTL_MS).toISOString();
+  // Файлы удаляемых — до строк (ревизия 6в): после строк на них не ссылался бы никто. Не вышло — строки
+  // остаются до следующего запуска.
+  const { results: doomed } = await db
+    .prepare(UNVERIFIED)
+    .bind(stale)
+    .all<{ id: string }>();
+  for (const { id } of doomed) await deleteUserFiles(files, id);
   const [codes, sessions, , , users, failures] = await db.batch([
     db.prepare(`delete from "verification" where "expiresAt" < ?`).bind(iso),
     db.prepare(`delete from "session" where "expiresAt" < ?`).bind(iso),

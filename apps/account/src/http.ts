@@ -26,7 +26,8 @@ export function corsHeaders(site: string): Record<string, string> {
   return {
     "access-control-allow-origin": site,
     "access-control-allow-credentials": "true",
-    "access-control-expose-headers": CAPTCHA_STATE_HEADER,
+    // Retry-After — сайту: сколько ждать после 429 (ревизия 6в).
+    "access-control-expose-headers": `${CAPTCHA_STATE_HEADER}, retry-after`,
     vary: "Origin",
   };
 }

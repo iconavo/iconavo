@@ -273,6 +273,18 @@ describe("запросы к сервису", () => {
     });
     expect((await send()).code).toBe("HTTP_502");
   });
+
+  it("429 с долгой паузой сервиса — свой код и текст, а не «через минуту»", async () => {
+    const f = fakeFetch(
+      json({ code: "TOO_MANY_ATTEMPTS" }, 429, { "retry-after": "900" }),
+      json({ code: "TOO_MANY_MESSAGES" }, 429, { "retry-after": "3600" }),
+      json({ code: "SOMETHING_ELSE" }, 429),
+    );
+    const send = () => request("/x", { body: {}, fetchFn: f.fn });
+    expect((await send()).code).toBe("TOO_MANY_ATTEMPTS");
+    expect((await send()).code).toBe("TOO_MANY_MESSAGES");
+    expect((await send()).code).toBe("RATE_LIMITED");
+  });
 });
 
 describe("Turnstile", () => {

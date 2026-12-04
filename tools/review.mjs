@@ -258,6 +258,52 @@ const PARTS = [
     security: false,
     paths: pipe("enrich", "embed"),
   },
+  // Шаг 3 фазы 5, 6в: код аккаунтов, появившийся после ревизии 24 ноября 2026.
+  {
+    id: "20",
+    title: "Аккаунты: сервис, база D1, сборка, проверка и выкладка",
+    level: "high",
+    security: true,
+    paths: [
+      "apps/account/src",
+      "packages/d1/src",
+      ...pipe("account"),
+      ".github/workflows/account.yml",
+    ],
+    extra: ["apps/account/package.json"],
+  },
+  {
+    id: "21",
+    title:
+      "Аккаунты на сайте: вход, кабинет, обратная связь, подписки, рюкзак, Privacy и Terms",
+    level: "high",
+    security: true,
+    paths: [
+      ...components("account", "subscribed"),
+      `${SITE}/components/catalog/SubscribeButton.tsx`,
+      ...["Account", "Legal", "Subscribed", "Unsubscribe"].map(
+        (name) => `${SITE}/components/pages/${name}.tsx`,
+      ),
+      ...["account", "subscribed", "unsubscribe", "privacy", "terms"].flatMap(
+        (name) => [`${SITE}/app/(en)/${name}`, `${SITE}/app/(ru)/ru/${name}`],
+      ),
+      ...lib(
+        "account",
+        "account-config",
+        "bag-sync",
+        "bag",
+        "crop",
+        "feedback",
+        "legal",
+        "subscriptions",
+        "toast",
+        "turnstile",
+        "unsubscribe",
+        "updates",
+        "headers",
+      ),
+    ],
+  },
 ];
 
 function git(args, env) {

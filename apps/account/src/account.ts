@@ -3,9 +3,10 @@
 // - `POST /api/account/sign-up { email, locale }` — начало регистрации: почта свободна и может
 //   регистрироваться (закрытый режим) — письмо с кодом. Почта занята — 409, как в макете. Код — код входа
 //   Better Auth: вход им создаёт аккаунт с подтверждённой почтой.
-// - `POST /api/account/password { newPassword }` — пароль сразу после регистрации: только своему аккаунту,
-//   без пароля и не позже 30 минут после создания. Потом пароль задаётся восстановлением по коду на почту
-//   (решение владельца 27 ноября 2026: опасное — только с паролем или кодом).
+// - `POST /api/account/password { newPassword }` — пароль сразу после регистрации кодом: только своему
+//   аккаунту, у которого нет ни одного способа входа (вход кодом их не создаёт, вход через Google — создаёт),
+//   и не позже 30 минут после создания. Остальные задают пароль восстановлением по коду на почту (решение
+//   владельца 27 ноября 2026: опасное — только с паролем или кодом; ревизия 6в).
 
 import { APIError } from "better-auth/api";
 import type { Auth } from "./auth.js";
@@ -18,6 +19,7 @@ import {
 } from "./config.js";
 import type { Env } from "./env.js";
 import { failure, json } from "./http.js";
+import { sessionOf } from "./session.js";
 
 export const SIGN_UP_PATH = `${ACCOUNT_PATH}/sign-up`;
 export const PASSWORD_PATH = `${ACCOUNT_PATH}/password`;
@@ -41,10 +43,20 @@ export function fromApiError(e: unknown): Response | undefined {
   );
 }
 
+/** Письмо с кодом на эту почту можно отправить (лимит — раз в минуту); нельзя — false. */
+export type SpendCode = (email: string) => Promise<boolean>;
+
+/** Отказ лимита писем с кодом. */
+export const codeLimited = () =>
+  failure(429, "RATE_LIMITED", "Wait a minute before asking for a new code", {
+    "retry-after": "60",
+  });
+
 async function signUp(
   body: Record<string, unknown>,
   env: Env,
   auth: Auth,
+  spendCode: SpendCode,
 ): Promise<Response> {
   const email = emailOf(body.email);
   if (email === "") {
@@ -57,6 +69,8 @@ async function signUp(
   if ((await ctx.internalAdapter.findUserByEmail(email)) !== null) {
     return failure(409, "EMAIL_TAKEN", "This email already has an account");
   }
+  // Лимит на почту — прямо перед письмом (ревизия 6в): отказ выше его не тратит.
+  if (!(await spendCode(email))) return codeLimited();
   await auth.api.sendVerificationOTP({
     body: { email, type: "sign-in" },
     headers: new Headers({ [LOCALE_HEADER]: localeOf(String(body.locale)) }),
@@ -70,11 +84,11 @@ async function setPassword(
   auth: Auth,
   now: number,
 ): Promise<Response> {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (session === null) {
+  const session = await sessionOf(request, auth);
+  if (session === undefined) {
     return failure(401, "UNAUTHORIZED", "Sign in first");
   }
-  const created = new Date(session.user.createdAt).getTime();
+  const created = new Date(String(session.user.createdAt)).getTime();
   if (!(now - created <= SET_PASSWORD_WINDOW_MS)) {
     return failure(
       403,
@@ -86,6 +100,15 @@ async function setPassword(
   const accounts = await ctx.internalAdapter.findAccounts(session.user.id);
   if (accounts.some((a) => a.providerId === "credential")) {
     return failure(409, "PASSWORD_ALREADY_SET", "The password is already set");
+  }
+  // Только после регистрации кодом: у такого аккаунта способов входа нет. Пришёл через Google — пароль
+  // задаётся кодом на почту, одного сеанса мало (ревизия 6в).
+  if (accounts.length > 0) {
+    return failure(
+      403,
+      "PASSWORD_REQUIRED",
+      "Set a password with a code sent to your email",
+    );
   }
   const password = body.newPassword;
   if (
@@ -113,9 +136,10 @@ export async function handleAccount(
   env: Env,
   auth: Auth,
   now: number,
+  spendCode: SpendCode,
 ): Promise<Response> {
   try {
-    if (path === SIGN_UP_PATH) return await signUp(body, env, auth);
+    if (path === SIGN_UP_PATH) return await signUp(body, env, auth, spendCode);
     return await setPassword(request, body, auth, now);
   } catch (e) {
     const res = fromApiError(e);
