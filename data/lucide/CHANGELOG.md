@@ -4,6 +4,20 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 4 декабря 2026 · версия dbbc84f4
+
+Прошлая версия: 3d78ee22 · источник: 63ca414 · иконок: 2 177.
+
+**Требуют вашего одобрения**
+
+- Скрыты — автор удалил, имя продолжает работать (8): `accessibility`, `bike`, `navigation-2`, `navigation-2-off`, `person-standing`, `square-split-horizontal`, `square-split-vertical`, `unlink`
+- Переименованы — старое имя ведёт на новое (3): `link-2` → `link-horizontal`, `link-2-off` → `link-horizontal-off`, `unlink-2` → `link-horizontal-broken`
+
+**Изменения**
+
+- Добавлены (34): `app-window-mac-x`, `app-window-x`, `bug-stop`, `bug-x`, `circle-list`, `display-port`, `grid-lines`, `grid-lines-horizontal`, `grid-lines-vertical`, `hands-folded`, `house-plus-center`, `link-broken`, `link-interlocked`, `link-off`, `navigation-vertical`, `navigation-vertical-off`, `person`, `person-arms-spread`, `person-cycling`, `person-ellipse`, `person-height`, `person-running`, `person-sitting`, `person-swimming`, `person-walking`, `person-walking-cane`, `person-walking-stick`, `person-wheelchair`, `person-wheelchair-mobility`, `persons-holding-hands`, `rectangle-vertical-arrow-down`, `search-sparkles`, `square-list`, `user-round-stethoscope`
+- Изменены (11): `app-window`, `app-window-minus`, `bug-play`, `link`, `mouse-pointer`, `mouse-pointer-2`, `mouse-pointer-2-off`, `navigation`, `navigation-off`, `send`, `send-horizontal`
+
 ## 29 ноября 2026 · версия 3d78ee22
 
 Прошлая версия: f9e59026 · источник: 44bfe3f · иконок: 2 151.
