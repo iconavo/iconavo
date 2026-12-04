@@ -1,12 +1,21 @@
 // Письмо раз в неделю (шаг 3 фазы 5, PR 5в; ADR-0055; решения владельца 30 ноября 2026): по понедельникам в
-// 07:00 UTC — выпуски подписанных наборов за прошлую календарную неделю (UTC) тем, у кого включено письмо
-// («Updates from families you follow», по умолчанию да) и подтверждена почта. Нет выпусков — нет письма.
+// 07:00 UTC — новые выпуски подписанных наборов тем, у кого включено письмо («Updates from families you
+// follow», по умолчанию да) и подтверждена почта. Нет выпусков — нет письма.
+//
+// Выпуск идёт в письмо той недели, когда сервис впервые увидел его в журнале edge API (таблица
+// digest_releases), а не по дате выпуска: робот обновления ставит дату при первой сборке, а его PR может ждать
+// одобрения дольше понедельника — по дате такой выпуск не попал бы ни в одно письмо. Первый запуск записывает
+// историю по датам, как раньше, — она не заваливает первое письмо. Выпуск, который сервис увидел, когда письмо
+// этой недели уже кому-то ушло (повторы в 08:00–10:00), идёт в письмо следующей недели — всем, а не части людей.
 //
 // Неделя ставится человеку до отправки: больше одного письма в неделю не уйдёт. Письмо не ушло — отметка
 // снимается, и следующий запуск (08:00–10:00) пробует снова; три сбоя подряд — дневной предел почты или сбой
-// сервиса — останавливают запуск. Выпуски и названия наборов — у edge API привязкой сервиса API: журнал —
-// 100 последних выпусков всех наборов (как у ленты Subscribed). В журнал функции — только числа (ADR-0028).
+// сервиса — останавливают запуск. Отказ из-за адреса получателя (список подавления Email Service) — неделя
+// остаётся отмеченной и в сбои подряд не идёт: такой адрес не задерживает письма остальных. Выпуски и названия
+// наборов — у edge API привязкой сервиса API: журнал — 100 последних выпусков всех наборов (как у ленты
+// Subscribed). В журнал функции — только числа и коды ошибок (ADR-0028).
 
+import { D1_LIMITS, type D1Like, type D1Statement } from "@iconavo-ui/d1";
 import {
   API_ORIGIN,
   DIGEST,
@@ -17,12 +26,12 @@ import {
 } from "./config.js";
 import { type DigestSet, digestMail } from "./digest-mail.js";
 import type { Env, ServiceBinding } from "./env.js";
-import { sendMail } from "./mail.js";
+import { deliverMail, recipientRejected } from "./mail.js";
 
 const DAY = 86_400_000;
 
 export interface Week {
-  /** Дата понедельника отправки — отметка у человека. */
+  /** Дата понедельника отправки — отметка у человека и неделя выпуска в digest_releases. */
   id: string;
   /** Неделя выпусков: понедельник 00:00 UTC … следующий понедельник 00:00 UTC. */
   from: number;
@@ -44,9 +53,14 @@ export function weekOf(at: number): Week {
   };
 }
 
+/** Письмо, в которое выпуск попадает по своей дате: понедельник после неё (история первого запуска). */
+const letterOf = (time: number): string => weekOf(time + 7 * DAY).id;
+
 /** Выпуск журнала — то, что нужно письму. */
 export interface Release {
   set: string;
+  /** Версия набора (ADR-0018): вместе с набором отличает выпуск в digest_releases. */
+  version: string;
   /** Первый выпуск набора — загрузка в каталог, а не обновление: в письмо не идёт. */
   first: boolean;
   time: number;
@@ -76,11 +90,13 @@ export function parseReleases(body: unknown): Release[] {
   }
   return body.releases.flatMap((r): Release[] => {
     if (!isObject(r) || typeof r.prefix !== "string") return [];
+    if (typeof r.version !== "string" || r.version === "") return [];
     const time = typeof r.date === "string" ? Date.parse(r.date) : Number.NaN;
     if (Number.isNaN(time)) return [];
     return [
       {
         set: r.prefix,
+        version: r.version,
         first: typeof r.previous !== "string",
         time,
         added: [...strings(r.added), ...strings(r.restored)],
@@ -108,20 +124,75 @@ async function apiJson(api: ServiceBinding, path: string): Promise<unknown> {
   return res.json();
 }
 
-/** Наборы человека за неделю: сначала обновлявшиеся позже; нет выпусков — набора нет. */
+/** Выпуск в digest_releases: набор и версия. */
+const keyOf = (r: { set: string; version: string }): string =>
+  `${r.set}:${r.version}`;
+
+/**
+ * Записаны ли выпуски хоть раз (нет — первый запуск) и отмечена ли неделя письма хоть у кого-то — у тех, кому
+ * письмо ушло, и у тех, кому писать было не о чем.
+ */
+const STATE = `select exists (select 1 from "digest_releases") as "seeded", exists (select 1 from "user" where "digestWeek" = ?) as "started"`;
+
+/** Строк в одном insert: по три параметра, вместе не больше предела D1. */
+const ROWS_PER_INSERT = Math.floor(D1_LIMITS.params / 3);
+
+const insertReleases = (rows: number): string =>
+  `insert into "digest_releases" ("set", "version", "week") values ${Array.from({ length: rows }, () => "(?, ?, ?)").join(", ")} on conflict do nothing`;
+
+const WEEK_RELEASES = `select "set", "version" from "digest_releases" where "week" = ?`;
+
+/**
+ * Записать выпуски журнала, которых сервис ещё не видел, и вернуть выпуски письма недели week. Неделя
+ * нового выпуска: в первом запуске — по его дате; дальше — эта, пока её письмо никому не ушло, иначе
+ * следующая. Записанный выпуск неделю не меняет: повтор запуска ничего не сдвигает.
+ */
+async function recordReleases(
+  db: D1Like,
+  releases: readonly Release[],
+  week: Week,
+  at: number,
+): Promise<Release[]> {
+  const fresh = new Map<string, Release>();
+  for (const r of releases) {
+    if (!r.first && !fresh.has(keyOf(r))) fresh.set(keyOf(r), r);
+  }
+  const state = await db
+    .prepare(STATE)
+    .bind(week.id)
+    .first<{ seeded: number; started: number }>();
+  const seenIn = state?.started ? weekOf(at + 7 * DAY).id : week.id;
+  const rows = [...fresh.values()].map((r) => [
+    r.set,
+    r.version,
+    state?.seeded ? seenIn : letterOf(r.time),
+  ]);
+  const inserts: D1Statement[] = [];
+  for (let i = 0; i < rows.length; i += ROWS_PER_INSERT) {
+    const chunk = rows.slice(i, i + ROWS_PER_INSERT);
+    inserts.push(
+      db.prepare(insertReleases(chunk.length)).bind(...chunk.flat()),
+    );
+  }
+  if (inserts.length > 0) await db.batch(inserts);
+  const { results } = await db
+    .prepare(WEEK_RELEASES)
+    .bind(week.id)
+    .all<{ set: string; version: string }>();
+  const mailed = new Set(results.map(keyOf));
+  return [...fresh.values()].filter((r) => mailed.has(keyOf(r)));
+}
+
+/** Наборы человека в письме: выпуски недели в его подписках, сначала обновлявшиеся позже; нет выпусков — набора нет. */
 export function weekSets(
   sets: readonly string[],
   releases: readonly Release[],
   names: ReadonlyMap<string, string>,
-  week: Week,
 ): DigestSet[] {
   const found: { set: DigestSet; last: number }[] = [];
   for (const set of sets) {
     const list = releases
-      .filter(
-        (r) =>
-          r.set === set && !r.first && r.time >= week.from && r.time < week.to,
-      )
+      .filter((r) => r.set === set && !r.first)
       .sort((a, b) => b.time - a.time);
     const last = list[0];
     if (last === undefined) continue;
@@ -157,8 +228,11 @@ interface Candidate {
 /** Кому письмо этой недели ещё не уходило: письмо включено, почта подтверждена, есть подписки. */
 const CANDIDATES = `select u."id", u."email", u."locale", u."digestWeek", u."digestToken", (select group_concat(s."set") from "subscriptions" s where s."userId" = u."id") as "sets" from "user" u where u."digest" = 1 and u."emailVerified" = 1 and (u."digestWeek" is null or u."digestWeek" < ?) and u."id" > ? and exists (select 1 from "subscriptions" s where s."userId" = u."id") order by u."id" limit ?`;
 
-/** Неделя — человеку, до отправки; ключ отписки — если его ещё нет. Другой запуск успел — 0 строк. */
-const CLAIM = `update "user" set "digestWeek" = ?, "digestToken" = coalesce("digestToken", ?) where "id" = ? and ("digestWeek" is null or "digestWeek" < ?)`;
+/**
+ * Неделя — человеку, до отправки; ключ отписки — если его ещё нет. Другой запуск успел или человек выключил
+ * письмо, пока шёл запуск (кнопка отписки, переключатель кабинета), — 0 строк.
+ */
+const CLAIM = `update "user" set "digestWeek" = ?, "digestToken" = coalesce("digestToken", ?) where "id" = ? and "digest" = 1 and ("digestWeek" is null or "digestWeek" < ?)`;
 
 /** Письмо не ушло — прежняя отметка: следующий запуск попробует снова. */
 const UNCLAIM = `update "user" set "digestWeek" = ? where "id" = ? and "digestWeek" = ?`;
@@ -178,6 +252,8 @@ export interface DigestReport {
   sent: number;
   /** Подписан, но за неделю в его наборах ничего не вышло — письма нет, неделя отмечена. */
   quiet: number;
+  /** Адрес отклонён (список подавления Email Service, не разрешён) — письма нет, неделя отмечена, повтора нет. */
+  rejected: number;
   /** Писем не ушло — неделя не отмечена, их отправит следующий запуск. */
   failed: number;
   /** Запуск остановлен: сбои подряд или предел запуска. */
@@ -199,10 +275,18 @@ export async function sendDigest(
     week: week.id,
     sent: 0,
     quiet: 0,
+    rejected: 0,
     failed: 0,
     stopped: false,
   };
-  let data: { releases: Release[]; names: Map<string, string> } | undefined;
+  // Журнал — в каждом запуске, даже когда писать некому: выпуск записывается в неделю, когда сервис его увидел.
+  const releases = await recordReleases(
+    env.DB,
+    parseReleases(await apiJson(api, "/changelog")),
+    week,
+    at,
+  );
+  let names: Map<string, string> | undefined;
   let cursor = "";
   let seen = 0;
   let failedInRow = 0;
@@ -212,18 +296,14 @@ export async function sendDigest(
       .bind(week.id, cursor, limit)
       .all<Candidate>();
     if (results.length === 0) break;
-    data ??= {
-      releases: parseReleases(await apiJson(api, "/changelog")),
-      names: parseNames(await apiJson(api, "/collections")),
-    };
+    names ??= parseNames(await apiJson(api, "/collections"));
     for (const person of results) {
       cursor = person.id;
       seen++;
       const sets = weekSets(
         (person.sets ?? "").split(",").filter((s) => s !== ""),
-        data.releases,
-        data.names,
-        week,
+        releases,
+        names,
       );
       const token =
         sets.length === 0 ? null : (person.digestToken ?? newToken());
@@ -238,7 +318,7 @@ export async function sendDigest(
       const locale: Locale = LOCALES.includes(person.locale as Locale)
         ? (person.locale as Locale)
         : "en";
-      const sent = await sendMail(
+      const result = await deliverMail(
         env.EMAIL,
         digestMail({
           to: person.email,
@@ -251,9 +331,15 @@ export async function sendDigest(
         }),
         log,
       );
-      if (sent) {
+      if (result.ok) {
         report.sent++;
         failedInRow = 0;
+        continue;
+      }
+      if (recipientRejected(result)) {
+        // Повтор этому адресу не поможет, а о почте в целом отказ ничего не говорит: неделя остаётся
+        // отмеченной, счёт сбоев подряд — прежним.
+        report.rejected++;
         continue;
       }
       await env.DB.prepare(UNCLAIM)
@@ -268,9 +354,9 @@ export async function sendDigest(
     if (results.length < limit) break;
   }
   if (seen >= DIGEST.perRun) report.stopped = true;
-  if (report.failed > 0 || report.stopped) {
+  if (report.failed > 0 || report.rejected > 0 || report.stopped) {
     log(
-      `аккаунты: письмо недели ${week.id}: ушло ${report.sent}, без новостей ${report.quiet}, не ушло ${report.failed}${report.stopped ? ", запуск остановлен" : ""}`,
+      `аккаунты: письмо недели ${week.id}: ушло ${report.sent}, без новостей ${report.quiet}, адрес отклонён ${report.rejected}, не ушло ${report.failed}${report.stopped ? ", запуск остановлен" : ""}`,
     );
   }
   return report;

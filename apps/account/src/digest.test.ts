@@ -9,6 +9,7 @@ import {
   register,
   SERVICE,
   SITE,
+  type World,
   world,
 } from "./fake.testing.js";
 import worker from "./index.js";
@@ -98,9 +99,9 @@ const NAMES = {
 
 const quiet = () => {};
 
-/** Мир с edge API и подписанными людьми. */
-async function people() {
-  const api = fakeApi(RELEASES, NAMES);
+/** Мир с edge API и подписанными людьми; журнал выпусков можно менять между запусками. */
+async function people(releases: Record<string, unknown>[] = RELEASES) {
+  const api = fakeApi(releases, NAMES);
   const w = world({ API: api });
   const follow = async (
     email: string,
@@ -121,6 +122,39 @@ const lettersTo = (mail: readonly MailMessage[], to: string) =>
 
 const tokenOf = (m: MailMessage | undefined): string =>
   /#t=([A-Za-z0-9_-]{32})$/m.exec(m?.text ?? "")?.[1] ?? "";
+
+/**
+ * Почта мира с вмешательством в письма недели: hook зовётся перед каждым и может вернуть код ошибки Email
+ * Service. Ответ — кому письмо недели пробовали отправить, по порядку.
+ */
+function interceptDigest(
+  w: World,
+  hook: (m: MailMessage) => Promise<string | undefined> | string | undefined,
+): string[] {
+  const original = w.env.EMAIL;
+  const attempts: string[] = [];
+  w.env.EMAIL = {
+    send: async (m) => {
+      if (m.headers?.["List-Unsubscribe"]) {
+        attempts.push(m.to);
+        const code = await hook(m);
+        if (code !== undefined) throw Object.assign(new Error(code), { code });
+      }
+      if (original === undefined) throw new Error("у мира нет почты");
+      return original.send(m);
+    },
+  };
+  return attempts;
+}
+
+/** Выпуск Lucide для журналов отдельных тестов. */
+const lucide = (version: string, date: string, added: string[]) => ({
+  prefix: "lucide",
+  version,
+  previous: `${version}-prev`,
+  date,
+  added,
+});
 
 describe("неделя письма", () => {
   it("прошлая календарная неделя UTC; повторы того же понедельника — та же неделя", () => {
@@ -282,6 +316,7 @@ describe("рассылка недели", () => {
       week: "2026-12-07",
       sent: 1,
       quiet: 1,
+      rejected: 0,
       failed: 0,
       stopped: false,
     });
@@ -372,6 +407,163 @@ describe("рассылка недели", () => {
     expect(lettersTo(w.mail, "ann@example.com")).toEqual([]);
     await worker.scheduled({ cron: DIGEST.cron, scheduledTime: MONDAY }, w.env);
     expect(lettersTo(w.mail, "ann@example.com")).toHaveLength(1);
+  });
+
+  it("первый запуск записывает историю по датам выпусков: в письмо — только неделя письма, утро понедельника — через неделю", async () => {
+    const { w, follow } = await people();
+    await follow("ann@example.com", ["lucide", "tabler"]);
+    await sendDigest(w.env, MONDAY, quiet);
+    const rows = await w.env.DB.prepare(
+      `select "set", "version", "week" from "digest_releases" order by "set", "version"`,
+    ).all();
+    // Первый выпуск набора (newset) — не обновление: его нет.
+    expect(rows.results).toEqual([
+      { set: "lucide", version: "l1", week: "2026-11-30" },
+      { set: "lucide", version: "l2", week: "2026-12-07" },
+      { set: "lucide", version: "l3", week: "2026-12-07" },
+      { set: "lucide", version: "l4", week: "2026-12-14" },
+      { set: "ph", version: "p2", week: "2026-12-07" },
+      { set: "tabler", version: "t2", week: "2026-11-23" },
+    ]);
+    const [first] = lettersTo(w.mail, "ann@example.com");
+    expect(first?.subject).toBe("Iconavo: 12 new icons in Lucide");
+    expect(first?.text).not.toContain("too-early");
+    expect(first?.text).not.toContain("next-week");
+    await sendDigest(w.env, MONDAY + WEEK, quiet);
+    const second = lettersTo(w.mail, "ann@example.com")[1];
+    expect(second?.subject).toBe("Iconavo: 1 new icon in Lucide");
+    expect(second?.text).toContain("next-week");
+  });
+
+  it("выпуск появился в журнале после письма своей недели (PR робота ждал одобрения) — в письме следующей недели", async () => {
+    const journal = [lucide("l2", "2026-12-01T03:30:00Z", ["rocket"])];
+    const { w, follow } = await people(journal);
+    await follow("ann@example.com", ["lucide"]);
+    expect((await sendDigest(w.env, MONDAY, quiet)).sent).toBe(1);
+    // Робот собрал выпуск в четверг недели письма, а слили его во вторник после письма.
+    journal.unshift(lucide("l3", "2026-12-03T03:17:00Z", ["late-icon"]));
+    // Выпуск утра понедельника, который сервис увидел до письма, — в это же письмо.
+    journal.unshift(lucide("l4", "2026-12-14T03:30:00Z", ["monday-icon"]));
+    expect((await sendDigest(w.env, MONDAY + WEEK, quiet)).sent).toBe(1);
+    const second = lettersTo(w.mail, "ann@example.com")[1];
+    expect(second?.text).toContain("Lucide — 2 updates");
+    expect(second?.text).toContain("New icons (2): monday-icon, late-icon");
+    expect(second?.text).not.toContain("rocket");
+  });
+
+  it("выпуск, который сервис увидел в повторе запуска, когда письмо недели уже кому-то ушло, — всем через неделю", async () => {
+    const journal = [lucide("l2", "2026-12-01T03:30:00Z", ["rocket"])];
+    const { w, follow } = await people(journal);
+    await follow("ann@example.com", ["lucide"]);
+    await follow("bob@example.com", ["lucide"]);
+    let bobFails = 1;
+    interceptDigest(w, (m) =>
+      m.to === "bob@example.com" && bobFails-- > 0
+        ? "E_INTERNAL_SERVER_ERROR"
+        : undefined,
+    );
+    expect(await sendDigest(w.env, MONDAY, quiet)).toMatchObject({
+      sent: 1,
+      failed: 1,
+    });
+    // Между 07:00 и 08:00 слили выпуск, собранный в четверг недели письма.
+    journal.unshift(lucide("l3", "2026-12-03T03:17:00Z", ["late-icon"]));
+    expect(await sendDigest(w.env, MONDAY + 3_600_000, quiet)).toMatchObject({
+      sent: 1,
+      failed: 0,
+    });
+    const bob = lettersTo(w.mail, "bob@example.com");
+    expect(bob).toHaveLength(1);
+    expect(bob[0]?.text).toContain("rocket");
+    expect(bob[0]?.text).not.toContain("late-icon");
+    expect((await sendDigest(w.env, MONDAY + WEEK, quiet)).sent).toBe(2);
+    for (const to of ["ann@example.com", "bob@example.com"]) {
+      const next = lettersTo(w.mail, to)[1];
+      expect(next?.text).toContain("late-icon");
+      expect(next?.text).not.toContain("rocket");
+    }
+  });
+
+  it("адрес в списке подавления: неделя отмечена, повтора нет, в сбои подряд не идёт — трое таких первыми не задерживают остальных", async () => {
+    const { w, follow } = await people();
+    const everyone = ["ann", "bob", "cat", "dan", "eve"].map(
+      (name) => `${name}@example.com`,
+    );
+    for (const email of everyone) await follow(email, ["lucide"]);
+    // Первые трое по порядку номеров — в списке подавления Email Service (жалоба, жёсткий отказ).
+    const { results } = await w.env.DB.prepare(
+      `select "email" from "user" order by "id" limit 3`,
+    ).all<{ email: string }>();
+    const suppressed = new Set(results.map((r) => r.email));
+    const attempts = interceptDigest(w, (m) =>
+      suppressed.has(m.to) ? "E_RECIPIENT_SUPPRESSED" : undefined,
+    );
+    const logs: string[] = [];
+    expect(await sendDigest(w.env, MONDAY, (line) => logs.push(line))).toEqual({
+      week: "2026-12-07",
+      sent: 2,
+      quiet: 0,
+      rejected: 3,
+      failed: 0,
+      stopped: false,
+    });
+    expect(logs.join("\n")).toContain("E_RECIPIENT_SUPPRESSED");
+    expect(logs.join("\n")).toContain("адрес отклонён 3");
+    expect(logs.join("\n")).not.toContain("@");
+    // Повторы того же понедельника отклонённым не пишут.
+    expect(await sendDigest(w.env, MONDAY + 3_600_000, quiet)).toMatchObject({
+      sent: 0,
+      rejected: 0,
+      failed: 0,
+    });
+    for (const email of everyone) {
+      const tries = attempts.filter((to) => to === email);
+      expect([email, tries.length]).toEqual([email, 1]);
+      expect(lettersTo(w.mail, email)).toHaveLength(
+        suppressed.has(email) ? 0 : 1,
+      );
+    }
+  });
+
+  it("отписка, пока шёл запуск, — письма нет", async () => {
+    const { w, follow } = await people();
+    const tokens = new Map([
+      ["ann@example.com", "A".repeat(32)],
+      ["bob@example.com", "B".repeat(32)],
+    ]);
+    for (const [email, token] of tokens) {
+      await follow(email, ["lucide"]);
+      // Ключ отписки — из письма прошлой недели.
+      await w.env.DB.prepare(
+        `update "user" set "digestToken" = ? where "email" = ?`,
+      )
+        .bind(token, email)
+        .run();
+    }
+    let off = "";
+    let offStatus = 0;
+    interceptDigest(w, async (m) => {
+      if (off !== "") return undefined;
+      // Первое письмо запуска уходит, а второй человек тем временем жмёт «Отписаться» в письме прошлой недели.
+      off = m.to === "ann@example.com" ? "bob@example.com" : "ann@example.com";
+      offStatus = (
+        await w.send(`${UNSUBSCRIBE_PATH}?token=${tokens.get(off)}&lang=en`, {
+          origin: null,
+          type: "application/x-www-form-urlencoded",
+          raw: "List-Unsubscribe=One-Click",
+        })
+      ).status;
+      return undefined;
+    });
+    expect(await sendDigest(w.env, MONDAY, quiet)).toMatchObject({
+      sent: 1,
+      quiet: 0,
+      failed: 0,
+    });
+    expect(offStatus).toBe(200);
+    expect(lettersTo(w.mail, off)).toEqual([]);
+    expect((await sendDigest(w.env, MONDAY + 3_600_000, quiet)).sent).toBe(0);
+    expect(lettersTo(w.mail, off)).toEqual([]);
   });
 });
 

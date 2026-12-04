@@ -96,6 +96,16 @@ export const MIGRATIONS: readonly Migration[] = [
       `update "account" set "accessToken" = null, "refreshToken" = null, "idToken" = null, "accessTokenExpiresAt" = null, "refreshTokenExpiresAt" = null where "providerId" <> 'credential'`,
     ],
   },
+  {
+    id: 8,
+    name: "Письмо раз в неделю: выпуски — в письмо недели, когда сервис их увидел",
+    // Выпуск (набор и версия) → неделя письма (дата понедельника отправки, как digestWeek). Дата выпуска не
+    // годится: робот ставит её при первой сборке, а PR может ждать одобрения дольше понедельника (digest.ts).
+    // Строки не удаляются: выпуск, ещё лежащий в журнале edge API, иначе показался бы новым.
+    statements: [
+      `create table "digest_releases" ("set" text not null, "version" text not null, "week" text not null, primary key ("set", "version"))`,
+    ],
+  },
 ];
 
 const JOURNAL = `create table if not exists "iconavo_migrations" ("id" integer not null primary key, "name" text not null, "appliedAt" text not null)`;

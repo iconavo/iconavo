@@ -202,21 +202,53 @@ const failureCode = (e: unknown): string => {
     : "unknown";
 };
 
+/** Итог отправки: ушло или код ошибки Email Service — без адреса и текста письма. */
+export type MailResult = { ok: true } | { ok: false; code: string };
+
+/** Код итога, когда привязки EMAIL нет. */
+export const NO_BINDING = "NO_BINDING";
+
+/**
+ * Отказы Email Service из-за адреса получателя (таблица Error codes страницы Workers API, 4 декабря 2026):
+ * адрес в списке подавления (жалоба — навсегда, жёсткий отказ — на 7 дней или навсегда, мягкий — на сутки),
+ * не разрешён привязкой или тарифом. Повтор тому же адресу через час не поможет, а другим адресам такой отказ
+ * не мешает. E_RECIPIENT_SUPPRESSED бывает и у подавленного отправителя — тогда отказ у всех писем подряд.
+ */
+const RECIPIENT_CODES: ReadonlySet<string> = new Set([
+  "E_RECIPIENT_SUPPRESSED",
+  "E_RECIPIENT_NOT_ALLOWED",
+  "E_RECIPIENT_PLAN_RESTRICTED",
+]);
+
+/** Отказ из-за адреса получателя, а не сбой отправки. */
+export const recipientRejected = (result: MailResult): boolean =>
+  !result.ok && RECIPIENT_CODES.has(result.code);
+
 /** Отправить письмо; сбой — строка журнала с кодом ошибки, без адреса. Привязки нет — сбой тоже. */
+export async function deliverMail(
+  binding: MailBinding | undefined,
+  message: MailMessage,
+  log: (line: string) => void,
+): Promise<MailResult> {
+  if (binding === undefined) {
+    log("аккаунты: письмо не ушло: нет привязки EMAIL");
+    return { ok: false, code: NO_BINDING };
+  }
+  try {
+    await binding.send(message);
+    return { ok: true };
+  } catch (e) {
+    const code = failureCode(e);
+    log(`аккаунты: письмо не ушло: ${code}`);
+    return { ok: false, code };
+  }
+}
+
+/** То же, ответ — ушло ли письмо: письма с кодами, уведомления, обратная связь. */
 export async function sendMail(
   binding: MailBinding | undefined,
   message: MailMessage,
   log: (line: string) => void,
 ): Promise<boolean> {
-  if (binding === undefined) {
-    log("аккаунты: письмо не ушло: нет привязки EMAIL");
-    return false;
-  }
-  try {
-    await binding.send(message);
-    return true;
-  } catch (e) {
-    log(`аккаунты: письмо не ушло: ${failureCode(e)}`);
-    return false;
-  }
+  return (await deliverMail(binding, message, log)).ok;
 }

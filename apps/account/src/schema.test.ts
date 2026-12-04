@@ -8,7 +8,13 @@ import { UNVERIFIED_TTL_MS } from "./config.js";
 import type { Env } from "./env.js";
 import { world } from "./fake.testing.js";
 import worker from "./index.js";
-import { codeMail, sendMail } from "./mail.js";
+import {
+  codeMail,
+  deliverMail,
+  type MailResult,
+  recipientRejected,
+  sendMail,
+} from "./mail.js";
 import { MIGRATIONS, migrate } from "./migrations.js";
 
 const env = (): Env => ({
@@ -33,7 +39,9 @@ describe("миграции", () => {
   it("повтор ничего не делает; другая копия успела раньше — не ошибка", async () => {
     const e = env();
     const [a, b] = await Promise.all([migrate(e.DB), migrate(e.DB)]);
-    expect([...(a ?? []), ...(b ?? [])].sort()).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect([...(a ?? []), ...(b ?? [])].sort()).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8,
+    ]);
     expect(await migrate(e.DB)).toEqual([]);
     const tables = (
       await e.DB.prepare(
@@ -43,6 +51,7 @@ describe("миграции", () => {
     expect(tables).toEqual([
       "account",
       "bag",
+      "digest_releases",
       "feedback",
       "iconavo_migrations",
       "login_failures",
@@ -132,6 +141,44 @@ describe("письма", () => {
     ).toBe(false);
     expect(log).toEqual(["аккаунты: письмо не ушло: нет привязки EMAIL"]);
   });
+
+  it("итог отправки — код Email Service без адреса; отказ из-за адреса отличается от сбоя почты", async () => {
+    const log: string[] = [];
+    const failing = (code: string) => ({
+      send: async () => {
+        throw Object.assign(new Error("rejected ann@example.com"), { code });
+      },
+    });
+    const mail = codeMail("ann@example.com", "1", "reset", "en");
+    const results: [MailResult, boolean][] = [];
+    for (const code of [
+      "E_RECIPIENT_SUPPRESSED",
+      "E_RECIPIENT_NOT_ALLOWED",
+      "E_RECIPIENT_PLAN_RESTRICTED",
+      "E_DAILY_LIMIT_EXCEEDED",
+      "E_DELIVERY_FAILED",
+      "ann@example.com",
+    ]) {
+      const result = await deliverMail(failing(code), mail, (l) => log.push(l));
+      results.push([result, recipientRejected(result)]);
+    }
+    expect(results).toEqual([
+      [{ ok: false, code: "E_RECIPIENT_SUPPRESSED" }, true],
+      [{ ok: false, code: "E_RECIPIENT_NOT_ALLOWED" }, true],
+      [{ ok: false, code: "E_RECIPIENT_PLAN_RESTRICTED" }, true],
+      [{ ok: false, code: "E_DAILY_LIMIT_EXCEEDED" }, false],
+      [{ ok: false, code: "E_DELIVERY_FAILED" }, false],
+      [{ ok: false, code: "unknown" }, false],
+    ]);
+    expect(log.join("\n")).not.toContain("@");
+    const none = await deliverMail(undefined, mail, () => {});
+    expect([none, recipientRejected(none)]).toEqual([
+      { ok: false, code: "NO_BINDING" },
+      false,
+    ]);
+    const sent = await deliverMail({ send: async () => ({}) }, mail, () => {});
+    expect([sent, recipientRejected(sent)]).toEqual([{ ok: true }, false]);
+  });
 });
 
 describe("мелочи Better Auth", () => {
@@ -199,7 +246,7 @@ describe("точка входа функции", () => {
     const tables = await w.env.DB.prepare(
       `select count(*) as "n" from "sqlite_master" where "type" = 'table'`,
     ).first<{ n: number }>();
-    expect(tables?.n).toBe(9);
+    expect(tables?.n).toBe(10);
     const res = await worker.fetch(
       new Request("http://127.0.0.1:4287/api/auth/get-session", {
         headers: { origin: "http://127.0.0.1:4284" },
