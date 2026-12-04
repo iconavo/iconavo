@@ -2132,7 +2132,38 @@
       ]
     },
     "app-window": {
+      "en": {
+        "description": "Draws an application window with a title bar and three control buttons, representing a software window or app interface.",
+        "synonyms": [
+          "window",
+          "application",
+          "app",
+          "interface",
+          "browser",
+          "popup",
+          "pane",
+          "toolbar",
+          "software",
+          "gui"
+        ]
+      },
       "fingerprint": "7374e08c4b2f",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисунок изображает окно приложения с верхней панелью и тремя кнопками справа; обозначает программное окно или интерфейс приложения.",
+        "synonyms": [
+          "окно",
+          "приложение",
+          "программа",
+          "интерфейс",
+          "окно приложения",
+          "панель",
+          "всплывающее окно",
+          "меню",
+          "браузер",
+          "экран"
+        ]
+      },
       "tags": [
         "application",
         "app",
@@ -2348,7 +2379,38 @@
       ]
     },
     "app-window-mac-x": {
+      "en": {
+        "description": "A rounded app window with two dots at top and an X in the corner, meaning close or dismiss the window.",
+        "synonyms": [
+          "close",
+          "window",
+          "app",
+          "cross",
+          "dismiss",
+          "cancel",
+          "delete",
+          "exit",
+          "error",
+          "discard"
+        ]
+      },
       "fingerprint": "1fa4a6e121b4",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисунок окна приложения с двумя точками вверху и крестиком в углу, означает закрытие или отмену окна.",
+        "synonyms": [
+          "закрыть",
+          "окно",
+          "приложение",
+          "крестик",
+          "закрыть окно",
+          "отмена",
+          "удалить",
+          "выход",
+          "ошибка",
+          "отклонить"
+        ]
+      },
       "tags": [
         "application",
         "app",
@@ -2404,7 +2466,38 @@
       ]
     },
     "app-window-minus": {
+      "en": {
+        "description": "A window outline with a title bar and a minus sign at the bottom right, usually meaning remove, minimize, or uninstall an app.",
+        "synonyms": [
+          "window",
+          "application",
+          "app",
+          "remove",
+          "minus",
+          "uninstall",
+          "collapse",
+          "close",
+          "subtract",
+          "popup"
+        ]
+      },
       "fingerprint": "88e819082679",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисунок окна приложения с полосой заголовка и горизонтальной линией минус справа внизу; обычно означает удаление, свёртывание или уменьшение окна.",
+        "synonyms": [
+          "окно",
+          "приложение",
+          "интерфейс",
+          "удалить",
+          "убрать",
+          "минус",
+          "свернуть",
+          "закрыть",
+          "вычесть",
+          "программа"
+        ]
+      },
       "tags": [
         "application",
         "app",
@@ -2499,7 +2592,34 @@
       ]
     },
     "app-window-x": {
+      "en": {
+        "description": "Draws an application window with a title bar and an X in the corner, meaning the window is closed, dismissed or cancelled.",
+        "synonyms": [
+          "close window",
+          "x mark",
+          "close",
+          "delete",
+          "cancel",
+          "app window",
+          "error",
+          "dismiss"
+        ]
+      },
       "fingerprint": "d58b627ce389",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рисунок изображает окно приложения с панелью заголовка и крестиком в углу, что обозначает закрытие или отмену окна.",
+        "synonyms": [
+          "закрыть окно",
+          "крестик",
+          "закрыть",
+          "удалить",
+          "отмена",
+          "окно приложения",
+          "ошибка",
+          "выход"
+        ]
+      },
       "tags": [
         "application",
         "app",
@@ -15894,7 +16014,38 @@
       ]
     },
     "bug-play": {
+      "en": {
+        "description": "A bug with antennae and legs beside a play triangle, usually meaning running a debug session or reproducing a defect.",
+        "synonyms": [
+          "debugging",
+          "error",
+          "defect",
+          "insect",
+          "beetle",
+          "execute",
+          "launch",
+          "testing",
+          "run debug",
+          "reproduce issue"
+        ]
+      },
       "fingerprint": "def4b5f07969",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен жук с усиками и ногами, рядом с ним справа расположена кнопка воспроизведения; значок обозначает запуск отладки или выполнение теста.",
+        "synonyms": [
+          "баг",
+          "ошибка",
+          "дефект",
+          "отладка",
+          "запуск",
+          "тестирование",
+          "жук",
+          "воспроизвести",
+          "выполнить",
+          "запустить тест"
+        ]
+      },
       "tags": [
         "issue",
         "error",
@@ -15924,7 +16075,36 @@
       ]
     },
     "bug-stop": {
+      "en": {
+        "description": "Draws a bug beside a square stop shape, meaning a defect halting or stopping a process.",
+        "synonyms": [
+          "bug",
+          "error",
+          "beetle",
+          "stop",
+          "halt",
+          "abort",
+          "defect",
+          "debug",
+          "terminate"
+        ]
+      },
       "fingerprint": "cd3a583f35b8",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена черная жучка-ошибка рядом с квадратом остановки; обозначает прерывание или остановку процесса из-за бага.",
+        "synonyms": [
+          "баг",
+          "ошибка",
+          "жук",
+          "остановить",
+          "стоп",
+          "прервать",
+          "дефект",
+          "отладка",
+          "сбой"
+        ]
+      },
       "tags": [
         "issue",
         "error",
@@ -15950,7 +16130,38 @@
       ]
     },
     "bug-x": {
+      "en": {
+        "description": "A beetle drawn with an X mark in the lower right corner, usually meaning a bug that is removed or rejected.",
+        "synonyms": [
+          "bug",
+          "error",
+          "beetle",
+          "insect",
+          "defect",
+          "issue",
+          "cancel",
+          "delete",
+          "close",
+          "remove"
+        ]
+      },
       "fingerprint": "8d2c08283013",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён жук с крестиком в правом нижнем углу; обычно означает ошибку или дефект, который исправлен или отклонён.",
+        "synonyms": [
+          "баг",
+          "ошибка",
+          "жук",
+          "насекомое",
+          "дефект",
+          "отмена",
+          "крестик",
+          "удалить",
+          "закрыть",
+          "отклонить"
+        ]
+      },
       "tags": [
         "issue",
         "error",
@@ -26468,7 +26679,34 @@
       ]
     },
     "circle-list": {
+      "en": {
+        "description": "A circle containing three bullet points with lines beside them, usually meaning a bulleted list or list menu.",
+        "synonyms": [
+          "list",
+          "bullet list",
+          "unordered list",
+          "items",
+          "menu",
+          "bullets",
+          "options",
+          "list view"
+        ]
+      },
       "fingerprint": "a42be0b681fb",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Круг с тремя маркированными строками справа от точек, обозначает маркированный список или меню с пунктами.",
+        "synonyms": [
+          "список",
+          "маркированный список",
+          "пункты",
+          "меню",
+          "элементы списка",
+          "буллеты",
+          "строки текста",
+          "кнопка меню"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -35762,7 +36000,38 @@
       ]
     },
     "display-port": {
+      "en": {
+        "description": "Outline of a DisplayPort connector with a horizontal slot and a chamfered corner, representing a video or monitor port.",
+        "synonyms": [
+          "port",
+          "socket",
+          "connector",
+          "video output",
+          "plug",
+          "slot",
+          "monitor cable",
+          "hdmi port",
+          "display interface",
+          "av port"
+        ]
+      },
       "fingerprint": "780b7d390e2e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур разъёма DisplayPort с прямоугольной прорезью и скошенным углом, обозначает порт для подключения монитора или видео.",
+        "synonyms": [
+          "displayport",
+          "дисплейпорт",
+          "разъём",
+          "порт",
+          "видеовыход",
+          "гнездо",
+          "кабель монитора",
+          "видеоразъём",
+          "интерфейс",
+          "штекер"
+        ]
+      },
       "tags": [
         "socket",
         "plug",
@@ -48944,7 +49213,37 @@
       ]
     },
     "grid-lines": {
+      "en": {
+        "description": "Shows two vertical and two horizontal rounded lines forming a hash-like grid, usually meaning grid lines, dividers, or number sign.",
+        "synonyms": [
+          "hash",
+          "pound sign",
+          "grid",
+          "table",
+          "separator",
+          "rows and columns",
+          "tic tac toe",
+          "spreadsheet",
+          "number sign",
+          "divider"
+        ]
+      },
       "fingerprint": "829c79b286aa",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение показывает символ решётки из двух вертикальных и двух горизонтальных линий, обычно означающий сетку, разделители или значок номера.",
+        "synonyms": [
+          "решётка",
+          "сетка",
+          "решетка",
+          "разделитель",
+          "таблица",
+          "колонки",
+          "строки",
+          "знак номера",
+          "крестики-нолики"
+        ]
+      },
       "tags": [
         "table",
         "rows",
@@ -48964,7 +49263,36 @@
       ]
     },
     "grid-lines-horizontal": {
+      "en": {
+        "description": "Two horizontal parallel rounded lines, usually representing dividers, a list, or a menu toggle.",
+        "synonyms": [
+          "menu",
+          "hamburger",
+          "lines",
+          "stripes",
+          "divider",
+          "list",
+          "rows",
+          "separator",
+          "parallel lines"
+        ]
+      },
       "fingerprint": "fcd8a30fe5be",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два горизонтальных параллельных скруглённых линии, обозначающие разделители, список или меню.",
+        "synonyms": [
+          "меню",
+          "гамбургер",
+          "линии",
+          "полосы",
+          "разделитель",
+          "список",
+          "строки",
+          "выравнивание",
+          "параллельные линии"
+        ]
+      },
       "tags": [
         "lines",
         "list",
@@ -48992,7 +49320,36 @@
       ]
     },
     "grid-lines-vertical": {
+      "en": {
+        "description": "Two parallel vertical lines drawn as thick strokes, representing dividers or grid columns that split space.",
+        "synonyms": [
+          "pause",
+          "two lines",
+          "columns",
+          "divider",
+          "vertical line",
+          "separator",
+          "gutter",
+          "borders",
+          "split"
+        ]
+      },
       "fingerprint": "cf1e844e4e48",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две параллельные вертикальные линии, обозначающие разделители или колонки сетки; иконка символизирует разделение пространства.",
+        "synonyms": [
+          "пауза",
+          "две линии",
+          "колонки",
+          "разделитель",
+          "вертикальная линия",
+          "полосы",
+          "столбцы",
+          "граница",
+          "сетка"
+        ]
+      },
       "tags": [
         "lines",
         "list",
@@ -50048,7 +50405,36 @@
       ]
     },
     "hands-folded": {
+      "en": {
+        "description": "Two palms pressed together as in prayer; it usually means prayer, gratitude, respect, or a namaste greeting.",
+        "synonyms": [
+          "prayer",
+          "namaste",
+          "gratitude",
+          "please",
+          "meditation",
+          "religion",
+          "greeting",
+          "respect",
+          "thanks"
+        ]
+      },
       "fingerprint": "3e3a4ee9b411",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены две ладони, сложенные вместе, как при молитве; обозначает молитву, благодарность или приветствие namaste.",
+        "synonyms": [
+          "молитва",
+          "намасте",
+          "благодарность",
+          "просьба",
+          "медитация",
+          "религия",
+          "приветствие",
+          "уважение",
+          "спасибо"
+        ]
+      },
       "tags": [
         "prayer",
         "namaste",
@@ -52452,7 +52838,38 @@
       ]
     },
     "house-plus-center": {
+      "en": {
+        "description": "Outlined house with a centered plus sign, suggesting adding a home, home healthcare, or a clinic.",
+        "synonyms": [
+          "house",
+          "home plus",
+          "add home",
+          "new home",
+          "medical",
+          "healthcare",
+          "clinic",
+          "first aid",
+          "home care",
+          "doctor visit"
+        ]
+      },
       "fingerprint": "240f8fae3965",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур дома с крестом внутри: обозначает добавление дома, домашний медицинский уход или клинику.",
+        "synonyms": [
+          "домик",
+          "дом с плюсом",
+          "добавить дом",
+          "новый дом",
+          "медпомощь",
+          "медицина",
+          "аптечка",
+          "поликлиника",
+          "выезд врача",
+          "здоровье"
+        ]
+      },
       "tags": [
         "home",
         "living",
@@ -58395,7 +58812,34 @@
       ]
     },
     "link": {
+      "en": {
+        "description": "Two interlocked chain links drawn diagonally, representing a hyperlink or web connection.",
+        "synonyms": [
+          "hyperlink",
+          "chain",
+          "url",
+          "web address",
+          "attach link",
+          "connect",
+          "anchor",
+          "website link"
+        ]
+      },
       "fingerprint": "34ded5d904ef",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены два соединённых звена цепи под углом; значок обозначает ссылку или гиперссылку.",
+        "synonyms": [
+          "ссылка",
+          "звено",
+          "цепь",
+          "url",
+          "адрес",
+          "гиперссылка",
+          "веб адрес",
+          "прикрепить ссылку"
+        ]
+      },
       "tags": [
         "chain",
         "url",
@@ -58408,7 +58852,36 @@
       ]
     },
     "link-broken": {
+      "en": {
+        "description": "Two separated chain links with short dashes around them, usually meaning a broken or removed hyperlink.",
+        "synonyms": [
+          "unlink",
+          "unchain",
+          "disconnect",
+          "remove link",
+          "broken chain",
+          "detach",
+          "broken url",
+          "delete hyperlink",
+          "separate links"
+        ]
+      },
       "fingerprint": "799b332eeaf8",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два разорванных звена цепи с короткими штрихами вокруг, означающими разрыв ссылки или связи.",
+        "synonyms": [
+          "разорвать ссылку",
+          "отвязать",
+          "разорванная цепь",
+          "нерабочая ссылка",
+          "удалить ссылку",
+          "отсоединить",
+          "разрыв связи",
+          "битая ссылка",
+          "отвязать url"
+        ]
+      },
       "tags": [
         "chain",
         "url",
@@ -58583,7 +59056,34 @@
       ]
     },
     "link-interlocked": {
+      "en": {
+        "description": "Two interlocked chain links showing a hyperlink or connection to a web address.",
+        "synonyms": [
+          "link",
+          "chain",
+          "hyperlink",
+          "url",
+          "connection",
+          "web address",
+          "attach",
+          "anchor"
+        ]
+      },
       "fingerprint": "c580b3feef29",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два переплетённых звена цепи, символизирующие ссылку или гиперссылку на веб-страницу.",
+        "synonyms": [
+          "ссылка",
+          "звено",
+          "цепь",
+          "цепочка",
+          "гиперссылка",
+          "адрес сайта",
+          "url адрес",
+          "вложение"
+        ]
+      },
       "tags": [
         "chain",
         "url",
@@ -58596,7 +59096,34 @@
       ]
     },
     "link-off": {
+      "en": {
+        "description": "Two chain links crossed by a diagonal line, meaning a link is disabled, removed, or unavailable.",
+        "synonyms": [
+          "unlink",
+          "broken link",
+          "remove link",
+          "disable link",
+          "chain off",
+          "detach link",
+          "no link",
+          "hyperlink off"
+        ]
+      },
       "fingerprint": "b0c797f0ea1e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два звена цепи, перечёркнутые диагональной линией, означают отключённую или разорванную ссылку.",
+        "synonyms": [
+          "отвязать ссылку",
+          "разорвать ссылку",
+          "ссылка недоступна",
+          "убрать ссылку",
+          "нерабочая ссылка",
+          "цепочка",
+          "перечёркнутая ссылка",
+          "гиперссылка выкл"
+        ]
+      },
       "tags": [
         "chain",
         "url",
@@ -67722,21 +68249,106 @@
       ]
     },
     "mouse-pointer": {
+      "en": {
+        "description": "Outlined mouse pointer arrow, usually representing the cursor, selection, or clicking an element on screen.",
+        "synonyms": [
+          "cursor",
+          "arrow",
+          "pointer",
+          "mouse",
+          "select",
+          "click",
+          "tap",
+          "navigate",
+          "choose"
+        ]
+      },
       "fingerprint": "1c6c6a003764",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён курсор мыши в виде стрелки, он означает указатель, выбор или нажатие элемента на экране.",
+        "synonyms": [
+          "курсор",
+          "стрелка",
+          "указатель",
+          "мышка",
+          "выбор",
+          "клик",
+          "нажатие",
+          "навигация",
+          "мышь"
+        ]
+      },
       "tags": [
         "click",
         "select"
       ]
     },
     "mouse-pointer-2": {
+      "en": {
+        "description": "Draws a diagonal mouse pointer arrow, usually meaning select, click, or cursor in an interface.",
+        "synonyms": [
+          "cursor",
+          "arrow",
+          "pointer",
+          "mouse",
+          "select",
+          "click",
+          "navigate",
+          "tap",
+          "choose"
+        ]
+      },
       "fingerprint": "13054ed7e240",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стрелка курсора мыши, указывающая вверх-влево; обычно означает выбор, указатель или навигацию.",
+        "synonyms": [
+          "курсор",
+          "стрелка",
+          "указатель",
+          "мышка",
+          "выбрать",
+          "клик",
+          "нажатие",
+          "навигация",
+          "мышь"
+        ]
+      },
       "tags": [
         "click",
         "select"
       ]
     },
     "mouse-pointer-2-off": {
+      "en": {
+        "description": "A mouse pointer arrow crossed out by a diagonal line, meaning pointer or clicking is disabled or unavailable.",
+        "synonyms": [
+          "cursor disabled",
+          "pointer off",
+          "no click",
+          "disable pointer",
+          "hide cursor",
+          "block selection",
+          "inactive cursor",
+          "crossed out arrow"
+        ]
+      },
       "fingerprint": "f2a40c821494",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стрелка курсора мыши, перечёркнутая диагональной линией; обозначает отключённый или недоступный выбор и клики.",
+        "synonyms": [
+          "курсор отключен",
+          "стрелка мыши",
+          "выключить курсор",
+          "запрет клика",
+          "отмена выбора",
+          "недоступно",
+          "заблокировать курсор",
+          "перечеркнутая стрелка"
+        ]
+      },
       "tags": [
         "click",
         "select",
@@ -68588,14 +69200,71 @@
       ]
     },
     "navigation": {
+      "en": {
+        "description": "An outlined arrowhead pointing up and left, usually meaning navigation, direction, or current location.",
+        "synonyms": [
+          "arrow",
+          "cursor",
+          "direction",
+          "location",
+          "route",
+          "compass",
+          "pointer",
+          "gps",
+          "map"
+        ]
+      },
       "fingerprint": "bc75d3b485ef",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контурная стрелка-указатель, направленная вверх и влево; обычно означает навигацию, маршрут или местоположение.",
+        "synonyms": [
+          "навигация",
+          "стрелка",
+          "курсор",
+          "маршрут",
+          "местоположение",
+          "путь",
+          "компас",
+          "указатель",
+          "направление",
+          "геолокация"
+        ]
+      },
       "tags": [
         "location",
         "travel"
       ]
     },
     "navigation-off": {
+      "en": {
+        "description": "A navigation arrow crossed out by a diagonal line, meaning location or navigation is turned off or disabled.",
+        "synonyms": [
+          "gps off",
+          "location disabled",
+          "navigation disabled",
+          "location off",
+          "arrow crossed out",
+          "gps disabled",
+          "no location",
+          "navigation unavailable"
+        ]
+      },
       "fingerprint": "6282c6ff2ef1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Перечёркнутая иконка навигационной стрелки, означающая отключение геолокации или навигации.",
+        "synonyms": [
+          "навигация выключена",
+          "геолокация выкл",
+          "геолокация отключена",
+          "стрелка навигации",
+          "местоположение выкл",
+          "запрет геолокации",
+          "перечёркнутая стрелка",
+          "gps выключен"
+        ]
+      },
       "tags": [
         "location",
         "travel",
@@ -68626,14 +69295,70 @@
       ]
     },
     "navigation-vertical": {
+      "en": {
+        "description": "An outlined upward-pointing arrow chevron, commonly used to indicate navigation, direction, or current location.",
+        "synonyms": [
+          "navigation",
+          "arrow",
+          "pointer",
+          "location",
+          "direction",
+          "compass",
+          "route",
+          "gps",
+          "north"
+        ]
+      },
       "fingerprint": "0ba7c217ba1b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контурная стрелка-указатель, направленная вверх, обозначает навигацию, текущее местоположение или движение вперёд.",
+        "synonyms": [
+          "навигация",
+          "стрелка",
+          "указатель",
+          "геолокация",
+          "маршрут",
+          "местоположение",
+          "курс",
+          "компас",
+          "путь"
+        ]
+      },
       "tags": [
         "location",
         "travel"
       ]
     },
     "navigation-vertical-off": {
+      "en": {
+        "description": "A navigation arrow crossed out by a diagonal line, meaning navigation or location is turned off or hidden.",
+        "synonyms": [
+          "gps off",
+          "location off",
+          "cursor",
+          "direction",
+          "disable location",
+          "hide position",
+          "no navigation",
+          "unavailable"
+        ]
+      },
       "fingerprint": "cad4c06ec43d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Стрелка навигации, перечёркнутая диагональной линией; означает, что геолокация или навигация отключены.",
+        "synonyms": [
+          "геолокация выключена",
+          "местоположение",
+          "курсор",
+          "отключить навигацию",
+          "скрыть местоположение",
+          "запрещено",
+          "стрелка навигации",
+          "недоступно"
+        ]
+      },
       "tags": [
         "location",
         "travel",
@@ -73538,7 +74263,38 @@
       ]
     },
     "person": {
+      "en": {
+        "description": "A black stick figure of a standing person with a round head, usually representing a user, person, or profile.",
+        "synonyms": [
+          "human",
+          "silhouette",
+          "figure",
+          "user",
+          "profile",
+          "man",
+          "stick figure",
+          "body",
+          "people",
+          "account"
+        ]
+      },
       "fingerprint": "6fc214c54957",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная фигурка человека с круглой головой, руками вдоль тела и ногами, обозначает пользователя, человека или профиль.",
+        "synonyms": [
+          "человек",
+          "людина",
+          "силуэт",
+          "фигура",
+          "пользователь",
+          "профиль",
+          "мужчина",
+          "человечек",
+          "персона",
+          "аккаунт"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73554,7 +74310,38 @@
       ]
     },
     "person-arms-spread": {
+      "en": {
+        "description": "A stick figure with arms and legs spread wide, usually representing accessibility, inclusion, or universal access in interfaces.",
+        "synonyms": [
+          "person",
+          "human",
+          "accessibility",
+          "inclusion",
+          "universal access",
+          "stick figure",
+          "stretching",
+          "balance",
+          "posture",
+          "body"
+        ]
+      },
       "fingerprint": "7115e253451c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека с раскинутыми в стороны руками и ногами; обычно означает доступность, инклюзивность или универсальный дизайн.",
+        "synonyms": [
+          "человек",
+          "фигура",
+          "доступность",
+          "инклюзивность",
+          "универсальный доступ",
+          "руки в стороны",
+          "разминка",
+          "баланс",
+          "поза",
+          "тело"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73571,7 +74358,38 @@
       ]
     },
     "person-cycling": {
+      "en": {
+        "description": "A stick figure pedaling a bicycle with two wheels, representing cycling, biking, or a bike ride.",
+        "synonyms": [
+          "bike",
+          "cycling",
+          "cyclist",
+          "bicycle",
+          "biker",
+          "pedal",
+          "commute",
+          "ride",
+          "exercise",
+          "sport"
+        ]
+      },
       "fingerprint": "50eeae76f522",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Силуэт велосипедиста на двух колёсах; обозначает езду на велосипеде, велоспорт или велопрогулку.",
+        "synonyms": [
+          "велосипед",
+          "велосипедист",
+          "велоспорт",
+          "езда на велосипеде",
+          "покатушки",
+          "велопрогулка",
+          "колесо",
+          "спорт",
+          "транспорт",
+          "гонка"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73604,7 +74422,37 @@
       ]
     },
     "person-ellipse": {
+      "en": {
+        "description": "A stick figure stands inside an elliptical ring, representing street-level view or a 360-degree panoramic viewpoint.",
+        "synonyms": [
+          "street view",
+          "panorama",
+          "360 view",
+          "person",
+          "location",
+          "navigation",
+          "virtual tour",
+          "viewpoint",
+          "immersive view",
+          "pedestrian"
+        ]
+      },
       "fingerprint": "fe64d733e5c1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека стоит внутри эллиптического круга, что обозначает режим просмотра улицы или панорамы с точки зрения человека.",
+        "synonyms": [
+          "человек",
+          "панорама",
+          "просмотр улицы",
+          "360 градусов",
+          "местоположение",
+          "навигация",
+          "виртуальный тур",
+          "точка обзора",
+          "фигурка человека"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73627,7 +74475,38 @@
       ]
     },
     "person-height": {
+      "en": {
+        "description": "A stick figure beside stacked horizontal bars of varying lengths, representing height measurement or stature.",
+        "synonyms": [
+          "height",
+          "stature",
+          "measure height",
+          "person",
+          "human",
+          "body",
+          "tall",
+          "size",
+          "measurement",
+          "stick figure"
+        ]
+      },
       "fingerprint": "a9cb07a1979b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Нарисована человеческая фигурка рядом с горизонтальными полосками разной длины, обозначающая измерение роста.",
+        "synonyms": [
+          "рост",
+          "измерить рост",
+          "человек",
+          "фигура",
+          "высота",
+          "ростомер",
+          "длина",
+          "размер",
+          "пропорции",
+          "тело"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73652,7 +74531,38 @@
       ]
     },
     "person-running": {
+      "en": {
+        "description": "A side-view stick figure in mid-stride, showing running; it usually means running, exercise, or fitness activity.",
+        "synonyms": [
+          "runner",
+          "jogging",
+          "sprint",
+          "athlete",
+          "exercise",
+          "workout",
+          "marathon",
+          "cardio",
+          "race",
+          "fitness"
+        ]
+      },
       "fingerprint": "0f6ff2cd2008",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена бегущая фигурка человека в профиль; обычно означает бег, спорт или тренировку.",
+        "synonyms": [
+          "бегун",
+          "бег",
+          "бегать",
+          "спорт",
+          "тренировка",
+          "спортсмен",
+          "фитнес",
+          "марафон",
+          "пробежка",
+          "кардио"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73682,7 +74592,38 @@
       ]
     },
     "person-sitting": {
+      "en": {
+        "description": "A stick figure of a person sitting on a chair, usually meaning seating, rest, waiting, or a seated passenger.",
+        "synonyms": [
+          "seated person",
+          "sitting man",
+          "sit",
+          "chair",
+          "seat",
+          "passenger",
+          "rest",
+          "waiting",
+          "posture",
+          "occupant"
+        ]
+      },
       "fingerprint": "265ab46be6c8",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена сидящая фигура человека с головой и согнутыми руками и ногами; обозначает сидение, место или ожидание.",
+        "synonyms": [
+          "сидящий человек",
+          "человек на стуле",
+          "сидеть",
+          "стул",
+          "место",
+          "пассажир",
+          "отдых",
+          "ожидание",
+          "поза",
+          "фигура"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73703,7 +74644,38 @@
       ]
     },
     "person-swimming": {
+      "en": {
+        "description": "Shows a stick figure swimming above wavy water lines, usually meaning swimming, pool, or aquatic activity.",
+        "synonyms": [
+          "swimming",
+          "swimmer",
+          "pool",
+          "water",
+          "swim",
+          "sport",
+          "waves",
+          "aquatic",
+          "sea",
+          "exercise"
+        ]
+      },
       "fingerprint": "1bc44e1e7b34",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека, плывущего среди волнистых линий воды; значит плавание или бассейн.",
+        "synonyms": [
+          "плавание",
+          "пловец",
+          "бассейн",
+          "вода",
+          "плыть",
+          "спорт",
+          "волны",
+          "море",
+          "купание",
+          "фитнес"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73728,7 +74700,38 @@
       ]
     },
     "person-walking": {
+      "en": {
+        "description": "A black stick figure mid-stride, walking forward; it usually signals pedestrians, walking mode, or walking activity.",
+        "synonyms": [
+          "pedestrian",
+          "walking",
+          "stroll",
+          "walker",
+          "steps",
+          "hike",
+          "stride",
+          "footpath",
+          "exercise",
+          "trail"
+        ]
+      },
       "fingerprint": "3c3e96983bd9",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная фигурка человека в движении, идущего шагом; обозначает пешеходный режим, прогулку или ходьбу.",
+        "synonyms": [
+          "пешеход",
+          "ходьба",
+          "прогулка",
+          "идти",
+          "шаг",
+          "человек",
+          "поход",
+          "пешком",
+          "движение",
+          "фитнес"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73750,7 +74753,38 @@
       ]
     },
     "person-walking-cane": {
+      "en": {
+        "description": "A stick figure walking while holding a white cane ahead, representing blindness, low vision, or accessibility for visually impaired people.",
+        "synonyms": [
+          "blind",
+          "white cane",
+          "visually impaired",
+          "low vision",
+          "accessibility",
+          "mobility aid",
+          "blindness",
+          "pedestrian",
+          "wayfinding",
+          "vision loss"
+        ]
+      },
       "fingerprint": "bda667f1f940",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Силуэт человека, идущего с белой тростью, которую он держит перед собой; обозначает слепоту, нарушение зрения или доступность для людей с ограничениями.",
+        "synonyms": [
+          "слепой",
+          "белая трость",
+          "незрячий",
+          "нарушение зрения",
+          "слабовидящий",
+          "доступность",
+          "инвалид по зрению",
+          "пешеход с тростью",
+          "ориентация в пространстве",
+          "трость"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73775,7 +74809,38 @@
       ]
     },
     "person-walking-stick": {
+      "en": {
+        "description": "A stick figure walking while leaning on a cane, usually representing mobility assistance or accessibility.",
+        "synonyms": [
+          "cane",
+          "walking stick",
+          "walking",
+          "mobility aid",
+          "disability",
+          "accessibility",
+          "support",
+          "balance",
+          "rehabilitation",
+          "assistance"
+        ]
+      },
       "fingerprint": "91184cd8fa4a",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека, идущего с опорой на трость; обычно означает помощь при передвижении или доступность.",
+        "synonyms": [
+          "трость",
+          "ходьба",
+          "опора",
+          "инвалидность",
+          "мобильность",
+          "реабилитация",
+          "доступность",
+          "костыль",
+          "человек с тростью",
+          "помощь при ходьбе"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73797,7 +74862,36 @@
       ]
     },
     "person-wheelchair": {
+      "en": {
+        "description": "Shows a stick figure seated in a wheelchair; it signals accessibility, accessible facilities, or disabled-friendly services.",
+        "synonyms": [
+          "wheelchair",
+          "disabled",
+          "handicap",
+          "accessible",
+          "accessibility",
+          "disability",
+          "wheelchair access",
+          "parking",
+          "ramp"
+        ]
+      },
       "fingerprint": "9d5bfb55d435",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека в инвалидном кресле; обозначает доступность, доступную среду или место для инвалидов.",
+        "synonyms": [
+          "инвалид",
+          "инвалидная коляска",
+          "доступность",
+          "доступная среда",
+          "парковка для инвалидов",
+          "пандус",
+          "человек в коляске",
+          "реабилитация",
+          "безбарьерная среда"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73814,7 +74908,36 @@
       ]
     },
     "person-wheelchair-mobility": {
+      "en": {
+        "description": "Shows a stick figure pushing a wheelchair forward, representing accessibility and mobility for people with disabilities.",
+        "synonyms": [
+          "wheelchair",
+          "accessibility",
+          "disability",
+          "disabled",
+          "accessible",
+          "handicap",
+          "wheelchair user",
+          "paralympic",
+          "adaptive sports"
+        ]
+      },
       "fingerprint": "53b3b33a0ab7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека в инвалидной коляске, движущейся вперёд; значок обозначает доступность и доступность для людей с инвалидностью.",
+        "synonyms": [
+          "инвалидная коляска",
+          "доступность",
+          "инвалид",
+          "инклюзия",
+          "спорт инвалидов",
+          "паралимпийский",
+          "доступная среда",
+          "колясочник",
+          "человек в коляске"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -73833,7 +74956,38 @@
       ]
     },
     "persons-holding-hands": {
+      "en": {
+        "description": "Two stick figures holding hands, symbolizing togetherness, friendship, partnership, or community support.",
+        "synonyms": [
+          "people together",
+          "pair",
+          "holding hands",
+          "friendship",
+          "couple",
+          "partnership",
+          "teamwork",
+          "solidarity",
+          "community",
+          "support"
+        ]
+      },
       "fingerprint": "30907c56b950",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Две фигурки человечков, держащихся за руки, что обозначает совместность, дружбу или сотрудничество.",
+        "synonyms": [
+          "люди вместе",
+          "пара",
+          "держаться за руки",
+          "дружба",
+          "командная работа",
+          "поддержка",
+          "единство",
+          "сообщество",
+          "связь",
+          "отношения"
+        ]
+      },
       "tags": [
         "people",
         "human",
@@ -78082,7 +79236,38 @@
       ]
     },
     "rectangle-vertical-arrow-down": {
+      "en": {
+        "description": "A vertical rounded rectangle with a downward arrow inside, usually meaning download, install, or move down.",
+        "synonyms": [
+          "download",
+          "install",
+          "save",
+          "import",
+          "export",
+          "arrow down",
+          "portrait",
+          "phone",
+          "mobile",
+          "descend"
+        ]
+      },
       "fingerprint": "1f15b5cea59b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Вертикальный прямоугольник со стрелкой вниз внутри, означает загрузку, скачивание или перемещение вниз.",
+        "synonyms": [
+          "скачать",
+          "загрузка",
+          "установка",
+          "сохранить",
+          "вниз",
+          "стрелка вниз",
+          "экспорт",
+          "импорт",
+          "смартфон",
+          "вертикальный"
+        ]
+      },
       "tags": [
         "import",
         "export",
@@ -82902,7 +84087,38 @@
       ]
     },
     "search-sparkles": {
+      "en": {
+        "description": "Shows a magnifying glass with two sparkles beside it, usually meaning smart or AI-powered search.",
+        "synonyms": [
+          "search",
+          "magnifier",
+          "find",
+          "ai search",
+          "magic",
+          "sparkle",
+          "lookup",
+          "discover",
+          "zoom",
+          "smart search"
+        ]
+      },
       "fingerprint": "b0b896ebe193",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена лупа с двумя сверкающими звёздочками рядом; обычно означает интеллектуальный поиск или поиск с ИИ.",
+        "synonyms": [
+          "поиск",
+          "лупа",
+          "искать",
+          "умный поиск",
+          "ии",
+          "магия",
+          "блеск",
+          "звёздочки",
+          "анализ",
+          "искра"
+        ]
+      },
       "tags": [
         "search",
         "magnifier",
@@ -83081,7 +84297,36 @@
       ]
     },
     "send": {
+      "en": {
+        "description": "A paper airplane arrow pointing up and to the right, usually meaning send a message or submit.",
+        "synonyms": [
+          "send message",
+          "airplane",
+          "paper plane",
+          "submit",
+          "deliver",
+          "share",
+          "dispatch",
+          "forward",
+          "arrow"
+        ]
+      },
       "fingerprint": "8a179d10ac9e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена бумажная стрелка-самолётик, летящая вправо вверх; обычно означает отправку сообщения или письма.",
+        "synonyms": [
+          "отправить",
+          "отправка",
+          "послать",
+          "самолётик",
+          "письмо",
+          "сообщение",
+          "полёт",
+          "пригласить",
+          "бумажный самолётик"
+        ]
+      },
       "tags": [
         "email",
         "message",
@@ -83094,7 +84339,36 @@
       ]
     },
     "send-horizontal": {
+      "en": {
+        "description": "Draws an outlined arrow-shaped paper airplane pointing right, usually meaning send or submit a message.",
+        "synonyms": [
+          "send",
+          "submit",
+          "paper plane",
+          "message",
+          "email",
+          "mail",
+          "arrow right",
+          "invite",
+          "reply"
+        ]
+      },
       "fingerprint": "cf1f06a7bf5d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стилизованная бумажная полоска-стрелка, направленная вправо; обычно означает отправку сообщения.",
+        "synonyms": [
+          "отправить",
+          "отправка",
+          "письмо",
+          "сообщение",
+          "конверт",
+          "самолетик",
+          "бумажный самолетик",
+          "пригласить",
+          "стрелка вправо"
+        ]
+      },
       "tags": [
         "email",
         "message",
@@ -93595,7 +94869,38 @@
       ]
     },
     "square-list": {
+      "en": {
+        "description": "A rounded square containing three bulleted list lines, usually meaning a list view or unordered list formatting.",
+        "synonyms": [
+          "list",
+          "bullet list",
+          "unordered list",
+          "bullets",
+          "menu",
+          "items",
+          "options",
+          "text formatting",
+          "lines",
+          "toolbar button"
+        ]
+      },
       "fingerprint": "dd68f33be774",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Квадратная рамка со списком из трёх маркированных строк; обозначает список, перечень или переключение вида списка.",
+        "synonyms": [
+          "список",
+          "маркированный список",
+          "перечень",
+          "буллеты",
+          "пункты",
+          "меню",
+          "текст",
+          "форматирование",
+          "строки",
+          "элементы списка"
+        ]
+      },
       "tags": [
         "text",
         "typography",
@@ -106583,7 +107888,38 @@
       ]
     },
     "user-round-stethoscope": {
+      "en": {
+        "description": "A person silhouette with a stethoscope hanging from the shoulders, indicating a doctor or medical professional.",
+        "synonyms": [
+          "doctor",
+          "physician",
+          "medical",
+          "stethoscope",
+          "clinic",
+          "hospital",
+          "healthcare",
+          "clinician",
+          "consultation",
+          "diagnosis"
+        ]
+      },
       "fingerprint": "88cda0a37f36",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён силуэт человека с головой и плечами, от которого вниз свисает стетоскоп; обозначает врача или медицинского работника.",
+        "synonyms": [
+          "врач",
+          "доктор",
+          "медик",
+          "медицина",
+          "стетоскоп",
+          "больница",
+          "клиника",
+          "пациент",
+          "диагностика",
+          "медработник"
+        ]
+      },
       "tags": [
         "user",
         "people",

@@ -42956,7 +42956,38 @@
       ]
     },
     "chess-queen-off": {
+      "en": {
+        "description": "A chess queen crossed out by a diagonal line, usually meaning disabled, unavailable or queen turned off.",
+        "synonyms": [
+          "chess",
+          "queen",
+          "crown",
+          "disabled",
+          "off",
+          "cancel",
+          "forbidden",
+          "crossed out",
+          "turn off",
+          "unavailable"
+        ]
+      },
       "fingerprint": "be43e105a909",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена шахматная фигура ферзя, перечёркнутая диагональной линией; значок обозначает отключение или отсутствие ферзя.",
+        "synonyms": [
+          "шахматы",
+          "ферзь",
+          "корона",
+          "выключено",
+          "запрет",
+          "отмена",
+          "фигура",
+          "перечеркнуто",
+          "отключить",
+          "нет доступа"
+        ]
+      },
       "tags": [
         "chess",
         "queen",
@@ -121440,7 +121471,38 @@
       ]
     },
     "mail-gear": {
+      "en": {
+        "description": "A black envelope with a gear in the lower right corner, usually meaning email settings or mail configuration.",
+        "synonyms": [
+          "email",
+          "envelope",
+          "letter",
+          "mail settings",
+          "gear",
+          "cog",
+          "configuration",
+          "inbox",
+          "message",
+          "preferences"
+        ]
+      },
       "fingerprint": "12b56d32b03e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен конверт с галочкой клапана и шестерёнка в правом нижнем углу; обозначает настройки почты.",
+        "synonyms": [
+          "почта",
+          "письмо",
+          "конверт",
+          "настройки почты",
+          "шестерёнка",
+          "параметры письма",
+          "настройка",
+          "email",
+          "сообщения",
+          "опции почты"
+        ]
+      },
       "tags": [
         "mail",
         "gear"

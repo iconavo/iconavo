@@ -26484,7 +26484,36 @@
       ]
     },
     "bike-off": {
+      "en": {
+        "description": "A bicycle with a diagonal line through it and a rider, usually meaning cycling is not allowed or bikes are off.",
+        "synonyms": [
+          "bicycle",
+          "no bike",
+          "no cycling",
+          "bike ban",
+          "cycle off",
+          "no bicycles",
+          "bicycle prohibited",
+          "biking",
+          "no riding"
+        ]
+      },
       "fingerprint": "dbf1b15314d7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен велосипед с перечеркивающей диагональю и велосипедистом, символ запрета езды на велосипеде или велопарковки.",
+        "synonyms": [
+          "велосипед",
+          "запрет велосипеда",
+          "нельзя на велосипеде",
+          "велоспорт",
+          "езда на велосипеде",
+          "велодорожка запрещена",
+          "транспорт запрещен",
+          "вело",
+          "перечеркнутый велосипед"
+        ]
+      },
       "tags": [
         "bicycle",
         "cycling",
@@ -27268,7 +27297,38 @@
       ]
     },
     "blind": {
+      "en": {
+        "description": "A stick figure walking while holding a long cane in front; the icon represents blindness or visual impairment and accessibility.",
+        "synonyms": [
+          "blind person",
+          "visually impaired",
+          "low vision",
+          "white cane",
+          "walking stick",
+          "disability",
+          "accessibility icon",
+          "a11y",
+          "handicap",
+          "sightless"
+        ]
+      },
       "fingerprint": "43eca5a0c6ab",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека с белой тростью, идущего вперёд; значок обозначает слепоту или нарушение зрения.",
+        "synonyms": [
+          "слепой",
+          "слабовидящий",
+          "трость",
+          "белая трость",
+          "инвалид",
+          "доступность",
+          "незрячий",
+          "человек с тростью",
+          "инклюзия",
+          "особые потребности"
+        ]
+      },
       "tags": [
         "blindness",
         "visually-impaired",
@@ -33406,7 +33466,34 @@
       ]
     },
     "brain-ai": {
+      "en": {
+        "description": "Outline of a brain with the letters AI beside it, representing artificial intelligence or an AI assistant feature.",
+        "synonyms": [
+          "artificial intelligence",
+          "neural network",
+          "machine learning",
+          "assistant",
+          "chatbot",
+          "llm",
+          "generative ai",
+          "smart"
+        ]
+      },
       "fingerprint": "94fde385dfe0",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен контур мозга с надписью «AI» справа; обозначает искусственный интеллект или нейросеть.",
+        "synonyms": [
+          "искусственный интеллект",
+          "нейросеть",
+          "мозг",
+          "ии",
+          "умный помощник",
+          "ai ассистент",
+          "машинное обучение",
+          "интеллект"
+        ]
+      },
       "tags": [
         "mind",
         "thinking",
@@ -33426,7 +33513,38 @@
       ]
     },
     "brain-circuit": {
+      "en": {
+        "description": "An outlined brain connected to three circuit nodes, usually representing artificial intelligence, neural networks or smart technology.",
+        "synonyms": [
+          "brain",
+          "ai",
+          "neural network",
+          "circuit",
+          "machine learning",
+          "mind",
+          "technology",
+          "smart",
+          "chip",
+          "intelligence"
+        ]
+      },
       "fingerprint": "def57d25e118",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён контур мозга, соединённый с тремя узлами электрической схемы, что обозначает искусственный интеллект или нейросеть.",
+        "synonyms": [
+          "мозг",
+          "искусственный интеллект",
+          "нейросеть",
+          "схема",
+          "машинное обучение",
+          "технологии",
+          "умный",
+          "разум",
+          "чип",
+          "ии"
+        ]
+      },
       "tags": [
         "brain",
         "circuit",
@@ -66140,7 +66258,36 @@
       ]
     },
     "chart-gantt": {
+      "en": {
+        "description": "Shows chart axes with three staggered horizontal bars of different lengths, indicating a Gantt chart for project scheduling and timelines.",
+        "synonyms": [
+          "gantt",
+          "timeline",
+          "schedule",
+          "planning",
+          "project plan",
+          "roadmap",
+          "bar chart",
+          "task chart",
+          "milestones"
+        ]
+      },
       "fingerprint": "fe62b7da82a2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены оси графика и три горизонтальные полосы разной длины, ступенькой вниз; значок обозначает диаграмму Ганта и планирование задач.",
+        "synonyms": [
+          "диаграмма ганта",
+          "график",
+          "таймлайн",
+          "расписание",
+          "планирование",
+          "проект",
+          "сроки",
+          "календарь задач",
+          "диаграмма"
+        ]
+      },
       "tags": [
         "chart",
         "graph",
@@ -85251,7 +85398,38 @@
       ]
     },
     "columns-balanced": {
+      "en": {
+        "description": "Six horizontal bars arranged in two equal columns, representing multi-column text layout in an interface.",
+        "synonyms": [
+          "columns",
+          "two columns",
+          "text columns",
+          "layout",
+          "newspaper",
+          "multi-column",
+          "paragraph",
+          "balance columns",
+          "even columns",
+          "typography"
+        ]
+      },
       "fingerprint": "05592dd82cee",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены шесть горизонтальных полосок, расположенных в два равных столбца; обозначает разбивку текста на колонки.",
+        "synonyms": [
+          "колонки",
+          "столбцы",
+          "два столбца",
+          "текст в колонки",
+          "верстка",
+          "газетная верстка",
+          "разбивка текста",
+          "выравнивание",
+          "равномерные колонки",
+          "абзацы"
+        ]
+      },
       "tags": [
         "columns",
         "text-columns",
@@ -85309,7 +85487,34 @@
       ]
     },
     "columns-unbalanced": {
+      "en": {
+        "description": "Shows lines of text split into two uneven columns, with four lines on the left and two on the right, indicating unbalanced multi-column layout.",
+        "synonyms": [
+          "columns",
+          "text columns",
+          "layout",
+          "newspaper layout",
+          "multi-column",
+          "uneven columns",
+          "unequal columns",
+          "paragraph"
+        ]
+      },
       "fingerprint": "5a7d722e0b75",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение показывает текст в две неравные колонки: слева четыре строки, справа две. Значок обозначает многоколоночную разметку с неравномерным распределением.",
+        "synonyms": [
+          "колонки",
+          "столбцы",
+          "текст в колонки",
+          "верстка",
+          "газетная верстка",
+          "неравные колонки",
+          "разметка текста",
+          "абзацы"
+        ]
+      },
       "tags": [
         "columns",
         "text-columns",
@@ -110363,7 +110568,38 @@
       ]
     },
     "drawbar-trailer": {
+      "en": {
+        "description": "Shows a two-wheeled trailer with a drawbar hitch on the right, representing towing or trailer transport.",
+        "synonyms": [
+          "trailer",
+          "towing",
+          "hitch",
+          "caravan",
+          "cargo trailer",
+          "vehicle",
+          "transport",
+          "moving",
+          "load",
+          "wagon"
+        ]
+      },
       "fingerprint": "9c9f9aa10a19",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён прицеп с двумя колёсами и сцепным устройством справа; обозначает прицеп или перевозку грузов.",
+        "synonyms": [
+          "прицеп",
+          "автоприцеп",
+          "сцепка",
+          "дышло",
+          "грузовой прицеп",
+          "перевозка",
+          "транспорт",
+          "машина",
+          "грузовик",
+          "фургон"
+        ]
+      },
       "tags": [
         "drawbar trailer",
         "trailer",
@@ -111930,7 +112166,38 @@
       ]
     },
     "dumbbell": {
+      "en": {
+        "description": "A dumbbell drawn as two rounded weight plates joined by a short bar. It represents gym workouts, fitness, and strength training.",
+        "synonyms": [
+          "barbell",
+          "weights",
+          "gym",
+          "exercise",
+          "lifting",
+          "sport",
+          "training",
+          "bodybuilding",
+          "strength",
+          "workout"
+        ]
+      },
       "fingerprint": "101cdfd73020",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена гантель: две массивные навески, соединённые перекладиной. Значок обозначает фитнес, тренировки и силовые упражнения.",
+        "synonyms": [
+          "гантель",
+          "гантели",
+          "штанга",
+          "спорт",
+          "фитнес",
+          "тренировка",
+          "зал",
+          "качалка",
+          "силовая",
+          "упражнение"
+        ]
+      },
       "tags": [
         "dumbbell",
         "gym",
@@ -116776,7 +117043,38 @@
       ]
     },
     "fall": {
+      "en": {
+        "description": "A stick figure losing balance and tipping sideways, indicating a fall, slip, or accident.",
+        "synonyms": [
+          "falling",
+          "slip",
+          "trip",
+          "stumble",
+          "accident",
+          "injury",
+          "person falling",
+          "danger",
+          "safety",
+          "unsteady"
+        ]
+      },
       "fingerprint": "daaef38d15bb",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека, теряющего равновесие и падающего; значок обозначает падение или несчастный случай.",
+        "synonyms": [
+          "падение",
+          "упасть",
+          "падать",
+          "поскользнуться",
+          "оступиться",
+          "травма",
+          "несчастный случай",
+          "авария",
+          "безопасность",
+          "человек"
+        ]
+      },
       "tags": [
         "fall",
         "falling",
@@ -129183,7 +129481,36 @@
       ]
     },
     "folder-arrow-right": {
+      "en": {
+        "description": "Outlined folder with a right-pointing arrow inside, usually meaning moving, transferring or sending files.",
+        "synonyms": [
+          "folder",
+          "directory",
+          "move",
+          "transfer",
+          "send",
+          "export",
+          "forward",
+          "files",
+          "move to folder"
+        ]
+      },
       "fingerprint": "3617af2a3a0d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур папки со стрелкой вправо внутри; обозначает перемещение или отправку файлов в другую папку.",
+        "synonyms": [
+          "папка",
+          "папка со стрелкой",
+          "перенести",
+          "переместить файл",
+          "отправить",
+          "передать",
+          "каталог",
+          "файлы",
+          "вперёд"
+        ]
+      },
       "tags": [
         "folder",
         "directory",
@@ -136242,7 +136569,37 @@
       ]
     },
     "gymnastics": {
+      "en": {
+        "description": "A stick figure performs an acrobatic pose with one leg raised high, symbolizing gymnastics, flexibility and athletic exercise.",
+        "synonyms": [
+          "gymnast",
+          "acrobatics",
+          "sport",
+          "fitness",
+          "flexibility",
+          "gym",
+          "olympics",
+          "athlete",
+          "exercise"
+        ]
+      },
       "fingerprint": "a59f0ba34209",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура гимнаста в акробатической позе с поднятой ногой и вытянутыми руками, символ гимнастики и растяжки.",
+        "synonyms": [
+          "гимнастика",
+          "гимнаст",
+          "акробатика",
+          "спорт",
+          "фитнес",
+          "растяжка",
+          "зал",
+          "олимпиада",
+          "спортсмен",
+          "упражнения"
+        ]
+      },
       "tags": [
         "gymnastics",
         "gymnast",
@@ -169362,7 +169719,38 @@
       ]
     },
     "massage": {
+      "en": {
+        "description": "Shows a figure giving a massage to another person lying down, representing massage, spa, or physiotherapy services.",
+        "synonyms": [
+          "spa",
+          "physiotherapy",
+          "relax",
+          "relaxation",
+          "therapy",
+          "wellness",
+          "body care",
+          "massage therapist",
+          "back treatment",
+          "health care"
+        ]
+      },
       "fingerprint": "bb75b5e2f21b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека, делающего массаж другому, лежащему на столе; обозначает массаж, спа и физиотерапию.",
+        "synonyms": [
+          "массаж",
+          "спа",
+          "релакс",
+          "расслабление",
+          "физиотерапия",
+          "терапия",
+          "оздоровление",
+          "уход за телом",
+          "массажист",
+          "лечение спины"
+        ]
+      },
       "tags": [
         "spa",
         "physiotherapy",
@@ -192147,7 +192535,36 @@
       ]
     },
     "old": {
+      "en": {
+        "description": "A stick figure walking with a curved cane; it usually represents an elderly person or old age.",
+        "synonyms": [
+          "elderly",
+          "senior",
+          "old man",
+          "grandfather",
+          "cane",
+          "walking stick",
+          "aged",
+          "pensioner",
+          "retirement"
+        ]
+      },
       "fingerprint": "e9ec42d22e5d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена пожилая фигура человека, идущего с тростью с изогнутой ручкой; обычно означает пожилого человека или возраст.",
+        "synonyms": [
+          "пожилой",
+          "старик",
+          "дедушка",
+          "старость",
+          "трость",
+          "палка",
+          "человек с тростью",
+          "пенсионер",
+          "возраст"
+        ]
+      },
       "tags": [
         "elderly",
         "senior",
@@ -199397,7 +199814,36 @@
       ]
     },
     "photo-compare": {
+      "en": {
+        "description": "A picture split by a vertical divider into two halves, showing a before-and-after photo comparison.",
+        "synonyms": [
+          "compare photos",
+          "before and after",
+          "image comparison",
+          "split view",
+          "slider",
+          "photography",
+          "photo editing",
+          "picture",
+          "comparison tool"
+        ]
+      },
       "fingerprint": "0375d01fde5c",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение разделено вертикальной линией на две части, показывая сравнение до и после; значок обозначает сравнение фотографий.",
+        "synonyms": [
+          "сравнение фото",
+          "до и после",
+          "сравнить изображения",
+          "разделение экрана",
+          "ползунок",
+          "фотография",
+          "редактирование фото",
+          "картинка",
+          "сравнение"
+        ]
+      },
       "tags": [
         "image",
         "picture",
@@ -200783,7 +201229,36 @@
       ]
     },
     "physiotherapist": {
+      "en": {
+        "description": "A stick figure working on another person lying down, symbolizing physiotherapy, massage, or rehabilitation treatment.",
+        "synonyms": [
+          "physio",
+          "massage",
+          "rehab",
+          "therapist",
+          "treatment",
+          "physical therapy",
+          "healthcare",
+          "recovery",
+          "therapy session"
+        ]
+      },
       "fingerprint": "dcbadf638af6",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигура человека, помогающего другому лежащему человеку, что означает физиотерапию и реабилитацию.",
+        "synonyms": [
+          "физиотерапевт",
+          "реабилитация",
+          "массаж",
+          "лечение",
+          "врач",
+          "терапия",
+          "физиотерапия",
+          "восстановление",
+          "лечебная физкультура"
+        ]
+      },
       "tags": [
         "physiotherapy",
         "rehabilitation",
@@ -207509,7 +207984,37 @@
       ]
     },
     "pray": {
+      "en": {
+        "description": "A kneeling stick figure with one hand raised, usually representing prayer, worship, or devotion in an interface.",
+        "synonyms": [
+          "prayer",
+          "faith",
+          "worship",
+          "religion",
+          "kneeling",
+          "devotion",
+          "thanks",
+          "namaste",
+          "gratitude",
+          "spirituality"
+        ]
+      },
       "fingerprint": "2828f778587a",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Силуэт человека на коленях с поднятой рукой, символizing молитву или благодарность; обычно означает молитву, веру и поклонение.",
+        "synonyms": [
+          "молитва",
+          "молиться",
+          "вера",
+          "религия",
+          "поклонение",
+          "благодарность",
+          "намасте",
+          "коленопреклонение",
+          "спасибо"
+        ]
+      },
       "tags": [
         "prayer",
         "praying",
@@ -219154,7 +219659,36 @@
       ]
     },
     "scuba-diving": {
+      "en": {
+        "description": "A stick figure with a mask swims horizontally, representing scuba diving and underwater activities.",
+        "synonyms": [
+          "diving",
+          "scuba diver",
+          "underwater",
+          "snorkeling",
+          "swimming",
+          "sea",
+          "dive mask",
+          "ocean",
+          "aquatic sport"
+        ]
+      },
       "fingerprint": "f038a8c58889",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека в маске, плывущего горизонтально; значок обозначает дайвинг и подводное плавание.",
+        "synonyms": [
+          "дайвинг",
+          "аквалангист",
+          "подводное плавание",
+          "ныряние",
+          "море",
+          "плавание",
+          "маска для ныряния",
+          "снорклинг",
+          "подводный мир"
+        ]
+      },
       "tags": [
         "diving",
         "diver",
@@ -219887,7 +220421,35 @@
       ]
     },
     "semi-trailer": {
+      "en": {
+        "description": "Draws a semi-trailer with two wheels and a support leg, representing trailer or freight transport in an interface.",
+        "synonyms": [
+          "trailer",
+          "truck",
+          "freight",
+          "transport",
+          "cargo",
+          "lorry",
+          "wheels",
+          "delivery"
+        ]
+      },
       "fingerprint": "05cea7762ea3",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображен прицеп грузовика с двумя колёсами и опорной ножкой; обозначает прицеп, грузовой транспорт или перевозку.",
+        "synonyms": [
+          "прицеп",
+          "полуприцеп",
+          "грузовик",
+          "фура",
+          "транспорт",
+          "перевозка",
+          "грузовая машина",
+          "колеса",
+          "доставка"
+        ]
+      },
       "tags": [
         "semi-trailer",
         "trailer",
@@ -228329,7 +228891,37 @@
       ]
     },
     "snowboarding": {
+      "en": {
+        "description": "A stick figure riding a snowboard downhill, representing snowboarding and winter sports in an interface.",
+        "synonyms": [
+          "snowboard",
+          "winter",
+          "snow",
+          "ski",
+          "sport",
+          "extreme",
+          "mountain",
+          "slope",
+          "rider"
+        ]
+      },
       "fingerprint": "1520b7eb9750",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стилизованная фигурка человека на сноуборде, спускающегося по склону; значок обозначает зимний спорт и сноубординг.",
+        "synonyms": [
+          "сноуборд",
+          "сноубординг",
+          "зима",
+          "снег",
+          "спорт",
+          "горы",
+          "экстрим",
+          "катание",
+          "лыжи",
+          "зимний спорт"
+        ]
+      },
       "tags": [
         "snowboard",
         "winter",
@@ -228433,7 +229025,38 @@
       ]
     },
     "snowflake-sun": {
+      "en": {
+        "description": "A snowflake on the left merged with a half sun on the right, symbolizing climate control, temperature change, or all-season use.",
+        "synonyms": [
+          "climate",
+          "temperature",
+          "all season",
+          "winter and summer",
+          "cooling",
+          "heating",
+          "weather",
+          "air conditioning",
+          "hot and cold",
+          "all weather tires"
+        ]
+      },
       "fingerprint": "2c411e194201",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена половина снежинки слева и половина солнца справа, обозначающая смену температуры, климат-контроль или всесезонность.",
+        "synonyms": [
+          "климат",
+          "температура",
+          "зима и лето",
+          "снежинка",
+          "солнце",
+          "охлаждение",
+          "отопление",
+          "всесезонные шины",
+          "погода",
+          "кондиционер"
+        ]
+      },
       "tags": [
         "weather",
         "cold",
@@ -229174,7 +229797,38 @@
       ]
     },
     "sort-ascending-off": {
+      "en": {
+        "description": "A crossed-out sort icon showing three descending lines and an up arrow, meaning ascending sort is turned off.",
+        "synonyms": [
+          "sort",
+          "sort ascending",
+          "disable sorting",
+          "remove sort",
+          "order",
+          "arrow up",
+          "list",
+          "disabled",
+          "crossed out",
+          "filter"
+        ]
+      },
       "fingerprint": "e0314163aa2e",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Перечёркнутая иконка сортировки: три горизонтальные линии с уменьшающейся длиной и стрелка вверх, обозначающая отключённую сортировку по возрастанию.",
+        "synonyms": [
+          "сортировка",
+          "сортировать по возрастанию",
+          "отключить сортировку",
+          "убрать сортировку",
+          "порядок",
+          "стрелка вверх",
+          "список",
+          "выключено",
+          "перечеркнутый",
+          "фильтр"
+        ]
+      },
       "tags": [
         "sort",
         "ascending",
@@ -229449,7 +230103,38 @@
       ]
     },
     "sort-descending-off": {
+      "en": {
+        "description": "Three descending horizontal lines with a down arrow, crossed out by a diagonal line; it means descending sort is turned off.",
+        "synonyms": [
+          "sort",
+          "sort descending",
+          "disable sort",
+          "descending order",
+          "unsort",
+          "arrange",
+          "list order",
+          "remove sort",
+          "filter off",
+          "sorting disabled"
+        ]
+      },
       "fingerprint": "23fc0e4c91a7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Три горизонтальные полосы убывающей длины со стрелкой вниз, перечёркнутые диагональю; означает выключенную сортировку по убыванию.",
+        "synonyms": [
+          "сортировка",
+          "сортировка по убыванию",
+          "отключить сортировку",
+          "убывание",
+          "порядок",
+          "выключить сортировку",
+          "стрелка вниз",
+          "список",
+          "фильтр",
+          "убрать сортировку"
+        ]
+      },
       "tags": [
         "sort",
         "descending",
@@ -229557,7 +230242,36 @@
       ]
     },
     "sort-off": {
+      "en": {
+        "description": "Shows three horizontal lines with a downward arrow on the right, crossed out by a diagonal line; it means sorting is turned off.",
+        "synonyms": [
+          "sort disabled",
+          "turn off sorting",
+          "remove sort",
+          "descending order",
+          "order off",
+          "arrange off",
+          "filter off",
+          "unsort",
+          "list sort"
+        ]
+      },
       "fingerprint": "23fc0e4c91a7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены три горизонтальные линии разной длины, стрелка вниз справа и перечёркивающая диагональ; значок означает отключенную сортировку.",
+        "synonyms": [
+          "сортировка выкл",
+          "отключить сортировку",
+          "убрать сортировку",
+          "сортировка по убыванию",
+          "порядок",
+          "упорядочить",
+          "фильтр выкл",
+          "список",
+          "перечеркнутая стрелка"
+        ]
+      },
       "tags": [
         "sort",
         "descending",
@@ -240892,7 +241606,36 @@
       ]
     },
     "stretching": {
+      "en": {
+        "description": "A black stick figure in a lunge pose with one leg stretched back, meaning stretching or warm-up exercise.",
+        "synonyms": [
+          "warm up",
+          "exercise",
+          "workout",
+          "fitness",
+          "flexibility",
+          "gym",
+          "yoga",
+          "training",
+          "sport"
+        ]
+      },
       "fingerprint": "81e45adc7f73",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная фигурка человека в выпаде с согнутым коленом и вытянутой назад ногой, означает растяжку или разминку.",
+        "synonyms": [
+          "растяжка",
+          "разминка",
+          "фитнес",
+          "спорт",
+          "тренировка",
+          "гибкость",
+          "зарядка",
+          "упражнения",
+          "йога"
+        ]
+      },
       "tags": [
         "exercise",
         "yoga",
@@ -242194,7 +242937,38 @@
       ]
     },
     "swimming": {
+      "en": {
+        "description": "A swimmer's head and arm stroke above wavy water, representing swimming, pools, or aquatic sports.",
+        "synonyms": [
+          "swim",
+          "swimmer",
+          "pool",
+          "water",
+          "sport",
+          "summer",
+          "waves",
+          "athlete",
+          "olympics",
+          "freestyle"
+        ]
+      },
       "fingerprint": "9e9be358d832",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена голова и рука пловца над волнистой водой; значок обозначает плавание, бассейн или водный спорт.",
+        "synonyms": [
+          "плавание",
+          "пловец",
+          "бассейн",
+          "вода",
+          "спорт",
+          "лето",
+          "волны",
+          "купание",
+          "олимпиада",
+          "спортсмен"
+        ]
+      },
       "tags": [
         "swim",
         "swimmer",
@@ -247853,7 +248627,37 @@
       ]
     },
     "text-height": {
+      "en": {
+        "description": "Shows a letter T beside a vertical double arrow, meaning text height or vertical text scaling.",
+        "synonyms": [
+          "font height",
+          "vertical scale",
+          "stretch text",
+          "condense text",
+          "resize text",
+          "typography",
+          "font size",
+          "letter height",
+          "expand vertically"
+        ]
+      },
       "fingerprint": "ef1302b904a2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена буква T рядом с вертикальной двойной стрелкой; обозначает изменение высоты текста или межстрочного интервала.",
+        "synonyms": [
+          "высота текста",
+          "высота шрифта",
+          "масштаб по высоте",
+          "растянуть текст",
+          "сжать текст",
+          "типографика",
+          "шрифт",
+          "буква",
+          "размер текста",
+          "вертикальный масштаб"
+        ]
+      },
       "tags": [
         "text-height",
         "vertical-scale",
@@ -248528,7 +249332,37 @@
       ]
     },
     "text-width": {
+      "en": {
+        "description": "A bold letter T above a horizontal double-headed arrow, meaning adjust text width.",
+        "synonyms": [
+          "stretch text",
+          "condense text",
+          "horizontal scale",
+          "font width",
+          "typography",
+          "letter t",
+          "expand text",
+          "resize text",
+          "width"
+        ]
+      },
       "fingerprint": "c648b4c538c6",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Большая буква T над двусторонней горизонтальной стрелкой, означает изменение ширины текста.",
+        "synonyms": [
+          "ширина текста",
+          "растянуть текст",
+          "сжать текст",
+          "масштаб текста",
+          "шрифт",
+          "типографика",
+          "буква т",
+          "горизонтальный масштаб",
+          "растянуть",
+          "ширина"
+        ]
+      },
       "tags": [
         "text-width",
         "horizontal-scale",
@@ -253444,7 +254278,35 @@
       ]
     },
     "treadmill": {
+      "en": {
+        "description": "A running stick figure on a treadmill with a handrail, meaning cardio exercise or running machine workout.",
+        "synonyms": [
+          "jogging",
+          "running machine",
+          "cardio",
+          "gym",
+          "workout",
+          "exercise",
+          "fitness",
+          "sprint"
+        ]
+      },
       "fingerprint": "30996dd2312b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена фигурка человека, бегущего по беговой дорожке с поручнем; значит тренировку на беговой дорожке или фитнес-кардио.",
+        "synonyms": [
+          "беговая дорожка",
+          "бег",
+          "тренажёр",
+          "фитнес",
+          "кардио",
+          "спорт",
+          "тренировка",
+          "зал",
+          "бегать"
+        ]
+      },
       "tags": [
         "treadmill",
         "running",
@@ -253601,7 +254463,38 @@
       ]
     },
     "trekking": {
+      "en": {
+        "description": "A silhouette of a person walking with a hiking pole, usually representing hiking, trekking or outdoor walks.",
+        "synonyms": [
+          "hiker",
+          "hike",
+          "walking stick",
+          "trail",
+          "hiking pole",
+          "walk",
+          "outdoors",
+          "backpacking",
+          "adventure",
+          "nature walk"
+        ]
+      },
       "fingerprint": "2bfc071d0844",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Силуэт человека, идущего с туристической палкой в руке; обозначает поход, трекинг или прогулку на природе.",
+        "synonyms": [
+          "турист",
+          "поход",
+          "хайкинг",
+          "пешая прогулка",
+          "палки для ходьбы",
+          "туризм",
+          "путешествие",
+          "прогулка",
+          "активный отдых",
+          "скандинавская ходьба"
+        ]
+      },
       "tags": [
         "hiking",
         "trekking",
@@ -255766,7 +256659,36 @@
       ]
     },
     "unlink": {
+      "en": {
+        "description": "Two broken chain links with short dash marks around them, meaning to unlink, disconnect or remove a hyperlink.",
+        "synonyms": [
+          "broken link",
+          "remove link",
+          "disconnect",
+          "detach",
+          "break link",
+          "unchain",
+          "hyperlink off",
+          "url remove",
+          "split link"
+        ]
+      },
       "fingerprint": "7e4cc945324f",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два разомкнутых звена цепи с четырьмя короткими штрихами вокруг, что означает разрыв или отвязку ссылки.",
+        "synonyms": [
+          "отвязать",
+          "разорвать ссылку",
+          "убрать ссылку",
+          "разорвать связь",
+          "отсоединить",
+          "разъединить",
+          "гиперссылка",
+          "цепочка",
+          "удалить ссылку"
+        ]
+      },
       "tags": [
         "unlink",
         "broken-link",
@@ -258537,7 +259459,35 @@
       ]
     },
     "utility-trailer": {
+      "en": {
+        "description": "Shows a utility trailer with a single wheel and a hitch bar, representing towing or hauling cargo.",
+        "synonyms": [
+          "trailer",
+          "hauling",
+          "towing",
+          "cargo",
+          "hitch",
+          "vehicle",
+          "transport",
+          "moving"
+        ]
+      },
       "fingerprint": "3f68d92f0f82",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён прицеп для перевозки грузов с одним колесом и сцепным устройством; обозначает прицеп или перевозку грузов.",
+        "synonyms": [
+          "прицеп",
+          "автоприцеп",
+          "грузовой прицеп",
+          "трейлер",
+          "перевозка",
+          "груз",
+          "колесо",
+          "транспорт",
+          "тягач"
+        ]
+      },
       "tags": [
         "utility trailer",
         "trailer",
@@ -261195,7 +262145,36 @@
       ]
     },
     "walk": {
+      "en": {
+        "description": "A black stick figure of a person mid-stride, usually meaning walking, pedestrians or a stroll.",
+        "synonyms": [
+          "walking",
+          "pedestrian",
+          "stroll",
+          "steps",
+          "person",
+          "go walking",
+          "hiking",
+          "on foot",
+          "movement"
+        ]
+      },
       "fingerprint": "0973abd7eef2",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная фигура человека в движении с широким шагом; обозначает ходьбу, пешеходов или прогулку.",
+        "synonyms": [
+          "ходьба",
+          "пешеход",
+          "прогулка",
+          "идти",
+          "шаги",
+          "человек",
+          "прогуляться",
+          "пешком",
+          "движение"
+        ]
+      },
       "tags": [
         "walk",
         "walking",
