@@ -4,6 +4,18 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 4 декабря 2026 · версия 1a136c1e
+
+Прошлая версия: 4149b6cc · источник: 0.50.0 · иконок: 15 839.
+
+**Требуют вашего одобрения**
+
+- Переименованы — старое имя ведёт на новое (4): `backup` → `cloud-upload`, `backup-outline` → `cloud-upload-outline`, `backup-outline-rounded` → `cloud-upload-outline-rounded`, `backup-rounded` → `cloud-upload-rounded`
+
+**Изменения**
+
+- Добавлены (10): `chess-queen-off`, `chess-queen-off-outline`, `chess-queen-off-outline-rounded`, `chess-queen-off-rounded`, `mail-gear`, `mail-gear-outline`, `mail-gear-outline-rounded`, `mail-gear-outline-sharp`, `mail-gear-rounded`, `mail-gear-sharp`
+
 ## 12 ноября 2026 · версия 4149b6cc
 
 Прошлая версия: 76e7ac83 · источник: 0.49.0 · иконок: 15 833.
