@@ -127,9 +127,10 @@ describe("сборка сервиса аккаунтов", () => {
   });
 
   it("расписание: уборка и письмо раз в неделю — те же строки, по которым их различает сервис", async () => {
+    // День недели письма — именем: у Cloudflare 1 — воскресенье, «* * 1» слало письмо по воскресеньям.
     expect(ACCOUNT_SCHEDULES.map((s) => s.cron)).toEqual([
       "47 3 * * *",
-      "0 7-10 * * 1",
+      "0 7-10 * * MON",
     ]);
     const service = await readFile(
       join(ROOT, "apps/account/src/config.ts"),
