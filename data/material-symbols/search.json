@@ -20785,59 +20785,6 @@
         "backspace"
       ]
     },
-    "backup": {
-      "en": {
-        "description": "A solid cloud with an upward white arrow inside, usually meaning backing up or uploading data to cloud storage.",
-        "synonyms": [
-          "cloud upload",
-          "upload",
-          "cloud backup",
-          "save to cloud",
-          "sync",
-          "arrow up",
-          "cloud storage",
-          "archive",
-          "data backup"
-        ]
-      },
-      "fingerprint": "14304111b1f8",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Черное облако с белой стрелкой, направленной вверх; обозначает загрузку или резервное копирование данных в облако.",
-        "synonyms": [
-          "резервная копия",
-          "бэкап",
-          "облако",
-          "загрузка в облако",
-          "выгрузить",
-          "сохранить в облако",
-          "синхронизация",
-          "стрелка вверх",
-          "облачное хранилище"
-        ]
-      },
-      "tags": [
-        "backup"
-      ]
-    },
-    "backup-outline": {
-      "fingerprint": "68f94976e40d",
-      "tags": [
-        "backup"
-      ]
-    },
-    "backup-outline-rounded": {
-      "fingerprint": "d8528bfb302d",
-      "tags": [
-        "backup"
-      ]
-    },
-    "backup-rounded": {
-      "fingerprint": "c315de686659",
-      "tags": [
-        "backup"
-      ]
-    },
     "backup-table": {
       "en": {
         "description": "A table grid with a wide top cell and two bottom cells, layered over an offset corner frame, meaning a table backup.",
@@ -43006,6 +42953,38 @@
       "tags": [
         "chess",
         "queen"
+      ]
+    },
+    "chess-queen-off": {
+      "fingerprint": "be43e105a909",
+      "tags": [
+        "chess",
+        "queen",
+        "off"
+      ]
+    },
+    "chess-queen-off-outline": {
+      "fingerprint": "c91974c68a3d",
+      "tags": [
+        "chess",
+        "queen",
+        "off"
+      ]
+    },
+    "chess-queen-off-outline-rounded": {
+      "fingerprint": "04481bd496fd",
+      "tags": [
+        "chess",
+        "queen",
+        "off"
+      ]
+    },
+    "chess-queen-off-rounded": {
+      "fingerprint": "c7197a1b208d",
+      "tags": [
+        "chess",
+        "queen",
+        "off"
       ]
     },
     "chess-queen-outline": {
@@ -121458,6 +121437,48 @@
       "tags": [
         "mail",
         "asterisk"
+      ]
+    },
+    "mail-gear": {
+      "fingerprint": "12b56d32b03e",
+      "tags": [
+        "mail",
+        "gear"
+      ]
+    },
+    "mail-gear-outline": {
+      "fingerprint": "a7146c5a90a9",
+      "tags": [
+        "mail",
+        "gear"
+      ]
+    },
+    "mail-gear-outline-rounded": {
+      "fingerprint": "26b49ca1aa35",
+      "tags": [
+        "mail",
+        "gear"
+      ]
+    },
+    "mail-gear-outline-sharp": {
+      "fingerprint": "f5a49d165194",
+      "tags": [
+        "mail",
+        "gear"
+      ]
+    },
+    "mail-gear-rounded": {
+      "fingerprint": "90e76c4f94f0",
+      "tags": [
+        "mail",
+        "gear"
+      ]
+    },
+    "mail-gear-sharp": {
+      "fingerprint": "a2ff82f10097",
+      "tags": [
+        "mail",
+        "gear"
       ]
     },
     "mail-lock": {

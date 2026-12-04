@@ -3,6 +3,31 @@
   "releases": [
     {
       "added": [
+        "chess-queen-off",
+        "chess-queen-off-outline",
+        "chess-queen-off-outline-rounded",
+        "chess-queen-off-rounded",
+        "mail-gear",
+        "mail-gear-outline",
+        "mail-gear-outline-rounded",
+        "mail-gear-outline-sharp",
+        "mail-gear-rounded",
+        "mail-gear-sharp"
+      ],
+      "date": "2026-12-04T04:17:03Z",
+      "previous": "4149b6cc",
+      "renamed": {
+        "backup": "cloud-upload",
+        "backup-outline": "cloud-upload-outline",
+        "backup-outline-rounded": "cloud-upload-outline-rounded",
+        "backup-rounded": "cloud-upload-rounded"
+      },
+      "revision": "0.50.0",
+      "total": 15839,
+      "version": "1a136c1e"
+    },
+    {
+      "added": [
         "document-share-off",
         "document-share-off-outline",
         "document-share-off-outline-rounded",
