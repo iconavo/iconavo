@@ -314,6 +314,11 @@ export async function feedbackWait(
     : Math.max(1, Math.ceil(Math.max(...waits) / 1000));
 }
 
+const changes = (r: unknown): number => {
+  const n = (r as { meta?: { changes?: unknown } } | undefined)?.meta?.changes;
+  return typeof n === "number" ? n : 0;
+};
+
 /** Скриншоты человека — их удаляет сервис вместе с аккаунтом. */
 export async function feedbackShots(
   db: D1Like,
@@ -363,25 +368,21 @@ export async function handleFeedback(
     }
     screenshot = { bytes: file, info };
   }
-  const wait = await feedbackWait(env.DB, user.id, deps.now);
-  if (wait > 0) {
-    return failure(429, "TOO_MANY_MESSAGES", "Too many messages, wait a bit", {
-      "retry-after": String(wait),
-    });
+  if (screenshot !== undefined && env.FILES === undefined) {
+    return failure(503, "STORAGE_UNAVAILABLE", "Screenshots are unavailable");
   }
-  let key: string | null = null;
-  if (screenshot !== undefined) {
-    if (env.FILES === undefined) {
-      return failure(503, "STORAGE_UNAVAILABLE", "Screenshots are unavailable");
-    }
-    key = screenshotKey(user.id, screenshot.info.ext);
-    await env.FILES.put(key, screenshot.bytes, {
-      httpMetadata: { contentType: screenshot.info.type },
-    });
-  }
+  const key =
+    screenshot === undefined
+      ? null
+      : screenshotKey(user.id, screenshot.info.ext);
   const id = crypto.randomUUID();
-  await env.DB.prepare(
-    `insert into "feedback" ("id", "userId", "kind", "body", "rating", "page", "browser", "screenshot", "createdAt") values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  // Место — до скриншота и письма, одним условным insert (ревизия 6в): одновременные отправки не обходят
+  // предел «5 за 10 минут и 20 за сутки» — каждая видит записи остальных.
+  const reserved = await env.DB.prepare(
+    `insert into "feedback" ("id", "userId", "kind", "body", "rating", "page", "browser", "screenshot", "createdAt")
+select ?, ?, ?, ?, ?, ?, ?, ?, ?
+where (select count(*) from "feedback" where "userId" = ? and "createdAt" > ?) < ?
+and (select count(*) from "feedback" where "userId" = ? and "createdAt" > ?) < ?`,
   )
     .bind(
       id,
@@ -393,8 +394,32 @@ export async function handleFeedback(
       parsed.browser,
       key,
       deps.now,
+      user.id,
+      deps.now - FEEDBACK.windowMs,
+      FEEDBACK.perWindow,
+      user.id,
+      deps.now - 86_400_000,
+      FEEDBACK.perDay,
     )
     .run();
+  if (changes(reserved) !== 1) {
+    const wait = await feedbackWait(env.DB, user.id, deps.now);
+    return failure(429, "TOO_MANY_MESSAGES", "Too many messages, wait a bit", {
+      "retry-after": String(Math.max(1, wait)),
+    });
+  }
+  if (screenshot !== undefined && key !== null && env.FILES !== undefined) {
+    try {
+      await env.FILES.put(key, screenshot.bytes, {
+        httpMetadata: { contentType: screenshot.info.type },
+      });
+    } catch (e) {
+      await env.DB.prepare(`delete from "feedback" where "id" = ?`)
+        .bind(id)
+        .run();
+      throw e;
+    }
+  }
   const sent = await sendMail(
     env.EMAIL,
     feedbackMail(

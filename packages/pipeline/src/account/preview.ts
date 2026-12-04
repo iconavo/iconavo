@@ -229,6 +229,21 @@ function memoryFiles() {
       for (const key of Array.isArray(keys) ? keys : [keys])
         objects.delete(key);
     },
+    // Как R2: по началу ключа, по алфавиту, до 1000 за раз (удаление аккаунта — все файлы человека).
+    async list({ prefix, cursor }: { prefix: string; cursor?: string }) {
+      const keys = [...objects.keys()]
+        .filter(
+          (k) => k.startsWith(prefix) && (cursor === undefined || k > cursor),
+        )
+        .sort();
+      const page = keys.slice(0, 1000);
+      const truncated = keys.length > page.length;
+      return {
+        objects: page.map((key) => ({ key })),
+        truncated,
+        ...(truncated ? { cursor: page[page.length - 1] } : {}),
+      };
+    },
   };
 }
 

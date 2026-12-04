@@ -8,10 +8,13 @@
 //   письма (вход кодом создаёт аккаунт с подтверждённой почтой), затем пароль (account.ts).
 // - Cookie — только у account.iconavo.dev: без Domain, HttpOnly, Secure, SameSite=Lax, имя `__Host-…`.
 // - Встроенный лимит частоты Better Auth выключен: он считает в памяти одной копии функции; лимиты —
-//   привязки Workers (guard.ts). Телеметрия выключена. В журнал — без почт и ключей (redact).
+//   привязки Workers (api.ts). Телеметрия выключена. В журнал — без почт и ключей (redact).
+// - Google (ревизия 6в): почта, которую Google не подтвердил, не создаёт аккаунт и не привязывается к
+//   чужому; язык нового аккаунта — по странице, с которой начали вход; сбой состояния OAuth возвращает на
+//   сайт (?account=google-error), а не на служебную страницу сервиса.
 
 import { betterAuth } from "better-auth";
-import { APIError } from "better-auth/api";
+import { APIError, getOAuthState } from "better-auth/api";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import {
   AUTH_PATH,
@@ -61,6 +64,23 @@ const TOKEN = /[A-Za-z0-9_-]{24,}/g;
 export const redact = (text: string): string =>
   text.replace(EMAIL, "<почта>").replace(TOKEN, "<…>").slice(0, 300);
 
+/** Язык по адресу страницы сайта: /ru и /ru/… — русский, другая страница — английский; не адрес — нет. */
+export function localeOfPage(page: unknown): Locale | undefined {
+  if (typeof page !== "string") return undefined;
+  try {
+    const path = new URL(page).pathname;
+    return path === "/ru" || path.startsWith("/ru/") ? "ru" : "en";
+  } catch {
+    return undefined;
+  }
+}
+
+/** Ошибка из аргументов журнала Better Auth — именем и сообщением, без почт и ключей. */
+export function errorOf(args: readonly unknown[]): string {
+  const e = args.find((a): a is Error => a instanceof Error);
+  return e === undefined ? "" : ` (${redact(`${e.name}: ${e.message}`)})`;
+}
+
 /** Поля способа входа с ключами доступа провайдера: сервису они не нужны (6в, ADR-0055). */
 export const TOKEN_FIELDS = [
   "accessToken",
@@ -106,8 +126,13 @@ export function createAuth(env: Env, o: AuthOptions) {
     rateLimit: { enabled: false },
     logger: {
       level: "error",
-      log: (level, message) => o.log(`аккаунты: ${level}: ${redact(message)}`),
+      // Сама ошибка — в args (сбой D1, Google): без неё строку журнала не разобрать (ревизия 6в).
+      log: (level, message, ...args) =>
+        o.log(`аккаунты: ${level}: ${redact(message)}${errorOf(args)}`),
     },
+    // Сбой состояния OAuth (повтор возврата от Google, «назад») — на сайт, а не на /api/auth/error сервиса,
+    // которого нет в ROUTES (ревизия 6в).
+    onAPIError: { errorURL: `${site}/?account=google-error` },
     emailAndPassword: {
       enabled: true,
       disableSignUp: true,
@@ -118,9 +143,10 @@ export function createAuth(env: Env, o: AuthOptions) {
     },
     socialProviders: google,
     account: {
+      // Google не «доверенный» (ревизия 6в): Better Auth привязывает вход Google к аккаунту с той же почтой,
+      // только если Google сам подтвердил почту. У настоящих аккаунтов Google она подтверждена всегда.
       accountLinking: {
         enabled: true,
-        trustedProviders: ["google"],
         allowUnlinkingAll: false,
       },
       // Ключи Google не храним (6в, ADR-0055): вход — по ответу Google, фото копируется сразу. Новый вход
@@ -159,6 +185,9 @@ export function createAuth(env: Env, o: AuthOptions) {
       },
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
       backgroundTasks: { handler: o.waitUntil },
+      // Проверка схемы на каждом запросе — три лишних обращения к D1 (экземпляр новый на каждый запрос):
+      // схему гарантируют миграции и schema.test.ts (ревизия 6в).
+      database: { validateSchema: false },
     },
     databaseHooks: {
       // Ключи доступа Google в базу не попадают ни при создании способа входа, ни при его обновлении.
@@ -179,8 +208,25 @@ export function createAuth(env: Env, o: AuthOptions) {
                 message: "Sign-up is not open yet",
               });
             }
+            // Вход кодом создаёт человека с подтверждённой почтой; Google с неподтверждённой — отказ
+            // (ревизия 6в): иначе чужая почта получила бы аккаунт до её владельца.
+            if (!user.emailVerified) {
+              throw new APIError("FORBIDDEN", {
+                code: "EMAIL_NOT_VERIFIED",
+                message: "Your email is not verified",
+              });
+            }
+            // Вход через Google: языка в запросе нет — по странице, с которой начали вход (ADR-0055: язык
+            // — страницы, с которой человек зарегистрировался).
+            const state = (await getOAuthState().catch(() => null)) as {
+              callbackURL?: unknown;
+            } | null;
+            const fromPage = localeOfPage(state?.callbackURL);
             return {
-              data: { ...user, locale: localeOf(String(user.locale ?? "")) },
+              data: {
+                ...user,
+                locale: fromPage ?? localeOf(String(user.locale ?? "")),
+              },
             };
           },
           // Фото из Google — копия у себя, один раз, при первом входе (ADR-0055): страницы сайта не
@@ -210,9 +256,9 @@ export function createAuth(env: Env, o: AuthOptions) {
         // Смена почты — кодом на новый адрес (кадры C макета); пароль спрашивает кабинет (profile.ts).
         changeEmail: { enabled: true },
         sendVerificationOTP: async ({ email, otp, type }, ctx) => {
-          // Вход кодом снаружи закрыт (guard.ts): код «sign-in» — это регистрация, «forget-password» —
-          // новый пароль, «change-email» — новая почта (письмо — на неё). Язык — сохранённый у человека,
-          // иначе — страницы.
+          // Запросить код входа снаружи нельзя (api.ts: send-verification-otp закрыт): код «sign-in» — это
+          // регистрация, «forget-password» — новый пароль, «change-email» — новая почта (письмо — на неё).
+          // Язык — сохранённый у человека, иначе — страницы.
           const kind =
             type === "forget-password"
               ? "reset"

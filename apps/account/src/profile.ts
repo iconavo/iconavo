@@ -4,19 +4,25 @@
 // - POST /api/account/photo — фото (PNG или JPEG квадратом, байтами), /photo/remove, /photo/undo — «Undo»
 //   10 минут; GET /api/account/photo/{имя} — файл фото, только хозяину;
 // - POST /api/account/email/request { newEmail, password } — код на новую почту; /email/confirm { newEmail,
-//   otp } — смена и письмо на прежний адрес;
+//   otp } — смена, другие сеансы закрываются, письмо на прежний адрес;
 // - POST /api/account/password/change { currentPassword, newPassword } — новый пароль, другие сеансы
 //   закрываются, письмо на почту аккаунта;
-// - POST /api/account/google/disconnect — отключить Google (без пароля нельзя);
+// - POST /api/account/google/disconnect { password } — отключить Google (с текущим паролем; без пароля нельзя);
 // - POST /api/account/delete { email, password } — удалить всё сразу.
 //
-// Опасное — с текущим паролем (решение 1 владельца 27 ноября 2026): смена почты и удаление. У кого пароля нет
+// Опасное — с текущим паролем (решение 1 владельца 27 ноября 2026): смена почты, отключение Google (ревизия
+// 6в) и удаление. У кого пароля нет
 // (вход только через Google), тот сначала задаёт его кодом на свою почту — восстановлением пароля; сервис
 // отвечает 403 PASSWORD_REQUIRED, и сайт показывает окно «Set a password first». Неверный текущий пароль —
 // счётчик на человека: после пяти за 15 минут — пауза.
 
 import { APIError } from "better-auth/api";
-import { emailOf, fromApiError } from "./account.js";
+import {
+  codeLimited,
+  emailOf,
+  fromApiError,
+  type SpendCode,
+} from "./account.js";
 import type { Auth } from "./auth.js";
 import { localeOf } from "./auth.js";
 import {
@@ -29,13 +35,14 @@ import {
   PHOTO,
 } from "./config.js";
 import type { Env } from "./env.js";
-import { clearFailures, failures, recordFailure } from "./failures.js";
+import { clearFailures, countAttempt } from "./failures.js";
 import { feedbackShots } from "./feedback.js";
 import { failure, json, SECURITY_HEADERS } from "./http.js";
 import { imageInfo } from "./image.js";
 import { noticeMail, sendMail } from "./mail.js";
 import {
   deleteObjects,
+  deleteUserFiles,
   PHOTO_FILE_PREFIX,
   PHOTO_NAME,
   photoKey,
@@ -43,7 +50,12 @@ import {
   photoRow,
   photoUrl,
 } from "./photos.js";
-import { type SessionUser, sessionUser, unauthorized } from "./session.js";
+import {
+  type SessionUser,
+  sessionOf,
+  sessionUser,
+  unauthorized,
+} from "./session.js";
 
 export { PHOTO_FILE_PREFIX } from "./photos.js";
 
@@ -62,7 +74,18 @@ export interface ProfileDeps {
   now: number;
   waitUntil(promise: Promise<unknown>): void;
   log(line: string): void;
+  /** Лимит писем с кодом на почту — прямо перед письмом (api.ts). */
+  spendCode: SpendCode;
 }
+
+const changes = (r: unknown): number => {
+  const n = (r as { meta?: { changes?: unknown } } | undefined)?.meta?.changes;
+  return typeof n === "number" ? n : 0;
+};
+
+/** Фото поменялось одновременно в другом запросе: эта запись не применилась. */
+const photoChanged = () =>
+  failure(409, "PHOTO_CHANGED", "The photo changed meanwhile, try again");
 
 /** Способы входа человека: пароль (когда задан) и Google. */
 async function accountsOf(
@@ -124,15 +147,13 @@ async function checkPassword(
     );
   }
   const key = `pw:${user.id}`;
-  if ((await failures(env.DB, key, now)) >= ACCOUNT_PASSWORD_FAILURES) {
+  // Попытка засчитывается до проверки (ревизия 6в): одновременные не обходят предел.
+  if ((await countAttempt(env.DB, key, now)) > ACCOUNT_PASSWORD_FAILURES) {
     return failure(429, "TOO_MANY_ATTEMPTS", "Too many wrong passwords", {
       "retry-after": "900",
     });
   }
-  const wrong = async () => {
-    await recordFailure(env.DB, key, now);
-    return failure(401, "INVALID_PASSWORD", "Wrong password");
-  };
+  const wrong = async () => failure(401, "INVALID_PASSWORD", "Wrong password");
   if (
     typeof password !== "string" ||
     password === "" ||
@@ -258,9 +279,10 @@ async function uploadPhoto(
   const key = photoKey(user.id, info.ext);
   await env.FILES.put(key, bytes, { httpMetadata: { contentType: info.type } });
   const row = await photoRow(env.DB, user.id);
-  await deleteObjects(env.FILES, [row?.photoPrev]);
-  await env.DB.prepare(
-    `update "user" set "photo" = ?, "photoPrev" = ?, "photoPrevUntil" = ?, "updatedAt" = ? where "id" = ?`,
+  // Запись — только если фото не поменялось в другом запросе, иначе новый файл — прочь, а старые файлы
+  // удаляются только после записи (ревизия 6в: одновременные загрузки оставляли файлы без строки).
+  const done = await env.DB.prepare(
+    `update "user" set "photo" = ?, "photoPrev" = ?, "photoPrevUntil" = ?, "updatedAt" = ? where "id" = ? and "photo" is ? and "photoPrev" is ?`,
   )
     .bind(
       key,
@@ -268,8 +290,15 @@ async function uploadPhoto(
       now + PHOTO.undoMs,
       new Date(now).toISOString(),
       user.id,
+      row?.photo ?? null,
+      row?.photoPrev ?? null,
     )
     .run();
+  if (changes(done) !== 1) {
+    await deleteObjects(env.FILES, [key]);
+    return photoChanged();
+  }
+  await deleteObjects(env.FILES, [row?.photoPrev]);
   return json({ photo: photoUrl(key) });
 }
 
@@ -283,12 +312,20 @@ async function removePhoto(
   if (user === undefined) return unauthorized();
   const row = await photoRow(env.DB, user.id);
   if (!row?.photo) return failure(409, "NO_PHOTO", "There is no photo");
-  await deleteObjects(env.FILES, [row.photoPrev]);
-  await env.DB.prepare(
-    `update "user" set "photo" = null, "photoPrev" = ?, "photoPrevUntil" = ?, "updatedAt" = ? where "id" = ?`,
+  const done = await env.DB.prepare(
+    `update "user" set "photo" = null, "photoPrev" = ?, "photoPrevUntil" = ?, "updatedAt" = ? where "id" = ? and "photo" is ? and "photoPrev" is ?`,
   )
-    .bind(row.photo, now + PHOTO.undoMs, new Date(now).toISOString(), user.id)
+    .bind(
+      row.photo,
+      now + PHOTO.undoMs,
+      new Date(now).toISOString(),
+      user.id,
+      row.photo,
+      row.photoPrev,
+    )
     .run();
+  if (changes(done) !== 1) return photoChanged();
+  await deleteObjects(env.FILES, [row.photoPrev]);
   return json({ photo: null });
 }
 
@@ -305,12 +342,19 @@ async function undoPhoto(
   if (row?.photoPrevUntil == null || row.photoPrevUntil < now) {
     return failure(409, "NOTHING_TO_UNDO", "Nothing to undo");
   }
-  await deleteObjects(env.FILES, [row.photo]);
-  await env.DB.prepare(
-    `update "user" set "photo" = ?, "photoPrev" = null, "photoPrevUntil" = null, "updatedAt" = ? where "id" = ?`,
+  const done = await env.DB.prepare(
+    `update "user" set "photo" = ?, "photoPrev" = null, "photoPrevUntil" = null, "updatedAt" = ? where "id" = ? and "photo" is ? and "photoPrev" is ?`,
   )
-    .bind(row.photoPrev, new Date(now).toISOString(), user.id)
+    .bind(
+      row.photoPrev,
+      new Date(now).toISOString(),
+      user.id,
+      row.photo,
+      row.photoPrev,
+    )
     .run();
+  if (changes(done) !== 1) return photoChanged();
+  await deleteObjects(env.FILES, [row.photo]);
   return json({ photo: row.photoPrev ? photoUrl(row.photoPrev) : null });
 }
 
@@ -383,6 +427,8 @@ async function requestEmail(
   if ((await ctx.internalAdapter.findUserByEmail(newEmail)) !== null) {
     return failure(409, "EMAIL_TAKEN", "This email already has an account");
   }
+  // Лимит на почту — прямо перед письмом (ревизия 6в): неверный пароль и занятая почта его не тратят.
+  if (!(await deps.spendCode(newEmail))) return codeLimited();
   return auth.handler(
     inner(request, "/email-otp/request-email-change", { newEmail }),
   );
@@ -395,8 +441,9 @@ async function confirmEmail(
   auth: Auth,
   deps: ProfileDeps,
 ): Promise<Response> {
-  const user = await sessionUser(request, auth);
-  if (user === undefined) return unauthorized();
+  const session = await sessionOf(request, auth);
+  if (session === undefined) return unauthorized();
+  const { user } = session;
   const res = await auth.handler(
     inner(request, "/email-otp/change-email", {
       newEmail: body.newEmail,
@@ -404,6 +451,13 @@ async function confirmEmail(
     }),
   );
   if (res.ok) {
+    // Смена почты закрывает остальные сеансы, как смена пароля (ADR-0055; ревизия 6в). Свой сеанс
+    // Better Auth не меняет — он остаётся.
+    await env.DB.prepare(
+      `delete from "session" where "userId" = ? and "id" != ?`,
+    )
+      .bind(user.id, session.sessionId)
+      .run();
     // Прежний адрес узнаёт о смене (решение 3): если это были не вы — ответьте на письмо.
     deps.waitUntil(
       sendMail(
@@ -463,12 +517,16 @@ async function changePassword(
 }
 
 /**
- * Отключить Google (кадры E2–E3): без пароля нельзя — сначала задать его (E2e). Своим кодом, а не адресом
- * Better Auth unlink-account: тот требует сеанс младше суток, а вход помнится 30 дней.
+ * Отключить Google (кадры E2–E3): без пароля нельзя — сначала задать его (E2e); с паролем — только с верным
+ * текущим (ADR-0055: опасное — с паролем или кодом; ревизия 6в). Своим кодом, а не адресом Better Auth
+ * unlink-account: тот требует сеанс младше суток, а вход помнится 30 дней.
  */
 async function disconnectGoogle(
   request: Request,
+  body: Record<string, unknown>,
+  env: Env,
   auth: Auth,
+  deps: ProfileDeps,
 ): Promise<Response> {
   const user = await sessionUser(request, auth);
   if (user === undefined) return unauthorized();
@@ -485,6 +543,15 @@ async function disconnectGoogle(
       "Set a password first: Google is your only way to log in",
     );
   }
+  const refused = await checkPassword(
+    request,
+    env,
+    auth,
+    user,
+    body.password,
+    deps.now,
+  );
+  if (refused !== undefined) return refused;
   await ctx.internalAdapter.deleteAccount(google.id);
   return json({ success: true });
 }
@@ -510,19 +577,34 @@ async function deleteAccount(
     deps.now,
   );
   if (refused !== undefined) return refused;
+  // Сразу всё (решение владельца 27 ноября 2026), файлы — до строк (ревизия 6в): после удаления строк на
+  // них не ссылался бы никто. Сбой бакета здесь — 503, и не удалено ничего: можно повторить.
   const row = await photoRow(env.DB, user.id);
-  // Скриншоты обратной связи — до удаления: строки уходят каскадом вместе с человеком (PR 6а).
   const shots = await feedbackShots(env.DB, user.id);
+  try {
+    await deleteObjects(env.FILES, [row?.photo, row?.photoPrev, ...shots]);
+    await deleteUserFiles(env.FILES, user.id);
+  } catch (e) {
+    deps.log(
+      `аккаунты: файлы удаляемого аккаунта не удалились: ${(e as Error).name.slice(0, 40)}`,
+    );
+    return failure(503, "STORAGE_UNAVAILABLE", "Try again in a minute");
+  }
   const res = await auth.handler(
     inner(request, "/delete-user", { password: body.password }),
   );
   if (res.ok) {
-    // Сразу всё (решение владельца 27 ноября 2026): фото и отзывы со скриншотами — вместе с аккаунтом.
-    await deleteObjects(env.FILES, [row?.photo, row?.photoPrev, ...shots]);
-    await env.DB.prepare(`delete from "feedback" where "userId" = ?`)
-      .bind(user.id)
-      .run();
-    await clearFailures(env.DB, `pw:${user.id}`);
+    // Аккаунт уже удалён: уборка после — без права сорвать ответ (в нём cookie выхода).
+    try {
+      await env.DB.prepare(`delete from "feedback" where "userId" = ?`)
+        .bind(user.id)
+        .run();
+      await clearFailures(env.DB, `pw:${user.id}`);
+    } catch (e) {
+      deps.log(
+        `аккаунты: уборка после удаления не прошла: ${(e as Error).name.slice(0, 40)}`,
+      );
+    }
   }
   return res;
 }
@@ -555,7 +637,7 @@ export async function handleProfile(
       case PASSWORD_CHANGE_PATH:
         return await changePassword(request, body, env, auth, deps);
       case GOOGLE_DISCONNECT_PATH:
-        return await disconnectGoogle(request, auth);
+        return await disconnectGoogle(request, body, env, auth, deps);
       default:
         return await deleteAccount(request, body, env, auth, deps);
     }

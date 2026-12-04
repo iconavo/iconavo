@@ -3,18 +3,23 @@
 // письма с кодом в обход Turnstile, удаление по ссылке) отвечает 404, пока для него нет экрана.
 //
 // Порядок: CORS → адрес и метод → у POST: страница сайта (Origin), JSON до 8 КБ, только поля адреса →
-// лимиты частоты → таблицы → Turnstile → Better Auth или свои адреса (account.ts) → счёт неудачных входов.
+// лимиты частоты по адресу → таблицы → номер попытки входа → Turnstile → лимит писем на почту (прямо перед
+// письмом) → Better Auth или свои адреса (account.ts) → удачный вход обнуляет счёт. Любой сбой — ответ с
+// CORS и кодом (ревизия 6в).
 // Исключение — отписка из письма (oneClick, PR 5в): её POST шлют и почтовые сервисы, без Origin сайта, ключ
 // — в адресе, тело не читается.
 // Адрес человека — только ключ лимита (ADR-0028), почта — только отпечатком: в ключе лимита и в счётчике.
 
 import {
+  codeLimited,
   emailOf,
+  fromApiError,
   handleAccount,
   PASSWORD_PATH,
   SIGN_UP_PATH,
+  type SpendCode,
 } from "./account.js";
-import { createAuth } from "./auth.js";
+import { createAuth, redact } from "./auth.js";
 import { BAG_PATH, handleBag } from "./bag.js";
 import {
   AUTH_PATH,
@@ -28,7 +33,7 @@ import {
   TURNSTILE_VERIFY_URL,
 } from "./config.js";
 import type { Env, RateLimiter } from "./env.js";
-import { clearFailures, failures, recordFailure } from "./failures.js";
+import { clearFailures, countAttempt } from "./failures.js";
 import {
   FEEDBACK_FIELDS,
   FEEDBACK_PATH,
@@ -147,7 +152,7 @@ export const ROUTES: Readonly<Record<string, Route>> = {
     methods: ["POST"],
     fields: ["currentPassword", "newPassword"],
   },
-  [GOOGLE_DISCONNECT_PATH]: { methods: ["POST"], fields: [] },
+  [GOOGLE_DISCONNECT_PATH]: { methods: ["POST"], fields: ["password"] },
   [`${AUTH_PATH}/link-social`]: {
     methods: ["POST"],
     fields: ["provider", "callbackURL", "errorCallbackURL"],
@@ -242,7 +247,35 @@ const pick = (
 ): Record<string, unknown> =>
   Object.fromEntries(fields.filter((f) => f in body).map((f) => [f, body[f]]));
 
+/**
+ * Сбой базы, бакета или Better Auth — ответом с CORS и кодом, а не голой ошибкой платформы (ревизия 6в):
+ * иначе сайт видит «нет сети» и не узнаёт, что сеанс кончился.
+ */
 export async function handleApi(
+  request: Request,
+  env: Env,
+  deps: ApiDeps,
+): Promise<Response> {
+  const site = env.SITE_ORIGIN ?? SITE_ORIGIN;
+  const cors = request.headers.get("origin") === site ? corsHeaders(site) : {};
+  try {
+    return await serve(request, env, deps);
+  } catch (e) {
+    const known = fromApiError(e);
+    if (known === undefined) {
+      const error = e as Error;
+      deps.log(
+        `аккаунты: запрос не прошёл: ${redact(`${error.name}: ${error.message}`)}`,
+      );
+    }
+    return decorate(
+      known ?? failure(503, "UNAVAILABLE", "Try again in a minute"),
+      cors,
+    );
+  }
+}
+
+async function serve(
   request: Request,
   env: Env,
   deps: ApiDeps,
@@ -396,7 +429,12 @@ export async function handleApi(
       }
       body = pick(parsed as Record<string, unknown>, route.fields ?? []);
     }
-    if (!(await allowed(env.AUTH_LIMIT, `ip:${ipKey(ip)}`, deps.log))) {
+    // Отписку в один щелчок шлют почтовые серверы — немногих адресов на всех людей: её лимит — по ключу
+    // письма, а не по адресу (ревизия 6в).
+    const limitKey = route.oneClick
+      ? `unsub:${await fingerprint(url.searchParams.get("token") ?? "")}`
+      : `ip:${ipKey(ip)}`;
+    if (!(await allowed(env.AUTH_LIMIT, limitKey, deps.log))) {
       return failure(
         429,
         "RATE_LIMITED",
@@ -407,33 +445,18 @@ export async function handleApi(
         },
       );
     }
-    if (route.code) {
-      const email = emailOf(body[route.codeField ?? "email"]);
-      const ipOk = await allowed(
-        env.CODE_IP_LIMIT,
-        `code-ip:${ipKey(ip)}`,
-        deps.log,
-      );
-      const emailOk =
-        email === "" ||
-        (await allowed(
-          env.CODE_LIMIT,
-          `code:${await fingerprint(email)}`,
-          deps.log,
-        ));
-      if (!ipOk || !emailOk) {
-        return failure(
-          429,
-          "RATE_LIMITED",
-          "Wait a minute before asking for a new code",
-          {
-            "retry-after": "60",
-            ...cors,
-          },
-        );
-      }
+    // Письма с кодом: здесь — только лимит на адрес человека. Лимит на почту тратится прямо перед письмом
+    // (spendCode ниже): отказ Turnstile, неверный пароль или занятая почта его не тратят (ревизия 6в).
+    if (
+      route.code &&
+      !(await allowed(env.CODE_IP_LIMIT, `code-ip:${ipKey(ip)}`, deps.log))
+    ) {
+      return decorate(codeLimited(), cors);
     }
   }
+  const spendCode: SpendCode = async (email) =>
+    email === "" ||
+    allowed(env.CODE_LIMIT, `code:${await fingerprint(email)}`, deps.log);
   // Вход и подключение Google (PR 4а): только Google и возврат только на страницы сайта.
   if (
     url.pathname === `${AUTH_PATH}/sign-in/social` ||
@@ -477,10 +500,12 @@ export async function handleApi(
     route.captcha === "after-failures" && emailOf(body.email) !== ""
       ? await fingerprint(emailOf(body.email))
       : undefined;
+  // Попытка входа засчитывается до проверки пароля (ревизия 6в): одновременные попытки получают номера по
+  // очереди, и четвёртая подряд без удачи требует Turnstile, даже если отправлена вместе с первыми.
+  const attempt =
+    failureKey === undefined ? 0 : await countAttempt(env.DB, failureKey, now);
   const needCaptcha =
-    route.captcha === "always" ||
-    (failureKey !== undefined &&
-      (await failures(env.DB, failureKey, now)) >= LOGIN_FAILURES.free);
+    route.captcha === "always" || attempt > LOGIN_FAILURES.free;
   if (needCaptcha) {
     const passed = await verifyTurnstile({
       token: request.headers.get(CAPTCHA_HEADER) ?? "",
@@ -500,6 +525,14 @@ export async function handleApi(
   if (url.pathname === UNSUBSCRIBE_PATH) {
     return decorate(await handleUnsubscribe(request, url, env), cors);
   }
+  // Код Better Auth (новый пароль): лимит на почту — после Turnstile.
+  if (
+    route.code &&
+    url.pathname.startsWith(`${AUTH_PATH}/`) &&
+    !(await spendCode(emailOf(body[route.codeField ?? "email"])))
+  ) {
+    return decorate(codeLimited(), cors);
+  }
   const auth = createAuth(env, {
     waitUntil: deps.waitUntil,
     log: deps.log,
@@ -517,6 +550,7 @@ export async function handleApi(
           now,
           waitUntil: deps.waitUntil,
           log: deps.log,
+          spendCode,
         })
       : url.pathname === FEEDBACK_PATH
         ? await handleFeedback(request, body, bytes, env, auth, {
@@ -534,15 +568,14 @@ export async function handleApi(
                 env,
                 auth,
                 now,
+                spendCode,
               );
   const extra: Record<string, string> = { ...cors };
   if (failureKey !== undefined) {
-    if (res.status === 401) {
-      const count = await recordFailure(env.DB, failureKey, now);
-      if (count >= LOGIN_FAILURES.free)
-        extra[CAPTCHA_STATE_HEADER] = "required";
-    } else if (res.ok) {
+    if (res.ok) {
       await clearFailures(env.DB, failureKey);
+    } else if (attempt >= LOGIN_FAILURES.free) {
+      extra[CAPTCHA_STATE_HEADER] = "required";
     }
   }
   return decorate(res, extra);

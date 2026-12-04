@@ -55,6 +55,12 @@ export interface R2Like {
   ): Promise<unknown>;
   get(key: string): Promise<R2ObjectLike | null>;
   delete(keys: string | string[]): Promise<void>;
+  /** Ключи по началу: удалить все файлы человека — и те, на которые строки уже не ссылаются. */
+  list(options: { prefix: string; cursor?: string }): Promise<{
+    objects: { key: string }[];
+    truncated: boolean;
+    cursor?: string;
+  }>;
 }
 
 /** Привязка сервиса (service binding) — запрос прямо в другую функцию, без интернета. */

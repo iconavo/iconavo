@@ -1,25 +1,14 @@
-// Счётчики неудач (шаг 3 фазы 5): неверные пароли при входе — по отпечатку почты, неверный текущий пароль
-// в кабинете — по человеку. Окно — 15 минут от последней неудачи, таблица login_failures; уборка по
-// расписанию удаляет старые строки.
+// Счётчики попыток (шаг 3 фазы 5): вход паролем — по отпечатку почты, текущий пароль в кабинете — по
+// человеку. Попытка засчитывается ДО проверки пароля одним запросом «вставить или прибавить» (ревизия 6в):
+// одновременные попытки не обходят порог — каждая видит свой номер. Удачная попытка обнуляет счёт, так что
+// он равен числу неудач подряд плюс текущей. Окно — 15 минут от последней попытки, таблица login_failures;
+// уборка по расписанию удаляет старые строки.
 
 import type { D1Like } from "@iconavo-ui/d1";
 import { LOGIN_FAILURES } from "./config.js";
 
-/** Неудач по ключу за окно; нет — 0. */
-export async function failures(
-  db: D1Like,
-  key: string,
-  now: number,
-): Promise<number> {
-  const row = await db
-    .prepare(`select "count", "expires" from "login_failures" where "key" = ?`)
-    .bind(key)
-    .first<{ count: number; expires: number }>();
-  return row !== null && row.expires > now ? row.count : 0;
-}
-
-/** Ещё одна неудача; окно — 15 минут от последней. Счёт после записи. */
-export async function recordFailure(
+/** Ещё одна попытка; окно — 15 минут от последней. Номер попытки — после записи. */
+export async function countAttempt(
   db: D1Like,
   key: string,
   now: number,

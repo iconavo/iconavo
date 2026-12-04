@@ -169,6 +169,7 @@ function CabinetView({
     currentEmail: useId(),
     currentPassword: useId(),
     currentDelete: useId(),
+    currentDisconnect: useId(),
     next: useId(),
     confirm: useId(),
   };
@@ -220,6 +221,7 @@ function CabinetView({
       setTyped("");
       setCurrent("");
     }
+    if (next === "disconnect") setCurrent("");
     setDialog(next);
   };
 
@@ -531,9 +533,14 @@ function CabinetView({
       toastStore.show(t.cabinetErrorGoogle);
     });
 
+  // С текущим паролем, как смена почты и удаление (ADR-0055; ревизия 6в).
   const disconnectGoogle = () =>
     run(async () => {
-      const reply = await cabinetApi.disconnectGoogle();
+      if (current === "") {
+        setErrors({ password: "authErrorPasswordEmpty" });
+        return;
+      }
+      const reply = await cabinetApi.disconnectGoogle(current);
       if (reply.ok) {
         open(null);
         await reload();
@@ -1019,6 +1026,22 @@ function CabinetView({
         busy={busy}
         onSubmit={() => void disconnectGoogle()}
       >
+        <PasswordField
+          t={t}
+          id={ids.currentDisconnect}
+          label={t.authPassword}
+          value={current}
+          onChange={(value) => {
+            setCurrent(value);
+            setErrors((prev) => ({
+              ...prev,
+              password: undefined,
+              form: undefined,
+            }));
+          }}
+          autoComplete="current-password"
+          error={errors.password}
+        />
         {formError}
       </CabinetDialog>
 

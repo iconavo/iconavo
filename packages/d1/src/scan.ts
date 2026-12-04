@@ -1,20 +1,28 @@
 // Пределы D1 по тексту запроса — для базы тестов и превью (sqlite.ts). Настоящего разборщика SQLite
 // здесь нет: только слова, строки, имена в кавычках, параметры, скобки и комментарии. Этого хватает,
 // чтобы найти то, что D1 отклонит, а node:sqlite пропустит: части составной выборки, номера параметров,
-// длину запроса, шаблоны LIKE и GLOB, аргументы функций, столбцы CREATE TABLE, операторы транзакций.
+// длину запроса, шаблоны LIKE и GLOB, аргументы функций, столбцы CREATE TABLE, операторы транзакций,
+// именованные параметры; и чтобы найти главное слово запроса после WITH и границы запросов exec().
 
 import { D1_LIMITS } from "./index.js";
 
-export type Token =
+export type Token = (
   | { kind: "word"; text: string; upper: string }
   /** Строка в одинарных кавычках — уже без кавычек. */
   | { kind: "string"; text: string }
   /** Имя в двойных кавычках, обратных или квадратных скобках. */
   | { kind: "quoted"; text: string }
-  /** Параметр: ?, ?NNN, :имя, @имя, $имя — номер по правилам SQLite. */
-  | { kind: "param"; index: number }
+  /**
+   * Параметр: ?, ?NNN, :имя, @имя, $имя — номер по правилам SQLite; у именованного ещё и имя вместе со
+   * знаком перед ним (:a и @a — разные параметры).
+   */
+  | { kind: "param"; index: number; name?: string }
   | { kind: "number"; text: string }
-  | { kind: "punct"; text: string };
+  | { kind: "punct"; text: string }
+) & {
+  /** Где начинается в тексте запроса: по «;» exec() режет текст на запросы. */
+  at: number;
+};
 
 const SPACE = /\s+/y;
 const WORD = /[A-Za-z_][A-Za-z0-9_$]*/y;
@@ -22,7 +30,10 @@ const NAME = /[A-Za-z0-9_$]+/y;
 const DIGITS = /\d+/y;
 const NUMBER = /0x[0-9a-f]+|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/iy;
 
-/** Совпадение липкого выражения с позиции at или пустая строка. */
+/**
+ * Совпадение липкого выражения с позиции at или пустая строка. Липкие выражения — только через неё:
+ * test() и exec() начинают с lastIndex прошлого поиска, и параметр :имя через раз не находился.
+ */
 function sticky(re: RegExp, sql: string, at: number): string {
   re.lastIndex = at;
   return re.exec(sql)?.[0] ?? "";
@@ -45,9 +56,13 @@ export function tokenize(sql: string): Token[] {
   let largest = 0;
   let i = 0;
   while (i < sql.length) {
+    const at = i;
     const c = sql.charAt(i);
     const next = sql.charAt(i + 1);
     const space = sticky(SPACE, sql, i);
+    // Имя после :, @ или $ — параметр :имя; без имени это просто знак.
+    const name =
+      c === ":" || c === "@" || c === "$" ? sticky(NAME, sql, i + 1) : "";
     if (space !== "") {
       i += space.length;
     } else if (c === "-" && next === "-") {
@@ -61,45 +76,46 @@ export function tokenize(sql: string): Token[] {
       tokens.push({
         kind: "string",
         text: sql.slice(i + 1, end - 1).replaceAll("''", "'"),
+        at,
       });
       i = end;
     } else if (c === '"' || c === "`") {
       const end = quoteEnd(sql, i);
-      tokens.push({ kind: "quoted", text: sql.slice(i + 1, end - 1) });
+      tokens.push({ kind: "quoted", text: sql.slice(i + 1, end - 1), at });
       i = end;
     } else if (c === "[") {
       const end = sql.indexOf("]", i);
       const stop = end < 0 ? sql.length : end + 1;
-      tokens.push({ kind: "quoted", text: sql.slice(i + 1, stop - 1) });
+      tokens.push({ kind: "quoted", text: sql.slice(i + 1, stop - 1), at });
       i = stop;
     } else if (c === "?") {
       // ?NNN — номер NNN; просто ? — на один больше самого большого номера до него.
       const digits = sticky(DIGITS, sql, i + 1);
       const index = digits === "" ? largest + 1 : Number(digits);
       largest = Math.max(largest, index);
-      tokens.push({ kind: "param", index });
+      tokens.push({ kind: "param", index, at });
       i += 1 + digits.length;
-    } else if ((c === ":" || c === "@" || c === "$") && NAME.test(next)) {
+    } else if (name !== "") {
       // Одно имя — один номер, сколько бы раз оно ни встретилось.
-      const name = sticky(NAME, sql, i + 1);
-      let index = named.get(name);
+      const key = c + name;
+      let index = named.get(key);
       if (index === undefined) {
         index = largest + 1;
         largest = index;
-        named.set(name, index);
+        named.set(key, index);
       }
-      tokens.push({ kind: "param", index });
+      tokens.push({ kind: "param", index, name: key, at });
       i += 1 + name.length;
     } else if (/[A-Za-z_]/.test(c)) {
       const word = sticky(WORD, sql, i);
-      tokens.push({ kind: "word", text: word, upper: word.toUpperCase() });
+      tokens.push({ kind: "word", text: word, upper: word.toUpperCase(), at });
       i += word.length;
     } else if (/\d/.test(c) || (c === "." && /\d/.test(next))) {
       const number = sticky(NUMBER, sql, i) || c;
-      tokens.push({ kind: "number", text: number });
+      tokens.push({ kind: "number", text: number, at });
       i += number.length;
     } else {
-      tokens.push({ kind: "punct", text: c });
+      tokens.push({ kind: "punct", text: c, at });
       i++;
     }
   }
@@ -128,12 +144,26 @@ export function compoundTerms(tokens: readonly Token[]): number {
   return Math.max(most, ...open);
 }
 
-/** Самый большой номер параметра в запросе. */
+/**
+ * Самый большой номер параметра в запросе — столько значений ждёт запрос, как sqlite3_bind_parameter_count.
+ */
 export function paramCount(tokens: readonly Token[]): number {
   let most = 0;
   for (const t of tokens)
     if (t.kind === "param") most = Math.max(most, t.index);
   return most;
+}
+
+/**
+ * Первый именованный параметр запроса — «:a», «@a» или «$a»; нет — undefined. D1 поддерживает только ?
+ * и ?NNN (страница prepared statements: «Currently, D1 only supports Ordered (?NNNN) and Anonymous (?)
+ * parameters»), а значения связывает по местам.
+ */
+export function namedParam(tokens: readonly Token[]): string | undefined {
+  for (const t of tokens) {
+    if (t.kind === "param" && t.name !== undefined) return t.name;
+  }
+  return undefined;
 }
 
 /** Шаблон LIKE или GLOB: строка в запросе или номер параметра. */
@@ -329,16 +359,91 @@ export const isTransaction = (tokens: readonly Token[]): boolean =>
     "RELEASE",
   );
 
-/** Пишет ли запрос: INSERT, UPDATE, DELETE, REPLACE — его изменения есть в ответе. */
-export const isWrite = (tokens: readonly Token[]): boolean =>
-  isWord(tokens[0], "INSERT", "UPDATE", "DELETE", "REPLACE");
-
-/** Запросы через точку с запятой верхнего уровня — для exec(). */
-export function statements(tokens: readonly Token[]): Token[][] {
-  const out: Token[][] = [[]];
-  for (const t of tokens) {
-    if (isPunct(t, ";")) out.push([]);
-    else out.at(-1)?.push(t);
+/** Позиция сразу за скобкой, парной открывающей на позиции open. */
+function afterParens(tokens: readonly Token[], open: number): number {
+  let depth = 0;
+  for (let i = open; i < tokens.length; i++) {
+    if (isPunct(tokens[i], "(")) depth++;
+    else if (isPunct(tokens[i], ")") && --depth === 0) return i + 1;
   }
-  return out.filter((s) => s.length > 0);
+  return tokens.length;
+}
+
+/**
+ * Главное слово запроса: первое, а у WITH — слово после общих табличных выражений,
+ * `WITH [RECURSIVE] имя [(столбцы)] AS [[NOT] MATERIALIZED] (…) [, …] INSERT …`; не разобрали — undefined.
+ */
+export function mainVerb(tokens: readonly Token[]): string | undefined {
+  let i = 0;
+  if (isWord(tokens[0], "WITH")) {
+    i = isWord(tokens[1], "RECURSIVE") ? 2 : 1;
+    for (;;) {
+      i++; // имя выражения
+      if (isPunct(tokens[i], "(")) i = afterParens(tokens, i);
+      if (!isWord(tokens[i], "AS")) return undefined;
+      i++;
+      if (isWord(tokens[i], "NOT")) i++;
+      if (isWord(tokens[i], "MATERIALIZED")) i++;
+      if (!isPunct(tokens[i], "(")) return undefined;
+      i = afterParens(tokens, i);
+      if (!isPunct(tokens[i], ",")) break;
+      i++;
+    }
+  }
+  const verb = tokens[i];
+  return verb?.kind === "word" ? verb.upper : undefined;
+}
+
+/**
+ * Пишет ли запрос: INSERT, UPDATE, DELETE, REPLACE, в том числе после WITH, — его изменения есть в ответе,
+ * и у запроса с RETURNING тоже.
+ */
+export function isWrite(tokens: readonly Token[]): boolean {
+  const verb = mainVerb(tokens);
+  return (
+    verb === "INSERT" ||
+    verb === "UPDATE" ||
+    verb === "DELETE" ||
+    verb === "REPLACE"
+  );
+}
+
+/** CREATE [TEMP] TRIGGER: «;» внутри BEGIN … END его не кончают. */
+const isTrigger = (tokens: readonly Token[]): boolean =>
+  isWord(tokens[0], "CREATE") &&
+  (isWord(tokens[1], "TRIGGER") ||
+    (isWord(tokens[1], "TEMP", "TEMPORARY") && isWord(tokens[2], "TRIGGER")));
+
+/** Запрос в тексте exec(): его текст — от конца прошлого запроса до своей «;» — и слова. */
+export interface Part {
+  sql: string;
+  tokens: Token[];
+}
+
+/**
+ * Запросы текста через «;» верхнего уровня, пустые — пропускаются. Триггер кончается, как у
+ * sqlite3_complete, только на «; END;»: точки с запятой его тела запрос не делят, и END тела — не
+ * оператор транзакции.
+ */
+export function statements(sql: string): Part[] {
+  const tokens = tokenize(sql);
+  const parts: Part[] = [];
+  let from = 0;
+  let start = 0;
+  tokens.forEach((t, i) => {
+    if (!isPunct(t, ";")) return;
+    const own = tokens.slice(from, i);
+    const triggerBody =
+      isTrigger(own) &&
+      !(isWord(own.at(-1), "END") && isPunct(own.at(-2), ";"));
+    if (triggerBody) return;
+    if (own.length > 0) {
+      parts.push({ sql: sql.slice(start, t.at + 1), tokens: own });
+    }
+    from = i + 1;
+    start = t.at + 1;
+  });
+  const rest = tokens.slice(from);
+  if (rest.length > 0) parts.push({ sql: sql.slice(start), tokens: rest });
+  return parts;
 }

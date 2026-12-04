@@ -5,8 +5,9 @@
 // который D1 отклонил.
 
 /**
- * Значение параметра запроса, как у D1: булево D1 пишет числом 1 или 0, байты — BLOB. Остальное
- * (undefined, дату, объект, BigInt) D1 отклоняет ошибкой D1_TYPE_ERROR — база тестов тоже.
+ * Значение параметра запроса, как у D1: целое число D1 пишет как INTEGER, дробное — как REAL, булево —
+ * INTEGER 1 или 0, байты — BLOB. Остальное (undefined, дату, объект, BigInt) D1 отклоняет ошибкой
+ * D1_TYPE_ERROR — база тестов тоже.
  */
 export type SqlValue =
   | string
@@ -52,8 +53,9 @@ export interface D1Like {
 }
 
 /**
- * Пределы D1 — страница https://developers.cloudflare.com/d1/platform/limits/ (27 ноября 2026). Части
- * составной выборки и параметры подтверждены и замером на живой базе (ADR-0043).
+ * Пределы D1 — страница https://developers.cloudflare.com/d1/platform/limits/ (сверено 4 декабря 2026,
+ * страница изменена 30 ноября 2026). Части составной выборки и параметры подтверждены и замером на
+ * живой базе (ADR-0043).
  */
 export const D1_LIMITS = {
   /** Параметров в запросе. */
@@ -66,8 +68,8 @@ export const D1_LIMITS = {
   valueBytes: 2_000_000,
   /** Байт в шаблоне LIKE или GLOB. */
   likePatternBytes: 50,
-  /** Аргументов у функции SQL. */
-  functionArgs: 32,
+  /** Аргументов у функции SQL: «Maximum arguments per SQL function — 127» (раньше на странице было 32). */
+  functionArgs: 127,
   /** Столбцов в таблице и в ответе. */
   columns: 100,
 } as const;

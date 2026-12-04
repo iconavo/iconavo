@@ -424,7 +424,7 @@ describe("Google и пароль для опасного", () => {
     expect([gone.status, gone.json?.code]).toEqual([403, "PASSWORD_REQUIRED"]);
   });
 
-  it("с паролем Google отключается; подключение — только со страниц сайта и с возвратом на них", async () => {
+  it("с паролем Google отключается — только с верным текущим паролем; подключение — только со страниц сайта и с возвратом на них", async () => {
     const w = world();
     const cookie = await register(w, ANN);
     const now = new Date().toISOString();
@@ -433,8 +433,22 @@ describe("Google и пароль для опасного", () => {
     )
       .bind(now, now, ANN)
       .run();
+    // Одного сеанса мало (ADR-0055: опасное — с паролем или кодом; ревизия 6в).
+    for (const body of [{}, { password: "nope nope 1" }]) {
+      const refused = await w.send("/api/account/google/disconnect", {
+        body,
+        cookie,
+      });
+      expect([refused.status, refused.json?.code]).toEqual([
+        401,
+        "INVALID_PASSWORD",
+      ]);
+    }
+    expect((await w.send("/api/account/me", { cookie })).json?.google).toBe(
+      true,
+    );
     const off = await w.send("/api/account/google/disconnect", {
-      body: {},
+      body: { password: PASSWORD },
       cookie,
     });
     expect(off.status).toBe(200);

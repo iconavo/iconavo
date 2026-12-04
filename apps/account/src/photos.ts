@@ -56,6 +56,31 @@ export async function deleteObjects(
   }
 }
 
+/**
+ * Все файлы человека — фото (нынешнее, прежнее и забытые при одновременной загрузке) и скриншоты отзывов:
+ * по началу ключа, а не по строкам базы (ревизия 6в). Удаление аккаунта и уборка зовут это до удаления строк.
+ */
+export async function deleteUserFiles(
+  files: R2Like | undefined,
+  userId: string,
+): Promise<void> {
+  if (files === undefined) return;
+  for (const prefix of [`photos/${userId}/`, `feedback/${userId}/`]) {
+    let cursor: string | undefined;
+    do {
+      const page = await files.list({
+        prefix,
+        ...(cursor === undefined ? {} : { cursor }),
+      });
+      await deleteObjects(
+        files,
+        page.objects.map((o) => o.key),
+      );
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor !== undefined);
+  }
+}
+
 /** Строка фото человека. */
 export interface PhotoRow {
   photo: string | null;
@@ -153,8 +178,10 @@ export async function copyGooglePhoto(
     return false;
   }
   try {
+    // «manual», а не «error»: workerd с нашей compatibility_date не знает «error» и бросает TypeError
+    // (ревизия 6в). Переход — ответ 3xx, его отвергает !res.ok ниже.
     const res = await deps.fetch(target.href, {
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(GOOGLE_PHOTO.timeoutMs),
     });
     const bytes = res.ok ? await readResponse(res, PHOTO.maxBytes) : null;
