@@ -7,6 +7,8 @@ export function siteMetadata(lang: Lang): Metadata {
   return {
     metadataBase: new URL("https://iconavo.dev"),
     title: { default: "Iconavo", template: "%s — Iconavo" },
+    // Название приложения для программ — как на экране согласия Google (проверка бренда, ADR-0055).
+    applicationName: "Iconavo",
     description: DICTIONARIES[lang].description,
     // До запуска сайт скрыт от поисковиков (lib/headers.ts).
     robots: INDEXING ? undefined : { index: false, follow: false },

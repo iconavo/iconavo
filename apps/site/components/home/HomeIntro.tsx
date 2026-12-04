@@ -1,6 +1,5 @@
 import { Icon } from "@iconavo-ui/react";
-import { getSets } from "../../lib/catalog";
-import { homeSubtitle } from "../../lib/format";
+import { homeSubtitleText } from "../../lib/catalog-view";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { FigmaLogo, VSCodeLogo } from "../shell/Logos";
 import { Soon } from "../shell/Soon";
@@ -12,9 +11,7 @@ import { Soon } from "../shell/Soon";
  */
 export async function HomeIntro({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
-  const sets = Object.values(await getSets());
-  const icons = sets.reduce((sum, s) => sum + s.total, 0);
-  const subtitle = homeSubtitle(lang, t.homeSubtitle, icons, sets.length);
+  const subtitle = await homeSubtitleText(lang);
   return (
     <div className="hero-intro">
       <div className="hero-text">
