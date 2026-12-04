@@ -9,6 +9,7 @@ import type {
 import type { SetSummary } from "../components/catalog/SetCard";
 import {
   getSet,
+  getSets,
   groupSets,
   type Release,
   releaseCounts,
@@ -17,7 +18,13 @@ import {
   type SetInfo,
   visibleNames,
 } from "./catalog";
-import { countOf, formatDate, formatNumber, ICON_FORMS } from "./format";
+import {
+  countOf,
+  formatDate,
+  formatNumber,
+  homeSubtitle,
+  ICON_FORMS,
+} from "./format";
 import { DICTIONARIES, type Dictionary, type Lang, STYLE_KEYS } from "./i18n";
 import type { Style } from "./search";
 
@@ -104,6 +111,29 @@ export const setMetas = (version: string, content: string) => ({
   [CONTENT_META]: content,
   [RENDERED_META]: new Date().toISOString(),
 });
+
+/**
+ * Подзаголовок главной с настоящими числами каталога: что такое Iconavo (проверка бренда Google, 30 ноября
+ * 2026). Он же — описание главной для программ (homeMetadata).
+ */
+export async function homeSubtitleText(lang: Lang): Promise<string> {
+  const sets = Object.values(await getSets());
+  const icons = sets.reduce((sum, s) => sum + s.total, 0);
+  return homeSubtitle(
+    lang,
+    DICTIONARIES[lang].homeSubtitle,
+    icons,
+    sets.length,
+  );
+}
+
+/**
+ * Описание главной (`<meta name="description">`) — тот же подзаголовок: автоматическая проверка бренда
+ * Google читает и его, а прежний текст не называл Iconavo (решение владельца 4 декабря 2026, ADR-0055).
+ */
+export async function homeMetadata(lang: Lang): Promise<Metadata> {
+  return { description: await homeSubtitleText(lang) };
+}
 
 /** Заголовок и описание страницы набора; метки — версия и содержимое набора, время сборки. */
 export async function setMetadata(

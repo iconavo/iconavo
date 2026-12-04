@@ -13,8 +13,10 @@ export const LANGUAGE_NAMES: Record<Lang, string> = {
 };
 
 const en = {
+  // Описание страниц для программ (`<meta name="description">`) — подзаголовок главной без чисел: прежний
+  // текст для разработчиков не называл Iconavo (проверка бренда Google, решение владельца 4 декабря 2026).
   description:
-    "Any icon from open icon sets by its name, with one HTML tag or one React component.",
+    "Iconavo is a free catalog of open-source icons. Find an icon by meaning in any language and copy it as SVG, PNG or code.",
   skip: "Skip to content",
   mainNav: "Main",
   docs: "Docs",
@@ -616,7 +618,7 @@ export type Dictionary = Record<keyof typeof en, string>;
 
 const ru: Dictionary = {
   description:
-    "Любая иконка из открытых наборов по имени — одним HTML-тегом или одним компонентом React.",
+    "Iconavo — бесплатный каталог открытых иконок. Найдите иконку по смыслу на любом языке и скопируйте её как SVG, PNG или код.",
   skip: "Перейти к содержимому",
   mainNav: "Основное",
   docs: "Документация (англ.)",
