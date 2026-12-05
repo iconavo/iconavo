@@ -17871,6 +17871,39 @@
         "weekly"
       ]
     },
+    "calendar-rss": {
+      "fingerprint": "21bb51f27c2b",
+      "tags": [
+        "day",
+        "date",
+        "month",
+        "year",
+        "timestamp",
+        "event",
+        "birthday",
+        "birthdate",
+        "feed",
+        "subscribe",
+        "subscription",
+        "publish",
+        "publishing",
+        "schedule",
+        "events",
+        "ics",
+        "broadcast",
+        "syndication",
+        "updates",
+        "notifications",
+        "upcoming",
+        "agenda",
+        "public",
+        "live",
+        "follow",
+        "following",
+        "digest",
+        "channels"
+      ]
+    },
     "calendar-search": {
       "en": {
         "description": "A calendar with two binder rings and a magnifying glass in the corner, meaning searching for dates or events.",
@@ -18179,6 +18212,58 @@
         "months",
         "years",
         "events"
+      ]
+    },
+    "camcorder": {
+      "fingerprint": "2fecacab9b74",
+      "tags": [
+        "camera",
+        "video",
+        "recording",
+        "capture",
+        "footage",
+        "film",
+        "movie",
+        "lens",
+        "equipment"
+      ]
+    },
+    "camcorder-off": {
+      "fingerprint": "1a1ba78e7072",
+      "tags": [
+        "camera",
+        "video",
+        "recording",
+        "capture",
+        "footage",
+        "film",
+        "movie",
+        "lens",
+        "equipment",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line"
       ]
     },
     "camera": {
@@ -53290,6 +53375,35 @@
         "download",
         "save",
         "export"
+      ]
+    },
+    "image-exclamation-point": {
+      "fingerprint": "c9522dadfad3",
+      "tags": [
+        "picture",
+        "photo",
+        "alert",
+        "warning",
+        "danger",
+        "caution",
+        "notice",
+        "error",
+        "risk",
+        "concern",
+        "hazard",
+        "exclamation mark",
+        "exclamation point",
+        "!",
+        "critical",
+        "urgent",
+        "severity",
+        "punctuation",
+        "symbol",
+        "low resolution",
+        "corrupted",
+        "broken",
+        "invalid",
+        "sensitive"
       ]
     },
     "image-minus": {
