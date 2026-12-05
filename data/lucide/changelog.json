@@ -3,6 +3,19 @@
   "releases": [
     {
       "added": [
+        "calendar-rss",
+        "camcorder",
+        "camcorder-off",
+        "image-exclamation-point"
+      ],
+      "date": "2026-12-05T11:57:18Z",
+      "previous": "dbbc84f4",
+      "revision": "2f44fd7ca3943a86f73de4416ab316c8261eb232",
+      "total": 2181,
+      "version": "f8f53b29"
+    },
+    {
+      "added": [
         "app-window-mac-x",
         "app-window-x",
         "bug-stop",
