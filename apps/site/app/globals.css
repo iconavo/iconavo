@@ -792,6 +792,17 @@
   button.pill:not([aria-disabled="true"]):hover {
     background: var(--color-bg-hover);
   }
+  /* «Chat with AI» (кадр Header, 7 декабря 2026): справа поле 12 px, у остальных плашек — 8. На узком
+     компьютере с развёрнутой боковой панелью (до 1152 px) плашка не помещается рядом с поиском и
+     прячется — чата пока нет, это «Soon»; со свёрнутой панелью места хватает. */
+  .pill-chat {
+    padding-inline-end: 0.75rem;
+  }
+  @media (min-width: 64rem) and (max-width: 71.99rem) {
+    :root:not([data-sidebar="collapsed"]) .pill-chat {
+      display: none;
+    }
+  }
   .pill-icon {
     flex: none;
     font-size: 1rem;

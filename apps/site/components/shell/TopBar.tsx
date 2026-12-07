@@ -5,7 +5,7 @@ import { BagButton } from "../bag/BagButton";
 import { LanguageSwitch } from "../LanguageSwitch";
 import { PageLink } from "../PageLink";
 import { Logo } from "./Logo";
-import { AgentLogos, ExtensionLogos } from "./Logos";
+import { AgentLogos, AiOrb, ExtensionLogos } from "./Logos";
 import { MenuButton } from "./Menu";
 import { SearchPill } from "./SearchPill";
 import { Soon } from "./Soon";
@@ -13,7 +13,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * Верхняя полоса по макету (Figma «Iconavo — Макеты», кадр Header): слева расширения, «For AI agents» и
- * тема, справа поиск, сумка, язык и аккаунт. Расширений и агентов в продукте пока нет — «Soon»; аккаунт —
+ * тема, справа поиск, «Chat with AI», сумка, язык и аккаунт. Расширений, агентов и чата с ИИ в продукте пока
+ * нет — «Soon» (чат — решение владельца 7 декабря 2026); аккаунт —
  * components/account/AccountEntry.tsx (в закрытом режиме — тоже «Soon»).
  * На телефоне — кнопка меню, логотип, тема, сумка и аккаунт (класс topbar-wide прячет остальное).
  */
@@ -51,6 +52,10 @@ export function TopBar({
       </div>
       <div className="topbar-group">
         <SearchPill lang={lang} />
+        <Soon lang={lang} className="pill pill-chat topbar-wide">
+          <AiOrb />
+          <span>{t.chatWithAi}</span>
+        </Soon>
         <span className="topbar-divider topbar-wide" aria-hidden="true" />
         <BagButton lang={lang} variant="pill" />
         <span className="topbar-divider topbar-wide" aria-hidden="true" />

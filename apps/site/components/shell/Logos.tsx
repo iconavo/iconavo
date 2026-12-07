@@ -29,6 +29,10 @@ export function AgentLogos() {
   );
 }
 
+/** Цветной «шарик» плашки «Chat with AI» (макет 7 декабря 2026): в Figma — шейдер, здесь — его приближение
+ * градиентами, 16 px. */
+export const AiOrb = () => image("/logos/ai-orb.svg");
+
 /** Значок тарифа в боковом меню — ромб со звездой, 24 px. */
 export const PlanLogo = () => image("/logos/plan.svg", 24, "sidebar-plan-icon");
 
