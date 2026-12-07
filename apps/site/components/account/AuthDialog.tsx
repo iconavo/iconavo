@@ -39,6 +39,7 @@ import { isDark } from "../../lib/theme";
 import { captchaToken } from "../../lib/turnstile";
 import { GoogleLogo } from "../shell/Logos";
 import { CodeField, Field, PasswordField } from "./fields";
+import { IconRibbon } from "./IconRibbon";
 import { focusAccountButton } from "./ids";
 
 type Errors = Partial<
@@ -803,7 +804,9 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
         <span className="auth-handle" aria-hidden="true" />
         {body}
       </div>
-      <div className="auth-art preview-dark" aria-hidden="true" />
+      <div className="auth-art preview-dark" aria-hidden="true">
+        <IconRibbon lang={lang} />
+      </div>
     </dialog>
   );
 }
