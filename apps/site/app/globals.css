@@ -380,6 +380,10 @@
     font-size: 1rem;
     opacity: 0.5;
   }
+  /* Значок «свернуть / развернуть» — 20 px (макет 7 декабря 2026). */
+  .sidebar-toggle {
+    font-size: 1.25rem;
+  }
   .sidebar-toggle:hover,
   .sidebar-close:hover {
     opacity: 1;
@@ -420,6 +424,18 @@
   .sidebar-item[aria-current="page"],
   .sidebar-set[aria-current="page"] {
     background: var(--color-bg-surface-strong);
+  }
+  /* Пункты разделов (компонент Navigation Item, макет 7 декабря 2026): в покое подпись — text/secondary, при
+     наведении, фокусе и у выбранного — text/primary; скругление 6 px. У строк наборов — прежние 4 px и
+     text/primary. */
+  .sidebar-item {
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+  }
+  .sidebar-item:hover,
+  .sidebar-item:focus-visible,
+  .sidebar-item[aria-current="page"] {
+    color: var(--color-text-primary);
   }
   .sidebar-item-icon {
     flex: none;
@@ -5558,7 +5574,7 @@
   .docs-nav-link {
     display: block;
     padding: 0.375rem 0.5rem;
-    border-radius: var(--radius-xs);
+    border-radius: var(--radius-sm);
     color: var(--color-text-primary);
     font-size: var(--text-body-base);
     font-weight: 500;

@@ -10,7 +10,8 @@ const collapsedNow = () =>
   document.documentElement.dataset.sidebar === "collapsed";
 
 /**
- * Кнопка «свернуть / развернуть» боковую панель на компьютере (макет «Sidebar Collapsed»): переход —
+ * Кнопка «свернуть / развернуть» боковую панель на компьютере (макет «Sidebar Collapsed»): значки
+ * left-panel-close и right-panel-close, 20 px (макет 7 декабря 2026); переход —
  * с микроанимацией (lib/sidebar-motion.ts).
  */
 export function SidebarToggle({ lang }: { lang: Lang }) {
@@ -40,8 +41,8 @@ export function SidebarToggle({ lang }: { lang: Lang }) {
       <Icon
         icon={
           collapsed
-            ? "material-symbols:arrow-menu-open"
-            : "material-symbols:arrow-menu-close"
+            ? "material-symbols:right-panel-close"
+            : "material-symbols:left-panel-close"
         }
       />
     </button>
