@@ -339,12 +339,12 @@
     display: inline-flex;
     color: var(--color-text-primary);
   }
-  /* Логотип 79 × 20 — посередине полосы (кадр «Sidebar Header», 7 декабря 2026). У свёрнутой панели в шапке
+  /* Логотип 87 × 20 — посередине полосы (кадр «Sidebar Header», 7 декабря 2026). У свёрнутой панели в шапке
      только кнопка «развернуть»: рамка логотипа сужается до нуля, логотип гаснет. */
   .sidebar-brand {
     position: relative;
     flex: none;
-    width: 4.9375rem;
+    width: 5.4375rem;
     height: 1.25rem;
   }
   .sidebar-logo {
