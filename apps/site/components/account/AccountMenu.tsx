@@ -222,17 +222,19 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
               </Fragment>
             ))}
             <Primitive.Separator className="account-menu-separator" />
-            <Primitive.Item
-              className="account-menu-item"
-              onSelect={() => void logOut()}
-            >
-              <Icon
-                icon="material-symbols:logout"
-                className="account-menu-icon"
-              />
-              <span className="account-menu-label">{t.menuLogOut}</span>
-            </Primitive.Item>
-            {caption}
+            <Primitive.Group className="account-menu-block">
+              <Primitive.Item
+                className="account-menu-item"
+                onSelect={() => void logOut()}
+              >
+                <Icon
+                  icon="material-symbols:logout"
+                  className="account-menu-icon"
+                />
+                <span className="account-menu-label">{t.menuLogOut}</span>
+              </Primitive.Item>
+              {caption}
+            </Primitive.Group>
           </Primitive.Content>
         </Primitive.Portal>
       </DropdownMenu>
@@ -308,18 +310,20 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
               </li>
             ))}
             <li className="account-sheet-separated">
-              <button
-                type="button"
-                className="account-menu-item"
-                onClick={() => void logOut()}
-              >
-                <Icon
-                  icon="material-symbols:logout"
-                  className="account-menu-icon"
-                />
-                <span className="account-menu-label">{t.menuLogOut}</span>
-              </button>
-              {caption}
+              <div className="account-menu-block">
+                <button
+                  type="button"
+                  className="account-menu-item"
+                  onClick={() => void logOut()}
+                >
+                  <Icon
+                    icon="material-symbols:logout"
+                    className="account-menu-icon"
+                  />
+                  <span className="account-menu-label">{t.menuLogOut}</span>
+                </button>
+                {caption}
+              </div>
             </li>
           </ul>
         </div>

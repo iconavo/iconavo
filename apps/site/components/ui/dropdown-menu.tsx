@@ -2,7 +2,7 @@
 
 // По образцу DropdownMenu из shadcn/ui (MIT, © 2023 shadcn, https://ui.shadcn.com) на radix-ui: код
 // скопирован в проект и переписан на токены сайта (ADR-0038), иконки — @iconavo-ui/react, без анимаций
-// (визуал — фаза 6). Меню всегда немодальное: модальное у Radix вставляет элемент <style>
+// (визуал — фаза 6). Вид меню — «стекло» (класс menu-glass в app/globals.css, макет 7 декабря 2026). Меню всегда немодальное: модальное у Radix вставляет элемент <style>
 // (react-remove-scroll), а CSP сайта пускает стили только файлами.
 
 import { Icon } from "@iconavo-ui/react";
@@ -28,10 +28,7 @@ export function DropdownMenuContent({
     <Primitive.Portal>
       <Primitive.Content
         sideOffset={sideOffset}
-        className={cn(
-          "z-50 min-w-40 rounded-md border border-border-secondary bg-bg-page p-1 text-text-primary shadow-md",
-          className,
-        )}
+        className={cn("menu-glass z-50 min-w-40 text-text-primary", className)}
         {...props}
       />
     </Primitive.Portal>
@@ -46,7 +43,7 @@ export function DropdownMenuRadioItem({
   return (
     <Primitive.RadioItem
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm select-none focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-bg-surface",
+        "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-body-base font-medium select-none focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-bg-surface-strong",
         className,
       )}
       {...props}
