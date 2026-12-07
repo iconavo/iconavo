@@ -75,7 +75,8 @@
   --text-body-base--line-height: 1.125rem;
   --text-body-sm: 0.8125rem;
   --text-body-sm--line-height: 1.0625rem;
-  --text-body-xs: 0.75rem;
+  /* body/xs — 13/16 (макет 7 декабря 2026; было 12/16). */
+  --text-body-xs: 0.8125rem;
   --text-body-xs--line-height: 1rem;
 }
 
@@ -404,6 +405,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
     text-align: start;
     text-decoration: none;
   }
@@ -464,13 +466,13 @@
     background: none;
     color: var(--color-text-secondary);
     font: inherit;
+    font-weight: 500;
     opacity: 0.5;
     white-space: nowrap;
   }
   .sidebar-tab[aria-current="true"] {
     border-bottom-color: var(--color-text-primary);
     color: var(--color-text-primary);
-    font-weight: 500;
     opacity: 1;
   }
   .sidebar-filter {
@@ -493,6 +495,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
   }
   /* Подсказка — как у полей поиска (Search Input, Small): в покое text/secondary, при наведении и в фокусе —
      text/primary. */
@@ -596,6 +599,7 @@
     border-radius: var(--radius-md);
     background: var(--color-bg-surface-strong);
     white-space: nowrap;
+    font-weight: 500;
   }
 
   /* Свёрнутая панель (макет «Icon Sets / Sidebar Collapsed»): 64 px, вверху знак 18 × 18 и стрелка через
@@ -757,6 +761,7 @@
     background: var(--color-bg-surface-muted);
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -953,6 +958,7 @@
     border: 0;
     background: none;
     font: inherit;
+    font-weight: 500;
     text-decoration: none;
   }
   .footer-link,
@@ -1222,6 +1228,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
   }
   /* Подсказка в поле — как в компоненте Search Input (решение владельца 23 ноября 2026): в покое
      text/secondary, при наведении и в фокусе — text/primary; введённый текст — всегда text/primary. Так же
@@ -1237,11 +1244,15 @@
     flex: none;
     gap: 0.25rem;
   }
+  /* Клавиши Ctrl K — 13/17 medium, поля 4/8 (компонент Search Input, макет 7 декабря 2026). */
   .hero-keys kbd {
-    padding: 0.375rem 0.5rem;
+    padding: 0.25rem 0.5rem;
     border-radius: var(--radius-md);
     background: var(--color-bg-surface-strong);
     font: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: var(--text-body-sm--line-height);
   }
   @media (max-width: 63.98rem) {
     .hero {
@@ -1332,9 +1343,10 @@
     border-radius: 9999px;
     background: var(--color-accent-lemon);
     color: var(--color-text-on-accent);
-    font-size: var(--text-body-xs);
+    /* Число в кружке 16 px — 12/16, как было: стиль body/xs стал 13 px. */
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
-    line-height: var(--text-body-xs--line-height);
+    line-height: 1rem;
   }
   /* Телефон (кадр «Search Results / Mobile», без AI Search): «‹ Icon Sets»; поле, фильтр и Settings — в одну
      строку, как в кадре «Settings / Mobile — Start Scenario» (решение владельца 23 ноября 2026), вид — в
@@ -1437,9 +1449,9 @@
   .filter-option-count {
     flex: none;
     color: var(--color-text-secondary);
-    font-size: var(--text-body-sm);
+    font-size: var(--text-body-xs);
     font-variant-numeric: tabular-nums;
-    line-height: var(--text-body-sm--line-height);
+    line-height: var(--text-body-xs--line-height);
   }
   .filter-note {
     margin: 0.5rem 0 0;
@@ -1713,7 +1725,7 @@
     overflow: hidden;
     overflow-wrap: break-word;
     font-size: var(--text-subheadline);
-    font-weight: 400;
+    font-weight: 500;
     line-height: var(--text-subheadline--line-height);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -1723,6 +1735,7 @@
     overflow: hidden;
     color: var(--color-text-secondary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1820,6 +1833,7 @@
   .chips-label {
     color: var(--color-text-secondary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   .chips {
@@ -1840,6 +1854,7 @@
     border-radius: var(--radius-md);
     color: var(--color-text-primary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     text-decoration: none;
   }
@@ -1947,6 +1962,7 @@
     list-style: none;
     clip-path: inset(-100vh -100vw -100vh 1.5625rem);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   /* Строка сведений переносится так же, как при открытой панели (23 ноября 2026; как с колонками сетки —
@@ -2099,6 +2115,7 @@
     color: var(--color-text-primary);
     font: inherit;
     font-size: var(--text-body-base);
+    font-weight: 500;
     line-height: var(--text-body-base--line-height);
     cursor: pointer;
   }
@@ -2198,6 +2215,7 @@
     color: var(--color-text-primary);
     font: inherit;
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     cursor: pointer;
   }
@@ -2237,6 +2255,7 @@
     border-radius: var(--radius-xs);
     color: var(--color-text-primary);
     font-size: var(--text-body-base);
+    font-weight: 500;
     line-height: var(--text-body-base--line-height);
     text-decoration: none;
   }
@@ -2528,6 +2547,7 @@
     overflow: hidden;
     color: var(--color-text-primary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3107,6 +3127,7 @@
     background: var(--color-bg-surface-strong);
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
     text-align: start;
     cursor: pointer;
   }
@@ -3185,6 +3206,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
     text-transform: uppercase;
   }
   .color-hex::placeholder {
@@ -3200,6 +3222,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 400;
   }
   .color-alpha-unit {
     color: var(--color-text-secondary);
@@ -3249,7 +3272,6 @@
   }
   .panel-btn-sm {
     padding: calc(0.5rem - 1px) calc(0.75rem - 1px);
-    font-weight: 400;
   }
   .code-download .panel-icon,
   .code-copy .panel-icon {
@@ -3398,6 +3420,7 @@
     background: none;
     color: var(--color-text-primary);
     font: inherit;
+    font-weight: 500;
     cursor: pointer;
   }
   .pill-option:hover {
@@ -3444,6 +3467,7 @@
     background: none;
     color: var(--color-text-secondary);
     font: inherit;
+    font-weight: 500;
     white-space: nowrap;
     opacity: 0.5;
     cursor: pointer;
@@ -3528,8 +3552,9 @@
     overflow-x: auto;
     color: var(--color-text-primary);
     font-family: var(--font-mono);
-    font-size: var(--text-body-xs);
-    line-height: var(--text-body-xs--line-height);
+    /* Код — 12/16, как в макете: стиль body/xs стал 13 px, а код в блоках остался прежним. */
+    font-size: 0.75rem;
+    line-height: 1rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -3910,9 +3935,11 @@
     border-radius: 9999px;
     background: var(--color-accent-lemon);
     color: var(--color-text-on-accent);
-    font-size: var(--text-body-xs);
+    /* Число в кружке 16 px — 12/16 обычным, как было: стиль body/xs стал 13 px, а плашка Bag — medium. */
+    font-size: 0.75rem;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
-    line-height: var(--text-body-xs--line-height);
+    line-height: 1rem;
   }
   .bag-square .bag-count {
     position: absolute;
@@ -4391,6 +4418,7 @@
     padding: 0;
     list-style: none;
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   .ip-meta li {
@@ -4511,6 +4539,7 @@
     gap: 0.5rem;
     color: var(--color-text-secondary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     cursor: pointer;
   }
@@ -4614,6 +4643,7 @@
   .page .ip-tag-list {
     margin: 0;
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   .ip-more {
@@ -4694,6 +4724,7 @@
   }
   .ip-style-label {
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
     text-align: center;
   }
@@ -4724,6 +4755,7 @@
     min-height: 1.875rem;
     padding: 0.375rem 0.5rem;
     border-radius: var(--radius-md);
+    font-weight: 500;
     outline: none;
     cursor: default;
     user-select: none;
@@ -4812,6 +4844,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    font-weight: 500;
     text-align: start;
     cursor: pointer;
   }
@@ -4854,6 +4887,7 @@
     background: none;
     color: var(--color-text-secondary);
     font: inherit;
+    font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -4880,6 +4914,7 @@
     margin: 0;
     color: var(--color-text-secondary);
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   .ip-failed {
@@ -4932,6 +4967,7 @@
   }
   .ip-similar-name {
     font-size: var(--text-body-sm);
+    font-weight: 500;
     line-height: var(--text-body-sm--line-height);
   }
   .ip-similar-set {
@@ -5519,6 +5555,7 @@
     border-radius: var(--radius-xs);
     color: var(--color-text-primary);
     font-size: var(--text-body-base);
+    font-weight: 500;
     line-height: var(--text-body-base--line-height);
     text-decoration: none;
   }
@@ -5919,6 +5956,7 @@
     align-items: center;
     gap: 0.5rem;
     min-width: 0;
+    font-weight: 500;
   }
   .settings-option-icon {
     flex: none;
