@@ -145,7 +145,7 @@ function ToastView({ lang }: { lang: Lang }) {
             aria-label={t.toastClose}
             onClick={() => toastStore.hide()}
           >
-            <Icon icon="material-symbols:close" />
+            <Icon icon="material-symbols:close" data-live="turn" />
           </button>
         </div>
       )}

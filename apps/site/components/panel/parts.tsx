@@ -72,6 +72,8 @@ export function PanelCopy({
       <Icon
         icon={copied ? "material-symbols:check" : icon}
         className="panel-icon"
+        data-live="copy"
+        data-live-state={copied ? "done" : undefined}
       />
       <span aria-live="polite">{copied ? t.pCopied : (label ?? t.pCopy)}</span>
       {what === undefined ? null : <span className="sr-only"> {what}</span>}
@@ -112,7 +114,11 @@ export function CodeBlock({
               aria-label={`${t.pDownloadFile}: ${download.name}`}
               onClick={() => saveFile(download.name, code, download.type)}
             >
-              <Icon icon="material-symbols:download" className="panel-icon" />
+              <Icon
+                icon="material-symbols:download"
+                className="panel-icon"
+                data-live="down"
+              />
             </button>
           )}
           <PanelCopy lang={lang} text={code} what={label} onCopied={onCopied} />

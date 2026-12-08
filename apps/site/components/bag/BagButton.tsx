@@ -1,7 +1,8 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { bagPanelStore, useBag, useBagPanel } from "../../lib/bag";
+import { useEffect, useState } from "react";
+import { bagPanelStore, bagStore, useBag, useBagPanel } from "../../lib/bag";
 import { cn } from "../../lib/cn";
 import { countOf, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
@@ -23,10 +24,23 @@ export function BagButton({
   const t = DICTIONARIES[lang];
   const bag = useBag();
   const open = useBagPanel();
+  // Положили в рюкзак — значок подпрыгивает, число подскакивает (ADR-0038, живые иконки): data-bump «1» и
+  // «2» по очереди начинают движение заново. По сообщениям хранилища: при загрузке страницы рюкзак читается
+  // без них — и ничего не прыгает.
+  const [bump, setBump] = useState(0);
+  useEffect(() => {
+    let last = bagStore.get().length;
+    return bagStore.subscribe(() => {
+      const size = bagStore.get().length;
+      if (size > last) setBump((n) => n + 1);
+      last = size;
+    });
+  }, []);
   return (
     <button
       type="button"
       className={cn("bag-button", variant === "pill" ? "pill" : "bag-square")}
+      data-bump={bump === 0 ? undefined : String(2 - (bump % 2))}
       aria-expanded={open}
       aria-controls={BAG_PANEL_ID}
       aria-label={
@@ -39,7 +53,11 @@ export function BagButton({
       }
       onClick={(e) => bagPanelStore.set(!open, e.currentTarget)}
     >
-      <Icon icon="material-symbols:backpack" className="pill-chevron" />
+      <Icon
+        icon="material-symbols:backpack"
+        className="pill-chevron"
+        data-live="bag"
+      />
       {variant === "pill" ? (
         <span className="pill-label" aria-hidden="true">
           {t.bag}

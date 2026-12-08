@@ -49,6 +49,7 @@ function PerPageMenu({
           <Icon
             icon="material-symbols:keyboard-arrow-down"
             className="pill-chevron"
+            data-live="menu"
           />
         </button>
       </DropdownMenuTrigger>

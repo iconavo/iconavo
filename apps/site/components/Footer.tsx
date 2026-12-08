@@ -32,7 +32,7 @@ export function Footer({
           <span>{t.vscodeExtension}</span>
         </Soon>
         <a href="https://github.com/iconavo/iconavo" className="footer-link">
-          <Icon icon="site:github" className="pill-icon" />
+          <Icon icon="site:github" className="pill-icon" data-live="grow" />
           <span>GitHub</span>
         </a>
         <span className="topbar-divider footer-divider" aria-hidden="true" />

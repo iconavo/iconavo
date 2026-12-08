@@ -79,6 +79,7 @@ export async function Sets({ lang }: { lang: Lang }) {
             <Icon
               icon="material-symbols:keyboard-arrow-left"
               className="pill-chevron"
+              data-live="left"
             />
             {t.navIconSets}
           </PageLink>

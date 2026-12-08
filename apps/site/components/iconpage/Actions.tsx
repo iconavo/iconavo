@@ -24,6 +24,7 @@ import {
   svgToJsx,
 } from "../../lib/icon-page";
 import type { IconSettings } from "../../lib/icon-settings";
+import { playLive } from "../../lib/live-icons";
 import { svgDataUrl } from "../../lib/panel-code";
 import { pngBlob } from "../../lib/png";
 import { copyFormatStore, useChoice } from "../../lib/prefs";
@@ -133,6 +134,8 @@ export function CopyAction({
             copied ? "material-symbols:check" : "material-symbols:content-copy"
           }
           className="panel-icon"
+          data-live="copy"
+          data-live-state={copied ? "done" : undefined}
         />
         <span className="label-swap">
           <span aria-hidden="true">{labelParts}</span>
@@ -167,6 +170,7 @@ export function CopyAction({
           <Icon
             icon="material-symbols:keyboard-arrow-down"
             className="panel-icon"
+            data-live="menu"
           />
         </button>
       </ChoiceMenu>
@@ -249,11 +253,13 @@ export function DownloadAction({
         <Icon
           icon="material-symbols:download"
           className="panel-icon panel-icon-muted"
+          data-live="down"
         />
         <span>{t.pDownload}</span>
         <Icon
           icon="material-symbols:keyboard-arrow-down"
           className="panel-icon"
+          data-live="menu"
         />
       </button>
     </ChoiceMenu>
@@ -279,11 +285,14 @@ export function BagAction({ lang, icon }: { lang: Lang; icon: string }) {
       aria-disabled={bagFull || undefined}
       title={bagFull ? fullText : undefined}
       aria-label={bagFull ? fullText : inBag ? t.ipBagIn : t.ipBagAdd}
-      onClick={() => bagStore.toggle(icon)}
+      onClick={(e) => {
+        if (bagStore.toggle(icon) !== "full") playLive(e.currentTarget, "pop");
+      }}
     >
       <Icon
         icon={inBag ? "material-symbols:check" : "site:backpack-add"}
         className="panel-icon ip-bag-wide"
+        data-live={inBag ? "done" : "bag"}
       />
       <span className="ip-bag-wide">
         {bagFull ? t.ipBagFull : inBag ? t.ipBagIn : t.ipBagAdd}
@@ -292,6 +301,7 @@ export function BagAction({ lang, icon }: { lang: Lang; icon: string }) {
       <Icon
         icon="material-symbols:backpack"
         className="panel-icon ip-bag-narrow"
+        data-live="bag"
       />
     </button>
   );
@@ -320,6 +330,7 @@ export function RemovedActions({
         <Icon
           icon="material-symbols:download"
           className="panel-icon panel-icon-muted"
+          data-live="down"
         />
         <span>{t.ipDownloadLast}</span>
       </button>
@@ -328,7 +339,11 @@ export function RemovedActions({
         path={`/${page.set.prefix}`}
         className="panel-btn panel-btn-outline ip-open-set"
       >
-        <Icon icon="material-symbols:open-in-new" className="panel-icon" />
+        <Icon
+          icon="material-symbols:open-in-new"
+          className="panel-icon"
+          data-live="out"
+        />
         <span>{t.ipOpenSet.replace("{set}", page.set.name)}</span>
       </PageLink>
     </div>

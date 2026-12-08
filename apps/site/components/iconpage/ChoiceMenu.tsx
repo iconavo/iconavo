@@ -137,7 +137,7 @@ export function ChoiceMenu({
               aria-label={t.panelClose}
               onClick={() => sheet.current?.close()}
             >
-              <Icon icon="material-symbols:close" />
+              <Icon icon="material-symbols:close" data-live="turn" />
             </button>
           </div>
           <ul className="ip-sheet-list">

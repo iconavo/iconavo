@@ -162,6 +162,7 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
             <Icon
               icon="material-symbols:keyboard-arrow-down"
               className="topbar-wide topbar-account-chevron"
+              data-live="menu"
             />
           </button>
         </DropdownMenuTrigger>

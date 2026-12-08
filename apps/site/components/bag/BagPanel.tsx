@@ -15,6 +15,7 @@ import { type BagLook, SPRITE_NAME, ZIP_NAME } from "../../lib/bag-files";
 import { saveFile } from "../../lib/download";
 import { countOf, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { playLive } from "../../lib/live-icons";
 import {
   useCloseOnEscape,
   useCloseOnOutsideClick,
@@ -229,7 +230,7 @@ export function BagPanel({ lang }: { lang: Lang }) {
             aria-label={t.panelClose}
             onClick={() => bagPanelStore.set(false)}
           >
-            <Icon icon="material-symbols:close" />
+            <Icon icon="material-symbols:close" data-live="turn" />
           </button>
         </div>
         {bag.length === 0 ? (
@@ -293,7 +294,7 @@ export function BagPanel({ lang }: { lang: Lang }) {
                       aria-label={t.bagRemove.replace("{name}", name)}
                       onClick={() => bagStore.remove(name)}
                     >
-                      <Icon icon="material-symbols:close" />
+                      <Icon icon="material-symbols:close" data-live="turn" />
                     </button>
                   </li>
                 ))}
@@ -320,7 +321,10 @@ export function BagPanel({ lang }: { lang: Lang }) {
                   type="checkbox"
                   className="bag-check-input"
                   checked={withoutFill}
-                  onChange={(e) => setWithoutFill(e.target.checked)}
+                  onChange={(e) => {
+                    setWithoutFill(e.target.checked);
+                    playLive(e.currentTarget.parentElement, "pop");
+                  }}
                 />
                 <Icon
                   icon={
@@ -329,6 +333,7 @@ export function BagPanel({ lang }: { lang: Lang }) {
                       : "material-symbols:check-box-outline-blank"
                   }
                   className="bag-check-icon"
+                  data-live="check"
                 />
               </label>
             ) : null}
@@ -342,6 +347,7 @@ export function BagPanel({ lang }: { lang: Lang }) {
                 <Icon
                   icon="material-symbols:folder-zip"
                   className="bag-download-icon"
+                  data-live="down"
                 />
                 <span>{t.bagZip}</span>
               </button>
@@ -351,7 +357,11 @@ export function BagPanel({ lang }: { lang: Lang }) {
                 aria-disabled={busy}
                 onClick={() => download("sprite")}
               >
-                <Icon icon="site:sprite" className="bag-download-icon" />
+                <Icon
+                  icon="site:sprite"
+                  className="bag-download-icon"
+                  data-live="down"
+                />
                 <span>{t.bagSprite}</span>
               </button>
               {failed ? (

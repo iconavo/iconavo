@@ -1,9 +1,10 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { openAuth, useAccountsEnabled, useSession } from "../../lib/account";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { playLive } from "../../lib/live-icons";
 import {
   rememberIntent,
   setSubscribed,
@@ -11,6 +12,9 @@ import {
 } from "../../lib/subscriptions";
 import { toastStore } from "../../lib/toast";
 import { Soon } from "../shell/Soon";
+
+/** Подписка поменялась не позже чем через столько после нажатия — это ответ на нажатие: значок «хлопает». */
+const POP_WINDOW_MS = 5000;
 
 /**
  * «Subscribe to updates» на странице набора (шаг 3 фазы 5, PR 5б; ADR-0055): гость — окно входа, и после
@@ -32,6 +36,22 @@ export function SubscribeButton({
   const session = useSession();
   const subscriptions = useSubscriptions();
   const [busy, setBusy] = useState(false);
+  const on =
+    session.status === "signed-in" &&
+    subscriptions.status === "ready" &&
+    subscriptions.sets.some((s) => s.set === set);
+  // Подписка поменялась после нажатия (или «Undo») — колокольчик «хлопает» в галочку и обратно (ADR-0038,
+  // живые иконки). Значок меняется по ответу сервиса, а не в самом нажатии; при загрузке и входе — без хлопка.
+  const button = useRef<HTMLButtonElement>(null);
+  const pressedAt = useRef(Number.NEGATIVE_INFINITY);
+  const shown = useRef(on);
+  useEffect(() => {
+    if (shown.current === on) return;
+    shown.current = on;
+    if (performance.now() - pressedAt.current < POP_WINDOW_MS) {
+      playLive(button.current, "pop");
+    }
+  }, [on]);
   if (!enabled) {
     return (
       <Soon lang={lang} className="subscribe">
@@ -40,12 +60,9 @@ export function SubscribeButton({
       </Soon>
     );
   }
-  const on =
-    session.status === "signed-in" &&
-    subscriptions.status === "ready" &&
-    subscriptions.sets.some((s) => s.set === set);
 
   const change = async (next: boolean) => {
+    pressedAt.current = performance.now();
     setBusy(true);
     const code = await setSubscribed(set, next);
     setBusy(false);
@@ -71,6 +88,7 @@ export function SubscribeButton({
 
   return (
     <button
+      ref={button}
       type="button"
       className="subscribe"
       aria-pressed={on}
@@ -88,6 +106,7 @@ export function SubscribeButton({
       <Icon
         icon={on ? "material-symbols:check" : "site:add-alert-light"}
         className="pill-icon"
+        data-live={on ? "done" : "bell"}
       />
       <span>{on ? t.setSubscribed : t.setSubscribe}</span>
     </button>

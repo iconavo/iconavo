@@ -134,7 +134,7 @@ export function ViewSwitch({ lang }: { lang: Lang }) {
             checked={settings.view === view}
             onChange={() => gridStore.set({ ...settings, view })}
           />
-          <Icon icon={VIEW_ICONS[view]} />
+          <Icon icon={VIEW_ICONS[view]} data-live="grow" />
           <span className="sr-only">{labels[view]}</span>
         </label>
       ))}
@@ -158,7 +158,11 @@ export function GridSettings({ lang }: { lang: Lang }) {
       aria-controls={SETTINGS_PANEL_ID}
       onClick={(e) => settingsPanelStore.set(!open, e.currentTarget)}
     >
-      <Icon icon="material-symbols:settings" className="grid-settings-icon" />
+      <Icon
+        icon="material-symbols:settings"
+        className="grid-settings-icon"
+        data-live="spin"
+      />
       <span className="grid-settings-label" aria-hidden="true">
         {t.gridSettings}
       </span>

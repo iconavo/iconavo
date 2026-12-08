@@ -44,6 +44,7 @@ export function SidebarToggle({ lang }: { lang: Lang }) {
             ? "material-symbols:right-panel-close"
             : "material-symbols:left-panel-close"
         }
+        data-live={collapsed ? "right" : "left"}
       />
     </button>
   );

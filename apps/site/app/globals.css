@@ -148,6 +148,16 @@
   --motion-glow: 220ms;
   --motion-flash: 520ms;
   /*
+   * Живые иконки (шаг 2): шестерёнка вращается за --motion-spin, «хлопок» при смене значка — --motion-pop,
+   * «прыжок» рюкзака и поворот значка темы — --motion-hop, стрелка скачивания качается за --motion-bob,
+   * колокольчик звенит за --motion-bell.
+   */
+  --motion-spin: 900ms;
+  --motion-pop: 420ms;
+  --motion-hop: 520ms;
+  --motion-bob: 800ms;
+  --motion-bell: 700ms;
+  /*
    * Полосы прокрутки: --scrollbar-lane — ширина дорожки. У мыши и тачпада в Chrome, Edge и Safari —
    * 12 px (бегунок 4 px посередине), в Firefox и на сенсорных экранах полосы поверх содержимого — 0.
    * Правое поле у края страницы, панели, блоков кода, списка наборов и под строкой чипсов — за вычетом
@@ -997,6 +1007,262 @@
     to {
       --btn-flash: transparent;
       --btn-flash-r: var(--btn-fmax, 12rem);
+    }
+  }
+  /*
+   * Кнопки: живые иконки (ADR-0038, уточнение «движение кнопок», шаг 2) — значок в кнопке показывает действие.
+   * У значка пометка data-live по смыслу (Icon передаёт её в <svg>):
+   * - turn — крестик поворачивается; spin — шестерёнка вращается; tilt — лупа наклоняется;
+   * - out — «↗» уходит вверх-вправо; left и right — стрелки и «свернуть» сдвигаются в свою сторону;
+   * - menu — стрелка меню опускается, а у открытого меню переворачивается;
+   * - down — стрелка скачивания качается, при нажатии опускается;
+   * - bell — колокольчик звенит; bag — рюкзак наклоняется; copy — листы копирования сдвигаются;
+   * - grow — значки пунктов левой панели, вида сетки и GitHub растут;
+   * - theme — луна и солнце наклоняются; после смены темы новый значок поворачивается (data-theme-switched у
+   *   <html> ставит кнопка темы — при загрузке поворота нет);
+   * - done и check — без движения при наведении.
+   * Смена значка — «хлопок»: data-live-state="done" (скопировано) или разовый data-live-play
+   * (lib/live-icons.ts: в рюкзак — галочка, подписка, выбор плитки, «прыжок» рюкзака); у Bag — data-bump
+   * «1»/«2» (components/bag/BagButton.tsx). Движение — свойствами rotate, scale и translate, а кадры — через
+   * transform: они складываются, а не перебивают друг друга. «Уменьшить движение» — значки стоят.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-live] {
+      transition:
+        rotate var(--motion-release) var(--motion-spring),
+        scale var(--motion-release) var(--motion-spring),
+        translate var(--motion-release) var(--motion-spring);
+    }
+    [data-live="spin"] {
+      transition-duration: var(--motion-spin);
+    }
+    :is([aria-expanded="true"], [data-state="open"]) > [data-live="menu"] {
+      rotate: 180deg;
+    }
+    :is(button, a):not(.soon, [aria-disabled="true"], :disabled):active
+      [data-live="down"] {
+      translate: 0 2px;
+    }
+    [data-live-state="done"],
+    [data-live-play="pop"] {
+      animation: live-pop var(--motion-pop) var(--motion-spring);
+    }
+    [data-live-play="hop"] {
+      animation: live-hop var(--motion-hop) var(--motion-ease-out);
+    }
+    .bag-button[data-bump="1"] [data-live="bag"] {
+      animation: live-hop-1 var(--motion-hop) var(--motion-ease-out);
+    }
+    .bag-button[data-bump="2"] [data-live="bag"] {
+      animation: live-hop-2 var(--motion-hop) var(--motion-ease-out);
+    }
+    .bag-button[data-bump="1"] .bag-count {
+      animation: live-bump-1 var(--motion-pop) var(--motion-spring);
+    }
+    .bag-button[data-bump="2"] .bag-count {
+      animation: live-bump-2 var(--motion-pop) var(--motion-spring);
+    }
+    :root[data-theme-switched][data-theme="dark"] .theme-icon-dark,
+    :root[data-theme-switched][data-theme="light"] .theme-icon-light {
+      animation: live-spin var(--motion-hop) var(--motion-ease-out);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="turn"] {
+      rotate: 90deg;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="spin"] {
+      rotate: 120deg;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="tilt"] {
+      rotate: -14deg;
+      scale: 1.12;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="out"] {
+      translate: 1.5px -1.5px;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="left"] {
+      translate: -2px 0;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="right"] {
+      translate: 2px 0;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled,
+        [aria-expanded="true"],
+        [data-state="open"]
+      ):hover
+      [data-live="menu"] {
+      translate: 0 1.5px;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="down"] {
+      animation: live-bob var(--motion-bob) ease-in-out;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="bell"] {
+      transform-origin: 50% 15%;
+      animation: live-bell var(--motion-bell) ease-in-out;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="bag"] {
+      rotate: -10deg;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="copy"] {
+      translate: -1px -1px;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="grow"] {
+      scale: 1.15;
+    }
+    :is(button, a, label, summary, .panel-docs):not(
+        .soon,
+        .tip,
+        [aria-disabled="true"],
+        :disabled
+      ):hover
+      [data-live="theme"] {
+      rotate: 25deg;
+    }
+  }
+  @keyframes live-pop {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.22);
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes live-hop {
+    35% {
+      transform: translateY(-5px) scale(1.12) rotate(-8deg);
+    }
+    70% {
+      transform: translateY(1px) scale(0.94, 1.06);
+    }
+  }
+  /* Два одинаковых набора кадров: смена «1» ↔ «2» начинает движение заново. */
+  @keyframes live-hop-1 {
+    35% {
+      transform: translateY(-5px) scale(1.12) rotate(-8deg);
+    }
+    70% {
+      transform: translateY(1px) scale(0.94, 1.06);
+    }
+  }
+  @keyframes live-hop-2 {
+    35% {
+      transform: translateY(-5px) scale(1.12) rotate(-8deg);
+    }
+    70% {
+      transform: translateY(1px) scale(0.94, 1.06);
+    }
+  }
+  @keyframes live-bump-1 {
+    40% {
+      transform: scale(1.45);
+    }
+  }
+  @keyframes live-bump-2 {
+    40% {
+      transform: scale(1.45);
+    }
+  }
+  @keyframes live-spin {
+    from {
+      transform: rotate(-180deg) scale(0.6);
+    }
+  }
+  @keyframes live-bob {
+    35% {
+      transform: translateY(2.5px);
+    }
+    65% {
+      transform: translateY(-1px);
+    }
+  }
+  @keyframes live-bell {
+    20% {
+      transform: rotate(14deg);
+    }
+    45% {
+      transform: rotate(-11deg);
+    }
+    65% {
+      transform: rotate(7deg);
+    }
+    85% {
+      transform: rotate(-3deg);
     }
   }
   .sidebar-filter {

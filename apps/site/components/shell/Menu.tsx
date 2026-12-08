@@ -42,7 +42,7 @@ export function MenuClose({ lang }: { lang: Lang }) {
         document.getElementById(MENU_BUTTON_ID)?.focus();
       }}
     >
-      <Icon icon="material-symbols:close" />
+      <Icon icon="material-symbols:close" data-live="turn" />
     </button>
   );
 }

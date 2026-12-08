@@ -199,7 +199,7 @@ export function IconPanel({
                   target="_blank"
                   rel="noopener"
                 >
-                  <Icon icon="material-symbols:open-in-new" />
+                  <Icon icon="material-symbols:open-in-new" data-live="out" />
                 </a>
               )}
               <button
@@ -208,7 +208,7 @@ export function IconPanel({
                 aria-label={t.panelClose}
                 onClick={onClose}
               >
-                <Icon icon="material-symbols:close" />
+                <Icon icon="material-symbols:close" data-live="turn" />
               </button>
             </div>
           </div>

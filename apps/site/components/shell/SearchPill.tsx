@@ -18,7 +18,11 @@ export function SearchPill({ lang }: { lang: Lang }) {
       className="pill topbar-wide"
       onClick={() => handOff("")}
     >
-      <Icon icon="material-symbols:search" className="pill-chevron" />
+      <Icon
+        icon="material-symbols:search"
+        className="pill-chevron"
+        data-live="tilt"
+      />
       <span>{t.topSearch}</span>
     </PageLink>
   );

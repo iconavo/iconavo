@@ -44,7 +44,11 @@ export function SidebarNav({ lang }: { lang: Lang }) {
             className="sidebar-item"
             aria-current={iconSets ? "page" : undefined}
           >
-            <Icon icon="material-symbols:home" className="sidebar-item-icon" />
+            <Icon
+              icon="material-symbols:home"
+              className="sidebar-item-icon"
+              data-live="grow"
+            />
             <span className="sidebar-label">{t.navIconSets}</span>
           </PageLink>
         </li>
@@ -56,7 +60,11 @@ export function SidebarNav({ lang }: { lang: Lang }) {
               className="sidebar-item"
               aria-current={inSection("/subscribed") ? "page" : undefined}
             >
-              <Icon icon="site:add-alert-light" className="sidebar-item-icon" />
+              <Icon
+                icon="site:add-alert-light"
+                className="sidebar-item-icon"
+                data-live="grow"
+              />
               <span className="sidebar-label">{t.navSubscribed}</span>
             </PageLink>
           ) : (
@@ -76,6 +84,7 @@ export function SidebarNav({ lang }: { lang: Lang }) {
             <Icon
               icon="material-symbols:auto-stories"
               className="sidebar-item-icon"
+              data-live="grow"
             />
             <span className="sidebar-label">{t.docs}</span>
           </PageLink>
@@ -91,7 +100,11 @@ export function SidebarNav({ lang }: { lang: Lang }) {
         </li>
         <li>
           <a href="https://github.com/iconavo/iconavo" className="sidebar-item">
-            <Icon icon="site:github" className="sidebar-item-icon" />
+            <Icon
+              icon="site:github"
+              className="sidebar-item-icon"
+              data-live="grow"
+            />
             <span className="sidebar-label">GitHub</span>
           </a>
         </li>

@@ -434,12 +434,17 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
           <Icon
             icon="material-symbols:keyboard-arrow-left"
             className="auth-nav-icon"
+            data-live="left"
           />
           {t.authBack}
         </button>
       )}
       <button type="button" className="auth-nav-button" onClick={close}>
-        <Icon icon="material-symbols:close" className="auth-nav-icon" />
+        <Icon
+          icon="material-symbols:close"
+          className="auth-nav-icon"
+          data-live="turn"
+        />
         {t.authClose}
       </button>
     </div>

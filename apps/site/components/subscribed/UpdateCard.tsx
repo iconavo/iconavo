@@ -159,6 +159,8 @@ function ChangeGroup({ lang, group }: { lang: Lang; group: UpdateGroup }) {
                 : "material-symbols:content-copy"
             }
             className="update-copy-icon"
+            data-live="copy"
+            data-live-state={copied ? "done" : undefined}
           />
           {copied ? t.subscribedCopied : t.subscribedCopy}
         </button>
@@ -215,7 +217,11 @@ export const UpdateCard = memo(function UpdateCard({
         </div>
         <PageLink lang={lang} path={`/${update.set}`} className="update-open">
           {t.subscribedOpenSet}
-          <Icon icon="material-symbols:arrow-outward" className="pill-icon" />
+          <Icon
+            icon="material-symbols:arrow-outward"
+            className="pill-icon"
+            data-live="out"
+          />
         </PageLink>
       </header>
       {update.added.length > 0 ? (

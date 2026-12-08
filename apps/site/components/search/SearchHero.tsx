@@ -224,6 +224,7 @@ export function SearchHero({
               <Icon
                 icon="material-symbols:keyboard-arrow-left"
                 className="pill-chevron"
+                data-live="left"
               />
               {t.navIconSets}
             </PageLink>
