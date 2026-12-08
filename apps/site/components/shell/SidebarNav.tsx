@@ -99,13 +99,26 @@ export function SidebarNav({ lang }: { lang: Lang }) {
           </Soon>
         </li>
         <li>
-          <a href="https://github.com/iconavo/iconavo" className="sidebar-item">
+          {/* Сторонний сайт — в новой вкладке, значок справа это и говорит (решение владельца 8 декабря 2026). */}
+          <a
+            href="https://github.com/iconavo/iconavo"
+            className="sidebar-item"
+            target="_blank"
+            rel="noopener"
+          >
             <Icon
               icon="site:github"
               className="sidebar-item-icon"
               data-live="grow"
             />
-            <span className="sidebar-label">GitHub</span>
+            <span className="sidebar-label">
+              GitHub<span className="sr-only">{t.menuNewTab}</span>
+            </span>
+            <Icon
+              icon="material-symbols:open-in-new"
+              className="sidebar-external"
+              data-live="out"
+            />
           </a>
         </li>
       </ul>

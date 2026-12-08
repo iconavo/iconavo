@@ -520,6 +520,14 @@
   .sidebar-item[aria-current="page"] .sidebar-item-icon {
     opacity: 1;
   }
+  /* Ссылка на сторонний сайт (GitHub) — справа значок «откроется в новом окне» (решение владельца 8 декабря
+     2026); при свёрнутой панели гаснет вместе с подписью. */
+  .sidebar-external {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: 1rem;
+    opacity: 0.5;
+  }
   .sidebar-body {
     display: flex;
     flex: 1;
@@ -1515,6 +1523,7 @@
     }
     :root[data-sidebar="collapsed"] .sidebar-logo,
     :root[data-sidebar="collapsed"] .sidebar-label,
+    :root[data-sidebar="collapsed"] .sidebar-external,
     :root[data-sidebar="collapsed"] .sidebar-body,
     :root[data-sidebar="collapsed"] .sidebar-plan-label,
     :root[data-sidebar="collapsed"] .sidebar-plan-manage {
@@ -1592,13 +1601,25 @@
       transition: font-size var(--motion-sidebar) var(--motion-ease-out);
     }
     :root[data-sidebar-motion="collapse"]
-      :is(.sidebar-label, .sidebar-logo, .sidebar-body, .sidebar-plan-manage) {
+      :is(
+        .sidebar-label,
+        .sidebar-external,
+        .sidebar-logo,
+        .sidebar-body,
+        .sidebar-plan-manage
+      ) {
       transition:
         opacity var(--motion-sidebar-fade) var(--motion-ease-in),
         visibility 0s linear var(--motion-sidebar-fade);
     }
     :root[data-sidebar-motion="expand"]
-      :is(.sidebar-label, .sidebar-logo, .sidebar-body, .sidebar-plan-manage) {
+      :is(
+        .sidebar-label,
+        .sidebar-external,
+        .sidebar-logo,
+        .sidebar-body,
+        .sidebar-plan-manage
+      ) {
       transition:
         opacity var(--motion-sidebar-fade) var(--motion-ease-out)
         calc(var(--motion-sidebar) - var(--motion-sidebar-fade)),
