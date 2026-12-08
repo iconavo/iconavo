@@ -158,6 +158,12 @@
   --motion-bob: 800ms;
   --motion-bell: 700ms;
   /*
+   * Выбор (шаг 3): фон или черта выбранного пункта переезжает к новому за --motion-select (это же значение
+   * читает lib/select-motion.ts), «хлопок» чипсов и таблеток — --motion-select-pop.
+   */
+  --motion-select: 260ms;
+  --motion-select-pop: 320ms;
+  /*
    * Полосы прокрутки: --scrollbar-lane — ширина дорожки. У мыши и тачпада в Chrome, Edge и Safari —
    * 12 px (бегунок 4 px посередине), в Firefox и на сенсорных экранах полосы поверх содержимого — 0.
    * Правое поле у края страницы, панели, блоков кода, списка наборов и под строкой чипсов — за вычетом
@@ -1263,6 +1269,81 @@
     }
     85% {
       transform: rotate(-3deg);
+    }
+  }
+  /*
+   * Кнопки: выбор (ADR-0038, уточнение «движение кнопок», шаг 3) — двигает lib/select-motion.ts.
+   * - Вкладки, номера страниц и вид сетки: фон или черта выбранного пункта переезжает к новому пункту
+   *   «призраком» — .select-ghost в начале группы, с видом выбранного пункта. Пункты — поверх него
+   *   (position: relative и позже в документе): «призрак» идёт под ними.
+   * - Пока он едет, у пунктов группы фон и черта меняются без перехода (data-select="snap"), а у нового
+   *   выбранного скрыты (data-select="ghost"): их несёт «призрак».
+   * - Чипсы и таблетки форматов — «хлопок» нового выбора на месте (data-select-play="pop"); кадры — через
+   *   transform: он складывается со сжатием нажатия (scale).
+   */
+  :is(
+    .pagination-list,
+    .view-switch,
+    .panel-tabs,
+    .ip-tabs,
+    fieldset.sidebar-tabs,
+    .subscribed-tab-list
+  ) {
+    position: relative;
+  }
+  :is(
+    .pagination a,
+    .pagination-gap,
+    .pagination-off,
+    .panel-tab,
+    .ip-tab,
+    .sidebar-tab,
+    .subscribed-tab-list a
+  ) {
+    position: relative;
+  }
+  .select-ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  /* Вид — как у выбранного пункта: .pagination a[aria-current="page"] и выбранный .view-item. */
+  :is(.pagination-list, .view-switch) > .select-ghost {
+    border-radius: var(--radius-xs);
+    background: var(--color-bg-surface-strong);
+  }
+  /* Черта — как у выбранной вкладки (border-bottom: 1px, text/primary). */
+  :is(.panel-tabs, .ip-tabs, .sidebar-tabs, .subscribed-tab-list)
+  > .select-ghost {
+    background: var(--color-text-primary);
+  }
+  [data-select] {
+    transition:
+      color var(--motion-hint) var(--motion-ease-out),
+      opacity var(--motion-hint) var(--motion-ease-out),
+      scale var(--motion-release) var(--motion-spring);
+  }
+  /* Селекторы — точнее правил выбранного пункта: те стоят ниже в файле. */
+  .pagination-list a[aria-current][data-select="ghost"],
+  :root .view-switch .view-item[data-view][data-select="ghost"] {
+    background: none;
+  }
+  .panel-tabs .panel-tab[data-select="ghost"],
+  .ip-tabs .ip-tab[data-select="ghost"],
+  .sidebar-tabs .sidebar-tab[data-select="ghost"],
+  .subscribed-tab-list a[aria-current][data-select="ghost"] {
+    border-bottom-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-select-play="pop"] {
+      animation: select-pop var(--motion-select-pop) var(--motion-spring);
+    }
+  }
+  @keyframes select-pop {
+    from {
+      transform: scale(0.9);
     }
   }
   .sidebar-filter {

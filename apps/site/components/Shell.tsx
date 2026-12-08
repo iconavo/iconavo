@@ -11,6 +11,7 @@ import { HotKey } from "./shell/HotKey";
 import { MenuController } from "./shell/Menu";
 import { PageView } from "./shell/PageView";
 import { ScrollbarActivity } from "./shell/ScrollbarActivity";
+import { SelectMotion } from "./shell/SelectMotion";
 import { Sidebar } from "./shell/Sidebar";
 import { SmoothWheel } from "./shell/SmoothWheel";
 import { TopBar } from "./shell/TopBar";
@@ -42,6 +43,7 @@ export function Shell({
       <ThemeSync />
       <ScrollbarActivity />
       <ButtonLight />
+      <SelectMotion />
       <SmoothWheel />
       <PageView />
       <a className="skip-link" href="#content">
