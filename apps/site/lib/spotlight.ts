@@ -91,6 +91,8 @@ export interface SpotOptions {
    */
   keyX?: number;
   frames?: SpotFrames;
+  /** Есть ли у окна фокус: ушёл он из окна, а не из поля, — поле остаётся «в фокусе». В тестах — подделка. */
+  hasFocus?: () => boolean;
 }
 
 /** Что модуль берёт из событий указателя, фокуса и нажатия мыши. */
@@ -124,6 +126,8 @@ function putPoint(target: SpotTarget, x: number, y: number) {
  *   всей рамке, и щёлкнуть можно в любом её месте.
  * - Фокус пришёл снаружи: нажатием (не раньше POINTER_FOCUS_MS) или при курсоре над полем — от курсора,
  *   иначе — от keyX посередине высоты. Фокус внутри поля (поле → кнопка «показать пароль») — не в счёт.
+ * - Окно потеряло фокус и вернуло его (другая вкладка, другое приложение) — поле так и было в фокусе: рамка
+ *   залита, точка фокуса прежняя. Иначе свет заливал бы рамку заново от лупы, и дальний край на миг гас.
  */
 export function attachSpotlight(
   field: SpotElement,
@@ -131,6 +135,7 @@ export function attachSpotlight(
 ): () => void {
   const keyX = options.keyX ?? 0;
   const frames = options.frames ?? browserFrames;
+  const hasFocus = options.hasFocus ?? (() => document.hasFocus());
   let pending = 0;
   let x = 0;
   let y = 0;
@@ -184,7 +189,8 @@ export function attachSpotlight(
     inside = false;
   };
   const onFocusIn = (event: Event) => {
-    if (!fromOutside(event)) return;
+    // Уже в фокусе — окно вернуло фокус полю: рамка и так залита.
+    if (!fromOutside(event) || focused) return;
     focused = true;
     const e = event as unknown as FocusLike;
     if (inside || e.timeStamp - downAt <= POINTER_FOCUS_MS) {
@@ -195,7 +201,13 @@ export function attachSpotlight(
     }
   };
   const onFocusOut = (event: Event) => {
-    if (fromOutside(event)) focused = false;
+    if (!fromOutside(event)) return;
+    // Фокус ушёл из окна, а не из поля: оно остаётся активным элементом и получит фокус обратно.
+    const toNowhere =
+      (event as unknown as FocusLike).relatedTarget === null ||
+      (event as unknown as FocusLike).relatedTarget === undefined;
+    if (toNowhere && !hasFocus()) return;
+    focused = false;
   };
 
   const listeners: [string, (event: Event) => void][] = [

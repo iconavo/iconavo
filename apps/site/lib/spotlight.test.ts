@@ -125,8 +125,14 @@ function fakeFrames() {
 function setup(keyX?: number) {
   const field = new FakeField(100, 200);
   const { frames, flush, queue } = fakeFrames();
-  const detach = attachSpotlight(field, { keyX, frames });
-  return { field, flush, queue, detach };
+  /** Фокус у окна: false — пользователь ушёл в другую вкладку или приложение. */
+  const win = { focus: true };
+  const detach = attachSpotlight(field, {
+    keyX,
+    frames,
+    hasFocus: () => win.focus,
+  });
+  return { field, flush, queue, detach, win };
 }
 
 describe("дальность света — до самого дальнего угла рамки", () => {
@@ -219,6 +225,29 @@ describe("свет у поля", () => {
     // Фокус остался в поле: щелчок не переставляет точку фокуса.
     field.down(300, 22, 9500);
     expect(field.origin).toEqual([100, 22]);
+  });
+
+  it("окно потеряло фокус и вернуло его — рамка не перезаливается, точка фокуса прежняя", () => {
+    const { field, win } = setup(26);
+    field.down(176, 22, 1000);
+    field.focusFrom(null, 1002);
+    const reach = field.px("--spot-reach");
+    // Другая вкладка: фокус уходит из окна «в никуда», а потом возвращается полю.
+    win.focus = false;
+    field.fire("focusout", { relatedTarget: null });
+    win.focus = true;
+    field.focusFrom(null, 60_000);
+    expect(field.origin).toEqual([176, 22]);
+    expect(field.px("--spot-reach")).toBe(reach);
+  });
+
+  it("щелчок мимо полей (фокус «в никуда», окно в фокусе) — фокус ушёл, с клавиатуры — снова от лупы", () => {
+    const { field } = setup(26);
+    field.down(176, 22, 1000);
+    field.focusFrom(null, 1002);
+    field.fire("focusout", { relatedTarget: null });
+    field.focusFrom(null, 60_000);
+    expect(field.origin).toEqual([26, 22]);
   });
 
   it("фокус ушёл из поля — следующий щелчок снова ставит точку фокуса", () => {
