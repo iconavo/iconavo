@@ -6,6 +6,7 @@ import { AccountHost } from "./account/AccountHost";
 import { BagPanel } from "./bag/BagPanel";
 import { Footer } from "./Footer";
 import { SettingsPanel } from "./settings/SettingsPanel";
+import { ButtonLight } from "./shell/ButtonLight";
 import { HotKey } from "./shell/HotKey";
 import { MenuController } from "./shell/Menu";
 import { PageView } from "./shell/PageView";
@@ -40,6 +41,7 @@ export function Shell({
     <IconavoProvider icons={icons}>
       <ThemeSync />
       <ScrollbarActivity />
+      <ButtonLight />
       <SmoothWheel />
       <PageView />
       <a className="skip-link" href="#content">

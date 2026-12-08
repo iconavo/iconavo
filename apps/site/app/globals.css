@@ -138,6 +138,16 @@
   --motion-hint: 180ms;
   --motion-blink: 260ms;
   /*
+   * Кнопки (ADR-0038, уточнение «движение кнопок», 8 декабря 2026): нажатие сжимает кнопку за --motion-press,
+   * отпустили — она пружинит обратно за --motion-release по кривой с перелётом --motion-spring; свет под
+   * курсором проявляется за --motion-glow, вспышка нажатия — --motion-flash.
+   */
+  --motion-press: 90ms;
+  --motion-release: 380ms;
+  --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-glow: 220ms;
+  --motion-flash: 520ms;
+  /*
    * Полосы прокрутки: --scrollbar-lane — ширина дорожки. У мыши и тачпада в Chrome, Edge и Safari —
    * 12 px (бегунок 4 px посередине), в Firefox и на сенсорных экранах полосы поверх содержимого — 0.
    * Правое поле у края страницы, панели, блоков кода, списка наборов и под строкой чипсов — за вычетом
@@ -179,6 +189,27 @@
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
+}
+/* Свет кнопок (раздел «Кнопки» ниже): свечение, вспышка и свет по рамке — цвета и радиус вспышки. */
+@property --btn-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --btn-flash {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --btn-flash-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --btn-ring {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
 }
 
 @layer base {
@@ -625,6 +656,347 @@
     .spot:focus-within {
       outline: 2px solid;
       outline-offset: 1px;
+    }
+  }
+  /*
+   * Кнопки (ADR-0038, уточнение «движение кнопок», 8 декабря 2026; вариант «Свет» прототипа — выбор
+   * владельца).
+   * - У всех кнопок цвет при наведении меняется плавно, а нажатие сжимает кнопку, и она пружинит обратно:
+   *   круглые, значки, чипсы и форматы кода — сильнее. Без отклика — кнопки «Soon» и подсказки «tip» (они не
+   *   нажимаются), ручки шторок, пункты меню, поле-список обратной связи и строки во всю ширину (заголовки
+   *   групп в Subscribed, «Your Plan»). Правила — :where(): своя transition у кнопки главнее.
+   * - Свет — только у кнопок со своей формой: заливкой или рамкой. У вкладок, текстовых кнопок и значков без
+   *   фона он заливал бы прямоугольник (правка владельца). Под курсором — мягкий свет (::before): на лимонных
+   *   и красной — белый блик, на остальных — accent/highlight-subtle. У кнопок с обводкой — ещё и свет по
+   *   рамке (::after), как у полей ввода. Нажатие — вспышка от места нажатия до дальнего угла. Точку и
+   *   вспышку ставит lib/button-light.ts; псевдоэлементы — только у кнопок без подсказок «Soon» и «tip»
+   *   (у них ::after — подсказка).
+   */
+  :where(
+    :is(
+      button,
+      a.pill,
+      a.top-circle,
+      a.chip,
+      a.panel-head-button,
+      .pagination a,
+      a.sidebar-item,
+      label.view-item
+    ):not(
+      .soon,
+      .tip,
+      [aria-disabled="true"],
+      :disabled,
+      [role="menuitem"],
+      .bag-grabber,
+      .panel-handle,
+      .ip-sheet-handle,
+      .account-sheet-grabber,
+      .ip-sheet-item,
+      .account-menu-item,
+      .feedback-select,
+      .update-group-toggle,
+      .sidebar-plan-button
+    )
+  ) {
+    transition:
+      background-color var(--motion-hint) var(--motion-ease-out),
+      color var(--motion-hint) var(--motion-ease-out),
+      border-color var(--motion-hint) var(--motion-ease-out),
+      opacity var(--motion-hint) var(--motion-ease-out),
+      scale var(--motion-release) var(--motion-spring);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+        :is(
+          button,
+          a.pill,
+          a.top-circle,
+          a.chip,
+          a.panel-head-button,
+          .pagination a,
+          a.sidebar-item,
+          label.view-item
+        ):not(
+          .soon,
+          .tip,
+          [aria-disabled="true"],
+          :disabled,
+          [role="menuitem"],
+          .bag-grabber,
+          .panel-handle,
+          .ip-sheet-handle,
+          .account-sheet-grabber,
+          .ip-sheet-item,
+          .account-menu-item,
+          .feedback-select,
+          .update-group-toggle,
+          .sidebar-plan-button
+        )
+      ):active {
+      scale: 0.97;
+      transition-duration: var(--motion-press);
+      transition-timing-function: var(--motion-ease-out);
+    }
+    :where(
+        .top-circle,
+        .view-item,
+        .pagination a,
+        .panel-head-button,
+        .bag-panel-close,
+        .sidebar-toggle,
+        .sidebar-close,
+        .card-tool,
+        .toast-close,
+        .feedback-shot-remove,
+        .bag-item-remove,
+        .auth-eye,
+        .crop-zoom-button,
+        .update-copy,
+        .search-filter-button,
+        .bag-square,
+        .topbar-menu,
+        .ip-sheet-close,
+        .chip,
+        .pill-option
+      ):not(.soon, [aria-disabled="true"], :disabled):active {
+      scale: 0.92;
+    }
+  }
+  /* Кнопки со светом: лимонные и красная — белый блик, остальные — свечение accent/highlight-subtle. */
+  :where(
+    .panel-btn-primary,
+    .auth-primary,
+    .filter-sheet-show,
+    .cabinet-danger,
+    .panel-btn-secondary,
+    .auth-google,
+    .grid-settings,
+    .pill,
+    .top-circle,
+    .cabinet-secondary,
+    .search-filter-button,
+    .subscribed-earlier,
+    .panel-control,
+    .bag-square,
+    .update-more,
+    .panel-btn-outline,
+    .subscribe,
+    .cabinet-outline,
+    .cabinet-ghost,
+    .cabinet-danger-outline,
+    .filter-sheet-reset,
+    .chip,
+    .pill-option
+  ) {
+    --btn-glow-on: var(--color-accent-highlight-subtle);
+    --btn-flash-on: color-mix(
+      in srgb,
+      var(--color-accent-highlight-subtle),
+      var(--color-accent-highlight) 18%
+    );
+    --btn-ring-on: var(--color-selection-bg);
+    --btn-glow-size: 4rem;
+    position: relative;
+    isolation: isolate;
+  }
+  :where(
+    .panel-btn-primary,
+    .auth-primary,
+    .filter-sheet-show,
+    .cabinet-danger
+  ) {
+    /* Белый в обеих темах: страница в светлой, основной цвет текста в тёмной. */
+    --btn-glow-on: color-mix(
+      in srgb,
+      light-dark(var(--color-bg-page), var(--color-text-primary)) 70%,
+      transparent
+    );
+    --btn-flash-on: color-mix(
+      in srgb,
+      light-dark(var(--color-bg-page), var(--color-text-primary)) 95%,
+      transparent
+    );
+    --btn-glow-size: 3.5rem;
+  }
+  :where(.chip, .pill-option, .top-circle) {
+    --btn-glow-size: 2rem;
+  }
+  :where(.cabinet-danger-outline) {
+    --btn-ring-on: var(--color-status-danger);
+  }
+  :is(
+    .panel-btn-primary,
+    .auth-primary,
+    .filter-sheet-show,
+    .cabinet-danger,
+    .panel-btn-secondary,
+    .auth-google,
+    .grid-settings,
+    .pill,
+    .top-circle,
+    .cabinet-secondary,
+    .search-filter-button,
+    .subscribed-earlier,
+    .panel-control,
+    .bag-square,
+    .update-more,
+    .panel-btn-outline,
+    .subscribe,
+    .cabinet-outline,
+    .cabinet-ghost,
+    .cabinet-danger-outline,
+    .filter-sheet-reset,
+    .chip,
+    .pill-option
+  ):not(.soon, .tip, [aria-disabled="true"], :disabled)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        var(--btn-flash-r) circle at var(--btn-fx, 50%) var(--btn-fy, 50%),
+        var(--btn-flash),
+        transparent
+      ),
+      radial-gradient(
+        var(--btn-glow-size) circle at var(--btn-x, 50%) var(--btn-y, 50%),
+        var(--btn-glow),
+        transparent
+      );
+    pointer-events: none;
+  }
+  /* Свет по рамке — у кнопок с обводкой; подписан — у «Subscribe» рамки нет, и света по ней нет. */
+  :is(
+    .panel-btn-outline,
+    .subscribe:not([aria-pressed="true"]),
+    .cabinet-outline,
+    .cabinet-ghost,
+    .cabinet-danger-outline,
+    .filter-sheet-reset
+  ):not(.soon, .tip, [aria-disabled="true"], :disabled)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      3.5rem circle at calc(var(--btn-x, 50%) + 1px)
+        calc(var(--btn-y, 50%) + 1px),
+      var(--btn-ring),
+      transparent
+    );
+    mask:
+      linear-gradient(var(--color-bg-inverse) 0 0) content-box exclude,
+      linear-gradient(var(--color-bg-inverse) 0 0);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    :is(
+        .panel-btn-primary,
+        .auth-primary,
+        .filter-sheet-show,
+        .cabinet-danger,
+        .panel-btn-secondary,
+        .auth-google,
+        .grid-settings,
+        .pill,
+        .top-circle,
+        .cabinet-secondary,
+        .search-filter-button,
+        .subscribed-earlier,
+        .panel-control,
+        .bag-square,
+        .update-more,
+        .panel-btn-outline,
+        .subscribe,
+        .cabinet-outline,
+        .cabinet-ghost,
+        .cabinet-danger-outline,
+        .filter-sheet-reset,
+        .chip,
+        .pill-option
+      ):not(.soon, .tip, [aria-disabled="true"], :disabled):hover::before {
+      --btn-glow: var(--btn-glow-on);
+    }
+    :is(
+        .panel-btn-outline,
+        .subscribe,
+        .cabinet-outline,
+        .cabinet-ghost,
+        .cabinet-danger-outline,
+        .filter-sheet-reset
+      ):hover::after {
+      --btn-ring: var(--btn-ring-on);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(
+        .panel-btn-primary,
+        .auth-primary,
+        .filter-sheet-show,
+        .cabinet-danger,
+        .panel-btn-secondary,
+        .auth-google,
+        .grid-settings,
+        .pill,
+        .top-circle,
+        .cabinet-secondary,
+        .search-filter-button,
+        .subscribed-earlier,
+        .panel-control,
+        .bag-square,
+        .update-more,
+        .panel-btn-outline,
+        .subscribe,
+        .cabinet-outline,
+        .cabinet-ghost,
+        .cabinet-danger-outline,
+        .filter-sheet-reset,
+        .chip,
+        .pill-option
+      ):not(.soon, .tip, [aria-disabled="true"], :disabled)::before {
+      transition: --btn-glow var(--motion-glow) var(--motion-ease-out);
+    }
+    /* Вспышка: data-flash ставит lib/button-light.ts — «1» и «2» по очереди, чтобы она начиналась заново. */
+    [data-flash="1"]::before {
+      animation: btn-flash-1 var(--motion-flash) var(--motion-ease-out);
+    }
+    [data-flash="2"]::before {
+      animation: btn-flash-2 var(--motion-flash) var(--motion-ease-out);
+    }
+    :is(
+        .panel-btn-outline,
+        .subscribe,
+        .cabinet-outline,
+        .cabinet-ghost,
+        .cabinet-danger-outline,
+        .filter-sheet-reset
+      )::after {
+      transition: --btn-ring var(--motion-glow) var(--motion-ease-out);
+    }
+  }
+  @keyframes btn-flash-1 {
+    from {
+      --btn-flash: var(--btn-flash-on);
+      --btn-flash-r: 0px;
+    }
+    to {
+      --btn-flash: transparent;
+      --btn-flash-r: var(--btn-fmax, 12rem);
+    }
+  }
+  @keyframes btn-flash-2 {
+    from {
+      --btn-flash: var(--btn-flash-on);
+      --btn-flash-r: 0px;
+    }
+    to {
+      --btn-flash: transparent;
+      --btn-flash-r: var(--btn-fmax, 12rem);
     }
   }
   .sidebar-filter {
@@ -3475,9 +3847,6 @@
   .panel-btn-primary {
     background: var(--color-accent-lemon);
     color: var(--color-text-on-accent);
-  }
-  .panel-btn-primary:hover {
-    opacity: 0.9;
   }
   .panel-btn-secondary {
     background: var(--color-bg-surface-strong);
@@ -6899,7 +7268,9 @@
    */
   @media (prefers-reduced-motion: no-preference) {
     .auth-eye {
-      transition: color var(--motion-hint) var(--motion-ease-out);
+      transition:
+        color var(--motion-hint) var(--motion-ease-out),
+        scale var(--motion-release) var(--motion-spring);
     }
     .auth-eye[data-blink="1"] svg {
       animation: auth-blink-1 var(--motion-blink) ease-in-out;

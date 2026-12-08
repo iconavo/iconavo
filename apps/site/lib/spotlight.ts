@@ -79,7 +79,8 @@ export interface SpotFrames {
   cancel(id: number): void;
 }
 
-const browserFrames: SpotFrames = {
+/** Кадры браузера — requestAnimationFrame (общие с lib/button-light.ts). */
+export const browserFrames: SpotFrames = {
   request: (callback) => requestAnimationFrame(callback),
   cancel: (id) => cancelAnimationFrame(id),
 };
