@@ -198,6 +198,49 @@ async function openLogIn(page: Page): Promise<void> {
   await screenIs(page, "login");
 }
 
+/**
+ * Лента иконок справа в окне входа (components/account/IconRibbon.tsx): путь анимации каждого ряда и его
+ * сдвиг за 0,6 с. Мышь — в сторону: над лентой она замедляется.
+ */
+async function ribbonFacts(
+  page: Page,
+): Promise<{ path: number; moved: number }[]> {
+  await page.mouse.move(2, 2);
+  await page
+    .waitForFunction(
+      (selector) =>
+        [...document.querySelectorAll(selector)].every(
+          (track) => track.getAnimations().length > 0,
+        ),
+      `${open} .ribbon-track`,
+      { timeout: WAIT },
+    )
+    .catch(() => {});
+  const read = () =>
+    page.locator(`${open} .ribbon-track`).evaluateAll((tracks) =>
+      tracks.map((track) => {
+        const effect = track.getAnimations()[0]?.effect;
+        const xs =
+          effect instanceof KeyframeEffect
+            ? effect
+                .getKeyframes()
+                .map((k) => new DOMMatrix(String(k.transform)).m41)
+            : [];
+        return {
+          path: xs.length === 2 ? Math.abs((xs[1] ?? 0) - (xs[0] ?? 0)) : 0,
+          x: new DOMMatrix(getComputedStyle(track).transform).m41,
+        };
+      }),
+    );
+  const before = await read();
+  await page.waitForTimeout(600);
+  const after = await read();
+  return before.map((row, i) => ({
+    path: Math.round(row.path),
+    moved: Math.round(Math.abs((after[i]?.x ?? row.x) - row.x)),
+  }));
+}
+
 /** Выйти через меню аккаунта. */
 export async function logOut(page: Page): Promise<void> {
   await page.locator("#account-button").click();
@@ -306,6 +349,14 @@ export async function signUpProblems(
   no(
     first.inDialog && first.type === "email",
     `при открытии фокус не в поле почты: ${first.tag} ${first.type}`,
+  );
+  // Лента справа едет (8 декабря 2026): ряды меряются, когда окно уже открыто, и путь ряда — половина его
+  // ширины. Раньше их мерили у ещё закрытого окна — путь 6 px, и лента стояла.
+  const ribbon = await ribbonFacts(page);
+  no(
+    ribbon.length === 3 &&
+      ribbon.every((row) => row.path >= 100 && row.moved >= 5),
+    `лента окна входа стоит: ${ribbon.map((row) => `путь ${row.path} px, сдвиг за 0,6 с ${row.moved} px`).join("; ") || "рядов нет"}`,
   );
   if (shots !== undefined && seen !== undefined) {
     await photo(page, seen, shots, "Окно входа");
@@ -808,7 +859,7 @@ export async function checkAccount(
   await run("axe", () => accessProblems(browser, o));
   return problems.length === 0
     ? pass(
-        "закрытый режим — «Soon» без запросов; ?accounts=on — «Log In», гость сервис не спрашивает; окно: фокус в поле, Esc; регистрация: ссылки на условия и приватность в новой вкладке, Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
+        "закрытый режим — «Soon» без запросов; ?accounts=on — «Log In», гость сервис не спрашивает; окно: фокус в поле, лента справа едет, Esc; регистрация: ссылки на условия и приватность в новой вкладке, Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }
@@ -829,6 +880,29 @@ export async function spoilCaptcha(context: BrowserContext): Promise<void> {
         return send.call(this, input, { ...init, headers: copy });
       }
       return send.call(this, input, init);
+    };
+  });
+}
+
+/**
+ * Контрольная поломка: лента окна входа стоит — путь рядов 6 px, как до 8 декабря 2026, когда их мерили у ещё
+ * закрытого окна.
+ */
+export async function spoilRibbon(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      if (
+        this instanceof HTMLElement &&
+        this.classList.contains("ribbon-track")
+      ) {
+        return animate.call(
+          this,
+          [{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }],
+          options,
+        );
+      }
+      return animate.call(this, frames, options);
     };
   });
 }

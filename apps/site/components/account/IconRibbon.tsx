@@ -20,7 +20,8 @@ const EASE = 0.08;
  * лентой — она плавно замедляется до пятой части скорости. Иконка под курсором — с жёлтой рамкой, а её имя —
  * в подписи внизу (вариант C, решение владельца 7 декабря 2026). Иконки — случайные (lib/ribbon.ts), при
  * каждом открытии окна свои. «Уменьшить движение» — лента стоит. Половина декоративная: её контейнер в
- * окне — aria-hidden, фокуса и щелчков у плиток нет.
+ * окне — aria-hidden, фокуса и щелчков у плиток нет. Лента едет, только пока видна (IntersectionObserver);
+ * ряды меряются при первом показе.
  */
 export function IconRibbon({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
@@ -37,21 +38,29 @@ export function IconRibbon({ lang }: { lang: Lang }) {
     ) {
       return;
     }
-    const animations = [
-      ...ribbon.querySelectorAll<HTMLElement>(".ribbon-track"),
-    ].map((track, row) => {
-      // Ширина одной копии ряда — с зазором после последней плитки: сдвиг на неё возвращает тот же вид.
-      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-      const period = (track.scrollWidth + gap) / 2;
-      const left = [
-        { transform: "translateX(0)" },
-        { transform: `translateX(${-period}px)` },
-      ];
-      return track.animate(row % 2 === 1 ? left.reverse() : left, {
-        duration: (period / SPEED) * 1000,
-        iterations: Number.POSITIVE_INFINITY,
+    // Ряды меряются и лента запускается, когда она впервые видна. Окно входа — <dialog>, и эффекты детей идут
+    // раньше эффекта окна с showModal(): у ещё закрытого окна нет раскладки, ширина ряда — 0, и лента «ехала»
+    // на 6 px (8 декабря 2026). В режиме разработки React запускает эффекты дважды — там этого не было видно.
+    let animations: Animation[] = [];
+    const start = () => {
+      const tracks = [...ribbon.querySelectorAll<HTMLElement>(".ribbon-track")];
+      if (tracks.some((track) => track.scrollWidth === 0)) return;
+      animations = tracks.map((track, row) => {
+        // Ширина одной копии ряда — с зазором после последней плитки: сдвиг на неё возвращает тот же вид.
+        const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+        const period = (track.scrollWidth + gap) / 2;
+        const left = [
+          { transform: "translateX(0)" },
+          { transform: `translateX(${-period}px)` },
+        ];
+        const animation = track.animate(row % 2 === 1 ? left.reverse() : left, {
+          duration: (period / SPEED) * 1000,
+          iterations: Number.POSITIVE_INFINITY,
+        });
+        animation.playbackRate = rate;
+        return animation;
       });
-    });
+    };
     let rate = 1;
     let target = 1;
     let frame = 0;
@@ -67,6 +76,7 @@ export function IconRibbon({ lang }: { lang: Lang }) {
     };
     // Окно закрыто (или телефон: там половины нет) — лента не крутится зря.
     const seen = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting && animations.length === 0) start();
       for (const animation of animations) {
         if (entry?.isIntersecting) animation.play();
         else animation.pause();
