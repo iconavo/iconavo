@@ -46,6 +46,7 @@ export function LanguageSwitch({
   const current = langOf(pathname);
   const other = counterpart(pathname);
   const t = DICTIONARIES[current];
+  const currentName = LANGUAGE_NAMES[current];
   const { query, ready } = useUrlQuery();
   // Параметры — как в адресе страницы: двоеточие и запятые без %3A и %2C (ревизия фазы 5, С-17).
   const search = ready && isTranslated(pathname) ? queryText(query) : "";
@@ -92,7 +93,7 @@ export function LanguageSwitch({
         className={className}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={`${t.languageMenu}: ${LANGUAGE_NAMES[current]}`}
+        aria-label={`${t.languageMenu}: ${currentName}`}
         onClick={() => setOpen((was) => !was)}
       >
         <FlagLogo lang={current} />
