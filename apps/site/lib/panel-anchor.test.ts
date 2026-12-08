@@ -15,11 +15,31 @@ describe("опора прокрутки, пока открывается и за
     expect(anchorIndex(cards, 3, 900)).toBe(3);
   });
 
-  it("её нет в окне или нет на странице — первая карточка, видная целиком", () => {
+  it("её нет в окне или нет на странице — из видных целиком ближайшая к середине окна", () => {
     expect(anchorIndex([{ top: -500, bottom: -400 }, ...cards], 0, 900)).toBe(
-      2,
+      3,
     );
-    expect(anchorIndex(cards, -1, 900)).toBe(1);
+    expect(anchorIndex(cards, -1, 900)).toBe(2);
+    // Из равных по расстоянию — первая.
+    expect(
+      anchorIndex(
+        [
+          { top: 340, bottom: 360 },
+          { top: 540, bottom: 560 },
+        ],
+        -1,
+        900,
+      ),
+    ).toBe(0);
+  });
+
+  it("без высоты (скрытые: свёрнутый список имён) — не опора, и иконка панели тоже (8 декабря 2026)", () => {
+    const lines = [
+      { top: 0, bottom: 0 },
+      { top: 300, bottom: 340 },
+    ];
+    expect(anchorIndex(lines, -1, 900)).toBe(1);
+    expect(anchorIndex(lines, 0, 900)).toBe(1);
   });
 
   it("ни одной карточки целиком — без опоры", () => {

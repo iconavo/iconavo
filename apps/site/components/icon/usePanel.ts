@@ -6,7 +6,8 @@
 //   Поэтому «назад» закрывает панель целиком.
 // - ✕ и Esc уходят назад, только если текущая запись — от открытия панели; иначе (сменили фильтр или
 //   открыли ссылку с панелью) убирают icon из адреса заменой.
-// - Панель закрылась — фокус к карточке показанной иконки, иначе к той, что открыла панель.
+// - Панель закрылась — фокус к карточке показанной иконки, иначе к той, что открыла панель. Без прокрутки:
+//   страницу, прокрученную при открытой панели, возврат фокуса не уводит к карточке (8 декабря 2026).
 
 import {
   type MouseEvent,
@@ -26,11 +27,15 @@ import { plainClick } from "../catalog/Chips";
 
 /** Класс ссылок-карточек сеток: по нему ищется карточка для возврата фокуса. */
 export const CARD_LINK = "icon-card-link";
+/** Иконки-ссылки страниц с панелью: карточки сеток и иконки превью выпусков («Что нового», Subscribed). */
+const ICON_LINKS = [CARD_LINK, "update-icon"] as const;
 
 /** Карточка иконки на странице по имени; поиск без селекторов-строк. */
 function cardOf(name: string): HTMLElement | undefined {
-  for (const el of Array.from(document.getElementsByClassName(CARD_LINK))) {
-    if (el instanceof HTMLElement && el.dataset.icon === name) return el;
+  for (const link of ICON_LINKS) {
+    for (const el of Array.from(document.getElementsByClassName(link))) {
+      if (el instanceof HTMLElement && el.dataset.icon === name) return el;
+    }
   }
   return undefined;
 }
@@ -74,7 +79,7 @@ export function usePanel(
     last.current = undefined;
     const target =
       cardOf(was) ?? (opener.current?.isConnected ? opener.current : undefined);
-    target?.focus();
+    target?.focus({ preventScroll: true });
     opener.current = null;
   }, [icon]);
 
