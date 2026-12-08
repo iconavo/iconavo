@@ -4,7 +4,7 @@
 // Сценарий на компьютере: в закрытом режиме — «скоро» и ни одного запроса к сервису; гостю — «Log In» без
 // запросов. После регистрации «My account» в меню ведёт на /account в той же вкладке: почта и «Verified»,
 // пароль «Changed today», Google не подключён, сводка включена, новости выключены. Имя: Enter — «Name saved»,
-// новое имя в «Your Plan»; второе имя и «Undo» — прежнее; пустое — «Enter a name». Фото: PNG → окно обрезки
+// новое имя в «Account»; второе имя и «Undo» — прежнее; пустое — «Enter a name». Фото: PNG → окно обрезки
 // (фокус в окне, стрелки двигают), «Save photo» — фото загрузилось в кабинете и в кнопке аккаунта, «Undo» —
 // снова буква; маленькое — «This file can’t be used…». Письма: новости — «Email settings saved» и после
 // перезагрузки включены. Почта: Esc — фокус на «Change email»; неверный пароль — ошибка; код на новую почту —
@@ -210,7 +210,7 @@ export async function profileProblems(
   const plan = page.locator(".sidebar-plan .account-plan-name");
   const name = page.locator('.cabinet input[autocomplete="name"]');
 
-  // Имя: Enter — сохранено, «Your Plan» показывает его; второе имя и «Undo» — прежнее.
+  // Имя: Enter — сохранено, «Account» показывает его; второе имя и «Undo» — прежнее.
   await name.fill("Ann Lee");
   await name.press("Enter");
   no(await toast(page, "Name saved"), "после Enter нет «Name saved»");
@@ -224,7 +224,7 @@ export async function profileProblems(
     )
     .catch(async () =>
       problems.push(
-        `в «Your Plan» — «${await plan.textContent()}», а не новое имя`,
+        `в «Account» — «${await plan.textContent()}», а не новое имя`,
       ),
     );
   await name.fill("Ann B");
@@ -710,7 +710,7 @@ export async function checkCabinet(
   await run("axe", () => accessProblems(browser, o, name));
   return problems.length === 0
     ? pass(
-        "закрытый режим и гость — без запросов, noindex; «My account» → /account; почта, «Verified», пароль, Google, письма по умолчанию; имя — «Name saved», «Your Plan», «Undo», пустое — ошибка; фото — обрезка, видно в кабинете и в кнопке, «Undo», маленькое — ошибка; новости после перезагрузки; почта — Esc и фокус, неверный пароль, код вторым шагом, неверный код, «Email changed», письмо на прежнюю; пароль — неверный текущий, вход после перезагрузки, письмо; Google — адрес и отказ; удаление — чужая почта, главная, «Log In», прежний пароль не входит; телефон — шторка; axe в обеих темах; CSP",
+        "закрытый режим и гость — без запросов, noindex; «My account» → /account; почта, «Verified», пароль, Google, письма по умолчанию; имя — «Name saved», «Account», «Undo», пустое — ошибка; фото — обрезка, видно в кабинете и в кнопке, «Undo», маленькое — ошибка; новости после перезагрузки; почта — Esc и фокус, неверный пароль, код вторым шагом, неверный код, «Email changed», письмо на прежнюю; пароль — неверный текущий, вход после перезагрузки, письмо; Google — адрес и отказ; удаление — чужая почта, главная, «Log In», прежний пароль не входит; телефон — шторка; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

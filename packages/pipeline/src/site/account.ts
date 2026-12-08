@@ -463,7 +463,7 @@ export async function signUpProblems(
   const plan =
     (await page.locator(".sidebar-plan .account-plan-name").textContent()) ??
     "";
-  no(plan === email, `в «Your Plan» — «${plan}», а не почта`);
+  no(plan === email, `в «Account» — «${plan}», а не почта`);
 
   // Перезагрузка: тот же вход, одним запросом сеанса.
   const before = sent.length;
