@@ -32,6 +32,7 @@ import { isStyle, type Style } from "../../lib/search";
 import { useStableCallback } from "../../lib/stable-callback";
 import { useUrlQuery, withParams } from "../../lib/url-query";
 import { IconPanel } from "../icon/IconPanel";
+import { PanelWarmup } from "../icon/PanelWarmup";
 import { CARD_LINK, usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
 import { Chips, plainClick } from "./Chips";
@@ -433,6 +434,11 @@ export function IconGrid({
       {slot !== null && panelNode !== null
         ? createPortal(panelNode, slot)
         : null}
+      <PanelWarmup
+        lang={lang}
+        sets={panelSets}
+        open={panel.icon !== undefined}
+      />
     </div>
   );
 }

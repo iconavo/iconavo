@@ -40,6 +40,8 @@ export type DetailsState = "loading" | "ready" | "failed";
 export function useIconDetails(
   name: string,
   initial?: IconDetails,
+  /** false — не спрашивать /icon (копия панели для прогрева, PanelWarmup). */
+  enabled = true,
 ): {
   details?: IconDetails;
   state: DetailsState;
@@ -58,6 +60,7 @@ export function useIconDetails(
 
   useEffect(() => {
     void attempt;
+    if (!enabled) return;
     const kept =
       memory.get(name) ?? (initial?.icon === name ? initial : undefined);
     if (kept !== undefined) {
@@ -82,7 +85,7 @@ export function useIconDetails(
         if (!controller.signal.aborted) setView({ name, state: "failed" });
       });
     return () => controller.abort();
-  }, [name, attempt, initial]);
+  }, [name, attempt, initial, enabled]);
 
   const current =
     view.name === name ? view : { name, state: "loading" as const };

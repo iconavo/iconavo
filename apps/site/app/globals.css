@@ -3866,7 +3866,8 @@
        экране, поэтому при прокрутке не отстаёт; выезжает и уходит вместе с панелью
        (components/panel/PanelLayout.tsx, у уходящей копии — класс .panel-slides). */
     .page-panel > .panel-cover,
-    .panel-cover.panel-slides {
+    .panel-cover.panel-slides,
+    .panel-warmup > .panel-cover {
       display: block;
       z-index: 1;
       background:
@@ -3892,6 +3893,13 @@
       right: 0;
       bottom: 0;
       width: calc(var(--width-panel) + var(--page-x-end));
+      height: 2.5rem;
+    }
+    .panel-warmup > .panel-cover {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: var(--width-panel);
       height: 2.5rem;
     }
   }
@@ -3959,6 +3967,24 @@
   .panel-handle,
   .panel-cover {
     display: none;
+  }
+  /*
+   * Прогрев панели (components/icon/PanelWarmup.tsx): копия рисуется один раз вне раскладки, пока страница
+   * простаивает, — видеокарта готовит всё, что рисует панель, до первого открытия. Почти прозрачная: совсем
+   * прозрачное (opacity: 0) браузер не рисует вовсе, и прогрева не было бы; 0,1 % на экране не видно.
+   */
+  .panel-warmup {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--width-panel);
+    height: 100vh;
+    opacity: 0.001;
+    pointer-events: none;
+  }
+  .panel-warmup > .icon-panel {
+    width: var(--width-panel);
+    height: calc(100vh - 3rem);
   }
   /* Колонка — minmax(0, 1fr): ширина текста кнопок в браузере на пиксель больше, чем в Figma, и не
      должна раздвигать панель. */

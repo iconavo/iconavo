@@ -62,6 +62,7 @@ export function IconPanel({
   sets,
   focus,
   onClose,
+  warmup = false,
 }: {
   lang: Lang;
   icon: string;
@@ -72,6 +73,11 @@ export function IconPanel({
   onClose: () => void;
   /** Переход к другой иконке из панели; в панели по макету таких ссылок нет. */
   onPick?: (name: string) => void;
+  /**
+   * Копия для прогрева (PanelWarmup): рисуется так же, но корень — div, а не aside, без id заголовка, без Esc,
+   * без подгонки высоты и без запроса /icon.
+   */
+  warmup?: boolean;
 }) {
   const t = DICTIONARIES[lang];
   const prefix = icon.slice(0, icon.indexOf(":"));
@@ -81,7 +87,7 @@ export function IconPanel({
   const pageQuery = settingsParams(panelSettings(s)).toString();
   const data = useIconData(icon, true);
   const info = useSetInfo(prefix, sets?.[prefix]);
-  const { details, state } = useIconDetails(icon);
+  const { details, state } = useIconDetails(icon, undefined, !warmup);
   const [expanded, setExpanded] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -104,10 +110,11 @@ export function IconPanel({
   // ставит раскладка панели (PanelLayout) — до того, как запустит переезд карточек.
   useEffect(() => {
     const element = panel.current;
-    return element === null ? undefined : fitPanel(element);
-  }, []);
+    return element === null || warmup ? undefined : fitPanel(element);
+  }, [warmup]);
 
   useEffect(() => {
+    if (warmup) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
       const inside = panel.current?.contains(e.target as Node) ?? false;
@@ -117,7 +124,7 @@ export function IconPanel({
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, warmup]);
 
   // Иконки с таким именем нет (ссылка с ?icon=): вместо превью, настроек и кода — одна строка
   // (решение владельца 13 ноября 2026).
@@ -142,14 +149,18 @@ export function IconPanel({
     ...iconProps(panelSettings(s), { palette, strokes }),
     className: "panel-preview-svg",
   };
+  // Копия для прогрева — div: aside.icon-panel на странице — только настоящая панель (по нему её ищут проверки
+  // сайта). Свойства корня — общие для всех HTMLElement, поэтому тип — как у aside.
+  const Root = (warmup ? "div" : "aside") as "aside";
+  const titleId = warmup ? undefined : "icon-panel-title";
 
   return (
     <>
       <div className="panel-backdrop" aria-hidden="true" onClick={onClose} />
-      <aside
+      <Root
         ref={panel}
         className="icon-panel"
-        aria-labelledby="icon-panel-title"
+        aria-labelledby={titleId}
         data-expanded={expanded ? "" : undefined}
         data-panel-icon={icon}
       >
@@ -186,7 +197,7 @@ export function IconPanel({
         />
         <div className="panel-top">
           <div className="panel-head">
-            <h2 id="icon-panel-title" ref={heading} tabIndex={-1}>
+            <h2 id={titleId} ref={heading} tabIndex={-1}>
               <span className="panel-title">{bareName(icon)}</span>
               <span className="panel-set">{info?.name ?? prefix}</span>
             </h2>
@@ -262,7 +273,7 @@ export function IconPanel({
         <p className="sr-only" role="status">
           {icon}
         </p>
-      </aside>
+      </Root>
       {/* Видимый низ панели во всю высоту у края окна — полоска, закреплённая на экране (app/globals.css,
           lib/panel-fit.ts): при прокрутке не отстаёт. На телефоне и рядом с сеткой её нет. */}
       <div className="panel-cover" aria-hidden="true" />

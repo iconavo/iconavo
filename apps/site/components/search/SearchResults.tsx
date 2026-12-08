@@ -48,6 +48,7 @@ import { GridBar } from "../catalog/GridBar";
 import { Pagination } from "../catalog/Pagination";
 import { SelectionBar, useSelection } from "../catalog/Selection";
 import { IconPanel } from "../icon/IconPanel";
+import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
 import { Button } from "../ui/button";
@@ -650,6 +651,11 @@ export function SearchResults({
       {panelSlot !== null && panelNode !== null
         ? createPortal(panelNode, panelSlot)
         : null}
+      <PanelWarmup
+        lang={lang}
+        sets={panelSets}
+        open={panel.icon !== undefined}
+      />
       <FilterSheet
         lang={lang}
         groups={groups}

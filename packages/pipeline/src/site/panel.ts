@@ -296,6 +296,73 @@ function scrollFacts() {
   };
 }
 
+/** Копия панели для прогрева (apps/site/components/icon/PanelWarmup.tsx): какой она появилась и когда ушла. */
+interface WarmupFacts {
+  added: number;
+  removed?: number;
+  inert: boolean;
+  hidden: string | null;
+  opacity: number;
+  asides: number;
+  icon: string | null;
+  previews: number;
+}
+
+/**
+ * Следить за копией панели для прогрева с самого начала страницы — скрипт до страницы. Выполняется в
+ * браузере.
+ */
+function watchWarmup() {
+  const w = window as unknown as { __warmup: WarmupFacts[] };
+  w.__warmup = [];
+  const isWarmup = (n: Node): n is HTMLElement =>
+    n instanceof HTMLElement && n.classList.contains("panel-warmup");
+  new MutationObserver((list) => {
+    for (const m of list) {
+      for (const n of m.addedNodes) {
+        if (!isWarmup(n)) continue;
+        w.__warmup.push({
+          added: performance.now(),
+          inert: n.inert,
+          hidden: n.getAttribute("aria-hidden"),
+          opacity: Number(getComputedStyle(n).opacity),
+          asides: n.querySelectorAll("aside").length,
+          icon:
+            n
+              .querySelector("[data-panel-icon]")
+              ?.getAttribute("data-panel-icon") ?? null,
+          previews: [...n.querySelectorAll(".panel-preview svg")].filter(
+            (svg) => svg.childNodes.length > 0,
+          ).length,
+        });
+      }
+      for (const n of m.removedNodes) {
+        const last = w.__warmup.at(-1);
+        if (isWarmup(n) && last !== undefined) last.removed = performance.now();
+      }
+    }
+  }).observe(document, { childList: true, subtree: true });
+}
+
+/** Прогрев этой страницы: ждать, пока копия появится и уйдёт, — не дольше WARMUP_WAIT_MS. */
+async function warmupFacts(page: Page): Promise<WarmupFacts[]> {
+  await page
+    .waitForFunction(
+      () =>
+        (window as unknown as { __warmup?: WarmupFacts[] }).__warmup?.[0]
+          ?.removed !== undefined,
+      null,
+      { timeout: WARMUP_WAIT_MS },
+    )
+    .catch(() => {});
+  return page.evaluate(
+    () => (window as unknown as { __warmup?: WarmupFacts[] }).__warmup ?? [],
+  );
+}
+
+/** Сколько ждать прогрева после загрузки: простой страницы — до 2 с (WARMUP_IDLE_MS), с запасом. */
+const WARMUP_WAIT_MS = 8_000;
+
 /**
  * Прокрутка страницы после каждого из n кадров подряд. Чтение — после отрисовки кадра (кадр → задача), а не в
  * его начале: там другие обработчики кадра её ещё не поправили, и число не то, что видно. Выполняется в
@@ -350,11 +417,42 @@ export async function panelProblems(
   const no = (ok: boolean, message: string) => {
     if (!ok) problems.push(message);
   };
+  await page.addInitScript(watchWarmup);
   await page.setViewportSize(DESKTOP);
   await page.goto(`${base}/${CATALOG_SET}`);
   await hydrated(page);
   const first = (await cardName(page, 0)) ?? "";
   const second = (await cardName(page, 1)) ?? "";
+
+  // Прогрев (8 декабря 2026, components/icon/PanelWarmup.tsx): пока страница простаивает, копия панели для
+  // первой иконки сетки рисуется один раз почти прозрачной вне раскладки и уходит — видеокарта готовит всё,
+  // что рисует панель, и первое открытие не стоит. Копия не видна, не фокусируется и не читается (inert,
+  // aria-hidden), не aside — aside.icon-panel на странице только настоящая панель.
+  const warmups = await warmupFacts(page);
+  const warm = warmups[0];
+  no(
+    warmups.length === 1,
+    `копия панели для прогрева появилась ${warmups.length} раз, а ждали один`,
+  );
+  if (warm !== undefined) {
+    no(
+      warm.inert && warm.hidden === "true",
+      `копия для прогрева без inert и aria-hidden: inert=${warm.inert}, aria-hidden=${warm.hidden}`,
+    );
+    no(
+      warm.opacity > 0 && warm.opacity < 0.01,
+      `прозрачность копии для прогрева — ${warm.opacity}: нужна больше 0 (иначе браузер её не рисует) и меньше 0,01`,
+    );
+    no(warm.asides === 0, "копия для прогрева — aside, как настоящая панель");
+    no(
+      warm.icon === first && warm.previews === 2,
+      `копия для прогрева — ${warm.icon} с ${warm.previews} превью, а ждали ${first} с двумя`,
+    );
+    no(
+      warm.removed !== undefined && warm.removed - warm.added < 1_000,
+      `копия для прогрева не ушла за секунду: ${warm.removed === undefined ? "осталась" : `${Math.round(warm.removed - warm.added)} мс`}`,
+    );
+  }
   const start = await facts(page);
 
   // Мышью: открыть, сменить, Esc. Пока панель открывается, страница не шире окна и не уезжает вбок.
@@ -377,6 +475,10 @@ export async function panelProblems(
   );
   no(f.focusTitle, "фокус после открытия — не на заголовке панели");
   no(f.drawn === 2, "превью в панели не нарисованы");
+  no(
+    (await page.locator(".panel-warmup").count()) === 0,
+    "при открытой панели на странице осталась копия для прогрева",
+  );
   no(f.history === start.history + 1, "открытие не добавило запись истории");
   no(f.marker, "у записи открытия нет пометки панели");
   no(f.color, `у ${first} (Lucide) нет выбора цвета`);
@@ -743,7 +845,7 @@ export async function checkPanel(
   await context.close();
   return problems.length === 0
     ? pass(
-        "мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px); вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
+        "прогрев: копия панели почти прозрачной вне раскладки, inert и aria-hidden, один раз и на миг; мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px); вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
       )
     : fail(problems.slice(0, 4).join("; "));
 }
