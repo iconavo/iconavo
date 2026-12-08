@@ -62,7 +62,7 @@ export function Footer({
         </PageLink>
         <span className="topbar-divider" aria-hidden="true" />
         {languageSwitch ? (
-          <LanguageSwitch variant="flag" className="top-circle" />
+          <LanguageSwitch className="top-circle" above />
         ) : null}
         <BagButton lang={lang} variant="icon" />
       </div>

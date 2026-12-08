@@ -158,7 +158,7 @@ export const CHECKS = [
   ["phone", "Ширина 375 px: без горизонтальной прокрутки"],
   [
     "theme",
-    "Кнопка темы с клавиатуры: до нажатия — как в системе, нажатие — другая тема, второе — тема системы; тема — до отрисовки, без <style> и нарушений CSP",
+    "Кнопка темы с клавиатуры: до нажатия — как в системе, нажатие — другая тема, второе — тема системы; тема — до отрисовки, без <style> и нарушений CSP; меню языка — Enter, Tab на ссылку, Esc и щелчок мимо",
   ],
   ["copy", "Кнопка Copy копирует код"],
   [
@@ -1182,6 +1182,41 @@ async function checkTheme(
     if ((await background(page)) !== system) {
       problems.push(`система ${title}: второе нажатие — фон не вернулся`);
     }
+    // Меню языка (8 декабря 2026, components/LanguageSwitch.tsx): кнопка с флагом раскрывает список; Enter
+    // открывает, Tab — на ссылку другого языка, Esc закрывает и возвращает фокус, щелчок мимо закрывает.
+    const lang = page.locator(".topbar .lang-menu");
+    const langButton = lang.locator("button");
+    const langList = lang.locator(".lang-menu-list");
+    await langButton.focus();
+    await page.keyboard.press("Enter");
+    if (!(await langList.isVisible())) {
+      problems.push(`система ${title}: Enter не открыл меню языка`);
+    }
+    await page.keyboard.press("Tab");
+    const onLink = await page.evaluate(() =>
+      document.activeElement?.getAttribute("hreflang"),
+    );
+    if (onLink !== "ru") {
+      problems.push(
+        `система ${title}: Tab из меню языка — не на ссылку «Русский» (hreflang=${onLink})`,
+      );
+    }
+    await page.keyboard.press("Escape");
+    const back = await page.evaluate(
+      () =>
+        document.activeElement?.closest(".lang-menu") !== null &&
+        document.activeElement?.tagName === "BUTTON",
+    );
+    if (!(await langList.isHidden()) || !back) {
+      problems.push(
+        `система ${title}: Esc не закрыл меню языка или фокус не на кнопке`,
+      );
+    }
+    await langButton.click();
+    await page.mouse.click(2, DESKTOP.height - 2);
+    if (!(await langList.isHidden())) {
+      problems.push(`система ${title}: щелчок мимо не закрыл меню языка`);
+    }
     problems.push(
       ...(await allViolations(page)).map((x) => `CSP: ${x}`),
       ...[...new Set(seen.errors)].map((e) => `ошибка: ${e}`),
@@ -1192,7 +1227,7 @@ async function checkTheme(
   result.verdicts.theme =
     problems.length === 0
       ? pass(
-          "с клавиатуры: до нажатия — как в системе, нажатие — другая тема, фокус на кнопке; тема стоит до <body>; второе нажатие — тема системы; без <style> и нарушений CSP",
+          "с клавиатуры: до нажатия — как в системе, нажатие — другая тема, фокус на кнопке; тема стоит до <body>; второе нажатие — тема системы; без <style> и нарушений CSP; меню языка — Enter открывает, Tab на «Русский», Esc закрывает с фокусом на кнопке, щелчок мимо закрывает",
         )
       : fail(problems.slice(0, 5).join("; "));
 }

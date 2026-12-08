@@ -5780,6 +5780,53 @@
     flex: none;
     font-size: 1rem;
   }
+  /*
+   * Выбор языка (components/LanguageSwitch.tsx; решение владельца 8 декабря 2026): круглая кнопка с флагом
+   * раскрывает список — «стекло», как у остальных меню (menu-glass), пункты по 30 px, как у меню копирования, у
+   * текущего языка — галочка справа. В подвале список открывается вверх.
+   */
+  .lang-menu {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+  .lang-menu-list {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 60;
+    min-width: 10rem;
+    margin: 0;
+    list-style: none;
+    font-size: var(--text-body-base);
+    line-height: var(--text-body-base--line-height);
+    color: var(--color-text-primary);
+  }
+  .lang-menu-above .lang-menu-list {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+  }
+  .lang-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.875rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.lang-menu-item:hover,
+  a.lang-menu-item:focus-visible {
+    background: var(--color-bg-surface-strong);
+  }
+  .lang-menu-check {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: 1rem;
+  }
 
   /* Шторка на телефоне («Bottom Sheet — Copy as»): снизу во всю ширину, строки по 44 px. */
   .ip-sheet {

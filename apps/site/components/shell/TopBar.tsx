@@ -60,7 +60,7 @@ export function TopBar({
         <BagButton lang={lang} variant="pill" />
         <span className="topbar-divider topbar-wide" aria-hidden="true" />
         {languageSwitch ? (
-          <LanguageSwitch variant="flag" className="top-circle topbar-wide" />
+          <LanguageSwitch className="top-circle" boxClassName="topbar-wide" />
         ) : null}
         <AccountEntry lang={lang} />
       </div>
