@@ -126,6 +126,18 @@
   /* Смена темы кнопкой в шапке (lib/theme.ts): старый вид страницы перетекает в новый. */
   --motion-theme: 300ms;
   /*
+   * Поля ввода (ADR-0038, уточнение «движение полей ввода», 8 декабря 2026): свет заливает рамку в фокусе за
+   * --motion-spot-spread (решение владельца — 0,16 с у всех полей), гаснет и проявляется при наведении — за
+   * --motion-spot-fade; подпись поля уходит наверх за --motion-float; подсказки, значки и подписи светлеют
+   * за --motion-hint; глаз пароля моргает за --motion-blink — рисунок меняется посередине
+   * (components/account/fields.tsx).
+   */
+  --motion-spot-spread: 160ms;
+  --motion-spot-fade: 220ms;
+  --motion-float: 260ms;
+  --motion-hint: 180ms;
+  --motion-blink: 260ms;
+  /*
    * Полосы прокрутки: --scrollbar-lane — ширина дорожки. У мыши и тачпада в Chrome, Edge и Safari —
    * 12 px (бегунок 4 px посередине), в Firefox и на сенсорных экранах полосы поверх содержимого — 0.
    * Правое поле у края страницы, панели, блоков кода, списка наборов и под строкой чипсов — за вычетом
@@ -155,6 +167,18 @@
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
+}
+/* Прожектор полей ввода (.spot ниже): радиус света и его сплошная часть — зарегистрированные свойства, иначе
+   переход их не анимирует. */
+@property --spot-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --spot-core {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
 @layer base {
@@ -495,6 +519,114 @@
     color: var(--color-text-primary);
     opacity: 1;
   }
+  /*
+   * Прожектор полей ввода (ADR-0038, уточнение «движение полей ввода», 8 декабря 2026; вариант B прототипа —
+   * выбор владельца): поля окон аккаунта, поиска, «Filter by name» и клетки кода.
+   * - Наведение: свет по рамке за курсором (::before — кольцо толщиной в рамку) и свечение внутри (::after).
+   * - Фокус: сплошная часть света растекается по рамке от места щелчка или касания, с клавиатуры — от начала
+   *   поля (у поиска — от лупы), до самого дальнего угла за --motion-spot-spread — у поля любой ширины. Это
+   *   и есть рамка фокуса: своей лаймовой рамки у полей нет.
+   * Точки и дальность ставит lib/spotlight.ts: --spot-x, --spot-y — курсор, --spot-ox, --spot-oy — откуда
+   * растекается рамка фокуса, --spot-reach — от неё до дальнего угла; значения ниже — до гидратации. Размеры
+   * света — у поля: --spot-size, --spot-glow-size, толщина кольца — --spot-ring, рамки поля — --spot-border.
+   * Ошибка — красный свет.
+   */
+  .spot {
+    --spot-color: var(--color-selection-bg);
+    --spot-glow: var(--color-accent-highlight-subtle);
+    --spot-x: 0px;
+    --spot-y: 50%;
+    --spot-ox: 0px;
+    --spot-oy: 50%;
+    --spot-reach: 100vw;
+    --spot-size: 4.5rem;
+    --spot-glow-size: 8rem;
+    --spot-ring: 1px;
+    --spot-border: 1px;
+    position: relative;
+    isolation: isolate;
+    /* Щёлкнуть можно в любом месте рамки — фокус в поле ввода (lib/spotlight.ts). */
+    cursor: text;
+  }
+  .auth-input[data-invalid] .spot {
+    --spot-color: var(--color-status-danger);
+    --spot-glow: color-mix(in srgb, var(--color-status-danger) 8%, transparent);
+  }
+  .spot::before,
+  .spot::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+  }
+  /* Кольцо поверх рамки: градиент виден только в полосе толщиной --spot-ring (маска «всё минус середина»). */
+  .spot::before {
+    --spot-r: var(--spot-size);
+    --spot-core: 0px;
+    --spot-cx: var(--spot-x);
+    --spot-cy: var(--spot-y);
+    inset: calc(-1 * var(--spot-ring));
+    z-index: 1;
+    padding: var(--spot-ring);
+    background: radial-gradient(
+      var(--spot-r) circle at
+        calc(var(--spot-cx) + var(--spot-ring) - var(--spot-border))
+        calc(var(--spot-cy) + var(--spot-ring) - var(--spot-border)),
+      var(--spot-color) var(--spot-core),
+      transparent
+    );
+    mask:
+      linear-gradient(var(--color-bg-inverse) 0 0) content-box exclude,
+      linear-gradient(var(--color-bg-inverse) 0 0);
+  }
+  .spot::after {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      var(--spot-glow-size) circle at calc(var(--spot-x) - var(--spot-border))
+        calc(var(--spot-y) - var(--spot-border)),
+      var(--spot-glow),
+      transparent
+    );
+  }
+  @media (hover: hover) {
+    .spot:hover::before,
+    .spot:hover::after {
+      opacity: 1;
+    }
+  }
+  .spot:focus-within::before {
+    --spot-cx: var(--spot-ox);
+    --spot-cy: var(--spot-oy);
+    --spot-r: calc(var(--spot-reach) + 3.75rem);
+    --spot-core: var(--spot-reach);
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .spot::before {
+      transition:
+        opacity var(--motion-spot-fade) var(--motion-ease-out),
+        --spot-r 320ms var(--motion-ease-out),
+        --spot-core 320ms var(--motion-ease-out);
+    }
+    .spot::after {
+      transition: opacity var(--motion-spot-fade) var(--motion-ease-out);
+    }
+    .spot:focus-within::before {
+      transition:
+        opacity 80ms var(--motion-ease-out),
+        --spot-r var(--motion-spot-spread) linear,
+        --spot-core var(--motion-spot-spread) linear;
+    }
+  }
+  /* «Контрастная тема» Windows убирает градиенты, а с ними и рамку фокуса — её рисует обводка. */
+  @media (forced-colors: active) {
+    .spot:focus-within {
+      outline: 2px solid;
+      outline-offset: 1px;
+    }
+  }
   .sidebar-filter {
     display: flex;
     flex: none;
@@ -504,8 +636,15 @@
     border-radius: var(--radius-sm);
     background: var(--color-bg-surface);
   }
-  .sidebar-filter:focus-within {
-    outline: 2px solid var(--color-selection-bg);
+  /* Прожектор (.spot): свет поменьше, кольцо фокуса — 2 px снаружи, как была обводка; своей рамки у поля нет. */
+  .sidebar-filter.spot {
+    --spot-size: 3.5rem;
+    --spot-glow-size: 6.25rem;
+    --spot-ring: 2px;
+    --spot-border: 0px;
+  }
+  .sidebar-filter.spot::before {
+    border-radius: calc(var(--radius-sm) + 2px);
   }
   .sidebar-filter input {
     flex: 1;
@@ -529,6 +668,18 @@
     flex: none;
     font-size: 1rem;
     opacity: 0.5;
+  }
+  /* Лупа светлеет вместе с подсказкой (ADR-0038, уточнение «движение полей ввода»). */
+  .sidebar-filter:is(:hover, :focus-within) .sidebar-filter-icon {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sidebar-filter input::placeholder {
+      transition: color var(--motion-hint) var(--motion-ease-out);
+    }
+    .sidebar-filter-icon {
+      transition: opacity var(--motion-hint) var(--motion-ease-out);
+    }
   }
   .sidebar-sets {
     display: grid;
@@ -1250,13 +1401,24 @@
     font-size: var(--text-body-base);
     line-height: var(--text-body-base--line-height);
   }
-  .hero-field:focus-within {
-    border-color: var(--color-selection-bg);
+  /* Прожектор (.spot): поле длинное — свет крупнее; рамку фокуса рисует он. В строке инструментов (46 px) —
+     чуть меньше. */
+  .hero-field.spot {
+    --spot-size: 7rem;
+    --spot-glow-size: 14rem;
+  }
+  .grid-field.spot {
+    --spot-size: 6rem;
+    --spot-glow-size: 12rem;
   }
   .hero-field-icon {
     flex: none;
     font-size: 1.25rem;
     opacity: 0.5;
+  }
+  /* Лупа светлеет вместе с подсказкой (ADR-0038, уточнение «движение полей ввода»). */
+  .hero-field:is(:hover, :focus-within) .hero-field-icon {
+    opacity: 1;
   }
   .hero-input {
     flex: 1;
@@ -1276,6 +1438,14 @@
   }
   .hero-field:is(:hover, :focus-within) .hero-input::placeholder {
     color: var(--color-text-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-input::placeholder {
+      transition: color var(--motion-hint) var(--motion-ease-out);
+    }
+    .hero-field-icon {
+      transition: opacity var(--motion-hint) var(--motion-ease-out);
+    }
   }
   .hero-keys {
     display: flex;
@@ -6607,16 +6777,15 @@
   }
   /*
    * Поле (компонент Input): рамка 44 px, подпись внутри. Пустое — подпись вместо подсказки 14/18; в фокусе —
-   * подпись сверху 10/10, значение ниже, рамка selection/bg; заполненное без фокуса — только значение.
+   * подпись сверху 10/10, значение ниже; заполненное без фокуса — только значение. Рамку фокуса рисует
+   * прожектор (.spot). Подпись уходит наверх сдвигом и уменьшением, а не сменой размера шрифта: такое движение
+   * браузер рисует без раскладки на каждом кадре (ADR-0038, уточнение «движение полей ввода»).
    */
   .auth-field {
     position: relative;
     height: 2.75rem;
     border: 1px solid var(--color-border-secondary);
     border-radius: var(--radius-md);
-  }
-  .auth-field:focus-within {
-    border-color: var(--color-selection-bg);
   }
   .auth-input[data-invalid] .auth-field {
     border-color: var(--color-status-danger);
@@ -6652,18 +6821,50 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     translate: 0 -50%;
+    transform-origin: 0 50%;
     pointer-events: none;
   }
-  .auth-field:focus-within .auth-field-label {
-    top: 0.3125rem;
-    font-size: 0.625rem;
-    line-height: 0.625rem;
-    font-weight: 400;
-    translate: none;
+  /* Наведение на поле без фокуса — подпись ближе к основному цвету текста: в тёмной теме светлеет, в светлой —
+     темнеет. */
+  @media (hover: hover) {
+    .auth-field:hover:not(:focus-within) .auth-field-label {
+      color: color-mix(
+        in srgb,
+        var(--color-text-secondary),
+        var(--color-text-primary) 40%
+      );
+    }
   }
+  /*
+   * Наверху — 10/10 вместо 14/18: уменьшение 0,7143, середина строки — в 10 px от верха рамки, как в кадрах
+   * макета. Ширина — как у подписи 10 px: иначе длинная подпись обрезалась бы раньше.
+   */
+  .auth-field:focus-within .auth-field-label,
+  .auth-field:has(.auth-field-input:not(:placeholder-shown)) .auth-field-label {
+    right: auto;
+    width: calc((100% - 2rem) * 1.4);
+    font-weight: 400;
+    translate: 0 calc(-50% - 0.6875rem);
+    scale: 0.7143;
+  }
+  /* Заполнено, фокуса нет: подпись уплывает чуть выше и гаснет. */
   .auth-field:not(:focus-within):has(.auth-field-input:not(:placeholder-shown))
-    .auth-field-label {
+  .auth-field-label {
+    translate: 0 calc(-50% - 1rem);
     opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .auth-field-input {
+      transition: padding-top var(--motion-float) var(--motion-ease-out);
+    }
+    .auth-field-label {
+      transition:
+        translate var(--motion-float) var(--motion-ease-out),
+        scale var(--motion-float) var(--motion-ease-out),
+        font-weight var(--motion-float) var(--motion-ease-out),
+        opacity var(--motion-hint) var(--motion-ease-out),
+        color var(--motion-hint) var(--motion-ease-out);
+    }
   }
   /* Глаз — 16 px, как в макете, а цель нажатия — 24 × 24 (WCAG 2.2, 2.5.8). */
   .auth-eye {
@@ -6685,6 +6886,39 @@
   }
   .auth-eye[aria-pressed="true"] {
     color: var(--color-text-primary);
+  }
+  @media (hover: hover) {
+    .auth-eye:hover {
+      color: var(--color-text-primary);
+    }
+  }
+  /*
+   * Глаз «моргает», когда показывает или прячет пароль: сжимается по высоте, посередине меняется рисунок
+   * (PasswordField в components/account/fields.tsx). Два одинаковых набора кадров — чтобы моргание
+   * начиналось заново на каждом нажатии.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .auth-eye {
+      transition: color var(--motion-hint) var(--motion-ease-out);
+    }
+    .auth-eye[data-blink="1"] svg {
+      animation: auth-blink-1 var(--motion-blink) ease-in-out;
+    }
+    .auth-eye[data-blink="2"] svg {
+      animation: auth-blink-2 var(--motion-blink) ease-in-out;
+    }
+  }
+  @keyframes auth-blink-1 {
+    45%,
+    55% {
+      scale: 1 0.08;
+    }
+  }
+  @keyframes auth-blink-2 {
+    45%,
+    55% {
+      scale: 1 0.08;
+    }
   }
   .auth-note {
     margin: 0;
@@ -6727,11 +6961,22 @@
     line-height: 1.75rem;
     font-weight: 600;
   }
+  /*
+   * Прожектор у клеток (.spot): курсор над рамкой клеток — свет по их рамкам. Клетки событий не получают
+   * (поверх — прозрачное поле ввода), поэтому свет — по наведению на рамку клеток. Активную клетку
+   * показывает её рамка: она гаснет у прежней клетки и загорается у следующей.
+   */
+  @media (hover: hover) {
+    .auth-code-box:hover .auth-code-cell::before,
+    .auth-code-box:hover .auth-code-cell::after {
+      opacity: 1;
+    }
+  }
   .auth-code-cell[data-active] {
     border-color: var(--color-selection-bg);
   }
-  .auth-code-cell[data-active]::after {
-    content: "";
+  /* Каретка — элемент, а не ::after: псевдоэлементы клетки рисуют свет. */
+  .auth-code-caret {
     width: 1px;
     height: 1.25rem;
     background: var(--color-selection-bg);
@@ -6740,7 +6985,10 @@
     border-color: var(--color-status-danger);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .auth-code-cell[data-active]::after {
+    .auth-code-cell {
+      transition: border-color var(--motion-spot-spread) var(--motion-ease-out);
+    }
+    .auth-code-caret {
       animation: auth-caret 1s step-end infinite;
     }
   }
@@ -7393,15 +7641,36 @@
     font-weight: 500;
     white-space: nowrap;
     text-overflow: ellipsis;
+    transform-origin: 0 50%;
     pointer-events: none;
   }
+  @media (hover: hover) {
+    .auth-field-area:hover:not(:focus-within) .auth-area-label {
+      color: color-mix(
+        in srgb,
+        var(--color-text-secondary),
+        var(--color-text-primary) 40%
+      );
+    }
+  }
+  /* Наверху — 10/10, середина строки — в 10 px от верха рамки, как у поля в одну строку (уменьшение 0,7143). */
   .auth-field-area:focus-within .auth-area-label,
   .auth-field-area:has(.auth-field-textarea:not(:placeholder-shown))
     .auth-area-label {
-    top: 0.3125rem;
-    font-size: 0.625rem;
-    line-height: 0.625rem;
+    right: auto;
+    width: calc((100% - 2rem) * 1.4);
     font-weight: 400;
+    translate: 0 -0.8125rem;
+    scale: 0.7143;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .auth-area-label {
+      transition:
+        translate var(--motion-float) var(--motion-ease-out),
+        scale var(--motion-float) var(--motion-ease-out),
+        font-weight var(--motion-float) var(--motion-ease-out),
+        color var(--motion-hint) var(--motion-ease-out);
+    }
   }
   .feedback-drop {
     position: relative;

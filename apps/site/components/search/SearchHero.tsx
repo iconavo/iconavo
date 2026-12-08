@@ -14,6 +14,7 @@ import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { usePagePath } from "../../lib/page-path";
 import { QUERY_MAX_LENGTH, TYPING_PAUSE_MS } from "../../lib/search";
 import { takeHandoff } from "../../lib/search-handoff";
+import { SEARCH_KEY_X, useSpotlight } from "../../lib/spotlight";
 import { useUrlQuery, withParams } from "../../lib/url-query";
 import { Crumbs } from "../Crumbs";
 import { GridSettings, ViewSwitch } from "../catalog/GridToolbar";
@@ -51,6 +52,7 @@ export function SearchHero({
   const urlQ = onSearch ? (query.get("q") ?? "") : "";
   const [value, setValue] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const spotlight = useSpotlight<HTMLDivElement>(SEARCH_KEY_X);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const composing = useRef(false);
   /** Запрос, который поле само записало в адрес: адрес с другим — пришёл извне («назад», ссылка). */
@@ -162,9 +164,12 @@ export function SearchHero({
 
   // Поле — один и тот же элемент на главной и в поиске: цепочка обёрток (div > div > search > form > div >
   // input) одинаковая, меняются только классы. Иначе React пересоздал бы поле при переходе, и фокус с
-  // набранными буквами пропали бы.
+  // набранными буквами пропали бы. Рамку фокуса и свет за курсором рисует прожектор (lib/spotlight.ts).
   const field = (
-    <div className={onSearch ? "hero-field grid-field" : "hero-field"}>
+    <div
+      ref={spotlight}
+      className={onSearch ? "hero-field grid-field spot" : "hero-field spot"}
+    >
       <Icon icon="material-symbols:search" className="hero-field-icon" />
       <label htmlFor={SEARCH_INPUT_ID} className="sr-only">
         {t.searchLabel}
