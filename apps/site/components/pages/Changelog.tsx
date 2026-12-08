@@ -9,13 +9,15 @@ import {
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { loadPageIcons } from "../../lib/icons";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
-import { FEED_PAGE, newsOf } from "../../lib/updates";
+import {
+  FEED_PAGE,
+  newsOf,
+  PREVIEW_GUESS_COLUMNS,
+  previewFit,
+} from "../../lib/updates";
 import { Crumbs } from "../Crumbs";
 import { NewsFeed } from "../catalog/NewsFeed";
 import { PageLink } from "../PageLink";
-
-/** Иконок превью на карточку, что идут в серверный HTML: два ряда широкой карточки. */
-const PREVIEW_ICONS = 32;
 
 /**
  * Лента «Что нового» /changelog (ADR-0018, ADR-0037) в стиле сайта (решение владельца 8 декабря 2026): шапка —
@@ -23,8 +25,8 @@ const PREVIEW_ICONS = 32;
  * ленте, последний выпуск, лицензии; линия), ниже — серая подпись о том, что имена не пропадают, фильтр по
  * набору чипсами и карточки выпусков раздела Subscribed (NewsFeed). Выпуски — из /changelog edge API, свежие
  * сверху. Смены лицензии в ленте нет (решение владельца 30 октября 2026): её текущий текст — на /licenses.
- * Иконки превью первых FEED_PAGE карточек — в серверном HTML, остальные догружает ядро, когда карточки
- * показаны. Место панели иконки — как у страницы набора (#page-panel).
+ * Иконки превью первых FEED_PAGE карточек — ровно те, что карточка показывает до замера ширины
+ * (PREVIEW_GUESS_COLUMNS), — в серверном HTML; остальные догружает ядро, когда карточки показаны. Место панели иконки — как у страницы набора (#page-panel).
  */
 export async function Changelog({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
@@ -35,7 +37,9 @@ export async function Changelog({ lang }: { lang: Lang }) {
     updates
       .slice(0, FEED_PAGE)
       .flatMap((u) =>
-        u.added.slice(0, PREVIEW_ICONS).map((name) => `${u.set}:${name}`),
+        u.added
+          .slice(0, previewFit(u.added.length, PREVIEW_GUESS_COLUMNS).shown)
+          .map((name) => `${u.set}:${name}`),
       ),
   );
   const ids = orderSets(Object.keys(sets));

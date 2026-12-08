@@ -139,3 +139,11 @@ export function previewFit(
 /** Колонок превью по ширине: плитка 40 px и промежуток 4 px (макет). */
 export const previewColumns = (width: number): number =>
   Math.max(1, Math.floor((width + 4) / 44));
+
+/**
+ * Колонок превью до замера ширины: у карточки ленты на экране 1440 px их 24. Сервер и первая отрисовка
+ * в браузере показывают previewFit(count, PREVIEW_GUESS_COLUMNS), а CSS до замера держит не больше двух
+ * рядов (.update-tiles[data-guess]): после замера высота превью не меняется. Лента «Что нового» загружает
+ * на сервере ровно эти иконки — в серверном HTML нет незагруженных.
+ */
+export const PREVIEW_GUESS_COLUMNS = 24;

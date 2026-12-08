@@ -15,6 +15,7 @@ import { countOf, formatDate, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import {
   type GroupKind,
+  PREVIEW_GUESS_COLUMNS,
   previewColumns,
   previewFit,
   type Update,
@@ -35,7 +36,7 @@ const GROUP_LABELS: Record<
   removed: "subscribedRemoved",
 };
 
-/** Колонок превью по ширине места; до замера — одна строка из всех (браузер ещё не посчитал). */
+/** Колонок превью по ширине места; 0 — ещё не замерили (сервер и первая отрисовка в браузере). */
 function useColumns(): [RefObject<HTMLUListElement | null>, number] {
   const ref = useRef<HTMLUListElement>(null);
   const [columns, setColumns] = useState(0);
@@ -53,7 +54,10 @@ function useColumns(): [RefObject<HTMLUListElement | null>, number] {
 
 /**
  * Превью — иконки, добавленные в выпуске: не больше двух рядов, остальные — в плитке «+N», которая
- * показывает все. Щелчок по иконке открывает её панель, с Ctrl — страницу иконки.
+ * показывает все. До замера ширины — столько, сколько помещается в два ряда по PREVIEW_GUESS_COLUMNS, и
+ * CSS держит два ряда (data-guess). Отступ и линия под превью — у внешнего блока: обрезка до двух рядов —
+ * у списка плиток, иначе третий ряд был бы виден в нижнем отступе. Щелчок по иконке открывает её панель,
+ * с Ctrl — страницу иконки.
  */
 function Preview({
   lang,
@@ -69,42 +73,47 @@ function Preview({
   const t = DICTIONARIES[lang];
   const [ref, columns] = useColumns();
   const [all, setAll] = useState(false);
-  const fit =
-    all || columns === 0
-      ? { shown: names.length, more: 0 }
-      : previewFit(names.length, columns);
+  const fit = all
+    ? { shown: names.length, more: 0 }
+    : previewFit(names.length, columns === 0 ? PREVIEW_GUESS_COLUMNS : columns);
   return (
-    <ul className="update-preview" ref={ref}>
-      {names.slice(0, fit.shown).map((name) => {
-        const icon = `${set}:${name}`;
-        return (
-          <li key={name}>
-            <a
-              className="update-icon"
-              href={href(lang, `/${set}/${name}`)}
-              data-icon={icon}
-              aria-label={name}
-              title={name}
-              onClick={(e) => onOpen(e, icon)}
+    <div className="update-preview">
+      <ul
+        className="update-tiles"
+        ref={ref}
+        data-guess={columns === 0 ? "" : undefined}
+      >
+        {names.slice(0, fit.shown).map((name) => {
+          const icon = `${set}:${name}`;
+          return (
+            <li key={name}>
+              <a
+                className="update-icon"
+                href={href(lang, `/${set}/${name}`)}
+                data-icon={icon}
+                aria-label={name}
+                title={name}
+                onClick={(e) => onOpen(e, icon)}
+              >
+                <Icon icon={icon} />
+              </a>
+            </li>
+          );
+        })}
+        {fit.more > 0 ? (
+          <li>
+            <button
+              type="button"
+              className="update-icon update-more"
+              aria-label={t.subscribedMore.replace("{count}", String(fit.more))}
+              onClick={() => setAll(true)}
             >
-              <Icon icon={icon} />
-            </a>
+              +{fit.more}
+            </button>
           </li>
-        );
-      })}
-      {fit.more > 0 ? (
-        <li>
-          <button
-            type="button"
-            className="update-icon update-more"
-            aria-label={t.subscribedMore.replace("{count}", String(fit.more))}
-            onClick={() => setAll(true)}
-          >
-            +{fit.more}
-          </button>
-        </li>
-      ) : null}
-    </ul>
+        ) : null}
+      </ul>
+    </div>
   );
 }
 

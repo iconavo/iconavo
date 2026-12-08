@@ -8877,13 +8877,21 @@
     text-decoration: none;
   }
   .update-preview {
+    padding: 0 0 1.25rem;
+    border-bottom: 1px solid var(--color-border-secondary-20);
+  }
+  .update-tiles {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     margin: 0;
-    padding: 0 0 1.25rem;
-    border-bottom: 1px solid var(--color-border-secondary-20);
+    padding: 0;
     list-style: none;
+  }
+  /* До замера ширины — не больше двух рядов плиток 40 px с промежутком 4 px (PREVIEW_GUESS_COLUMNS). */
+  .update-tiles[data-guess] {
+    max-height: 5.25rem;
+    overflow: hidden;
   }
   .update-card:not(:has(.update-changes)) .update-preview {
     padding-bottom: 0;
