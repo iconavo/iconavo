@@ -33021,6 +33021,21 @@
         "braces"
       ]
     },
+    "braces-if": {
+      "fingerprint": "498dc20a7a90",
+      "tags": [
+        "braces",
+        "curly-brackets",
+        "if",
+        "condition",
+        "conditional",
+        "statement",
+        "code",
+        "programming",
+        "logic",
+        "syntax"
+      ]
+    },
     "braces-off": {
       "en": {
         "description": "Curly braces crossed out by a diagonal line, meaning braces are disabled or hidden in code editing.",
@@ -34590,6 +34605,18 @@
         "deployment",
         "infrastructure",
         "orchestration",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-anthropic": {
+      "fingerprint": "6a609e8908b0",
+      "tags": [
+        "anthropic",
+        "claude",
+        "ai",
+        "artificial-intelligence",
+        "llm",
         "logo",
         "brand"
       ]
@@ -36537,6 +36564,19 @@
         "brand"
       ]
     },
+    "brand-claude": {
+      "fingerprint": "84724a44eb08",
+      "tags": [
+        "claude",
+        "anthropic",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "chatbot",
+        "logo",
+        "brand"
+      ]
+    },
     "brand-cloudflare": {
       "en": {
         "description": "A cloud outline with a horizontal bar across it; it is the Cloudflare logo, representing a CDN and web security service.",
@@ -36713,6 +36753,17 @@
         "online",
         "playground",
         "prototype",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-cohere": {
+      "fingerprint": "ab7f7ee647a1",
+      "tags": [
+        "cohere",
+        "ai",
+        "artificial-intelligence",
+        "llm",
         "logo",
         "brand"
       ]
@@ -37524,6 +37575,19 @@
         "distro",
         "gnu",
         "open-source",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-deepseek": {
+      "fingerprint": "0202f884b361",
+      "tags": [
+        "deepseek",
+        "whale",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "chatbot",
         "logo",
         "brand"
       ]
@@ -39959,6 +40023,19 @@
         "fit"
       ]
     },
+    "brand-google-gemini": {
+      "fingerprint": "ace5d547efe6",
+      "tags": [
+        "gemini",
+        "google",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "chatbot",
+        "logo",
+        "brand"
+      ]
+    },
     "brand-google-home": {
       "en": {
         "description": "Outlined house with a diagonal and horizontal stroke, the Google Home logo, representing a smart home hub and voice assistant.",
@@ -40398,6 +40475,19 @@
         "brand"
       ]
     },
+    "brand-grok": {
+      "fingerprint": "d73c7380e3d1",
+      "tags": [
+        "grok",
+        "xai",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "chatbot",
+        "logo",
+        "brand"
+      ]
+    },
     "brand-guardian": {
       "en": {
         "description": "A stylized letter G resembling a logo; it usually represents The Guardian newspaper brand.",
@@ -40730,6 +40820,20 @@
         "web",
         "frontend",
         "language",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-hugging-face": {
+      "fingerprint": "c4576962c1d3",
+      "tags": [
+        "hugging-face",
+        "huggingface",
+        "hug",
+        "emoji",
+        "ai",
+        "artificial-intelligence",
+        "machine-learning",
         "logo",
         "brand"
       ]
@@ -42269,6 +42373,18 @@
         "database",
         "music",
         "metadata",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-midjourney": {
+      "fingerprint": "f0c2180a76f1",
+      "tags": [
+        "midjourney",
+        "sailboat",
+        "ai",
+        "artificial-intelligence",
+        "image-generation",
         "logo",
         "brand"
       ]
@@ -44599,6 +44715,20 @@
         "brand"
       ]
     },
+    "brand-qwen": {
+      "fingerprint": "bb0fd1e12805",
+      "tags": [
+        "qwen",
+        "alibaba",
+        "tongyi",
+        "ai",
+        "artificial-intelligence",
+        "llm",
+        "chatbot",
+        "logo",
+        "brand"
+      ]
+    },
     "brand-radix-ui": {
       "en": {
         "description": "Shows a rounded square, a circle and a half-circle arc, the Radix UI library logo.",
@@ -45945,6 +46075,18 @@
         "playlist",
         "audio",
         "songs",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-stability-ai": {
+      "fingerprint": "89d512149f01",
+      "tags": [
+        "stability-ai",
+        "stable-diffusion",
+        "ai",
+        "artificial-intelligence",
+        "image-generation",
         "logo",
         "brand"
       ]
@@ -77371,6 +77513,21 @@
         "cluster"
       ]
     },
+    "circles-dots": {
+      "fingerprint": "76e0459e4641",
+      "tags": [
+        "circles",
+        "dots",
+        "pattern",
+        "group",
+        "bubbles",
+        "shapes",
+        "round",
+        "cluster",
+        "network",
+        "ring"
+      ]
+    },
     "circles-filled": {
       "fingerprint": "952473163a08",
       "tags": [
@@ -78169,6 +78326,19 @@
         "diagram",
         "electricity",
         "component"
+      ]
+    },
+    "circuit-resistor-iec": {
+      "fingerprint": "f2fa761d73f7",
+      "tags": [
+        "resistor",
+        "resistance",
+        "ohm",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "iec"
       ]
     },
     "circuit-switch-closed": {
@@ -133924,6 +134094,21 @@
         "off"
       ]
     },
+    "gift-open": {
+      "fingerprint": "73a9d386b486",
+      "tags": [
+        "gift",
+        "present",
+        "open",
+        "unboxing",
+        "surprise",
+        "birthday",
+        "reward",
+        "bonus",
+        "christmas",
+        "celebration"
+      ]
+    },
     "git-branch": {
       "en": {
         "description": "Two circles connected by a line that bends into an upward arrow, representing a branch in version control.",
@@ -187221,6 +187406,21 @@
         "character"
       ]
     },
+    "number-100-dots": {
+      "fingerprint": "25689166afa5",
+      "tags": [
+        "hundred",
+        "number",
+        "dots",
+        "grid",
+        "count",
+        "counting",
+        "math",
+        "abacus",
+        "numeral",
+        "education"
+      ]
+    },
     "number-100-small": {
       "en": {
         "description": "Bold numeral 100 drawn in a compact style, indicating the number one hundred or a numeric count.",
@@ -216272,6 +216472,24 @@
         "dot"
       ]
     },
+    "rotate-key": {
+      "fingerprint": "eca1d831797d",
+      "tags": [
+        "rotate",
+        "rotation",
+        "clockwise",
+        "renew",
+        "regenerate",
+        "refresh",
+        "key",
+        "password",
+        "access",
+        "security",
+        "certificate",
+        "credentials",
+        "auth"
+      ]
+    },
     "rotate-rectangle": {
       "en": {
         "description": "A rotated rounded square with a curved arrow, indicating rotation or turning an element or screen.",
@@ -242324,6 +242542,21 @@
         "sun"
       ]
     },
+    "sun-arrow-up": {
+      "fingerprint": "1470e8450bbc",
+      "tags": [
+        "sun",
+        "sunrise",
+        "arrow",
+        "up",
+        "rise",
+        "increase",
+        "brightness",
+        "light",
+        "weather",
+        "uv"
+      ]
+    },
     "sun-electricity": {
       "en": {
         "description": "Shows a sun with rays beside a lightning bolt, representing solar energy or electricity generated from sunlight.",
@@ -260637,6 +260870,21 @@
         "film",
         "record",
         "vlog"
+      ]
+    },
+    "video-conference": {
+      "fingerprint": "7755996d0aa4",
+      "tags": [
+        "video",
+        "conference",
+        "meeting",
+        "call",
+        "participants",
+        "people",
+        "group",
+        "webinar",
+        "online",
+        "remote"
       ]
     },
     "video-filled": {
