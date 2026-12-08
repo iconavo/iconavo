@@ -13,7 +13,12 @@ import {
   playFlips,
   reducedMotion,
 } from "../../lib/motion";
-import { type Anchor, findAnchor, holdAnchor } from "../../lib/panel-anchor";
+import {
+  type Anchor,
+  findAnchor,
+  holdAnchor,
+  keepScrollOnPanelSteps,
+} from "../../lib/panel-anchor";
 import { fitNow } from "../../lib/panel-fit";
 
 // Микроанимация открытия и закрытия панели иконки (решение владельца 12 ноября 2026). Панель
@@ -210,11 +215,18 @@ export class PanelLayout extends Component<{
   children: ReactNode;
 }> {
   private readonly root = createRef<HTMLDivElement>();
+  /** Отписка от удержания прокрутки на «назад» и «вперёд» панели (lib/panel-anchor.ts). */
+  private stopSteps: (() => void) | undefined;
 
   componentDidMount() {
     // Длительность перехода — заранее, пока панель закрыта: при первом открытии её чтение шло бы до
     // удержания опоры (componentDidUpdate) и давало Chrome держать прокрутку самому.
     motionMs("--motion-panel-in", 240);
+    this.stopSteps = keepScrollOnPanelSteps();
+  }
+
+  componentWillUnmount() {
+    this.stopSteps?.();
   }
 
   getSnapshotBeforeUpdate(

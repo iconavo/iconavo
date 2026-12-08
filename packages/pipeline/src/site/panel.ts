@@ -296,6 +296,25 @@ function scrollFacts() {
   };
 }
 
+/**
+ * Прокрутка страницы после каждого из n кадров подряд. Чтение — после отрисовки кадра (кадр → задача), а не в
+ * его начале: там другие обработчики кадра её ещё не поправили, и число не то, что видно. Выполняется в
+ * браузере.
+ */
+function scrollTrail(n: number) {
+  return new Promise<number[]>((done) => {
+    const ys: number[] = [];
+    const tick = () => {
+      setTimeout(() => {
+        ys.push(Math.round(window.scrollY));
+        if (ys.length >= n) done(ys);
+        else requestAnimationFrame(tick);
+      }, 0);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
 /** Имя иконки n-й карточки сетки. */
 const cardName = (page: Page, n: number) =>
   page.locator("a.icon-card-link").nth(n).getAttribute("data-icon");
@@ -534,6 +553,27 @@ export async function panelProblems(
     no(
       Math.abs(after - before) <= 2,
       `закрытие панели (${how}) сдвинуло карточку ${card}: ${before} → ${after} px`,
+    );
+  }
+
+  // Страницу прокрутили при открытой панели — закрытие её не уводит (8 декабря 2026). Закрытие — шаг «назад»
+  // по записи панели, и браузер восстанавливал прокрутку, запомненную при открытии, плавно (scroll-behavior:
+  // smooth), а сайт держал карточку и в конце возвращал страницу: она уезжала вверх и прыгала вниз. Сдвиг
+  // прокрутки при закрытии — не больше одного: им сайт держит карточку, когда шапка в широкой колонке ниже.
+  for (const how of ["Esc", "«назад»"] as const) {
+    await page.locator("a.icon-card-link").nth(n).click();
+    await shown(page, card);
+    await page.evaluate(() => scrollBy({ top: 400, behavior: "instant" }));
+    await settled(page);
+    const trail = page.evaluate(scrollTrail, 60);
+    if (how === "Esc") await page.keyboard.press("Escape");
+    else await page.goBack();
+    const ys = await trail;
+    await closed(page);
+    const steps = ys.filter((y, i) => i > 0 && y !== ys[i - 1]).length;
+    no(
+      steps <= 1,
+      `после прокрутки при открытой панели закрытие (${how}) двигало страницу ${steps} кадров: ${ys[0]} → ${Math.min(...ys)} … ${Math.max(...ys)} → ${ys.at(-1)} px`,
     );
   }
 

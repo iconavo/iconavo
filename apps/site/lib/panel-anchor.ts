@@ -13,6 +13,8 @@
 // только страховка от поздних сдвигов: проверка в следующем кадре и в конце. В каждом кадре её нет:
 // чтение места заставляло бы браузер пересчитывать стили всех едущих карточек посреди их движения.
 
+import { panelStep, URL_EVENT } from "./url-query";
+
 /** Где элемент в окне по вертикали. */
 export interface Span {
   top: number;
@@ -121,3 +123,43 @@ export function holdAnchor(anchor: Anchor, ms: number): void {
 
 /** Прокрутка пользователя. */
 const USER = ["wheel", "touchmove", "keydown"] as const;
+
+/** Адрес страницы — путь с параметрами. */
+const address = () => window.location.pathname + window.location.search;
+
+/**
+ * «Назад» и «вперёд», которые только закрывают или открывают панель (8 декабря 2026). Такой шаг истории — внутри
+ * одной страницы, и браузер восстанавливает прокрутку, запомненную у записи: при закрытии — ту, что была при
+ * открытии панели. Восстанавливает сразу после popstate (Chrome, Firefox и WebKit) и плавно (scroll-behavior:
+ * smooth у <html>), а сайт держит карточку на месте (holdAnchor) и в конце возвращал страницу: прокрученная
+ * при открытой панели, она уезжала вверх и прыгала вниз. Здесь прокрутка остаётся где была: в первом кадре
+ * после шага — до отрисовки — она ставится заново, и восстановление браузера обрывается, не сдвинув страницу.
+ * Отключить его заранее нельзя: Chrome и Firefox решают о нём ещё до popstate, а
+ * history.scrollRestoration = "manual" у записи отняло бы восстановление и у «назад» с другой страницы —
+ * Next.js прокрутку не восстанавливает, это делает браузер. Возвращает отписку.
+ */
+export function keepScrollOnPanelSteps(): () => void {
+  let shown = address();
+  let frame = 0;
+  const onUrl = () => {
+    shown = address();
+  };
+  const onStep = () => {
+    const before = shown;
+    shown = address();
+    if (!panelStep(before, shown)) return;
+    const top = window.scrollY;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      window.scrollTo({ top, behavior: "instant" });
+    });
+  };
+  window.addEventListener("popstate", onStep);
+  window.addEventListener(URL_EVENT, onUrl);
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("popstate", onStep);
+    window.removeEventListener(URL_EVENT, onUrl);
+  };
+}
