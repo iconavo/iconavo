@@ -3,6 +3,33 @@
   "releases": [
     {
       "added": [
+        "braces-if",
+        "brand-anthropic",
+        "brand-claude",
+        "brand-cohere",
+        "brand-deepseek",
+        "brand-google-gemini",
+        "brand-grok",
+        "brand-hugging-face",
+        "brand-midjourney",
+        "brand-qwen",
+        "brand-stability-ai",
+        "circles-dots",
+        "circuit-resistor-iec",
+        "gift-open",
+        "number-100-dots",
+        "rotate-key",
+        "sun-arrow-up",
+        "video-conference"
+      ],
+      "date": "2026-12-08T14:25:42Z",
+      "previous": "eac0fd6e",
+      "revision": "3.56.0",
+      "total": 6916,
+      "version": "8b8e4f8c"
+    },
+    {
+      "added": [
         "air-conditioning-disabled-filled",
         "album-filled",
         "align-box-center-bottom-filled",

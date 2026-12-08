@@ -4,6 +4,14 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 8 декабря 2026 · версия 8b8e4f8c
+
+Прошлая версия: eac0fd6e · источник: 3.56.0 · иконок: 6 916.
+
+**Изменения**
+
+- Добавлены (18): `braces-if`, `brand-anthropic`, `brand-claude`, `brand-cohere`, `brand-deepseek`, `brand-google-gemini`, `brand-grok`, `brand-hugging-face`, `brand-midjourney`, `brand-qwen`, `brand-stability-ai`, `circles-dots`, `circuit-resistor-iec`, `gift-open`, `number-100-dots`, `rotate-key`, `sun-arrow-up`, `video-conference`
+
 ## 1 декабря 2026 · версия eac0fd6e
 
 Прошлая версия: b2524b8f · источник: 3.55.0 · иконок: 6 898.
