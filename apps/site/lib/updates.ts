@@ -1,6 +1,8 @@
-// Лента Subscribed (шаг 3 фазы 5, PR 5б; ADR-0055; макет «Подписки (Subscribed)»): выпуски подписанных
-// наборов из журнала edge API (ADR-0018) — карточка на выпуск, свежие сверху. Первый выпуск набора (без
-// previous) — его загрузка в каталог, а не обновление: в ленту он не идёт.
+// Ленты выпусков из журнала edge API (ADR-0018) — карточка на выпуск, свежие сверху:
+// - Subscribed (шаг 3 фазы 5, PR 5б; ADR-0055; макет «Подписки (Subscribed)») — выпуски подписанных наборов;
+//   первый выпуск набора (без previous) — его загрузка в каталог, а не обновление: туда он не идёт;
+// - «Что нового» /changelog (8 декабря 2026, в стиле сайта) — выпуски всех наборов теми же карточками; первый
+//   выпуск — строкой «набор добавлен в каталог», без групп (first).
 
 import type { Release } from "./catalog";
 
@@ -25,6 +27,8 @@ export interface Update {
   groups: UpdateGroup[];
   /** Вышел после прошлого визита в раздел (или после подписки, если раздел ещё не открывали). */
   fresh: boolean;
+  /** Первый выпуск набора — его загрузка в каталог: карточка без превью и групп («Что нового»). */
+  first?: boolean;
 }
 
 export interface Subscription {
@@ -58,6 +62,33 @@ export function groupsOf(r: Release): UpdateGroup[] {
   return groups.filter((g) => g.names.length > 0);
 }
 
+/** Карточка выпуска; fresh — вышел ли он после этой отметки, мс. */
+export function updateOf(
+  r: Release,
+  freshAfter = Number.POSITIVE_INFINITY,
+): Update {
+  const first = r.previous === undefined;
+  return {
+    set: r.prefix,
+    version: r.version,
+    date: r.date,
+    release: releaseLabel(r.revision),
+    total: r.total,
+    added: first ? [] : [...(r.added ?? []), ...(r.restored ?? [])],
+    groups: first ? [] : groupsOf(r),
+    fresh: Date.parse(r.date) > freshAfter,
+    ...(first ? { first: true } : {}),
+  };
+}
+
+/** Свежие выпуски — сверху. */
+const byDate = (a: Update, b: Update) =>
+  Date.parse(b.date) - Date.parse(a.date);
+
+/** Лента «Что нового»: выпуски всех наборов, свежие сверху; «New» там нет. */
+export const newsOf = (releases: readonly Release[]): Update[] =>
+  releases.map((r) => updateOf(r)).sort(byDate);
+
 /**
  * Лента: выпуски подписанных наборов, свежие сверху. «New» — вышел после прошлого визита в раздел; если
  * раздел ещё не открывали — после подписки на набор (решение владельца 30 ноября 2026).
@@ -70,17 +101,8 @@ export function feedOf(
   const since = new Map(subscriptions.map((s) => [s.set, s.since]));
   return releases
     .filter((r) => since.has(r.prefix) && r.previous !== undefined)
-    .map((r) => ({
-      set: r.prefix,
-      version: r.version,
-      date: r.date,
-      release: releaseLabel(r.revision),
-      total: r.total,
-      added: [...(r.added ?? []), ...(r.restored ?? [])],
-      groups: groupsOf(r),
-      fresh: Date.parse(r.date) > (lastVisit ?? since.get(r.prefix) ?? 0),
-    }))
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    .map((r) => updateOf(r, lastVisit ?? since.get(r.prefix) ?? 0))
+    .sort(byDate);
 }
 
 /**

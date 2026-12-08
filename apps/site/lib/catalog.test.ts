@@ -23,7 +23,6 @@ import {
   parseCollection,
   parseReleases,
   parseSets,
-  releaseCounts,
   revisionLabel,
   setCards,
   setStyles,
@@ -31,7 +30,7 @@ import {
   shownName,
   visibleNames,
 } from "./catalog";
-import { releaseSummary, releaseView, setSummary } from "./catalog-view";
+import { setSummary } from "./catalog-view";
 import { countOf, formatDate, formatNumber, ICON_FORMS } from "./format";
 import { PER_PAGE_CHOICES } from "./grid-settings";
 
@@ -224,41 +223,6 @@ describe("строки на языке страницы", () => {
       styles: ["outline", "filled"],
       stylesLine: "Контур · Заливка",
     });
-    const release = {
-      prefix: "lucide",
-      version: "8d1ee623",
-      previous: "c3b3f7a7",
-      date: "2026-10-30T11:28:10Z",
-      revision: "81875c8c42d2320fa5123b37fee3554f4ca2bddc",
-      total: 1998,
-      added: ["a", "b"],
-      renamed: { bold: "letter-b" },
-    };
-    const view = releaseView("en", release, "Lucide");
-    expect(view).toMatchObject({
-      id: "lucide-8d1ee623",
-      revision: "81875c8",
-      total: "1,998",
-      first: false,
-      preview: ["a", "b"],
-    });
-    expect(view.lists).toEqual([
-      { kind: "added", label: "Added", count: "2", names: ["a", "b"] },
-      {
-        kind: "renamed",
-        label: "Renamed",
-        count: "1",
-        names: ["bold → letter-b"],
-      },
-    ]);
-    expect(releaseSummary("en", view)).toBe("Added: 2 · Renamed: 1");
-    const first = releaseView(
-      "ru",
-      { ...release, previous: undefined, added: undefined, renamed: undefined },
-      "Lucide",
-    );
-    expect(releaseSummary("ru", first)).toBe("Набор добавлен в каталог");
-    expect(releaseCounts(release)).toMatchObject({ added: 2, renamed: 1 });
     expect(revisionLabel("3.50.0")).toBe("3.50.0");
   });
 });

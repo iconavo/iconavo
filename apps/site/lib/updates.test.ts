@@ -3,6 +3,7 @@ import type { Release } from "./catalog";
 import {
   feedOf,
   groupsOf,
+  newsOf,
   previewColumns,
   previewFit,
   releaseLabel,
@@ -106,5 +107,32 @@ describe("лента Subscribed (шаг 3 фазы 5, PR 5б)", () => {
     expect(previewFit(5, 24)).toEqual({ shown: 5, more: 0 });
     expect(previewFit(48, 24)).toEqual({ shown: 48, more: 0 });
     expect(previewFit(30, 7)).toEqual({ shown: 13, more: 17 });
+  });
+});
+
+describe("лента «Что нового» (8 декабря 2026)", () => {
+  it("все наборы, свежие сверху, без «New»; первый выпуск — без превью и групп, с пометкой first", () => {
+    const news = newsOf([
+      release({ prefix: "lucide", date: "2026-11-20T00:00:00Z", added: ["x"] }),
+      release({
+        prefix: "ph",
+        date: "2026-10-01T00:00:00Z",
+        previous: undefined,
+        added: ["a", "b", "c"],
+      }),
+      release({
+        prefix: "tabler",
+        date: "2026-11-28T00:00:00Z",
+        changed: ["y"],
+      }),
+    ]);
+    expect(news.map((u) => u.set)).toEqual(["tabler", "lucide", "ph"]);
+    expect(news.every((u) => !u.fresh)).toBe(true);
+    expect(news[1]).toMatchObject({
+      added: ["x"],
+      groups: [{ kind: "added", names: ["x"] }],
+    });
+    expect(news[1]?.first).toBeUndefined();
+    expect(news[2]).toMatchObject({ first: true, added: [], groups: [] });
   });
 });

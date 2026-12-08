@@ -2,29 +2,16 @@
 // сборке: числа, даты и формы слов в клиентские компоненты приходят готовыми (lib/format.ts).
 
 import type { Metadata } from "next";
-import type {
-  ReleaseList,
-  ReleaseView,
-} from "../components/catalog/ReleaseItem";
 import type { SetSummary } from "../components/catalog/SetCard";
 import {
   getSet,
   getSets,
   groupSets,
-  type Release,
-  releaseCounts,
-  revisionLabel,
   type SetGroupId,
   type SetInfo,
   visibleNames,
 } from "./catalog";
-import {
-  countOf,
-  formatDate,
-  formatNumber,
-  homeSubtitle,
-  ICON_FORMS,
-} from "./format";
+import { countOf, formatNumber, homeSubtitle, ICON_FORMS } from "./format";
 import { DICTIONARIES, type Dictionary, type Lang, STYLE_KEYS } from "./i18n";
 import type { Style } from "./search";
 
@@ -89,9 +76,6 @@ export function sidebarGroups(
     }),
   }));
 }
-
-/** Добавленных иконок в превью выпуска. */
-export const RELEASE_PREVIEW = 24;
 
 /** Имя метки версии набора на его странице: по ней pnpm site --live видит, что сайт пересобран. */
 export const VERSION_META = "iconavo-version";
@@ -169,54 +153,6 @@ export function setSummary(
     styles: [...styles],
     stylesLine: styles.map((s) => t[STYLE_KEYS[s]]).join(" · "),
   };
-}
-
-/** Выпуск для ленты: списки — только непустые, переименования и алиасы — «старое → новое». */
-export function releaseView(
-  lang: Lang,
-  r: Release,
-  setName: string,
-): ReleaseView {
-  const t = DICTIONARIES[lang];
-  const counts = releaseCounts(r);
-  const pairs = (map: Record<string, string> | undefined) =>
-    Object.entries(map ?? {}).map(([from, to]) => `${from} → ${to}`);
-  const lists: ReleaseList[] = (
-    [
-      ["added", t.newsAdded, r.added ?? []],
-      ["changed", t.newsChanged, r.changed ?? []],
-      ["restored", t.newsRestored, r.restored ?? []],
-      ["hidden", t.newsHidden, r.hidden ?? []],
-      ["renamed", t.newsRenamed, pairs(r.renamed)],
-      ["aliases", t.newsAliases, pairs(r.aliases)],
-    ] as const
-  )
-    .filter(([kind]) => counts[kind] > 0)
-    .map(([kind, label, names]) => ({
-      kind,
-      label,
-      count: formatNumber(lang, counts[kind]),
-      names: [...names],
-    }));
-  return {
-    id: `${r.prefix}-${r.version}`,
-    prefix: r.prefix,
-    setName,
-    iso: r.date,
-    date: formatDate(lang, r.date),
-    revision: revisionLabel(r.revision),
-    total: formatNumber(lang, r.total),
-    first: r.previous === undefined,
-    preview: (r.added ?? []).slice(0, RELEASE_PREVIEW),
-    lists,
-  };
-}
-
-/** Короткая строка выпуска для главной: что изменилось, без имён; первая запись — «набор добавлен». */
-export function releaseSummary(lang: Lang, view: ReleaseView): string {
-  const t = DICTIONARIES[lang];
-  if (view.first || view.lists.length === 0) return t.newsFirst;
-  return view.lists.map((l) => `${l.label}: ${l.count}`).join(" · ");
 }
 
 /**

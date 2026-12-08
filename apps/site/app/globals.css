@@ -2064,9 +2064,6 @@
   .home p {
     margin-block: 1rem;
   }
-  .lead {
-    font-size: 1.25rem;
-  }
   .button {
     display: inline-flex;
     align-items: center;
@@ -2107,8 +2104,7 @@
   .page-section {
     margin-top: 2.5rem;
   }
-  .page-section > h2,
-  .license > h2 {
+  .page-section > h2 {
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.3;
@@ -3036,8 +3032,100 @@
    * набора (.set-head, .set-body), фильтры — строками чипсов (.grid-filters), наборы — группами, как на
    * главной, но без её карусели на телефоне: карточки идут столбцом.
    */
-  .sets-page {
+  .sets-page,
+  .news-page,
+  .licenses-page {
     padding-block: 0;
+  }
+  /*
+   * «Что нового» и «Лицензии» в стиле сайта (решение владельца 8 декабря 2026): шапка и тело — как у списка
+   * наборов (.set-head, .set-body), под шапкой — серая подпись, как описание группы наборов; выпуски — карточками
+   * раздела Subscribed (.update-card), лицензии — такими же карточками: автор, лицензия и источник в ряд, текст
+   * лицензии — под стрелкой, как группы изменений, в блоке, как код в панели иконки.
+   */
+  .page .page-note {
+    margin: 0 0 1.75rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-base);
+    line-height: var(--text-body-base--line-height);
+  }
+  .news-feed,
+  .license-list {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .license-card {
+    scroll-margin-top: 1rem;
+  }
+  .license-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+  }
+  .license-facts dt {
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+  }
+  .license-facts dd {
+    margin: 0.25rem 0 0;
+    overflow-wrap: anywhere;
+  }
+  .license-code {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-body-sm);
+  }
+  .license-texts {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .license-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-primary);
+    font-size: var(--text-body-base);
+    font-weight: 500;
+    line-height: var(--text-body-base--line-height);
+    list-style: none;
+    cursor: pointer;
+  }
+  .license-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .license-chevron {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+  }
+  .license-more[open] .license-chevron {
+    rotate: 90deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .license-chevron {
+      transition: rotate var(--motion-hint) var(--motion-ease-out);
+    }
+  }
+  .license-text {
+    max-height: 20rem;
+    margin: 0.75rem 0 0;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface-strong);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 47.99rem) {
+    .license-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .sets-groups {
     display: grid;
@@ -3674,68 +3762,6 @@
     }
   }
 
-  /* Лента «Что нового» и короткий список на главной. */
-  .news-lines {
-    list-style: none;
-    padding: 0;
-  }
-  .news-lines li {
-    border-bottom: 1px solid var(--color-border-secondary);
-    padding-block: 0.5rem;
-  }
-  .release {
-    border-bottom: 1px solid var(--color-border-secondary);
-    padding-block: 1.25rem;
-    scroll-margin-top: 1rem;
-  }
-  .release-title {
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  .page .release-meta {
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    margin-block: 0.25rem;
-  }
-  .page .release-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    font-size: 1.5rem;
-  }
-  .release-lists {
-    list-style: none;
-    padding: 0;
-  }
-  .release-lists summary,
-  .license summary {
-    cursor: pointer;
-    margin-block: 0.25rem;
-  }
-  .page .release-names {
-    color: var(--color-text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    overflow-wrap: anywhere;
-    margin-block: 0.25rem 0.75rem;
-  }
-
-  /* Лицензии наборов. */
-  .license {
-    border-top: 1px solid var(--color-border-secondary);
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    scroll-margin-top: 1rem;
-  }
-  .license-text {
-    background: var(--color-bg-surface);
-    border-radius: var(--radius-md);
-    font-size: 0.8rem;
-    overflow-wrap: anywhere;
-    padding: 0.75rem 1rem;
-    white-space: pre-wrap;
-  }
-
   /*
    * Карточка сетки по макету (Icon Card) — ссылка на страницу иконки; обычный щелчок открывает панель
    * (шаг 4 фазы 4). Наведение — bg/hover, открытая в панели — bg/cardHover (варианты Icon Card).
@@ -3839,7 +3865,7 @@
    * Панель появляется своей анимацией (.icon-panel ниже), уходит копией (PanelLayout).
    */
   @media (min-width: 64rem) {
-    :is(.set-page, .find-page, .subscribed-page) {
+    :is(.set-page, .find-page, .subscribed-page, .news-page) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 0px;
       grid-template-rows: auto 1fr;
@@ -3866,7 +3892,7 @@
       grid-column: 1;
       grid-row: 4;
     }
-    :is(.set-page, .find-page, .subscribed-page)
+    :is(.set-page, .find-page, .subscribed-page, .news-page)
       > :is(
         .set-head,
         .set-body,
@@ -3881,7 +3907,7 @@
     /* Правое поле левой колонки — полные 40 px, как в кадре: дорожка полосы прокрутки стоит у края окна,
        за панелью, а не у сетки. */
     .app-column:has(> main > .page-panel > .icon-panel) > .site-footer,
-    :is(.set-page, .find-page, .subscribed-page):has(
+    :is(.set-page, .find-page, .subscribed-page, .news-page):has(
         > .page-panel > .icon-panel
       )
       > :is(
@@ -3894,7 +3920,7 @@
       ) {
       --page-x-end: var(--page-x);
     }
-    :is(.set-page, .find-page, .subscribed-page) > .page-panel {
+    :is(.set-page, .find-page, .subscribed-page, .news-page) > .page-panel {
       grid-column: 2;
       grid-row: 1 / -1;
       align-self: stretch;
@@ -3905,7 +3931,7 @@
        самой панели, а не её места: место с полем шире своей колонки, пока та уже 28 px, и страница
        становилась шире окна — мелькала горизонтальная полоса, а фокус на заголовке панели прокручивал
        страницу вбок (18 ноября 2026). Панель шире колонки обрезает overflow-x: clip места. */
-    :is(.set-page, .find-page, .subscribed-page)
+    :is(.set-page, .find-page, .subscribed-page, .news-page)
       > .page-panel:has(> .icon-panel) {
       padding: 1.5rem 0;
     }
@@ -3917,14 +3943,16 @@
        от прокрутки до 50 px за кадр (замер кадров Chrome 23 ноября 2026). Отступ прокрутки снизу — та же
        высота: элемент, на который перешёл фокус с клавиатуры, панель докручивает выше полоски, а не под
        неё (WCAG 2.2, 2.4.11). */
-    :is(.set-page, .find-page, .subscribed-page) > .page-panel > .icon-panel {
+    :is(.set-page, .find-page, .subscribed-page, .news-page)
+      > .page-panel
+      > .icon-panel {
       width: var(--width-panel);
       height: calc(100vh - 3rem);
       margin-right: var(--page-x-end);
       margin-left: auto;
       scroll-padding-bottom: 3.125rem;
     }
-    :is(.set-page, .find-page, .subscribed-page)
+    :is(.set-page, .find-page, .subscribed-page, .news-page)
       > .page-panel
       > .icon-panel::after {
       content: "";
@@ -8774,6 +8802,10 @@
     font-weight: 500;
     line-height: var(--text-body-base--line-height);
     text-decoration: none;
+  }
+  .update-card .update-first {
+    margin: 0;
+    color: var(--color-text-secondary);
   }
   .update-card {
     display: grid;

@@ -178,7 +178,8 @@ function ChangeGroup({ lang, group }: { lang: Lang; group: UpdateGroup }) {
 
 /**
  * Карточка выпуска (компонент «Set Update» макета): название набора и «New», дата, выпуск и сколько иконок
- * в наборе после него, «Open set»; превью добавленных; группы изменений.
+ * в наборе после него, «Open set»; превью добавленных; группы изменений. Её же показывает лента «Что нового»
+ * (NewsFeed): там у первого выпуска набора вместо превью и групп — строка «набор добавлен в каталог».
  */
 export const UpdateCard = memo(function UpdateCard({
   lang,
@@ -224,6 +225,8 @@ export const UpdateCard = memo(function UpdateCard({
           />
         </PageLink>
       </header>
+      {/* Первый выпуск набора — его загрузка в каталог: вместо тысяч имён — одна строка («Что нового»). */}
+      {update.first ? <p className="update-first">{t.newsFirst}</p> : null}
       {update.added.length > 0 ? (
         <Preview
           lang={lang}

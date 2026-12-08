@@ -631,15 +631,3 @@ export function pageParam(value: string | null, pages: number): number {
 /** Версия источника для людей: версия npm как есть, коммит git — 7 знаков. */
 export const revisionLabel = (revision: string) =>
   /^[0-9a-f]{40}$/.test(revision) ? revision.slice(0, 7) : revision;
-
-/** Сколько изменений каждого вида в выпуске. */
-export function releaseCounts(r: Release) {
-  return {
-    added: r.added?.length ?? 0,
-    changed: r.changed?.length ?? 0,
-    restored: r.restored?.length ?? 0,
-    hidden: r.hidden?.length ?? 0,
-    renamed: Object.keys(r.renamed ?? {}).length,
-    aliases: Object.keys(r.aliases ?? {}).length,
-  };
-}
