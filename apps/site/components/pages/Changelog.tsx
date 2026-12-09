@@ -1,5 +1,11 @@
 import { Icon } from "@iconavo-ui/react";
-import { getReleases, getSets, orderSets } from "../../lib/catalog";
+import {
+  getReleases,
+  getSets,
+  orderSets,
+  type PanelSet,
+  panelSet,
+} from "../../lib/catalog";
 import {
   countOf,
   formatDate,
@@ -29,7 +35,8 @@ import { PageLink } from "../PageLink";
  * Иконки превью первых FEED_PAGE карточек — ровно те, что карточка показывает до замера ширины
  * (PREVIEW_GUESS_COLUMNS), — в серверном HTML; остальные догружает ядро, когда карточки показаны. Те же
  * данные получает панель иконки (PageIcons, 9 декабря 2026): рисунок, код и толщина линии — сразу, без
- * запроса, как на странице набора. Место панели иконки — как у страницы набора (#page-panel).
+ * запроса, как на странице набора; сведения о наборах (panelSet) — тоже от страницы, без /collections.
+ * Место панели иконки — как у страницы набора (#page-panel).
  */
 export async function Changelog({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
@@ -46,6 +53,11 @@ export async function Changelog({ lang }: { lang: Lang }) {
       ),
   );
   const ids = orderSets(Object.keys(sets));
+  // Сведения о наборах для панели иконки и её прогрева — как у страницы набора: без них панель спросила бы
+  // /collections сама (9 декабря 2026).
+  const panelSets: Record<string, PanelSet> = Object.fromEntries(
+    Object.entries(sets).map(([id, info]) => [id, panelSet(info)]),
+  );
   const latest = updates.at(0);
   return (
     <main id="content" className="page news-page">
@@ -95,6 +107,7 @@ export async function Changelog({ lang }: { lang: Lang }) {
             lang={lang}
             updates={updates}
             sets={ids.map((id) => ({ id, name: sets[id]?.name ?? id }))}
+            panelSets={panelSets}
           />
         </PageIcons>
       </div>
