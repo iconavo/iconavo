@@ -21,6 +21,7 @@ import { FEED_PAGE, feedOf, tabsOf } from "../../lib/updates";
 import { useUrlQuery, withParams } from "../../lib/url-query";
 import { plainClick } from "../catalog/Chips";
 import { IconPanel } from "../icon/IconPanel";
+import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PageLink } from "../PageLink";
 import { PanelLayout } from "../panel/PanelLayout";
@@ -271,6 +272,10 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
       {slot !== null && panelNode !== null
         ? createPortal(panelNode, slot)
         : null}
+      {/* Прогрев панели (9 декабря 2026) — когда карточки уже есть: лента приходит после загрузки страницы. */}
+      {feed !== undefined && visible.length > 0 ? (
+        <PanelWarmup lang={lang} open={panel.icon !== undefined} />
+      ) : null}
     </div>
   );
 }

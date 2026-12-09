@@ -10,6 +10,7 @@ import { useStableCallback } from "../../lib/stable-callback";
 import { FEED_PAGE, type Update } from "../../lib/updates";
 import { useUrlQuery, withParams } from "../../lib/url-query";
 import { IconPanel } from "../icon/IconPanel";
+import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
 import { UpdateCard } from "../subscribed/UpdateCard";
@@ -20,7 +21,8 @@ import { Chips, plainClick } from "./Chips";
  * выпусков, как фильтры страницы наборов (?set=lucide — на него ведут README пакетов данных в npm, ADR-0026);
  * выпуски — карточками раздела Subscribed (UpdateCard): превью добавленных, группы изменений, «Open set»;
  * первый выпуск набора — строкой «набор добавлен в каталог». Карточек — по FEED_PAGE, дальше — «Show earlier
- * updates». Щелчок по иконке превью — её панель (?icon=), как в Subscribed и на странице набора.
+ * updates». Щелчок по иконке превью — её панель (?icon=), как в Subscribed и на странице набора; до первого
+ * открытия панель прогревается (PanelWarmup, 9 декабря 2026).
  */
 export function NewsFeed({
   lang,
@@ -122,6 +124,7 @@ export function NewsFeed({
       {slot !== null && panelNode !== null
         ? createPortal(panelNode, slot)
         : null}
+      <PanelWarmup lang={lang} open={panel.icon !== undefined} />
     </>
   );
 }

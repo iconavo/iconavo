@@ -62,6 +62,17 @@ export function groupsOf(r: Release): UpdateGroup[] {
   return groups.filter((g) => g.names.length > 0);
 }
 
+/**
+ * Сколько имён у группы, раскрытой сразу (решение владельца 9 декабря 2026): у Tabler 3.55.0 под превью
+ * стояла стена из 317 имён. 24 имени — три-четыре ряда на компьютере.
+ */
+export const GROUP_OPEN_MAX = 24;
+
+/** Группа раскрыта сразу: Added и Changed — до GROUP_OPEN_MAX имён, длиннее — свёрнуты, как Renamed и Removed. */
+export const groupOpen = (group: UpdateGroup): boolean =>
+  (group.kind === "added" || group.kind === "changed") &&
+  group.names.length <= GROUP_OPEN_MAX;
+
 /** Карточка выпуска; fresh — вышел ли он после этой отметки, мс. */
 export function updateOf(
   r: Release,

@@ -1,4 +1,4 @@
-import { Icon, IconavoProvider } from "@iconavo-ui/react";
+import { Icon } from "@iconavo-ui/react";
 import { getReleases, getSets, orderSets } from "../../lib/catalog";
 import {
   countOf,
@@ -17,6 +17,7 @@ import {
 } from "../../lib/updates";
 import { Crumbs } from "../Crumbs";
 import { NewsFeed } from "../catalog/NewsFeed";
+import { PageIcons } from "../PageIcons";
 import { PageLink } from "../PageLink";
 
 /**
@@ -26,7 +27,9 @@ import { PageLink } from "../PageLink";
  * набору чипсами и карточки выпусков раздела Subscribed (NewsFeed). Выпуски — из /changelog edge API, свежие
  * сверху. Смены лицензии в ленте нет (решение владельца 30 октября 2026): её текущий текст — на /licenses.
  * Иконки превью первых FEED_PAGE карточек — ровно те, что карточка показывает до замера ширины
- * (PREVIEW_GUESS_COLUMNS), — в серверном HTML; остальные догружает ядро, когда карточки показаны. Место панели иконки — как у страницы набора (#page-panel).
+ * (PREVIEW_GUESS_COLUMNS), — в серверном HTML; остальные догружает ядро, когда карточки показаны. Те же
+ * данные получает панель иконки (PageIcons, 9 декабря 2026): рисунок, код и толщина линии — сразу, без
+ * запроса, как на странице набора. Место панели иконки — как у страницы набора (#page-panel).
  */
 export async function Changelog({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
@@ -87,13 +90,13 @@ export async function Changelog({ lang }: { lang: Lang }) {
       </header>
       <div className="set-body">
         <p className="page-note">{t.newsLead}</p>
-        <IconavoProvider icons={icons}>
+        <PageIcons icons={icons}>
           <NewsFeed
             lang={lang}
             updates={updates}
             sets={ids.map((id) => ({ id, name: sets[id]?.name ?? id }))}
           />
-        </IconavoProvider>
+        </PageIcons>
       </div>
       {/* Место панели иконки во всю высоту страницы (lib/panel-layout.ts). */}
       <div id={PAGE_PANEL_ID} className="page-panel" />

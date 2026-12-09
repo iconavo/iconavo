@@ -309,19 +309,22 @@ interface WarmupFacts {
 }
 
 /**
- * Следить за копией панели для прогрева с самого начала страницы — скрипт до страницы. Выполняется в
+ * Следить за копией панели для прогрева с самого начала страницы — скрипт до страницы. Встаёт и у строки
+ * «Панель», и у ленты выпусков (feedScrollProblems) — на одной странице наблюдатель один. Выполняется в
  * браузере.
  */
 function watchWarmup() {
-  const w = window as unknown as { __warmup: WarmupFacts[] };
-  w.__warmup = [];
+  const w = window as unknown as { __warmup?: WarmupFacts[] };
+  if (w.__warmup !== undefined) return;
+  const seen: WarmupFacts[] = [];
+  w.__warmup = seen;
   const isWarmup = (n: Node): n is HTMLElement =>
     n instanceof HTMLElement && n.classList.contains("panel-warmup");
   new MutationObserver((list) => {
     for (const m of list) {
       for (const n of m.addedNodes) {
         if (!isWarmup(n)) continue;
-        w.__warmup.push({
+        seen.push({
           added: performance.now(),
           inert: n.inert,
           hidden: n.getAttribute("aria-hidden"),
@@ -337,7 +340,7 @@ function watchWarmup() {
         });
       }
       for (const n of m.removedNodes) {
-        const last = w.__warmup.at(-1);
+        const last = seen.at(-1);
         if (isWarmup(n) && last !== undefined) last.removed = performance.now();
       }
     }
@@ -362,6 +365,128 @@ async function warmupFacts(page: Page): Promise<WarmupFacts[]> {
 
 /** Сколько ждать прогрева после загрузки: простой страницы — до 2 с (WARMUP_IDLE_MS), с запасом. */
 const WARMUP_WAIT_MS = 8_000;
+
+/**
+ * Прогрев (8 декабря 2026, components/icon/PanelWarmup.tsx): пока страница простаивает, копия панели для
+ * первой иконки страницы рисуется один раз почти прозрачной вне раскладки и уходит — видеокарта готовит всё,
+ * что рисует панель, и первое открытие не стоит. Копия не видна, не фокусируется и не читается (inert,
+ * aria-hidden), не aside — aside.icon-panel на странице только настоящая панель; превью в ней нарисованы
+ * сразу. first — иконка, с которой ждём копию.
+ */
+async function warmupProblems(page: Page, first: string): Promise<string[]> {
+  const problems: string[] = [];
+  const no = (ok: boolean, message: string) => {
+    if (!ok) problems.push(message);
+  };
+  const warmups = await warmupFacts(page);
+  const warm = warmups[0];
+  no(
+    warmups.length === 1,
+    `копия панели для прогрева появилась ${warmups.length} раз, а ждали один`,
+  );
+  if (warm !== undefined) {
+    no(
+      warm.inert && warm.hidden === "true",
+      `копия для прогрева без inert и aria-hidden: inert=${warm.inert}, aria-hidden=${warm.hidden}`,
+    );
+    no(
+      warm.opacity > 0 && warm.opacity < 0.01,
+      `прозрачность копии для прогрева — ${warm.opacity}: нужна больше 0 (иначе браузер её не рисует) и меньше 0,01`,
+    );
+    no(warm.asides === 0, "копия для прогрева — aside, как настоящая панель");
+    no(
+      warm.icon === first && warm.previews === 2,
+      `копия для прогрева — ${warm.icon} с ${warm.previews} превью, а ждали ${first} с двумя`,
+    );
+    no(
+      warm.removed !== undefined && warm.removed - warm.added < 1_000,
+      `копия для прогрева не ушла за секунду: ${warm.removed === undefined ? "осталась" : `${Math.round(warm.removed - warm.added)} мс`}`,
+    );
+  }
+  return problems;
+}
+
+/** Как GROUP_OPEN_MAX в apps/site/lib/updates.ts: группа Added или Changed длиннее — свёрнута сразу. */
+const GROUP_OPEN_MAX = 24;
+
+/**
+ * Группы изменений в карточках ленты (решение владельца 9 декабря 2026): короткие Added и Changed раскрыты,
+ * длинные — больше GROUP_OPEN_MAX имён — свёрнуты, как Renamed и Removed; у раскрытой виден список, у
+ * свёрнутой — нет, имён в списке — сколько в заголовке. Длинная группа раскрывается щелчком по заголовку и
+ * сворачивается вторым. Читается сразу после загрузки — до щелчков страницы.
+ */
+async function groupProblems(page: Page): Promise<string[]> {
+  const problems: string[] = [];
+  const groups = page.locator(".update-card .update-group");
+  const read = () =>
+    groups.evaluateAll((els) =>
+      els.map((el) => {
+        const list = el.querySelector<HTMLElement>(".update-names");
+        return {
+          kind: el.getAttribute("data-kind") ?? "",
+          count: Number(
+            (el.querySelector(".update-count")?.textContent ?? "").replace(
+              /\D/g,
+              "",
+            ),
+          ),
+          names: el.querySelectorAll(".update-name").length,
+          expanded:
+            el
+              .querySelector(".update-group-toggle")
+              ?.getAttribute("aria-expanded") === "true",
+          visible: list !== null && list.getClientRects().length > 0,
+        };
+      }),
+    );
+  const all = await read();
+  const opens = (g: { kind: string; count: number }) =>
+    (g.kind === "added" || g.kind === "changed") && g.count <= GROUP_OPEN_MAX;
+  const wrong = all.filter(
+    (g) => g.expanded !== opens(g) || g.visible !== g.expanded,
+  );
+  if (wrong.length > 0) {
+    const seen = wrong.slice(0, 3).map((g) => {
+      const state = g.expanded ? "раскрыта" : "свёрнута";
+      const list =
+        g.visible === g.expanded
+          ? ""
+          : `, а список ${g.visible ? "виден" : "не виден"}`;
+      return `${g.kind} из ${g.count}: ${state}${list}`;
+    });
+    problems.push(
+      `группы ${seen.join(", ")} — а короткие Added и Changed (до ${GROUP_OPEN_MAX}) ждали раскрытыми, остальные — свёрнутыми`,
+    );
+  }
+  const counted = all.filter((g) => g.names !== g.count);
+  if (counted.length > 0) {
+    problems.push(
+      `в списке группы ${counted[0]?.kind} ${counted[0]?.names} имён, а в заголовке ${counted[0]?.count}`,
+    );
+  }
+  const long = all.findIndex(
+    (g) => (g.kind === "added" || g.kind === "changed") && !opens(g),
+  );
+  if (long >= 0) {
+    const toggle = groups.nth(long).locator(".update-group-toggle");
+    const group = all[long] as (typeof all)[number];
+    await toggle.click();
+    const opened = (await read())[long];
+    if (opened?.expanded !== true || opened.visible !== true) {
+      problems.push(
+        `длинная группа ${group.kind} из ${group.count} не раскрылась по щелчку`,
+      );
+    }
+    await toggle.click();
+    const folded = (await read())[long];
+    if (folded?.expanded !== false || folded.visible !== false) {
+      problems.push(
+        `длинная группа ${group.kind} из ${group.count} не свернулась вторым щелчком`,
+      );
+    }
+  }
+  return problems;
+}
 
 /**
  * Прокрутка страницы после каждого из n кадров подряд. Чтение — после отрисовки кадра (кадр → задача), а не в
@@ -524,6 +649,9 @@ function feedAnchorTrail(n: number) {
  * колонка с панелью узкая: открытие не сдвигает иконку; закрытие после прокрутки (Esc, ✕ и «назад») не
  * сдвигает строку посреди окна ни в одном кадре — и когда, пока сайт её держит, содержимое опускается на
  * 100 px (поздний сдвиг). У конца страницы — один шаг без возврата: дальше прокрутить нельзя.
+ *
+ * До щелчков (9 декабря 2026): прогрев панели — копия для первой иконки превью (warmupProblems), и группы
+ * изменений — короткие раскрыты, длинные свёрнуты (groupProblems).
  */
 export async function feedScrollProblems(
   page: Page,
@@ -536,14 +664,20 @@ export async function feedScrollProblems(
     if (!ok) problems.push(`${label}: ${message}`);
   };
   const viewport = page.viewportSize();
+  await page.addInitScript(watchWarmup);
   await page.setViewportSize(NARROW);
   await page.goto(`${base}${path}`);
   await hydrated(page);
-  await page
-    .locator(".update-card a.update-icon")
-    .first()
-    .waitFor({ timeout: PANEL_WAIT_MS })
-    .catch(() => {});
+  const firstIcon = page.locator(".update-card a.update-icon").first();
+  await firstIcon.waitFor({ timeout: PANEL_WAIT_MS }).catch(() => {});
+  // Прогрев — первым: щелчок по иконке открыл бы панель, и прогрев был бы уже не нужен.
+  const first = await firstIcon
+    .getAttribute("data-icon", { timeout: 1_000 })
+    .catch(() => null);
+  if (first !== null) {
+    for (const p of await warmupProblems(page, first)) no(false, p);
+  }
+  for (const p of await groupProblems(page)) no(false, p);
   await settled(page);
   const icon = await page.evaluate(feedIcon);
   if (icon === null) {
@@ -656,35 +790,8 @@ export async function panelProblems(
   const first = (await cardName(page, 0)) ?? "";
   const second = (await cardName(page, 1)) ?? "";
 
-  // Прогрев (8 декабря 2026, components/icon/PanelWarmup.tsx): пока страница простаивает, копия панели для
-  // первой иконки сетки рисуется один раз почти прозрачной вне раскладки и уходит — видеокарта готовит всё,
-  // что рисует панель, и первое открытие не стоит. Копия не видна, не фокусируется и не читается (inert,
-  // aria-hidden), не aside — aside.icon-panel на странице только настоящая панель.
-  const warmups = await warmupFacts(page);
-  const warm = warmups[0];
-  no(
-    warmups.length === 1,
-    `копия панели для прогрева появилась ${warmups.length} раз, а ждали один`,
-  );
-  if (warm !== undefined) {
-    no(
-      warm.inert && warm.hidden === "true",
-      `копия для прогрева без inert и aria-hidden: inert=${warm.inert}, aria-hidden=${warm.hidden}`,
-    );
-    no(
-      warm.opacity > 0 && warm.opacity < 0.01,
-      `прозрачность копии для прогрева — ${warm.opacity}: нужна больше 0 (иначе браузер её не рисует) и меньше 0,01`,
-    );
-    no(warm.asides === 0, "копия для прогрева — aside, как настоящая панель");
-    no(
-      warm.icon === first && warm.previews === 2,
-      `копия для прогрева — ${warm.icon} с ${warm.previews} превью, а ждали ${first} с двумя`,
-    );
-    no(
-      warm.removed !== undefined && warm.removed - warm.added < 1_000,
-      `копия для прогрева не ушла за секунду: ${warm.removed === undefined ? "осталась" : `${Math.round(warm.removed - warm.added)} мс`}`,
-    );
-  }
+  // Прогрев (warmupProblems): копия панели для первой карточки сетки — один раз и на миг, до первого открытия.
+  problems.push(...(await warmupProblems(page, first)));
   const start = await facts(page);
 
   // Мышью: открыть, сменить, Esc. Пока панель открывается, страница не шире окна и не уезжает вбок.
@@ -1113,7 +1220,7 @@ export async function checkPanel(
   await context.close();
   return problems.length === 0
     ? pass(
-        "прогрев: копия панели почти прозрачной вне раскладки, inert и aria-hidden, один раз и на миг; мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px), и после прокрутки при открытой панели — через Esc, ✕ и «назад», и когда в набор пришли с главной; лента «Что нового» — иконка превью на месте при открытии, строка посреди окна — при закрытии после прокрутки и позднем сдвиге; вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
+        "прогрев: копия панели почти прозрачной вне раскладки, inert и aria-hidden, один раз и на миг; мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px), и после прокрутки при открытой панели — через Esc, ✕ и «назад», и когда в набор пришли с главной; лента «Что нового» — прогрев с первой иконкой превью, короткие списки имён раскрыты, длинные свёрнуты и раскрываются щелчком, иконка превью на месте при открытии, строка посреди окна — при закрытии после прокрутки и позднем сдвиге; вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
       )
     : fail(problems.slice(0, 4).join("; "));
 }
