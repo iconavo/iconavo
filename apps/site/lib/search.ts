@@ -4,6 +4,7 @@
 // тестами без сети; состояние и запросы — в components/search/SearchResults.tsx.
 
 import { isStyle, STYLES, type Style } from "@iconavo-ui/search";
+import type { Dictionary } from "./i18n";
 
 export { isStyle, STYLES, type Style };
 
@@ -304,4 +305,85 @@ export function withFilters(
   }
   if (filters.commercial) out.set("commercial", "1");
   return out;
+}
+
+/** Второй шаг поиска — по смыслу: ищем, готово, не успели (повторы кончились), недоступен. */
+export type MeaningStep = "pending" | "done" | "slow" | "off";
+
+/**
+ * Строка статуса выдачи (ADR-0040; макета нет — варианты прототипом, выбор владельца 9 декабря 2026: «Шаги»
+ * и «Пометка ≈»). Два шага поиска — по словам и по смыслу — метками; по словам ничего — лаймовая пометка
+ * «≈ По смыслу». Полная выдача сразу, без ожидания, — без меток: шаги, которых человек не ждал, — шум.
+ */
+export type SearchStatus =
+  | { kind: "none" }
+  | { kind: "steps"; words: number; meaning: MeaningStep; added: number }
+  | { kind: "meaning-only" };
+
+export interface StatusInput {
+  /** Выдача по словам, полная досчитывается. */
+  repeating: boolean;
+  /** Повторы кончились, а полной нет. */
+  slow: boolean;
+  semantic: Semantic;
+  matched: boolean;
+  /** Карточек на этой странице. */
+  cards: number;
+  page: number;
+  /**
+   * Полная выдача пришла после выдачи по словам этого запроса, и метки «готово» ещё видны: сколько было по
+   * словам и сколько добавил поиск по смыслу.
+   */
+  refined?: { words: number; added: number } | undefined;
+}
+
+export function searchStatus(s: StatusInput): SearchStatus {
+  if (s.repeating) {
+    return { kind: "steps", words: s.cards, meaning: "pending", added: 0 };
+  }
+  if (s.slow)
+    return { kind: "steps", words: s.cards, meaning: "slow", added: 0 };
+  if (s.semantic === "text" && s.cards > 0) {
+    return { kind: "steps", words: s.cards, meaning: "off", added: 0 };
+  }
+  if (!s.matched && s.cards > 0 && s.page === 1)
+    return { kind: "meaning-only" };
+  if (s.refined !== undefined) {
+    return {
+      kind: "steps",
+      words: s.refined.words,
+      meaning: "done",
+      added: s.refined.added,
+    };
+  }
+  return { kind: "none" };
+}
+
+/** Сколько карточек полной выдачи добавил поиск по смыслу: их не было в выдаче по словам. */
+export function addedByMeaning(
+  words: readonly string[],
+  full: readonly string[],
+): number {
+  const seen = new Set(words);
+  return full.filter((icon) => !seen.has(icon)).length;
+}
+
+/** Фраза строки статуса для экранного диктора: метки он не читает. Пусто — молчать. */
+export function statusSpeech(status: SearchStatus, t: Dictionary): string {
+  if (status.kind !== "steps") return "";
+  const n = (text: string, value: number) => text.replace("{n}", String(value));
+  switch (status.meaning) {
+    case "pending":
+      return status.words > 0
+        ? n(t.searchSaysPending, status.words)
+        : t.searchSaysPendingNone;
+    case "done":
+      return status.added > 0
+        ? n(t.searchSaysDone, status.added)
+        : t.searchSaysDoneNone;
+    case "slow":
+      return t.searchSaysSlow;
+    case "off":
+      return t.searchSaysOff;
+  }
 }

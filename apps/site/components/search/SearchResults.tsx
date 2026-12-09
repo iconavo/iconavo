@@ -4,6 +4,7 @@ import {
   type MouseEvent,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -25,8 +26,10 @@ import { useGridColumns } from "../../lib/grid-columns";
 import { useKeptPage, usePerPage } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
+import { revealCards } from "../../lib/reveal";
 import {
   activeFilters,
+  addedByMeaning,
   filtersOf,
   hasFilters,
   knownPages,
@@ -39,6 +42,7 @@ import {
   type SearchAnswer,
   type SearchCard,
   searchApiUrl,
+  searchStatus,
   withFilters,
 } from "../../lib/search";
 import { useStableCallback } from "../../lib/stable-callback";
@@ -51,9 +55,11 @@ import { IconPanel } from "../icon/IconPanel";
 import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
+import { SEARCH_INPUT_ID } from "../shell/HotKey";
 import { Button } from "../ui/button";
 import { FilterSheet } from "./FilterSheet";
 import { ResultGrid } from "./ResultGrid";
+import { SearchStatus } from "./SearchStatus";
 
 /** Полные ответы этой вкладки: «назад» и смена страниц — без новых запросов и без лимита. */
 const MEMORY_LIMIT = 50;
@@ -70,6 +76,9 @@ function remember(key: string, answer: SearchAnswer) {
 
 /** Рядов в блоке «без фильтров», когда с фильтрами пусто. */
 const UNFILTERED_ROWS = 3;
+
+/** Метки «готово» после ожидания поиска по смыслу: видны 2 с и гаснут за 0,5 с (app/globals.css). */
+const REFINED_MS = 2500;
 
 type Phase =
   | { kind: "idle" }
@@ -165,6 +174,15 @@ export function SearchResults({
   const [, setTick] = useState(0);
   const last = useRef<SearchAnswer>(undefined);
   const top = useRef<HTMLElement>(null);
+  // Выдача по словам этого запроса, пока досчитывается полная: что добавил поиск по смыслу — для меток
+  // «готово» и появления новых карточек (ADR-0040, 9 декабря 2026).
+  const words = useRef<{ key: string; icons: string[] }>(undefined);
+  const [refined, setRefined] = useState<{
+    key: string;
+    words: number;
+    added: number;
+    old: ReadonlySet<string>;
+  }>();
 
   useEffect(() => {
     void attempt;
@@ -228,12 +246,27 @@ export function SearchResults({
       const delay = REPEAT_DELAYS_MS[repeats];
       if (answer.semantic === "pending" && delay !== undefined) {
         repeats += 1;
+        words.current = { key, icons: answer.cards.map((c) => c.icon) };
         setView({
           key,
           phase: { kind: "answer", answer, repeating: true, slow: false },
         });
         timer = setTimeout(() => void run(), delay);
         return;
+      }
+      // Полная выдача после ожидания: что добавил поиск по смыслу. Сразу полная — без меток.
+      const before = words.current?.key === key ? words.current : undefined;
+      words.current = undefined;
+      if (before !== undefined && answer.semantic === "full") {
+        setRefined({
+          key,
+          words: before.icons.length,
+          added: addedByMeaning(
+            before.icons,
+            answer.cards.map((c) => c.icon),
+          ),
+          old: new Set(before.icons),
+        });
       }
       if (answer.semantic === "full") remember(key, answer);
       setView({
@@ -252,6 +285,27 @@ export function SearchResults({
       clearTimeout(timer);
     };
   }, [key, ready, attempt]);
+
+  // Метки «готово» гаснут сами (стили), здесь — убрать их из строки статуса и из того, что слышит диктор.
+  useEffect(() => {
+    if (refined === undefined) return;
+    const id = setTimeout(() => setRefined(undefined), REFINED_MS);
+    return () => clearTimeout(id);
+  }, [refined]);
+  // Новые карточки полной выдачи проявляются лесенкой — до отрисовки кадра, без вспышки.
+  useLayoutEffect(() => {
+    if (refined === undefined || refined.key !== key) return;
+    const body = top.current?.querySelector(".search-body");
+    if (body) revealCards(body, refined.old);
+  }, [refined, key]);
+  // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен.
+  const editQuery = () => {
+    const input = document.getElementById(SEARCH_INPUT_ID);
+    if (input instanceof HTMLInputElement) {
+      input.focus();
+      input.select();
+    }
+  };
 
   // Без запроса — примеры; запрос есть, а колонки ещё не посчитаны или ответа нет — загрузка.
   const phase: Phase =
@@ -474,18 +528,22 @@ export function SearchResults({
     case "answer": {
       const { answer } = phase;
       const cards = answer.cards;
-      if (phase.repeating) status = t.searchRefining;
-      else if (phase.slow) {
-        status = (
-          <>
-            {t.searchSlow} {retry}
-          </>
-        );
-      } else if (answer.semantic === "text" && cards.length > 0) {
-        status = t.searchWordsOnly;
-      } else if (!answer.matched && cards.length > 0 && state.page === 1) {
-        status = t.searchNoWords;
-      }
+      status = (
+        <SearchStatus
+          lang={lang}
+          status={searchStatus({
+            repeating: phase.repeating,
+            slow: phase.slow,
+            semantic: answer.semantic,
+            matched: answer.matched,
+            cards: cards.length,
+            page: state.page,
+            refined: refined?.key === key ? refined : undefined,
+          })}
+          onRetry={() => setAttempt((n) => n + 1)}
+          onEdit={editQuery}
+        />
+      );
       if (cards.length > 0 || phase.repeating) {
         body = (
           <ResultGrid

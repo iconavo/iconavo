@@ -2483,6 +2483,118 @@
     margin-inline-start: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
+  /*
+   * Строка статуса — два шага поиска (ADR-0040; выбор владельца 9 декабря 2026 — «Шаги» и «Пометка ≈»,
+   * components/search/SearchStatus.tsx): метки «По словам» и «По смыслу»; «по смыслу» — лаймовая, как
+   * пометка «≈ По смыслу», когда по словам ничего. Высота меток — 26 px: строка статуса остаётся 28 px, и
+   * выдача не сдвигается. Метки «готово» гаснут через 2 с, потом страница убирает их совсем.
+   */
+  .search-steps {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .search-steps[data-meaning="done"] {
+    animation: search-steps-out 0.5s 2s ease forwards;
+  }
+  @keyframes search-steps-out {
+    to {
+      opacity: 0;
+    }
+  }
+  .search-step,
+  .search-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    block-size: 1.625rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--color-border-secondary);
+    border-radius: 999px;
+    background: var(--color-bg-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .search-step[data-found],
+  .search-step-meaning,
+  .search-badge {
+    color: var(--color-text-primary);
+  }
+  .search-step[data-found],
+  .search-step-meaning[data-state="done"] {
+    padding-inline-start: 0.5rem;
+  }
+  .search-step-meaning[data-state="pending"],
+  .search-step-meaning[data-state="done"],
+  .search-badge {
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent-highlight) 60%,
+      var(--color-border-secondary)
+    );
+    background: var(--color-accent-highlight-subtle);
+  }
+  .search-step-meaning[data-state="pending"] {
+    padding-inline-start: 0.5rem;
+  }
+  .search-step-meaning[data-state="slow"],
+  .search-step-meaning[data-state="off"] {
+    color: var(--color-text-secondary);
+  }
+  .search-step-count {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .search-step-icon {
+    font-size: 0.875rem;
+  }
+  .search-step-ring {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: search-ring var(--motion-spin) linear infinite;
+  }
+  @keyframes search-ring {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .search-badge {
+    gap: 0.3125rem;
+    padding-inline-start: 0.4375rem;
+    font-weight: 600;
+  }
+  .search-badge-mark {
+    font-size: var(--text-subheadline);
+    line-height: 1;
+  }
+  .search-edit {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-primary);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.1875rem;
+    cursor: pointer;
+  }
+  .search-edit:hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-step-ring,
+    .search-steps[data-meaning="done"] {
+      animation: none;
+    }
+  }
   .search-subtitle {
     font-size: 1.125rem;
     font-weight: 600;

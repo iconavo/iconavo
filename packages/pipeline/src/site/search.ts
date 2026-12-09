@@ -81,6 +81,23 @@ function searchFacts() {
       (s) => getComputedStyle(s).visibility === "visible",
     ).length,
     status: document.querySelector(".search-status")?.textContent?.trim() ?? "",
+    // Метки шагов поиска (ADR-0040, 9 декабря 2026): «По словам · N» и «По смыслу» с состоянием; пометка
+    // «≈ По смыслу», когда по словам ничего.
+    steps: {
+      words:
+        document
+          .querySelector(".search-steps .search-step:not(.search-step-meaning)")
+          ?.textContent?.trim() ?? "",
+      meaning:
+        document
+          .querySelector(".search-steps .search-step-meaning")
+          ?.getAttribute("data-state") ?? "",
+      meaningText:
+        document
+          .querySelector(".search-steps .search-step-meaning")
+          ?.textContent?.trim() ?? "",
+    },
+    badge: document.querySelector(".search-status .search-badge") !== null,
     // Сообщения выдачи: «ничего не нашлось», «с фильтрами пусто», «дальше ничего» — в месте выдачи.
     paragraphs: [
       ...(section?.querySelectorAll(":scope > .search-body > p") ?? []),
@@ -448,6 +465,15 @@ async function pendingProblems(
       `неполная выдача: клеток ${partial.facts.icons.length}, скелетонов ${partial.facts.skeletons}`,
     );
   }
+  // Метки шагов (ADR-0040, 9 декабря 2026): по словам — три, по смыслу — ищем.
+  if (
+    !/·\s*3$/.test(partial.facts.steps.words) ||
+    partial.facts.steps.meaning !== "pending"
+  ) {
+    problems.push(
+      `неполная выдача: метки шагов «${partial.facts.steps.words}» и «${partial.facts.steps.meaning}», а не «· 3» и pending`,
+    );
+  }
   // Полная — или повторы кончились, и выдача так и осталась по словам.
   const full = await waitFor(page, final(`?q=${SEARCH_PAGES_QUERY}`));
   if (!full.ok || full.facts.semantic !== "full") {
@@ -455,6 +481,25 @@ async function pendingProblems(
       `поиск без полной выдачи: «${full.facts.state}», semantic «${full.facts.semantic}», повторов ${calls - 1}`,
     );
   } else {
+    // Полная после ожидания: «по смыслу» — готово, с числом новых карточек; через 2,5 с строка пустая.
+    const added = full.facts.icons.filter(
+      (icon) => !partial.facts.icons.includes(icon),
+    ).length;
+    const plus = added > 0 ? `+${added}` : "";
+    if (
+      full.facts.steps.meaning !== "done" ||
+      !full.facts.steps.meaningText.endsWith(plus)
+    ) {
+      problems.push(
+        `полная после ожидания: метка «по смыслу» — «${full.facts.steps.meaning}», «${full.facts.steps.meaningText}», а не готово ${plus}`,
+      );
+    }
+    const quiet = await waitFor(page, (f) => f.status === "");
+    if (!quiet.ok) {
+      problems.push(
+        `метки «готово» не погасли: строка статуса «${quiet.facts.status}»`,
+      );
+    }
     const before = partial.facts.grid;
     const after = full.facts.grid;
     if (
@@ -540,6 +585,27 @@ async function emptyProblems(
     problems.push(
       `«похожие по смыслу»: строка статуса пустая («${hint.facts.state}»)`,
     );
+  } else if (!hint.facts.badge) {
+    problems.push("«похожие по смыслу»: нет пометки «≈ По смыслу»");
+  } else {
+    // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен целиком.
+    await meaningPage.locator(".search-status button.search-edit").click();
+    const edit = await meaningPage.evaluate(() => {
+      const input = document.activeElement as HTMLInputElement | null;
+      return {
+        id: input?.id ?? "",
+        all:
+          input !== null &&
+          input.value.length > 0 &&
+          input.selectionStart === 0 &&
+          input.selectionEnd === input.value.length,
+      };
+    });
+    if (edit.id !== "hero-search" || !edit.all) {
+      problems.push(
+        `«Изменить запрос»: фокус «${edit.id}», текст выделен целиком — ${edit.all ? "да" : "нет"}`,
+      );
+    }
   }
   await meaning.close();
 
@@ -736,7 +802,7 @@ async function waitForHydration(page: Page) {
 /**
  * Сценарий «Поиск»: набор с главной и шапка по макету, Ctrl K и «Поиск» верхней полосы, фильтры левой
  * панели и «назад», вторая страница, ссылка с фильтрами в чистом окне, шторка фильтра на телефоне,
- * неполная выдача без сдвигов, пустые ответы и 429; axe и ширина телефона на выдаче; ошибки страницы и
+ * неполная выдача без сдвигов и с метками шагов поиска, пустые ответы и 429; axe и ширина телефона на выдаче; ошибки страницы и
  * нарушения CSP — тоже проблемы.
  */
 export async function checkSearchPage(
@@ -814,7 +880,7 @@ export async function checkSearchPage(
   problems.push(...(await emptyProblems(browser, o)));
   return problems.length === 0
     ? pass(
-        "набор с главной, Ctrl K и «Поиск» в верхней полосе — без перезагрузки, фокус в поле; шапка «Search Results»; стиль и набор в левой панели, «назад» из памяти, страница 2 целыми рядами, ссылка с фильтрами — как у API; шторка фильтра на телефоне; по словам → полная без сдвигов; «ничего», «по смыслу», «с фильтрами пусто», 429; axe и 375 px",
+        "набор с главной, Ctrl K и «Поиск» в верхней полосе — без перезагрузки, фокус в поле; шапка «Search Results»; стиль и набор в левой панели, «назад» из памяти, страница 2 целыми рядами, ссылка с фильтрами — как у API; шторка фильтра на телефоне; по словам → полная без сдвигов, метки шагов «по словам · 3» и «по смыслу» — ищем, готово с числом новых, гаснут; «ничего», «по смыслу» — пометка «≈» и «Изменить запрос» (фокус и выделение в поле), «с фильтрами пусто», 429; axe и 375 px",
       )
     : fail(problems.slice(0, 4).join("; "));
 }
