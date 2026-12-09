@@ -580,8 +580,7 @@ const USAGE = `Использование:
       --port=N                        порт (по умолчанию ${SITE_PORT})
       --prod                          продакшен-сборка: next build, затем next start
       --account                       ещё и превью сервиса аккаунтов на 127.0.0.1:${ACCOUNT_PREVIEW_PORT}: окно
-                                      входа, подставной Turnstile, письма — /__preview/mail; интерфейс
-                                      аккаунтов включает адрес /?accounts=on (шаг 3 фазы 5)
+                                      входа, подставной Turnstile, письма — /__preview/mail (шаг 3 фазы 5)
       --check                         проверить сайт: продакшен-сборка, хосты иконок — превью API;
                                       обход страниц, заголовки, ссылки, разделы README; Chrome,
                                       Firefox и WebKit; отчёт .cache/reports/site/check.html
@@ -2283,7 +2282,7 @@ try {
     );
     if (account !== undefined) {
       console.log(
-        `Аккаунты: ${next.url}/?accounts=on — окно входа против превью сервиса ${account.origin}; письма с кодами — ${account.origin}/__preview/mail.`,
+        `Аккаунты: «Log In» на ${next.url} — окно входа против превью сервиса ${account.origin}; письма с кодами — ${account.origin}/__preview/mail.`,
       );
     }
   } else if (command === "starters") {

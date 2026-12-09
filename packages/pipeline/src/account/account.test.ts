@@ -82,7 +82,7 @@ afterAll(async () => {
 });
 
 describe("сборка сервиса аккаунтов", () => {
-  it("metadata: D1 по database_id, бакет фото в ЕС, письма только от support@, три лимита, закрытый режим, nodejs_compat", () => {
+  it("metadata: D1 по database_id, бакет фото в ЕС, письма только от support@, три лимита, регистрация открыта, nodejs_compat", () => {
     const m = accountMetadata() as {
       compatibility_flags: string[];
       bindings: { type: string; name: string }[];
@@ -110,10 +110,11 @@ describe("сборка сервиса аккаунтов", () => {
     expect(
       m.bindings.filter((b) => b.type === "ratelimit").map((b) => b.name),
     ).toEqual(["AUTH_LIMIT", "CODE_LIMIT", "CODE_IP_LIMIT"]);
+    // Регистрация открыта всем с 9 декабря 2026; «closed» — рубильник (ADR-0055).
     expect(m.bindings).toContainEqual({
       type: "plain_text",
       name: "ACCOUNT_ACCESS",
-      text: "closed",
+      text: "open",
     });
     // Письмо раз в неделю (PR 5в): журнал выпусков — у функции edge API привязкой сервиса.
     expect(m.bindings).toContainEqual({

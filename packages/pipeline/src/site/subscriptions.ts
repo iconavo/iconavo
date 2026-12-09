@@ -1,7 +1,7 @@
 // Подписки в проверке сайта (шаг 3 фазы 5, PR 5б; ADR-0055; макет «Подписки (Subscribed)»): против превью
 // сервиса аккаунтов и превью API — журнал выпусков отдаёт превью из data/, по нему и ждётся лента.
 //
-// Сценарий: закрытый режим — «Soon» у кнопки и у «Subscribed», к сервису ни одного запроса; гость нажимает
+// Сценарий: гость — «Subscribe» и ссылка «Subscribed», подписки сайт не спрашивает; гость нажимает
 // «Subscribe» на /lucide — окно входа; после регистрации подписка оформляется сама («Subscribed to Lucide»),
 // после перезагрузки кнопка — «Subscribed»; раздел из левой панели: вкладки, карточки как в журнале, «New»
 // от прошлого визита, превью в два ряда с «+N», панель иконки по щелчку, свёрнутый Renamed, Copy (Chrome),
@@ -21,8 +21,8 @@ import {
 } from "../sandbox/verdict.js";
 import {
   type AccountCheckOptions,
-  enable,
   logIn,
+  openHome,
   register,
   settle,
 } from "./account.js";
@@ -134,7 +134,10 @@ async function setPage(page: Page, base: string, set: string) {
   await quiet(page);
   await page.goto(`${base}/${set}`);
   await hydrated(page);
-  await button(page).waitFor({ timeout: WAIT });
+  // Пока сайт не узнал, кто вошёл и на что подписан, кнопка пустая и нажатия не принимает (data-pending).
+  await page
+    .locator(".set-head .subscribe:not([data-pending])")
+    .waitFor({ timeout: WAIT });
 }
 
 /** Состояния раздела, которых ждёт проверка: лента с вкладками, пустой экран, вход для гостя. */
@@ -145,9 +148,8 @@ const FEED_STATES = {
 } as const;
 
 /**
- * Раздел Subscribed в нужном состоянии. Сразу после гидратации он на миг — «скоро»: включены ли аккаунты,
- * страница узнаёт уже после гидратации (useSyncExternalStore), и WebKit показывает проверке это мгновение.
- * Не дождались — дальше это заметят сами строки проверки.
+ * Раздел Subscribed в нужном состоянии. Сразу после гидратации сайт ещё не знает, кто вошёл, и раздел на миг
+ * пустой; WebKit показывает проверке это мгновение. Не дождались — дальше это заметят сами строки проверки.
  */
 async function feedPage(
   page: Page,
@@ -183,7 +185,7 @@ export async function intentProblems(
   const no = (ok: boolean, message: string) => {
     if (!ok) problems.push(message);
   };
-  await enable(page, o.base);
+  await openHome(page, o.base);
   await setPage(page, o.base, "lucide");
   await button(page).click();
   no(
@@ -419,7 +421,8 @@ export async function checkSubscriptions(
   };
   const email = `${name}-subs@example.com`;
   try {
-    // Закрытый режим: «Soon», запросов к сервису нет.
+    // Гость (регистрация открыта, 9 декабря 2026): «Subscribe» и ссылка «Subscribed», подписки сайт не
+    // спрашивает.
     const z = await open();
     const asked: string[] = [];
     z.page.on("request", (r) => {
@@ -427,15 +430,17 @@ export async function checkSubscriptions(
     });
     await setPage(z.page, o.base, "lucide");
     no(
-      (await button(z.page).getAttribute("aria-disabled")) === "true",
-      "в закрытом режиме кнопка подписки — не «Soon»",
+      (await button(z.page).getAttribute("aria-disabled")) === null &&
+        ((await button(z.page).textContent()) ?? "").trim() ===
+          "Subscribe to updates",
+      "у гостя кнопка подписки — не «Subscribe to updates»",
     );
     no(
       (await z.page.locator('.sidebar-nav a[href="/subscribed"]').count()) ===
-        0,
-      "в закрытом режиме «Subscribed» — ссылка",
+        1,
+      "«Subscribed» в левой панели — не ссылка",
     );
-    no(asked.length === 0, "в закрытом режиме сайт спрашивает подписки");
+    no(asked.length === 0, "у гостя сайт спрашивает подписки");
 
     // Гость подписывается через вход, лента, вторая подписка, отписка.
     const a = await open();
@@ -528,7 +533,7 @@ export async function checkSubscriptions(
     // Гость в разделе — вход.
     await run("гость", async () => {
       const g = await open();
-      await enable(g.page, o.base);
+      await openHome(g.page, o.base);
       await feedPage(g.page, o.base, "guest");
       const note = (await g.page.locator(".cabinet-note").textContent()) ?? "";
       return note.includes("Log in to follow icon sets")
@@ -559,7 +564,7 @@ export async function checkSubscriptions(
       const pages: { path: string; violations: AxeViolation[] }[] = [];
       for (const scheme of ["light", "dark"] as const) {
         const x = await open(DESKTOP, scheme);
-        await enable(x.page, o.base);
+        await openHome(x.page, o.base);
         if (!(await logIn(x.page, email, PASS))) return ["axe: не вошли"];
         await feedPage(x.page, o.base);
         await settle(x.page);
@@ -575,7 +580,7 @@ export async function checkSubscriptions(
   }
   return problems.length === 0
     ? pass(
-        "закрытый режим — «Soon» без запросов; гость — окно входа, после входа подписка сама и «Subscribed» после перезагрузки; раздел: вкладки, карточки как в журнале, «New» от прошлого визита, превью в два ряда и «+N», панель, свёрнутые Renamed и Removed, Copy (Chrome), «Show earlier updates»; вторая подписка — порядок вкладок и фильтр; отписка и «Undo»; пустой экран; гость — вход; телефон; axe; CSP",
+        "гость — «Subscribe» и ссылка «Subscribed» без запросов, окно входа, после входа подписка сама и «Subscribed» после перезагрузки; раздел: вкладки, карточки как в журнале, «New» от прошлого визита, превью в два ряда и «+N», панель, свёрнутые Renamed и Removed, Copy (Chrome), «Show earlier updates»; вторая подписка — порядок вкладок и фильтр; отписка и «Undo»; пустой экран; гость — вход; телефон; axe; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

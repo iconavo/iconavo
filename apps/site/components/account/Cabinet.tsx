@@ -22,7 +22,6 @@ import {
   type Reply,
   refreshSession,
   secondsLeft,
-  useAccountsEnabled,
   useSession,
   validEmail,
 } from "../../lib/account";
@@ -37,15 +36,14 @@ import { PhotoDialog } from "./PhotoDialog";
 
 /**
  * Кабинет «My account» (шаг 3 фазы 5, PR 4; кадры A2 и B–F макета «Личный кабинет»): страница статическая,
- * данные приходят в браузере (GET /api/account/me сервиса). В закрытом режиме — «скоро», гостю — вход.
+ * данные приходят в браузере (GET /api/account/me сервиса). Гостю — вход.
  */
 export function Cabinet({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
-  const enabled = useAccountsEnabled();
   const session = useSession();
   const authOpen = usePanelOpen(authPanelStore);
   const [me, setMe] = useState<Me | "error" | null>(null);
-  const signedIn = enabled && session.status === "signed-in";
+  const signedIn = session.status === "signed-in";
 
   const load = async () => {
     const reply = await cabinetApi.me();
@@ -72,7 +70,6 @@ export function Cabinet({ lang }: { lang: Lang }) {
     if (!authOpen) void load();
   }, [signedIn, authOpen]);
 
-  if (!enabled) return <p className="cabinet-note">{t.accountSoon}</p>;
   if (session.status === "guest") {
     return (
       <div className="cabinet-note">

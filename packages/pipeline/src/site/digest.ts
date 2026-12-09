@@ -19,7 +19,7 @@ import {
 } from "../sandbox/verdict.js";
 import {
   type AccountCheckOptions,
-  enable,
+  openHome,
   register,
   settle,
 } from "./account.js";
@@ -116,7 +116,7 @@ async function letterFor(
   const account = o.account;
   if (account === undefined) return { problems: ["нет превью сервиса"] };
   const problems: string[] = [];
-  await enable(page, o.base);
+  await openHome(page, o.base);
   await register(page, o, email, PASS);
   const status = await follow(page, account.origin, "lucide");
   if (status !== 200) problems.push(`подписка на Lucide ответила ${status}`);

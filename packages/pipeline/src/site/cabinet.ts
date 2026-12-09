@@ -1,8 +1,7 @@
 // Кабинет в проверке сайта (шаг 3 фазы 5, PR 4; ADR-0055): страница /account против превью сервиса аккаунтов —
 // с его базой, бакетом фото и письмами в памяти.
 //
-// Сценарий на компьютере: в закрытом режиме — «скоро» и ни одного запроса к сервису; гостю — «Log In» без
-// запросов. После регистрации «My account» в меню ведёт на /account в той же вкладке: почта и «Verified»,
+// Сценарий на компьютере: гостю — «Log In» и noindex, без запросов к сервису. После регистрации «My account» в меню ведёт на /account в той же вкладке: почта и «Verified»,
 // пароль «Changed today», Google не подключён, сводка включена, новости выключены. Имя: Enter — «Name saved»,
 // новое имя в «Account»; второе имя и «Undo» — прежнее; пустое — «Enter a name». Фото: PNG → окно обрезки
 // (фокус в окне, стрелки двигают), «Save photo» — фото загрузилось в кабинете и в кнопке аккаунта, «Undo» —
@@ -128,7 +127,7 @@ async function reloadCabinet(page: Page): Promise<void> {
   await page.locator(".cabinet").waitFor({ timeout: WAIT });
 }
 
-/** Закрытый режим и гость: «скоро» без запросов, потом «Log In» — тоже без запросов. */
+/** Гость: /account — noindex и «Log In», к сервису ни одного запроса. */
 async function guestProblems(
   browser: Browser,
   o: AccountCheckOptions,
@@ -139,19 +138,12 @@ async function guestProblems(
   const sent = accountRequests(page, o.account?.origin ?? "-");
   await page.goto(`${o.base}/account`);
   await hydrated(page);
-  await page.waitForTimeout(300);
-  const soon = (await page.locator(".cabinet-note").textContent()) ?? "";
-  if (!soon.includes("coming soon")) {
-    problems.push(`в закрытом режиме на /account — «${soon}»`);
-  }
   if (
     (await page.locator("meta[name=robots]").getAttribute("content")) !==
     "noindex, nofollow"
   ) {
     problems.push("у /account нет noindex");
   }
-  await page.goto(`${o.base}/account?accounts=on`);
-  await hydrated(page);
   const guest = await page
     .locator(".cabinet-note button.auth-primary")
     .waitFor({ timeout: WAIT })
@@ -163,7 +155,7 @@ async function guestProblems(
   await page.waitForTimeout(300);
   if (sent.length > 0) {
     problems.push(
-      `гость или закрытый режим спросили сервис: ${sent.map((s) => s.path).join(", ")}`,
+      `гость спросил сервис: ${sent.map((s) => s.path).join(", ")}`,
     );
   }
   await context.close();
@@ -710,7 +702,7 @@ export async function checkCabinet(
   await run("axe", () => accessProblems(browser, o, name));
   return problems.length === 0
     ? pass(
-        "закрытый режим и гость — без запросов, noindex; «My account» → /account; почта, «Verified», пароль, Google, письма по умолчанию; имя — «Name saved», «Account», «Undo», пустое — ошибка; фото — обрезка, видно в кабинете и в кнопке, «Undo», маленькое — ошибка; новости после перезагрузки; почта — Esc и фокус, неверный пароль, код вторым шагом, неверный код, «Email changed», письмо на прежнюю; пароль — неверный текущий, вход после перезагрузки, письмо; Google — адрес и отказ; удаление — чужая почта, главная, «Log In», прежний пароль не входит; телефон — шторка; axe в обеих темах; CSP",
+        "гость — «Log In» без запросов, noindex; «My account» → /account; почта, «Verified», пароль, Google, письма по умолчанию; имя — «Name saved», «Account», «Undo», пустое — ошибка; фото — обрезка, видно в кабинете и в кнопке, «Undo», маленькое — ошибка; новости после перезагрузки; почта — Esc и фокус, неверный пароль, код вторым шагом, неверный код, «Email changed», письмо на прежнюю; пароль — неверный текущий, вход после перезагрузки, письмо; Google — адрес и отказ; удаление — чужая почта, главная, «Log In», прежний пароль не входит; телефон — шторка; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

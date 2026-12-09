@@ -488,7 +488,6 @@ const en = {
   accountLead: "Your profile, sign-in and plan in one place.",
   accountTabMine: "My account",
   accountTabPlan: "Plan & licenses",
-  accountSoon: "Accounts are coming soon.",
   accountGuest:
     "Log in to see your profile, sign-in methods and email settings.",
   accountLoadError: "Couldn’t load your account.",
@@ -1088,7 +1087,6 @@ const ru: Dictionary = {
   accountLead: "Профиль, вход и тариф — в одном месте.",
   accountTabMine: "Мой аккаунт",
   accountTabPlan: "Тариф и лицензии",
-  accountSoon: "Аккаунты скоро появятся.",
   accountGuest:
     "Войдите, чтобы увидеть профиль, способы входа и настройки писем.",
   accountLoadError: "Не удалось загрузить аккаунт.",
