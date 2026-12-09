@@ -4,7 +4,7 @@
 // сценария — список «не так»; контрольный запуск подкладывает поломки скриптом до страницы и ждёт, что
 // список не пуст.
 
-import type { Browser, Page } from "playwright";
+import type { Browser, Page, Request } from "playwright";
 import { type AxeViolation, axe, axeVerdict, runAxe } from "../sandbox/axe.js";
 import {
   allViolations,
@@ -1049,9 +1049,21 @@ export async function panelProblems(
     );
   }
 
-  // Лента выпусков «Что нового» — без карточек сетки (8 декабря 2026).
+  // Лента выпусков «Что нового» — без карточек сетки (8 декабря 2026). Сведения о наборах для панели и её
+  // прогрева страница отдаёт сама, как страница набора (9 декабря 2026): запроса /collections нет ни при
+  // загрузке, ни у панели. Оборванный уходом со страницы запрос прогрева WebKit писал в консоль ошибкой.
+  const collections: string[] = [];
+  const onRequest = (r: Request) => {
+    if (new URL(r.url()).pathname === "/collections") collections.push(r.url());
+  };
+  page.on("request", onRequest);
   problems.push(
     ...(await feedScrollProblems(page, base, "/changelog", "«Что нового»")),
+  );
+  page.off("request", onRequest);
+  no(
+    collections.length === 0,
+    `«Что нового»: браузер спросил /collections ${collections.length} раз — сведения о наборах для панели страница отдаёт сама`,
   );
 
   // Движение начинается с прежнего вида (18 ноября 2026): страница перестраивается один раз, а карточки,

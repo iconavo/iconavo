@@ -3,6 +3,7 @@
 import { type MouseEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { iconOpened } from "../../lib/analytics";
+import type { PanelSet } from "../../lib/catalog";
 import { formatNumber } from "../../lib/format";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
@@ -28,10 +29,16 @@ export function NewsFeed({
   lang,
   updates,
   sets,
+  panelSets,
 }: {
   lang: Lang;
   updates: Update[];
   sets: { id: string; name: string }[];
+  /**
+   * Сведения о наборах для панели и её прогрева — от страницы, как у сетки набора: без них панель спросила
+   * бы /collections сама, и оборванный уходом со страницы запрос WebKit писал в консоль ошибкой.
+   */
+  panelSets: Readonly<Record<string, PanelSet>>;
 }) {
   const t = DICTIONARIES[lang];
   const { query, hrefOf, navigate } = useUrlQuery();
@@ -76,6 +83,7 @@ export function NewsFeed({
       <IconPanel
         lang={lang}
         icon={panel.icon}
+        sets={panelSets}
         focus={panel.focus}
         onClose={panel.close}
         onPick={(name) => panel.open(name)}
@@ -124,7 +132,11 @@ export function NewsFeed({
       {slot !== null && panelNode !== null
         ? createPortal(panelNode, slot)
         : null}
-      <PanelWarmup lang={lang} open={panel.icon !== undefined} />
+      <PanelWarmup
+        lang={lang}
+        sets={panelSets}
+        open={panel.icon !== undefined}
+      />
     </>
   );
 }
