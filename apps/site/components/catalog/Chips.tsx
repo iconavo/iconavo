@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 /** Клик без Ctrl, Cmd, Shift и Alt левой кнопкой — свой переход; иначе браузер откроет новую вкладку. */
 export function plainClick(e: MouseEvent): boolean {
@@ -20,9 +20,17 @@ export interface Chip {
 /**
  * Фильтр «чипсами»: обычные ссылки с параметрами адреса — работают и без JavaScript как ссылки, а со
  * скриптом меняют вид без перезагрузки. Только ссылки: компоненты Radix для выбора ставят стили, которые
- * не пускает CSP сайта (ADR-0038).
+ * не пускает CSP сайта (ADR-0038). action — кнопка после чипсов («Clear» у недавних запросов поиска).
  */
-export function Chips({ label, chips }: { label: string; chips: Chip[] }) {
+export function Chips({
+  label,
+  chips,
+  action,
+}: {
+  label: string;
+  chips: Chip[];
+  action?: ReactNode;
+}) {
   return (
     <nav aria-label={label} className="chips-nav">
       <span className="chips-label">{label}</span>
@@ -47,6 +55,7 @@ export function Chips({ label, chips }: { label: string; chips: Chip[] }) {
           </li>
         ))}
       </ul>
+      {action}
     </nav>
   );
 }

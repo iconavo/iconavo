@@ -2,31 +2,47 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { batchUrls, parseBatch, SITE_ICONS } from "./icons";
+import { SEARCH_TOPICS } from "./search";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 
-/** Имена набора, которые можно показывать: видимые иконки и алиасы. */
+/**
+ * Имена набора, которые можно показывать: видимые иконки и алиасы. Файл набора читается один раз: у
+ * Material Symbols он больше 10 МБ, и чтение на каждое имя не укладывалось в 5 с теста при полной нагрузке.
+ */
+const known = new Map<string, Set<string>>();
 function visible(set: string): Set<string> {
+  const cached = known.get(set);
+  if (cached !== undefined) return cached;
   const data = JSON.parse(
     readFileSync(join(root, "data", set, "icons.json"), "utf8"),
   ) as {
     icons: Record<string, { hidden?: boolean }>;
     aliases?: Record<string, { hidden?: boolean }>;
   };
-  return new Set(
+  const names = new Set(
     [...Object.entries(data.icons), ...Object.entries(data.aliases ?? {})]
       .filter(([, entry]) => !entry.hidden)
       .map(([name]) => name),
   );
+  known.set(set, names);
+  return names;
 }
+
+const missingIn = (names: readonly string[]) =>
+  names.filter((name) => {
+    const [set, icon] = name.split(":") as [string, string];
+    return !visible(set).has(icon);
+  });
 
 describe("иконки сайта", () => {
   it("каждое имя есть в data/ и не скрыто", () => {
-    const missing = SITE_ICONS.filter((name) => {
-      const [set, icon] = name.split(":") as [string, string];
-      return !visible(set).has(icon);
-    });
-    expect(missing).toEqual([]);
+    expect(missingIn(SITE_ICONS)).toEqual([]);
+  });
+
+  it("темы пустой страницы поиска: по девять иконок, все есть в data/ и не скрыты (9 декабря 2026)", () => {
+    for (const topic of SEARCH_TOPICS) expect(topic.icons).toHaveLength(9);
+    expect(missingIn(SEARCH_TOPICS.flatMap((t) => t.icons))).toEqual([]);
   });
 });
 

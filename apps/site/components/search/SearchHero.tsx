@@ -38,10 +38,13 @@ import { FilterButton } from "./FilterSheet";
 export function SearchHero({
   lang,
   intro,
+  meta,
 }: {
   lang: Lang;
   /** Начало главной по макету (HomeIntro): заголовок, подзаголовок, ссылки — только на главной. */
   intro?: ReactNode;
+  /** Строка сведений шапки страницы поиска (SearchMeta) — только на /search. */
+  meta?: ReactNode;
 }) {
   const t = DICTIONARIES[lang];
   const router = useRouter();
@@ -212,7 +215,9 @@ export function SearchHero({
     <>
       {onSearch ? (
         // Шапка страницы поиска по макету «Сценарий поиска иконок»: крошки «Icon Sets / Search» и
-        // «Search Results», на телефоне — «‹ Icon Sets»; оформление — как у страницы набора.
+        // «Search Results», на телефоне — «‹ Icon Sets»; оформление — как у страницы набора. До запроса —
+        // «Search icons» (9 декабря 2026), строка сведений — как у «Наборов»; заголовок меняет только
+        // текст: поле под ним не сдвигается, пока человек печатает.
         <header className="set-head search-head">
           <div className="set-head-title">
             <Crumbs
@@ -228,8 +233,11 @@ export function SearchHero({
               />
               {t.navIconSets}
             </PageLink>
-            <h1 className="set-title">{t.searchResultsTitle}</h1>
+            <h1 className="set-title">
+              {urlQ === "" ? t.searchIconsTitle : t.searchResultsTitle}
+            </h1>
           </div>
+          {meta}
         </header>
       ) : (
         intro

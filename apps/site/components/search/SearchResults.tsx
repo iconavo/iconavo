@@ -4,6 +4,7 @@ import {
   type MouseEvent,
   type ReactNode,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -25,8 +26,11 @@ import { useGridColumns } from "../../lib/grid-columns";
 import { useKeptPage, usePerPage } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
+import { RECENT_SETTLE_MS, recentSearches } from "../../lib/recent-searches";
+import { revealCards } from "../../lib/reveal";
 import {
   activeFilters,
+  addedByMeaning,
   filtersOf,
   hasFilters,
   knownPages,
@@ -38,7 +42,9 @@ import {
   SEARCH_PAGE_SIZE,
   type SearchAnswer,
   type SearchCard,
+  type SearchTopic,
   searchApiUrl,
+  searchStatus,
   withFilters,
 } from "../../lib/search";
 import { useStableCallback } from "../../lib/stable-callback";
@@ -51,9 +57,12 @@ import { IconPanel } from "../icon/IconPanel";
 import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
+import { SEARCH_INPUT_ID } from "../shell/HotKey";
 import { Button } from "../ui/button";
 import { FilterSheet } from "./FilterSheet";
 import { ResultGrid } from "./ResultGrid";
+import { SearchIdle } from "./SearchIdle";
+import { SearchStatus } from "./SearchStatus";
 
 /** Полные ответы этой вкладки: «назад» и смена страниц — без новых запросов и без лимита. */
 const MEMORY_LIMIT = 50;
@@ -70,6 +79,9 @@ function remember(key: string, answer: SearchAnswer) {
 
 /** Рядов в блоке «без фильтров», когда с фильтрами пусто. */
 const UNFILTERED_ROWS = 3;
+
+/** Метки «готово» после ожидания поиска по смыслу: видны 2 с и гаснут за 0,5 с (app/globals.css). */
+const REFINED_MS = 2500;
 
 type Phase =
   | { kind: "idle" }
@@ -107,6 +119,7 @@ export function SearchResults({
   licenses,
   groups,
   examples,
+  topics,
   panelSets,
 }: {
   lang: Lang;
@@ -119,7 +132,9 @@ export function SearchResults({
   /** Наборы по группам с числом иконок — для шторки фильтра. */
   groups: SidebarGroup[];
   /** Примеры запросов до ввода. */
-  examples: string[];
+  examples: readonly string[];
+  /** Темы пустой страницы: карточки с витриной 3 × 3. */
+  topics: readonly SearchTopic[];
 }) {
   const t = DICTIONARIES[lang];
   const { query, ready, hrefOf, navigate } = useUrlQuery();
@@ -165,6 +180,15 @@ export function SearchResults({
   const [, setTick] = useState(0);
   const last = useRef<SearchAnswer>(undefined);
   const top = useRef<HTMLElement>(null);
+  // Выдача по словам этого запроса, пока досчитывается полная: что добавил поиск по смыслу — для меток
+  // «готово» и появления новых карточек (ADR-0040, 9 декабря 2026).
+  const words = useRef<{ key: string; icons: string[] }>(undefined);
+  const [refined, setRefined] = useState<{
+    key: string;
+    words: number;
+    added: number;
+    old: ReadonlySet<string>;
+  }>();
 
   useEffect(() => {
     void attempt;
@@ -228,12 +252,27 @@ export function SearchResults({
       const delay = REPEAT_DELAYS_MS[repeats];
       if (answer.semantic === "pending" && delay !== undefined) {
         repeats += 1;
+        words.current = { key, icons: answer.cards.map((c) => c.icon) };
         setView({
           key,
           phase: { kind: "answer", answer, repeating: true, slow: false },
         });
         timer = setTimeout(() => void run(), delay);
         return;
+      }
+      // Полная выдача после ожидания: что добавил поиск по смыслу. Сразу полная — без меток.
+      const before = words.current?.key === key ? words.current : undefined;
+      words.current = undefined;
+      if (before !== undefined && answer.semantic === "full") {
+        setRefined({
+          key,
+          words: before.icons.length,
+          added: addedByMeaning(
+            before.icons,
+            answer.cards.map((c) => c.icon),
+          ),
+          old: new Set(before.icons),
+        });
       }
       if (answer.semantic === "full") remember(key, answer);
       setView({
@@ -252,6 +291,27 @@ export function SearchResults({
       clearTimeout(timer);
     };
   }, [key, ready, attempt]);
+
+  // Метки «готово» гаснут сами (стили), здесь — убрать их из строки статуса и из того, что слышит диктор.
+  useEffect(() => {
+    if (refined === undefined) return;
+    const id = setTimeout(() => setRefined(undefined), REFINED_MS);
+    return () => clearTimeout(id);
+  }, [refined]);
+  // Новые карточки полной выдачи проявляются лесенкой — до отрисовки кадра, без вспышки.
+  useLayoutEffect(() => {
+    if (refined === undefined || refined.key !== key) return;
+    const body = top.current?.querySelector(".search-body");
+    if (body) revealCards(body, refined.old);
+  }, [refined, key]);
+  // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен.
+  const editQuery = () => {
+    const input = document.getElementById(SEARCH_INPUT_ID);
+    if (input instanceof HTMLInputElement) {
+      input.focus();
+      input.select();
+    }
+  };
 
   // Без запроса — примеры; запрос есть, а колонки ещё не посчитаны или ответа нет — загрузка.
   const phase: Phase =
@@ -283,6 +343,16 @@ export function SearchResults({
   }, [shownKey]);
   // Ушли со страницы поиска — запрос закончен.
   useEffect(() => () => searchLeft(), []);
+
+  // Недавние запросы пустой страницы (lib/recent-searches.ts): выдача простояла 2 с — запрос запоминается;
+  // открыли карточку — сразу (openResult).
+  const shownQ =
+    phase.kind === "answer" && phase.answer.cards.length > 0 ? state.q : "";
+  useEffect(() => {
+    if (shownQ === "") return;
+    const id = setTimeout(() => recentSearches.add(shownQ), RECENT_SETTLE_MS);
+    return () => clearTimeout(id);
+  }, [shownQ]);
 
   // Отсчёт после 429 — раз в секунду, пока ждём.
   useEffect(() => {
@@ -350,6 +420,7 @@ export function SearchResults({
         else if (other >= 0) resultOpened(icon, other + 1);
         else iconOpened(icon, "search");
       }
+      if (state.q !== "") recentSearches.add(state.q);
       panel.onCardClick(e, icon);
     },
   );
@@ -375,37 +446,20 @@ export function SearchResults({
   let body: ReactNode;
   const stale = last.current;
   switch (phase.kind) {
-    case "idle":
+    case "idle": {
+      const searchOf = (q: string) =>
+        withParams(new URLSearchParams(), { q, icon: panel.icon });
       body = (
-        <div className="search-idle">
-          <p>{t.searchHint}</p>
-          <p>
-            {t.searchExamples}{" "}
-            {examples.map((example, i) => {
-              const next = withParams(new URLSearchParams(), {
-                q: example,
-                icon: panel.icon,
-              });
-              return (
-                <span key={example}>
-                  {i > 0 ? " · " : null}
-                  <a
-                    href={hrefOf(next)}
-                    onClick={(e) => {
-                      if (!plainClick(e)) return;
-                      e.preventDefault();
-                      navigate(next);
-                    }}
-                  >
-                    {example}
-                  </a>
-                </span>
-              );
-            })}
-          </p>
-        </div>
+        <SearchIdle
+          lang={lang}
+          examples={examples}
+          topics={topics}
+          hrefFor={(q) => hrefOf(searchOf(q))}
+          onSearch={(q) => navigate(searchOf(q))}
+        />
       );
       break;
+    }
     case "loading":
       body =
         stale === undefined ? (
@@ -474,18 +528,22 @@ export function SearchResults({
     case "answer": {
       const { answer } = phase;
       const cards = answer.cards;
-      if (phase.repeating) status = t.searchRefining;
-      else if (phase.slow) {
-        status = (
-          <>
-            {t.searchSlow} {retry}
-          </>
-        );
-      } else if (answer.semantic === "text" && cards.length > 0) {
-        status = t.searchWordsOnly;
-      } else if (!answer.matched && cards.length > 0 && state.page === 1) {
-        status = t.searchNoWords;
-      }
+      status = (
+        <SearchStatus
+          lang={lang}
+          status={searchStatus({
+            repeating: phase.repeating,
+            slow: phase.slow,
+            semantic: answer.semantic,
+            matched: answer.matched,
+            cards: cards.length,
+            page: state.page,
+            refined: refined?.key === key ? refined : undefined,
+          })}
+          onRetry={() => setAttempt((n) => n + 1)}
+          onEdit={editQuery}
+        />
+      );
       if (cards.length > 0 || phase.repeating) {
         body = (
           <ResultGrid

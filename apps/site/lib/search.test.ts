@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { pageSizeFor } from "./catalog";
 import { PER_PAGE_CHOICES } from "./grid-settings";
+import { DICTIONARIES } from "./i18n";
 import {
   activeFilters,
+  addedByMeaning,
   allCommercial,
   filtersOf,
   hasFilters,
@@ -15,7 +17,9 @@ import {
   SEARCH_MAX_PAGE,
   SEARCH_MIN_PAGE_SIZE,
   searchApiUrl,
+  searchStatus,
   stateParams,
+  statusSpeech,
   withFilters,
 } from "./search";
 import { queryText } from "./url-query";
@@ -264,5 +268,92 @@ describe("фильтры левой панели и шторки", () => {
       licenses: [],
       style: "color",
     });
+  });
+});
+
+describe("строка статуса выдачи: шаги «по словам» и «по смыслу» (ADR-0040, 9 декабря 2026)", () => {
+  const base = {
+    repeating: false,
+    slow: false,
+    semantic: "full" as const,
+    matched: true,
+    cards: 21,
+    page: 1,
+  };
+
+  it("пока ищем по смыслу — метки: по словам столько, сколько карточек, по смыслу — ищем", () => {
+    expect(
+      searchStatus({ ...base, repeating: true, semantic: "pending", cards: 6 }),
+    ).toEqual({ kind: "steps", words: 6, meaning: "pending", added: 0 });
+    expect(
+      searchStatus({
+        ...base,
+        repeating: true,
+        semantic: "pending",
+        matched: false,
+        cards: 0,
+      }),
+    ).toEqual({ kind: "steps", words: 0, meaning: "pending", added: 0 });
+  });
+
+  it("полная выдача сразу — без меток; после ожидания — «готово» с числом новых", () => {
+    expect(searchStatus(base)).toEqual({ kind: "none" });
+    expect(searchStatus({ ...base, refined: { words: 6, added: 15 } })).toEqual(
+      { kind: "steps", words: 6, meaning: "done", added: 15 },
+    );
+  });
+
+  it("по словам ничего — пометка «≈ По смыслу», и после ожидания тоже; на второй странице — тихо", () => {
+    expect(searchStatus({ ...base, matched: false })).toEqual({
+      kind: "meaning-only",
+    });
+    expect(
+      searchStatus({
+        ...base,
+        matched: false,
+        refined: { words: 0, added: 21 },
+      }),
+    ).toEqual({ kind: "meaning-only" });
+    expect(searchStatus({ ...base, matched: false, page: 2 })).toEqual({
+      kind: "none",
+    });
+  });
+
+  it("не успели и поиск по смыслу недоступен — вторая метка серая", () => {
+    expect(
+      searchStatus({ ...base, slow: true, semantic: "pending", cards: 12 }),
+    ).toEqual({ kind: "steps", words: 12, meaning: "slow", added: 0 });
+    expect(searchStatus({ ...base, semantic: "text", cards: 12 })).toEqual({
+      kind: "steps",
+      words: 12,
+      meaning: "off",
+      added: 0,
+    });
+    // Только слова, и по словам ничего — выдачи нет, сообщение «ничего не нашлось» — в теле выдачи.
+    expect(
+      searchStatus({ ...base, semantic: "text", matched: false, cards: 0 }),
+    ).toEqual({ kind: "none" });
+  });
+
+  it("новые от поиска по смыслу — карточки, которых не было в выдаче по словам", () => {
+    expect(addedByMeaning(["a:x", "a:y"], ["a:y", "a:z", "a:x", "a:w"])).toBe(
+      2,
+    );
+    expect(addedByMeaning([], ["a:x"])).toBe(1);
+  });
+
+  it("экранный диктор слышит одну фразу на двух языках, метки — нет", () => {
+    const en = DICTIONARIES.en;
+    const ru = DICTIONARIES.ru;
+    const steps = (words: number, meaning: "pending" | "done", added = 0) =>
+      ({ kind: "steps", words, meaning, added }) as const;
+    expect(statusSpeech(steps(6, "pending"), en)).toBe(
+      "6 by words. Searching by meaning…",
+    );
+    expect(statusSpeech(steps(0, "pending"), ru)).toBe(
+      "По словам — ничего. Ищем по смыслу…",
+    );
+    expect(statusSpeech(steps(6, "done", 15), ru)).toBe("Ещё 15 по смыслу.");
+    expect(statusSpeech({ kind: "meaning-only" }, en)).toBe("");
   });
 });

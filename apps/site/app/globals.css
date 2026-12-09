@@ -2289,7 +2289,9 @@
     border-bottom: 0;
   }
   .set-head.search-head {
-    grid-template-areas: "title";
+    grid-template-areas:
+      "title"
+      "meta";
     grid-template-columns: minmax(0, 1fr);
   }
   .search-toolbar-box {
@@ -2482,6 +2484,118 @@
   .search-timing {
     margin-inline-start: 0.75rem;
     font-variant-numeric: tabular-nums;
+  }
+  /*
+   * Строка статуса — два шага поиска (ADR-0040; выбор владельца 9 декабря 2026 — «Шаги» и «Пометка ≈»,
+   * components/search/SearchStatus.tsx): метки «По словам» и «По смыслу»; «по смыслу» — лаймовая, как
+   * пометка «≈ По смыслу», когда по словам ничего. Высота меток — 26 px: строка статуса остаётся 28 px, и
+   * выдача не сдвигается. Метки «готово» гаснут через 2 с, потом страница убирает их совсем.
+   */
+  .search-steps {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .search-steps[data-meaning="done"] {
+    animation: search-steps-out 0.5s 2s ease forwards;
+  }
+  @keyframes search-steps-out {
+    to {
+      opacity: 0;
+    }
+  }
+  .search-step,
+  .search-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    block-size: 1.625rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--color-border-secondary);
+    border-radius: 999px;
+    background: var(--color-bg-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .search-step[data-found],
+  .search-step-meaning,
+  .search-badge {
+    color: var(--color-text-primary);
+  }
+  .search-step[data-found],
+  .search-step-meaning[data-state="done"] {
+    padding-inline-start: 0.5rem;
+  }
+  .search-step-meaning[data-state="pending"],
+  .search-step-meaning[data-state="done"],
+  .search-badge {
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent-highlight) 60%,
+      var(--color-border-secondary)
+    );
+    background: var(--color-accent-highlight-subtle);
+  }
+  .search-step-meaning[data-state="pending"] {
+    padding-inline-start: 0.5rem;
+  }
+  .search-step-meaning[data-state="slow"],
+  .search-step-meaning[data-state="off"] {
+    color: var(--color-text-secondary);
+  }
+  .search-step-count {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .search-step-icon {
+    font-size: 0.875rem;
+  }
+  .search-step-ring {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    animation: search-ring var(--motion-spin) linear infinite;
+  }
+  @keyframes search-ring {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .search-badge {
+    gap: 0.3125rem;
+    padding-inline-start: 0.4375rem;
+    font-weight: 600;
+  }
+  .search-badge-mark {
+    font-size: var(--text-subheadline);
+    line-height: 1;
+  }
+  .search-edit {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-primary);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.1875rem;
+    cursor: pointer;
+  }
+  .search-edit:hover {
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-step-ring,
+    .search-steps[data-meaning="done"] {
+      animation: none;
+    }
   }
   .search-subtitle {
     font-size: 1.125rem;
@@ -2809,7 +2923,9 @@
       font-size: var(--text-body-sm);
       line-height: var(--text-body-sm--line-height);
     }
-    .home-groups .set-grid {
+    /* Темы пустой страницы поиска (SearchIdle) — так же, как группы главной. */
+    .home-groups .set-grid,
+    .search-topics .set-grid {
       gap: 0.75rem;
       grid-auto-columns: min(17rem, 80vw);
       grid-auto-flow: column;
@@ -2817,14 +2933,50 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
     }
-    .home-groups .set-grid[data-expanded] {
+    .home-groups .set-grid[data-expanded],
+    .search-topics .set-grid[data-expanded] {
       grid-auto-flow: row;
       grid-template-columns: minmax(0, 1fr);
       overflow: visible;
     }
-    .home-groups .set-card {
+    .home-groups .set-card,
+    .search-topics .set-card {
       scroll-snap-align: start;
     }
+  }
+
+  /*
+   * Пустая страница поиска (SearchIdle, решение владельца 9 декабря 2026): недавние запросы и примеры —
+   * чипсами фильтров, темы — карточками наборов главной; между блоками — как между группами главной.
+   */
+  .search-idle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .search-idle-chips {
+    display: grid;
+    gap: 0.75rem;
+  }
+  /* До запроса строке статуса нечего сказать: место под неё не нужно, чипсы — ближе к полю. */
+  .search-results[data-search="idle"] .search-status {
+    min-height: 0;
+  }
+  .chips-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.1875rem;
+    cursor: pointer;
+  }
+  .chips-clear:hover {
+    color: var(--color-text-primary);
   }
 
   /* Фильтры «чипсами»: ссылки с параметрами адреса. */

@@ -4,6 +4,7 @@
 // тестами без сети; состояние и запросы — в components/search/SearchResults.tsx.
 
 import { isStyle, STYLES, type Style } from "@iconavo-ui/search";
+import type { Dictionary } from "./i18n";
 
 export { isStyle, STYLES, type Style };
 
@@ -48,11 +49,179 @@ const RETRY_AFTER_MAX_S = 600;
 /** Длина запроса — как у API (QUERY_MAX_LENGTH). */
 export const QUERY_MAX_LENGTH = 100;
 
-/** Примеры запросов до ввода: имя, слово и разговорное слово на языке страницы. */
+/**
+ * Примеры запросов до ввода (чипсы «Try» пустой страницы поиска, решение владельца 9 декабря 2026): имена и
+ * фразы — поиск понимает и то и другое; на языке страницы, без упоминания других языков.
+ */
 export const SEARCH_EXAMPLES: Record<"en" | "ru", string[]> = {
-  en: ["house", "trash can", "arrow right", "heart", "settings", "download"],
-  ru: ["дом", "мусорка", "стрелка вправо", "сердце", "настройки", "скачать"],
+  en: [
+    "house",
+    "arrow right",
+    "save changes",
+    "dark mode",
+    "send a message",
+    "delivery",
+  ],
+  ru: [
+    "дом",
+    "стрелка вправо",
+    "сохранить изменения",
+    "ночной режим",
+    "отправить сообщение",
+    "доставка",
+  ],
 };
+
+/** Тема пустой страницы поиска: название и запрос на языках сайта, витрина 3 × 3 — полные имена иконок. */
+export interface SearchTopic {
+  id: string;
+  title: Record<"en" | "ru", string>;
+  query: Record<"en" | "ru", string>;
+  icons: readonly string[];
+}
+
+/**
+ * Темы пустой страницы поиска (вариант «Темы», решение владельца 9 декабря 2026): карточки как у наборов на
+ * главной — название и запрос слева, витрина 3 × 3 справа; щелчок — поиск по запросу темы во всех наборах.
+ * Витрины — Lucide, у эмодзи — цветные Fluent Emoji Flat; иконки — в серверном HTML (SearchPage), имена
+ * проверяет тест: все есть в data/.
+ */
+export const SEARCH_TOPICS: readonly SearchTopic[] = [
+  {
+    id: "arrows",
+    title: { en: "Arrows", ru: "Стрелки" },
+    query: { en: "arrow", ru: "стрелка" },
+    icons: [
+      "arrow-right",
+      "arrow-up-right",
+      "chevron-down",
+      "corner-down-left",
+      "move",
+      "navigation",
+      "undo-2",
+      "refresh-cw",
+      "arrow-down-to-line",
+    ],
+  },
+  {
+    id: "files",
+    title: { en: "Files", ru: "Файлы" },
+    query: { en: "file", ru: "файл" },
+    icons: [
+      "file",
+      "file-text",
+      "folder",
+      "folder-open",
+      "clipboard",
+      "paperclip",
+      "file-image",
+      "archive",
+      "file-plus",
+    ],
+  },
+  {
+    id: "messages",
+    title: { en: "Messages", ru: "Сообщения" },
+    query: { en: "message", ru: "сообщение" },
+    icons: [
+      "mail",
+      "message-circle",
+      "send",
+      "phone",
+      "bell",
+      "at-sign",
+      "inbox",
+      "message-square-text",
+      "megaphone",
+    ],
+  },
+  {
+    id: "shopping",
+    title: { en: "Shopping", ru: "Покупки" },
+    query: { en: "shopping", ru: "покупки" },
+    icons: [
+      "shopping-cart",
+      "shopping-bag",
+      "credit-card",
+      "wallet",
+      "tag",
+      "receipt",
+      "store",
+      "package",
+      "truck",
+    ],
+  },
+  {
+    id: "weather",
+    title: { en: "Weather", ru: "Погода" },
+    query: { en: "weather", ru: "погода" },
+    icons: [
+      "sun",
+      "cloud",
+      "cloud-rain",
+      "snowflake",
+      "wind",
+      "thermometer",
+      "cloud-lightning",
+      "umbrella",
+      "moon",
+    ],
+  },
+  {
+    id: "media",
+    title: { en: "Media", ru: "Медиа" },
+    query: { en: "media", ru: "медиа" },
+    icons: [
+      "play",
+      "pause",
+      "music",
+      "camera",
+      "image",
+      "video",
+      "mic",
+      "volume-2",
+      "headphones",
+    ],
+  },
+  {
+    id: "people",
+    title: { en: "People", ru: "Люди" },
+    query: { en: "person", ru: "человек" },
+    icons: [
+      "user",
+      "users",
+      "user-plus",
+      "contact",
+      "smile",
+      "baby",
+      "user-check",
+      "hand",
+      "user-round",
+    ],
+  },
+  {
+    id: "emoji",
+    title: { en: "Emoji", ru: "Эмодзи" },
+    query: { en: "emoji", ru: "эмодзи" },
+    icons: [
+      "grinning-face",
+      "red-heart",
+      "party-popper",
+      "thumbs-up",
+      "fire",
+      "rocket",
+      "star-struck",
+      "clapping-hands",
+      "sparkles",
+    ],
+  },
+].map((topic) => ({
+  ...topic,
+  icons: topic.icons.map(
+    (name) =>
+      `${topic.id === "emoji" ? "fluent-emoji-flat" : "lucide"}:${name}`,
+  ),
+}));
 
 /** Лицензии, которые разрешают коммерческое использование: конвейер принимает только их (ADR-0017). */
 export const COMMERCIAL_LICENSES = ["Apache-2.0", "ISC", "MIT"];
@@ -304,4 +473,85 @@ export function withFilters(
   }
   if (filters.commercial) out.set("commercial", "1");
   return out;
+}
+
+/** Второй шаг поиска — по смыслу: ищем, готово, не успели (повторы кончились), недоступен. */
+export type MeaningStep = "pending" | "done" | "slow" | "off";
+
+/**
+ * Строка статуса выдачи (ADR-0040; макета нет — варианты прототипом, выбор владельца 9 декабря 2026: «Шаги»
+ * и «Пометка ≈»). Два шага поиска — по словам и по смыслу — метками; по словам ничего — лаймовая пометка
+ * «≈ По смыслу». Полная выдача сразу, без ожидания, — без меток: шаги, которых человек не ждал, — шум.
+ */
+export type SearchStatus =
+  | { kind: "none" }
+  | { kind: "steps"; words: number; meaning: MeaningStep; added: number }
+  | { kind: "meaning-only" };
+
+export interface StatusInput {
+  /** Выдача по словам, полная досчитывается. */
+  repeating: boolean;
+  /** Повторы кончились, а полной нет. */
+  slow: boolean;
+  semantic: Semantic;
+  matched: boolean;
+  /** Карточек на этой странице. */
+  cards: number;
+  page: number;
+  /**
+   * Полная выдача пришла после выдачи по словам этого запроса, и метки «готово» ещё видны: сколько было по
+   * словам и сколько добавил поиск по смыслу.
+   */
+  refined?: { words: number; added: number } | undefined;
+}
+
+export function searchStatus(s: StatusInput): SearchStatus {
+  if (s.repeating) {
+    return { kind: "steps", words: s.cards, meaning: "pending", added: 0 };
+  }
+  if (s.slow)
+    return { kind: "steps", words: s.cards, meaning: "slow", added: 0 };
+  if (s.semantic === "text" && s.cards > 0) {
+    return { kind: "steps", words: s.cards, meaning: "off", added: 0 };
+  }
+  if (!s.matched && s.cards > 0 && s.page === 1)
+    return { kind: "meaning-only" };
+  if (s.refined !== undefined) {
+    return {
+      kind: "steps",
+      words: s.refined.words,
+      meaning: "done",
+      added: s.refined.added,
+    };
+  }
+  return { kind: "none" };
+}
+
+/** Сколько карточек полной выдачи добавил поиск по смыслу: их не было в выдаче по словам. */
+export function addedByMeaning(
+  words: readonly string[],
+  full: readonly string[],
+): number {
+  const seen = new Set(words);
+  return full.filter((icon) => !seen.has(icon)).length;
+}
+
+/** Фраза строки статуса для экранного диктора: метки он не читает. Пусто — молчать. */
+export function statusSpeech(status: SearchStatus, t: Dictionary): string {
+  if (status.kind !== "steps") return "";
+  const n = (text: string, value: number) => text.replace("{n}", String(value));
+  switch (status.meaning) {
+    case "pending":
+      return status.words > 0
+        ? n(t.searchSaysPending, status.words)
+        : t.searchSaysPendingNone;
+    case "done":
+      return status.added > 0
+        ? n(t.searchSaysDone, status.added)
+        : t.searchSaysDoneNone;
+    case "slow":
+      return t.searchSaysSlow;
+    case "off":
+      return t.searchSaysOff;
+  }
 }
