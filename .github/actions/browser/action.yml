@@ -1,0 +1,105 @@
+# Браузер для проверок CI (ADR-0035): общий шаг браузерных задач ci.yml. Chrome — установленный в
+# образе ubuntu-latest, Firefox и WebKit — сборки Playwright с системными библиотеками.
+#
+# Сборки Playwright — в кэше по версии Playwright и версии Ubuntu: WebKit у Playwright свой под каждую
+# версию системы, а сборку, которая уже лежит в папке, playwright install не заменяет (ноябрь 2026).
+#
+# Системные библиотеки (apt: у Firefox около 55 МБ, у WebKit около 176 МБ) раньше скачивались с
+# зеркала Ubuntu при каждом запуске. С начала ноября 2026 зеркало четыре раза отдавало по 50 КБ/с или
+# зависало, и задача шла 20–45 минут. Теперь скачанное лежит в кэше и обновляется раз в неделю, а с
+# зеркала идут только списки пакетов. Установка — от root под таймаутом: зависшую попытку таймаут
+# гасит вместе с apt-get, а следующая докачивает начатое (ускорение CI, 9 декабря 2026).
+name: Браузер для проверок
+description: Chrome из образа или Firefox и WebKit из Playwright с системными библиотеками из кэша
+inputs:
+  browser:
+    description: chrome, firefox или webkit
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Chrome
+      if: inputs.browser == 'chrome'
+      shell: bash
+      run: google-chrome --version
+    - name: Версия системы и неделя
+      id: os
+      if: inputs.browser != 'chrome'
+      shell: bash
+      run: |
+        . /etc/os-release
+        echo "version=$ID-$VERSION_ID" >> "$GITHUB_OUTPUT"
+        echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+    - name: Кэш браузеров Playwright
+      id: playwright
+      if: inputs.browser != 'chrome'
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ steps.os.outputs.version }}-${{ inputs.browser }}-${{ hashFiles('packages/pipeline/package.json') }}
+    # Ключ — неделя: в новую неделю берётся прошлая копия, докачиваются только обновлённые пакеты, и
+    # копия сохраняется под новым ключом.
+    - name: Кэш системных библиотек
+      id: apt
+      if: inputs.browser != 'chrome'
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.cache/apt-archives
+        key: apt-${{ steps.os.outputs.version }}-${{ inputs.browser }}-${{ steps.os.outputs.week }}
+        restore-keys: apt-${{ steps.os.outputs.version }}-${{ inputs.browser }}-
+    - name: Браузер и системные библиотеки
+      if: inputs.browser != 'chrome'
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: |
+        set -euo pipefail
+        # Сборка браузера — из кэша выше или с сервера Playwright.
+        pnpm --filter @iconavo-ui/pipeline exec playwright install "$BROWSER"
+        # Скачанное apt оставляет у себя, в /var/cache/apt/archives: оттуда — в кэш, из кэша — обратно.
+        echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99iconavo-keep-debs > /dev/null
+        archives="$HOME/.cache/apt-archives"
+        mkdir -p "$archives"
+        if compgen -G "$archives/*.deb" > /dev/null; then
+          echo "Из кэша: $(find "$archives" -name '*.deb' | wc -l) пакетов, $(du -sh "$archives" | cut -f1)"
+          sudo cp "$archives"/*.deb /var/cache/apt/archives/
+        fi
+        # Библиотеки ставит сам Playwright (apt-get update, затем install) — от root, чтобы таймаут погасил
+        # и apt-get. Три попытки по 8 минут; перед повтором — dpkg --configure -a на случай прерванной
+        # установки.
+        node="$(command -v node)"
+        cli="$PWD/packages/pipeline/node_modules/playwright/cli.js"
+        for attempt in 1 2 3; do
+          if sudo timeout --kill-after=30s 8m "$node" "$cli" install-deps "$BROWSER"; then
+            break
+          fi
+          if [ "$attempt" = 3 ]; then
+            echo "::error::Системные библиотеки ($BROWSER) не поставились за три попытки по 8 минут"
+            exit 1
+          fi
+          echo "::warning::Системные библиотеки ($BROWSER): попытка $attempt не удалась или шла дольше 8 минут — ещё раз"
+          sudo dpkg --configure -a || true
+        done
+        # В кэш — то, что лежит у apt, без версий, которых уже нет в списках пакетов.
+        sudo apt-get autoclean -qq
+        rm -rf "$archives"
+        mkdir -p "$archives"
+        if compgen -G "/var/cache/apt/archives/*.deb" > /dev/null; then
+          cp /var/cache/apt/archives/*.deb "$archives"/
+        fi
+        echo "Для кэша: $(find "$archives" -name '*.deb' | wc -l) пакетов, $(du -sh "$archives" | cut -f1)"
+    # Кэши — сразу после установки, а не в конце задачи: сохранятся, даже если сама проверка
+    # покраснеет. Одновременные задачи одного браузера сохраняют под одним ключом — успевает первая, у
+    # остальных предупреждение.
+    - name: Кэш браузеров Playwright — сохранить
+      if: inputs.browser != 'chrome' && steps.playwright.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ steps.os.outputs.version }}-${{ inputs.browser }}-${{ hashFiles('packages/pipeline/package.json') }}
+    - name: Кэш системных библиотек — сохранить
+      if: inputs.browser != 'chrome' && steps.apt.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.cache/apt-archives
+        key: apt-${{ steps.os.outputs.version }}-${{ inputs.browser }}-${{ steps.os.outputs.week }}

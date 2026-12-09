@@ -28,6 +28,7 @@ import {
   renderVisualPage,
   type VisualCell,
 } from "./page.js";
+import { partPages, type VisualPart, WHOLE } from "./part.js";
 import type { VisualServer } from "./server.js";
 
 /** Чем рисует пакет: тег или компонент React. */
@@ -42,6 +43,7 @@ export interface Mismatch {
 
 export interface SetResult {
   set: string;
+  /** Сколько имён сравнено — у части сравнения (--part) только имена её страниц. */
   names: number;
   ms: number;
   /** Сколько имён разошлось с эталоном больше допуска у тега и у React. */
@@ -58,6 +60,8 @@ export const allowed = (cell: { width: number; height: number }) =>
 
 export interface VisualResult {
   browser: BrowserName;
+  /** Часть страниц (--part=i/n, CI); нет — всё сравнение. */
+  part?: VisualPart;
   /** Браузер не запустился или страница не открылась — почему. */
   failure?: string;
   sets: SetResult[];
@@ -108,6 +112,8 @@ export async function loadReact(root: string): Promise<ReactKit> {
 export interface VisualOptions {
   sets: CdnSet[];
   browsers: readonly BrowserName[];
+  /** Только эта часть страниц (--part=i/n): каждая n-я страница всех наборов по порядку. */
+  part?: VisualPart;
   server: VisualServer;
   react: ReactKit;
   log?: (line: string) => void;
@@ -133,10 +139,14 @@ const uri = (image: Image) => pngDataUri(image.data, image.width, image.height);
 /** Отличия в допуске с картинками — не больше на набор и вид отрисовки: только примеры. */
 const NOISE_SHOWN = 8;
 
-/** Один набор в одном браузере: страницы по CHUNK имён, снимок и сравнение по клеткам. */
+/**
+ * Один набор в одном браузере: страницы по CHUNK имён — те, что начинаются с `froms` (все или страницы
+ * части), снимок и сравнение по клеткам.
+ */
 async function checkSet(
   browser: Browser,
   set: CdnSet,
+  froms: readonly number[],
   o: VisualOptions,
   problems: string[],
 ): Promise<SetResult> {
@@ -144,7 +154,10 @@ async function checkSet(
   const names = allNames(set.file);
   const result: SetResult = {
     set: set.id,
-    names: names.length,
+    names: froms.reduce(
+      (n, from) => n + Math.min(CHUNK, names.length - from),
+      0,
+    ),
     ms: 0,
     counts: { tag: 0, react: 0 },
     shown: { tag: [], react: [] },
@@ -160,7 +173,7 @@ async function checkSet(
   try {
     const page = await context.newPage();
     const seen = watch(page);
-    for (let from = 0; from < names.length; from += CHUNK) {
+    for (const from of froms) {
       const chunk = names.slice(from, from + CHUNK);
       const cells = [...chunk.map((n) => cellOf(set.file, n)), controlCell()];
       const sets = [chunkSet(set.file, chunk), CONTROL_SET];
@@ -256,12 +269,25 @@ async function checkBrowser(
   name: BrowserName,
   o: VisualOptions,
 ): Promise<VisualResult> {
-  const result: VisualResult = { browser: name, sets: [], problems: [] };
+  const part = o.part ?? WHOLE;
+  const result: VisualResult = {
+    browser: name,
+    ...(part.count > 1 ? { part } : {}),
+    sets: [],
+    problems: [],
+  };
+  // Страницы части по наборам; набор, у которого в части нет страниц, не открывается.
+  const pages = partPages(
+    o.sets.map((set) => allNames(set.file).length),
+    part,
+  );
   let browser: Browser | undefined;
   try {
     browser = await launchBrowser(name, true);
-    for (const set of o.sets) {
-      result.sets.push(await checkSet(browser, set, o, result.problems));
+    for (const [i, set] of o.sets.entries()) {
+      const froms = pages[i] ?? [];
+      if (froms.length === 0) continue;
+      result.sets.push(await checkSet(browser, set, froms, o, result.problems));
     }
   } catch (e) {
     result.failure = (e as Error).message.split("\n")[0];

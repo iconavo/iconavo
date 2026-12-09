@@ -99,6 +99,31 @@ describe("отчёт визуального сравнения", () => {
     expect(html).toContain("<li>WebKit (Safari): WebKit не запустился</li>");
   });
 
+  it("часть сравнения (--part) подписана в терминале, сводке и на странице; без части — подписи нет", () => {
+    const part: VisualResult[] = [
+      {
+        browser: "chrome",
+        part: { index: 2, count: 2 },
+        sets: [set({ names: 1000 })],
+        problems: [],
+      },
+    ];
+    const note =
+      "часть 2 из 2: каждая 2-я страница всех наборов, начиная с 2-й; в «Имён» — имена этих страниц";
+    expect(formatVisual(part)[0]).toBe(`Сравнение — ${note}.`);
+    const md = markdownVisual(part);
+    expect(md).toContain(
+      "### Визуальное сравнение (pnpm visual), часть 2 из 2",
+    );
+    expect(md).toContain(`Сравнение — ${note}.`);
+    expect(md).toContain("| lucide | 1000 | 0 / 0 |");
+    expect(renderVisualReport(part)).toContain(
+      `<p><strong>Сравнение — ${note}.</strong>`,
+    );
+    expect(markdownVisual(results)).not.toContain("часть");
+    expect(formatVisual(results).join("\n")).not.toContain("Сравнение —");
+  });
+
   it("всё совпало — зелёный итог без разделов расхождений", () => {
     const ok: VisualResult[] = [
       { browser: "firefox", sets: [set({})], problems: [] },
