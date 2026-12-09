@@ -17872,7 +17872,38 @@
       ]
     },
     "calendar-rss": {
+      "en": {
+        "description": "A calendar outline with binding rings on top and an RSS wave symbol at the bottom right, meaning event feed or schedule subscription.",
+        "synonyms": [
+          "calendar feed",
+          "subscribe",
+          "schedule",
+          "events",
+          "date",
+          "agenda",
+          "updates",
+          "syndication",
+          "broadcast",
+          "upcoming"
+        ]
+      },
       "fingerprint": "21bb51f27c2b",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена кнопка календаря с кольцами сверху и значком RSS справа внизу; обозначает подписку на расписание или обновления событий.",
+        "synonyms": [
+          "календарь",
+          "подписка",
+          "лента",
+          "расписание",
+          "события",
+          "обновления",
+          "дата",
+          "рсс",
+          "трансляция",
+          "уведомления"
+        ]
+      },
       "tags": [
         "day",
         "date",
@@ -18215,7 +18246,36 @@
       ]
     },
     "camcorder": {
+      "en": {
+        "description": "Draws a camcorder with a round lens and body, indicating video recording or filming.",
+        "synonyms": [
+          "video camera",
+          "camera",
+          "video",
+          "recording",
+          "filming",
+          "movie camera",
+          "lens",
+          "footage",
+          "record video"
+        ]
+      },
       "fingerprint": "2fecacab9b74",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображает видеокамеру с объективом и корпусом, обозначает запись видео.",
+        "synonyms": [
+          "видеокамера",
+          "камера",
+          "видео",
+          "запись",
+          "съёмка",
+          "кинокамера",
+          "объектив",
+          "фильм",
+          "снять видео"
+        ]
+      },
       "tags": [
         "camera",
         "video",
@@ -18229,7 +18289,34 @@
       ]
     },
     "camcorder-off": {
+      "en": {
+        "description": "A camcorder crossed out by a diagonal line, meaning video recording is off, disabled, or unavailable.",
+        "synonyms": [
+          "video off",
+          "camera disabled",
+          "no recording",
+          "recording blocked",
+          "camcorder crossed",
+          "video unavailable",
+          "filming forbidden",
+          "stop recording"
+        ]
+      },
       "fingerprint": "1a1ba78e7072",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена видеокамера, перечеркнутая диагональной линией; значок означает, что запись или видео отключены или недоступны.",
+        "synonyms": [
+          "видеокамера",
+          "запись выключена",
+          "камера отключена",
+          "видео запрещено",
+          "без записи",
+          "перечеркнутая камера",
+          "съёмка запрещена",
+          "заблокировать видео"
+        ]
+      },
       "tags": [
         "camera",
         "video",
@@ -53378,7 +53465,38 @@
       ]
     },
     "image-exclamation-point": {
+      "en": {
+        "description": "A picture frame with a sun and mountain shapes plus an exclamation mark, signaling a warning about an image problem.",
+        "synonyms": [
+          "picture",
+          "photo",
+          "image",
+          "alert",
+          "warning",
+          "error",
+          "caution",
+          "exclamation mark",
+          "broken image",
+          "corrupted photo"
+        ]
+      },
       "fingerprint": "c9522dadfad3",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Рамка изображения с кругом солнца, горами и вертикальным восклицательным знаком справа, означает предупреждение о проблеме с картинкой.",
+        "synonyms": [
+          "картинка",
+          "фото",
+          "изображение",
+          "предупреждение",
+          "ошибка",
+          "внимание",
+          "восклицательный знак",
+          "опасность",
+          "повреждённое фото",
+          "неверное изображение"
+        ]
+      },
       "tags": [
         "picture",
         "photo",
