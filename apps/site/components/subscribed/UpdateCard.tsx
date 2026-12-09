@@ -15,6 +15,7 @@ import { countOf, formatDate, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import {
   type GroupKind,
+  groupOpen,
   PREVIEW_GUESS_COLUMNS,
   previewColumns,
   previewFit,
@@ -117,13 +118,14 @@ function Preview({
   );
 }
 
-/** Группа изменений: Added и Changed раскрыты, Renamed и Removed свёрнуты; Copy — имена списком. */
+/**
+ * Группа изменений: короткие Added и Changed раскрыты, длинные (больше GROUP_OPEN_MAX имён), Renamed и
+ * Removed — свёрнуты (groupOpen, решение владельца 9 декабря 2026); Copy — имена списком, и у свёрнутой.
+ */
 function ChangeGroup({ lang, group }: { lang: Lang; group: UpdateGroup }) {
   const t = DICTIONARIES[lang];
   const id = useId();
-  const [open, setOpen] = useState(
-    group.kind === "added" || group.kind === "changed",
-  );
+  const [open, setOpen] = useState(() => groupOpen(group));
   const [copied, setCopied] = useState(false);
   const label = t[GROUP_LABELS[group.kind]];
   useEffect(() => {

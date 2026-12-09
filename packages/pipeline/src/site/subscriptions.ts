@@ -4,7 +4,8 @@
 // Сценарий: гость — «Subscribe» и ссылка «Subscribed», подписки сайт не спрашивает; гость нажимает
 // «Subscribe» на /lucide — окно входа; после регистрации подписка оформляется сама («Subscribed to Lucide»),
 // после перезагрузки кнопка — «Subscribed»; раздел из левой панели: вкладки, карточки как в журнале, «New»
-// от прошлого визита, превью в два ряда с «+N», панель иконки по щелчку, свёрнутый Renamed, Copy (Chrome),
+// от прошлого визита, превью в два ряда с «+N», панель иконки по щелчку и её прогрев, короткие группы
+// раскрыты, длинные, Renamed и Removed свёрнуты (feedScrollProblems), Copy (Chrome),
 // «Show earlier updates»; вторая подписка — порядок вкладок и фильтр; отписка с «Undo»; без подписок —
 // пустой экран; гость — вход; телефон без прокрутки вбок; axe в обеих темах; CSP и консоль. Контрольная
 // поломка: ответ сервиса на подписку подменён «успехом» — после перезагрузки подписки нет.
@@ -346,30 +347,7 @@ async function feedProblems(
     }
   }
 
-  // Renamed и Removed свёрнуты, щелчок раскрывает.
-  const folded = page
-    .locator(
-      '.update-group:is([data-kind="renamed"], [data-kind="removed"]) .update-group-toggle',
-    )
-    .first();
-  if ((await folded.count()) > 0) {
-    no(
-      (await folded.getAttribute("aria-expanded")) === "false",
-      "Renamed или Removed раскрыты сразу",
-    );
-    await folded.click();
-    no(
-      (await folded.getAttribute("aria-expanded")) === "true",
-      "Renamed или Removed не раскрываются",
-    );
-  }
-  no(
-    (await page
-      .locator('.update-group[data-kind="added"] .update-group-toggle')
-      .first()
-      .getAttribute("aria-expanded")) !== "false",
-    "Added свёрнут",
-  );
+  // Какие группы раскрыты сразу и щелчок по длинной — в «лента не прыгает» (feedScrollProblems, groupProblems).
 
   // «Show earlier updates» — ещё порция.
   if (expected.length > FEED_PAGE) {
@@ -580,7 +558,7 @@ export async function checkSubscriptions(
   }
   return problems.length === 0
     ? pass(
-        "гость — «Subscribe» и ссылка «Subscribed» без запросов, окно входа, после входа подписка сама и «Subscribed» после перезагрузки; раздел: вкладки, карточки как в журнале, «New» от прошлого визита, превью в два ряда и «+N», панель, свёрнутые Renamed и Removed, Copy (Chrome), «Show earlier updates»; вторая подписка — порядок вкладок и фильтр; отписка и «Undo»; пустой экран; гость — вход; телефон; axe; CSP",
+        "гость — «Subscribe» и ссылка «Subscribed» без запросов, окно входа, после входа подписка сама и «Subscribed» после перезагрузки; раздел: вкладки, карточки как в журнале, «New» от прошлого визита, превью в два ряда и «+N», панель и её прогрев, короткие Added и Changed раскрыты, длинные, Renamed и Removed свёрнуты, Copy (Chrome), «Show earlier updates»; вторая подписка — порядок вкладок и фильтр; отписка и «Undo»; пустой экран; гость — вход; телефон; axe; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }

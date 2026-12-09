@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Release } from "./catalog";
 import {
   feedOf,
+  GROUP_OPEN_MAX,
+  groupOpen,
   groupsOf,
   newsOf,
   previewColumns,
@@ -107,6 +109,19 @@ describe("лента Subscribed (шаг 3 фазы 5, PR 5б)", () => {
     expect(previewFit(5, 24)).toEqual({ shown: 5, more: 0 });
     expect(previewFit(48, 24)).toEqual({ shown: 48, more: 0 });
     expect(previewFit(30, 7)).toEqual({ shown: 13, more: 17 });
+  });
+
+  it("раскрыты сразу только короткие Added и Changed — до 24 имён; Renamed и Removed свёрнуты (9 декабря 2026)", () => {
+    const names = (n: number) => Array.from({ length: n }, (_, i) => `i${i}`);
+    expect(GROUP_OPEN_MAX).toBe(24);
+    expect(groupOpen({ kind: "added", names: names(1) })).toBe(true);
+    expect(groupOpen({ kind: "added", names: names(24) })).toBe(true);
+    expect(groupOpen({ kind: "added", names: names(25) })).toBe(false);
+    expect(groupOpen({ kind: "added", names: names(317) })).toBe(false);
+    expect(groupOpen({ kind: "changed", names: names(24) })).toBe(true);
+    expect(groupOpen({ kind: "changed", names: names(25) })).toBe(false);
+    expect(groupOpen({ kind: "renamed", names: names(1) })).toBe(false);
+    expect(groupOpen({ kind: "removed", names: names(1) })).toBe(false);
   });
 });
 

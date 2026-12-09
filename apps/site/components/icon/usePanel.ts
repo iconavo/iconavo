@@ -28,7 +28,7 @@ import { plainClick } from "../catalog/Chips";
 /** Класс ссылок-карточек сеток: по нему ищется карточка для возврата фокуса. */
 export const CARD_LINK = "icon-card-link";
 /** Иконки-ссылки страниц с панелью: карточки сеток и иконки превью выпусков («Что нового», Subscribed). */
-const ICON_LINKS = [CARD_LINK, "update-icon"] as const;
+export const ICON_LINKS = [CARD_LINK, "update-icon"] as const;
 
 /** Карточка иконки на странице по имени; поиск без селекторов-строк. */
 function cardOf(name: string): HTMLElement | undefined {

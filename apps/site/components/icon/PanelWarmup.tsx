@@ -5,18 +5,23 @@
 // свободна, — и переезд карточек, который идёт по часам, после паузы почти кончался. Повторные открытия —
 // гладкие, и в других вкладках того же браузера тоже: видеокарта одна на весь браузер.
 //
-// Здесь эта работа делается заранее, пока страница простаивает: копия панели для первой иконки сетки
+// Здесь эта работа делается заранее, пока страница простаивает: копия панели для первой иконки страницы
 // рисуется один раз вне раскладки, почти прозрачной (совсем прозрачное браузер не рисует — прогрева не было
 // бы), три кадра — и убирается. Копия — div, а не aside, inert и aria-hidden: не фокусируется, не читается,
 // проверки доступности её не видят; у неё нет Esc, фокуса и запроса /icon (IconPanel, warmup). Прогрев — один
 // на вкладку; панель открыли раньше — он уже не нужен.
+//
+// Первая иконка — карточка сетки (набор, поиск) или иконка превью выпуска («Что нового», Subscribed; решение
+// владельца 9 декабря 2026). Копия ждёт, пока она нарисуется: тогда рисунок уже есть в браузере, и превью
+// копии рисуются сразу, без запроса. Выдача поиска и лента Subscribed приходят после загрузки — ожидание
+// не дольше WARMUP_SEARCH_MS.
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { PanelSet } from "../../lib/catalog";
 import type { Lang } from "../../lib/i18n";
 import { IconPanel } from "./IconPanel";
-import { CARD_LINK } from "./usePanel";
+import { ICON_LINKS } from "./usePanel";
 
 /** Сколько ждать простоя страницы: дольше — прогрев всё равно идёт. */
 export const WARMUP_IDLE_MS = 2000;
@@ -24,8 +29,14 @@ export const WARMUP_IDLE_MS = 2000;
 /** Без requestIdleCallback (Safari) — пауза после монтирования. */
 const WARMUP_FALLBACK_MS = 1000;
 
-/** Сколько раз искать карточку, если сетки ещё нет (выдача поиска приходит после загрузки). */
-const WARMUP_TRIES = 5;
+/** Сколько ждать первую иконку, пока её нет или она не нарисована: дальше прогрева не будет. */
+export const WARMUP_SEARCH_MS = 5000;
+
+/**
+ * Пауза перед следующим поиском: пока страница ждёт сеть, простой наступает раз в десятки миллисекунд, и
+ * без паузы поиски шли бы впустую один за другим.
+ */
+const WARMUP_RETRY_MS = 250;
 
 /**
  * Кадров, пока копия на странице: в первом она рисуется, следующие видеокарта отдаёт, только когда всё
@@ -47,7 +58,29 @@ function whenIdle(run: () => void): () => void {
   return () => window.clearTimeout(timer);
 }
 
-/** Копия панели для прогрева — у сетки, которая открывает панель (набор, поиск). */
+/**
+ * Первая иконка-ссылка страницы (карточка сетки или иконка превью выпуска) и нарисована ли она — у её <svg>
+ * есть рисунок. Без селекторов-строк, как у usePanel; «+N» превью — кнопка без data-icon, она не в счёт.
+ */
+function firstIcon(): { name: string; drawn: boolean } | undefined {
+  for (const link of ICON_LINKS) {
+    for (const el of Array.from(document.getElementsByClassName(link))) {
+      if (!(el instanceof HTMLElement) || el.dataset.icon === undefined) {
+        continue;
+      }
+      const svg = el.getElementsByTagName("svg")[0];
+      return {
+        name: el.dataset.icon,
+        drawn: svg !== undefined && svg.childNodes.length > 0,
+      };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Копия панели для прогрева — у страниц, где иконки открывают панель: сетки набора и поиска, ленты выпусков.
+ */
 export function PanelWarmup({
   lang,
   sets,
@@ -67,19 +100,20 @@ export function PanelWarmup({
       return;
     }
     if (warmed) return;
-    let tries = WARMUP_TRIES;
+    const until = performance.now() + WARMUP_SEARCH_MS;
     let cancel = noop;
     const start = () => {
-      // Первая карточка сетки — без селекторов-строк, как у usePanel.
-      const card = document.getElementsByClassName(CARD_LINK)[0];
-      const name = card instanceof HTMLElement ? card.dataset.icon : undefined;
-      if (name !== undefined) {
+      const first = firstIcon();
+      if (first?.drawn) {
         warmed = true;
-        setIcon(name);
+        setIcon(first.name);
         return;
       }
-      tries -= 1;
-      if (tries > 0) cancel = whenIdle(start);
+      if (performance.now() > until) return;
+      const timer = window.setTimeout(() => {
+        cancel = whenIdle(start);
+      }, WARMUP_RETRY_MS);
+      cancel = () => window.clearTimeout(timer);
     };
     cancel = whenIdle(start);
     return () => cancel();
