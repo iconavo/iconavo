@@ -224,9 +224,18 @@ const MANUAL_MS = 1000;
  * кадр и прыгала назад. Режим восстановления он читает в этот момент, поэтому на шаге панели у записи, на
  * которую пришли, ставится "manual", а через MANUAL_MS (или раньше — при щелчке и клавише, до перехода на
  * другую страницу) — снова "auto". Возвращает отписку.
+ *
+ * Подписка — одна на вкладку, из каркаса (components/shell/PanelSteps.tsx): popstate сайт должен услышать
+ * раньше маршрутизатора Next.js (9 декабря 2026). Подписка со страницы после перехода по сайту стояла позади
+ * него: React отрисовывал переход прямо в его обработчике popstate, о новом адресе сайт узнавал (URL_EVENT
+ * от UrlWatch) раньше своего popstate, и шаг панели не узнавался — страница уезжала к месту открытия
+ * панели, вплоть до самого верха. Если так всё же выйдет, «до» — адрес, показанный перед новым (previous).
+ * Переход на другую страницу сайта URL_EVENT не шлёт — о нём каркас сообщает через sync.
  */
-export function keepScrollOnPanelSteps(): () => void {
+export function keepScrollOnPanelSteps(): PanelSteps {
   let shown = address();
+  /** Адрес, показанный перед shown. */
+  let previous = shown;
   let frame = 0;
   let manual = 0;
   const auto = () => {
@@ -237,12 +246,17 @@ export function keepScrollOnPanelSteps(): () => void {
     for (const type of LEAVE) window.removeEventListener(type, auto, true);
   };
   const onUrl = () => {
-    shown = address();
+    const now = address();
+    if (now === shown) return;
+    previous = shown;
+    shown = now;
   };
   const onStep = () => {
-    const before = shown;
-    shown = address();
-    if (!panelStep(before, shown)) return;
+    const now = address();
+    const before = now === shown ? previous : shown;
+    previous = before;
+    shown = now;
+    if (!panelStep(before, now)) return;
     const top = window.scrollY;
     window.clearTimeout(manual);
     window.history.scrollRestoration = "manual";
@@ -260,10 +274,19 @@ export function keepScrollOnPanelSteps(): () => void {
   };
   window.addEventListener("popstate", onStep);
   window.addEventListener(URL_EVENT, onUrl);
-  return () => {
-    cancelAnimationFrame(frame);
-    auto();
-    window.removeEventListener("popstate", onStep);
-    window.removeEventListener(URL_EVENT, onUrl);
+  return {
+    stop: () => {
+      cancelAnimationFrame(frame);
+      auto();
+      window.removeEventListener("popstate", onStep);
+      window.removeEventListener(URL_EVENT, onUrl);
+    },
+    sync: onUrl,
   };
+}
+
+/** Подписка на шаги панели: отписка и новый адрес после перехода на другую страницу сайта. */
+export interface PanelSteps {
+  stop: () => void;
+  sync: () => void;
 }

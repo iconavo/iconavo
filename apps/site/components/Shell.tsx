@@ -10,6 +10,7 @@ import { ButtonLight } from "./shell/ButtonLight";
 import { HotKey } from "./shell/HotKey";
 import { MenuController } from "./shell/Menu";
 import { PageView } from "./shell/PageView";
+import { PanelSteps } from "./shell/PanelSteps";
 import { ScrollbarActivity } from "./shell/ScrollbarActivity";
 import { SelectMotion } from "./shell/SelectMotion";
 import { Sidebar } from "./shell/Sidebar";
@@ -45,6 +46,7 @@ export function Shell({
       <ButtonLight />
       <SelectMotion />
       <SmoothWheel />
+      <PanelSteps />
       <PageView />
       <a className="skip-link" href="#content">
         {DICTIONARIES[lang].skip}
