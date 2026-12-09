@@ -120,8 +120,9 @@ jobs:
           exit "$status"
 
   # Браузерные проверки (ADR-0035, шаг 9 фазы 3): каждый браузер — своей задачей, параллельно. Сеть не
-  # нужна: хосты иконок — превью API на этой же машине. Chrome — установленный в образе ubuntu-latest
-  # (channel: "chrome"), Firefox и WebKit — сборки Playwright с системными библиотеками.
+  # нужна: хосты иконок — превью API на этой же машине. Браузер ставит общий шаг .github/actions/browser:
+  # Chrome — установленный в образе ubuntu-latest (channel: "chrome"), Firefox и WebKit — сборки
+  # Playwright с системными библиотеками из кэша.
   browser:
     name: browser (${{ matrix.browser }})
     runs-on: ubuntu-latest
@@ -130,8 +131,14 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chrome, firefox, webkit]
+        # Сравнение иконок в Chrome идёт в 6–8 раз дольше, чем в Firefox и WebKit: здесь — его первая
+        # половина страниц, вторая — задача visual, параллельно (9 декабря 2026).
+        include:
+          - browser: chrome
+            visual: 1/2
     env:
       BROWSER: ${{ matrix.browser }}
+      VISUAL_PART: ${{ matrix.visual || '1/1' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -142,38 +149,20 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Сборки браузеров Playwright — по его версии в package.json конвейера и по версии Ubuntu: WebKit у
-      # Playwright свой под каждую версию системы (webkit-ubuntu-24.04, webkit-ubuntu-26.04), а сборку,
-      # которая уже лежит в папке, playwright install не заменяет. Без версии системы в ключе машина с 26.04
-      # получала из кэша сборку от 24.04, и WebKit не запускался (ноябрь 2026, ubuntu-latest перешёл на 26.04).
-      # Системные библиотеки (--with-deps, apt) ставятся при каждом запуске: их кэш не хранит.
-      - name: Версия системы
-        id: os
-        if: matrix.browser != 'chrome'
-        run: . /etc/os-release && echo "version=$ID-$VERSION_ID" >> "$GITHUB_OUTPUT"
-      - name: Кэш браузеров Playwright
-        if: matrix.browser != 'chrome'
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.os.outputs.version }}-${{ matrix.browser }}-${{ hashFiles('packages/pipeline/package.json') }}
       - name: Браузер
-        run: |
-          if [ "$BROWSER" = chrome ]; then
-            google-chrome --version
-          else
-            pnpm --filter @iconavo-ui/pipeline exec playwright install --with-deps "$BROWSER"
-          fi
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
       - name: Тег (pnpm sandbox --check)
         run: pnpm sandbox --check --browser="$BROWSER"
       # Каждая проверка идёт, даже если предыдущая упала: на странице запуска видно всё сразу.
       - name: React и пример на Next.js (pnpm example --check)
         if: success() || failure()
         run: pnpm example --check --browser="$BROWSER"
-      # Каждое имя пяти наборов через тег и React рядом с SVG статики (ADR-0035).
+      # Каждое имя наборов через тег и React рядом с SVG статики (ADR-0035).
       - name: Визуальное сравнение (pnpm visual)
         if: success() || failure()
-        run: pnpm visual --browser="$BROWSER"
+        run: pnpm visual --browser="$BROWSER" --part="$VISUAL_PART"
       # Сетка выбора MCP Apps (шаг 11 фазы 4, ADR-0045): вид в рамке со строгой политикой спецификации.
       - name: Сетка выбора в чате (pnpm mcp picker --check)
         if: success() || failure()
@@ -185,18 +174,21 @@ jobs:
             if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
           done
       # Страницы без архива открываются в браузере. Копии — вне .cache: скрытые папки upload-artifact
-      # пропускает.
+      # пропускает. У половины сравнения — своё имя: visual-chrome-1-of-2.html.
       - name: Отчёты — вне .cache
         id: pages
         if: always()
         run: |
           pages="$RUNNER_TEMP/pages"
           mkdir -p "$pages"
+          visual="visual-$BROWSER"
+          if [ "$VISUAL_PART" != 1/1 ]; then visual="$visual-${VISUAL_PART/\//-of-}"; fi
           cp .cache/reports/sandbox/check.html "$pages/sandbox-$BROWSER.html" 2> /dev/null || true
           cp .cache/reports/example/check.html "$pages/example-$BROWSER.html" 2> /dev/null || true
-          cp .cache/reports/visual/index.html "$pages/visual-$BROWSER.html" 2> /dev/null || true
+          cp .cache/reports/visual/index.html "$pages/$visual.html" 2> /dev/null || true
           cp .cache/reports/mcp/picker.html "$pages/picker-$BROWSER.html" 2> /dev/null || true
           echo "pages=$pages" >> "$GITHUB_OUTPUT"
+          echo "visual=$visual" >> "$GITHUB_OUTPUT"
       - name: Отчёт — тег
         if: always()
         uses: actions/upload-artifact@v7
@@ -219,8 +211,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: visual-${{ matrix.browser }}.html
-          path: ${{ steps.pages.outputs.pages }}/visual-${{ matrix.browser }}.html
+          name: ${{ steps.pages.outputs.visual }}.html
+          path: ${{ steps.pages.outputs.pages }}/${{ steps.pages.outputs.visual }}.html
           archive: false
           if-no-files-found: ignore
           retention-days: 14
@@ -234,11 +226,68 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # Остальные половины сравнения иконок (pnpm visual --part, 9 декабря 2026): первая — в задаче browser
+  # того же браузера, страницы делятся по очереди — каждая n-я, поэтому новые наборы попадают в части
+  # сами. Тест workflows.test.ts сверяет, что части браузера — ровно 1…n.
+  visual:
+    name: visual (${{ matrix.browser }}, ${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chrome
+            part: 2/2
+    env:
+      BROWSER: ${{ matrix.browser }}
+      VISUAL_PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Браузер
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
+      - name: Визуальное сравнение (pnpm visual)
+        run: pnpm visual --browser="$BROWSER" --part="$VISUAL_PART"
+      - name: Сводка
+        if: success() || failure()
+        run: |
+          file=.cache/reports/visual/summary.md
+          if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Отчёт — вне .cache
+        id: pages
+        if: always()
+        run: |
+          pages="$RUNNER_TEMP/pages"
+          mkdir -p "$pages"
+          visual="visual-$BROWSER-${VISUAL_PART/\//-of-}"
+          cp .cache/reports/visual/index.html "$pages/$visual.html" 2> /dev/null || true
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+          echo "visual=$visual" >> "$GITHUB_OUTPUT"
+      - name: Отчёт — визуальное сравнение
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.pages.outputs.visual }}.html
+          path: ${{ steps.pages.outputs.pages }}/${{ steps.pages.outputs.visual }}.html
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 14
+
   # Живые примеры (ADR-0050, шаг 10 фазы 3): архивы пакетов этой ветки (pnpm pack) npm ставит в копию
   # каждого примера — как у разработчика; хосты иконок — превью API на этой машине. Сеть нужна только npm
   # — за сторонними пакетами примеров, их держит кэш ~/.npm. Идёт параллельно задаче browser.
-  # 45 минут, как у browser: системные библиотеки Firefox и WebKit (apt) с медленного зеркала Ubuntu ставятся
-  # до 30 минут, и при 30 на саму проверку времени не оставалось (18–19 ноября 2026, ADR-0035).
+  # 45 минут, как у browser: в ноябре системные библиотеки Firefox и WebKit (apt) с медленного зеркала
+  # Ubuntu ставились до 30 минут (18–19 ноября 2026, ADR-0035); с 9 декабря 2026 они в кэше.
   starters:
     name: starters (${{ matrix.browser }})
     runs-on: ubuntu-latest
@@ -265,24 +314,10 @@ jobs:
           path: ~/.npm
           key: npm-starters-${{ hashFiles('examples/starters/*/package.json', 'examples/starters/*/package-lock.json') }}
           restore-keys: npm-starters-
-      # Ключ кэша браузеров — как у задачи browser: версии Playwright и Ubuntu.
-      - name: Версия системы
-        id: os
-        if: matrix.browser != 'chrome'
-        run: . /etc/os-release && echo "version=$ID-$VERSION_ID" >> "$GITHUB_OUTPUT"
-      - name: Кэш браузеров Playwright
-        if: matrix.browser != 'chrome'
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.os.outputs.version }}-${{ matrix.browser }}-${{ hashFiles('packages/pipeline/package.json') }}
       - name: Браузер
-        run: |
-          if [ "$BROWSER" = chrome ]; then
-            google-chrome --version
-          else
-            pnpm --filter @iconavo-ui/pipeline exec playwright install --with-deps "$BROWSER"
-          fi
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
       - name: Живые примеры (pnpm starters --check)
         run: pnpm starters --check --browser="$BROWSER"
       - name: Сводка
@@ -310,7 +345,8 @@ jobs:
 
   # Сайт документации (ADR-0050): продакшен-сборка apps/site, хосты иконок — превью API на этой машине;
   # обход страниц, заголовки, ссылки, разделы README, доступность и ширина телефона. Параллельно browser.
-  # 45 минут — как у starters и browser: медленная установка системных библиотек (выше).
+  # Контрольный запуск — своей задачей canary (9 декабря 2026). 45 минут — как у starters и browser.
+  # Кэша .next нет: сайт собирается с чистого листа — кэш Turbopack от другой сборки ронял next build.
   site:
     name: site (${{ matrix.browser }})
     runs-on: ubuntu-latest
@@ -331,27 +367,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Ключ кэша браузеров — как у задачи browser: версии Playwright и Ubuntu.
-      - name: Версия системы
-        id: os
-        if: matrix.browser != 'chrome'
-        run: . /etc/os-release && echo "version=$ID-$VERSION_ID" >> "$GITHUB_OUTPUT"
-      # Кэша .next нет: сайт собирается с чистого листа — кэш Turbopack от другой сборки ронял next build.
-      - name: Кэш браузеров Playwright
-        if: matrix.browser != 'chrome'
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.os.outputs.version }}-${{ matrix.browser }}-${{ hashFiles('packages/pipeline/package.json') }}
       - name: Браузер
-        run: |
-          if [ "$BROWSER" = chrome ]; then
-            google-chrome --version
-          else
-            pnpm --filter @iconavo-ui/pipeline exec playwright install --with-deps "$BROWSER"
-          fi
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
       - name: Сайт (pnpm site --check)
-        run: pnpm site --check --browser="$BROWSER"
+        run: pnpm site --check --browser="$BROWSER" --skip=canary
       - name: Сводка
         if: success() || failure()
         run: |
@@ -375,21 +396,78 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  # Итог браузерных проверок — одно имя для защиты main: тег, пример и сравнение (browser), живые примеры
-  # (starters) и сайт (site). Запускается и после отмены или сбоя: иначе пропущенная задача считалась бы
-  # зелёной.
+  # Контрольный запуск проверки сайта: подложенные поломки — каждую проверка обязана заметить, иначе она
+  # «слепая». Он один идёт около 8 минут, поэтому — своей задачей, параллельно остальной проверке сайта
+  # (9 декабря 2026). Сборка, превью и обход страниц — свои, как у задачи site.
+  canary:
+    name: canary (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Браузер
+        uses: ./.github/actions/browser
+        with:
+          browser: ${{ matrix.browser }}
+      - name: Контрольный запуск (pnpm site --check --only=canary)
+        run: pnpm site --check --browser="$BROWSER" --only=canary
+      - name: Сводка
+        if: success() || failure()
+        run: |
+          file=.cache/reports/site/check.md
+          if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Отчёт — вне .cache
+        id: pages
+        if: always()
+        run: |
+          pages="$RUNNER_TEMP/pages"
+          mkdir -p "$pages"
+          cp .cache/reports/site/check.html "$pages/canary-$BROWSER.html" 2> /dev/null || true
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+      - name: Отчёт — контрольный запуск
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: canary-${{ matrix.browser }}.html
+          path: ${{ steps.pages.outputs.pages }}/canary-${{ matrix.browser }}.html
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Итог браузерных проверок — одно имя для защиты main: тег, пример и сравнение (browser, visual), живые
+  # примеры (starters), сайт (site) и его контрольный запуск (canary). Запускается и после отмены или
+  # сбоя: иначе пропущенная задача считалась бы зелёной. Новая браузерная задача — сюда же: это сверяет
+  # workflows.test.ts.
   browsers:
     if: always()
-    needs: [browser, starters, site]
+    needs: [browser, visual, starters, site, canary]
     runs-on: ubuntu-latest
     steps:
       - name: Все браузерные проверки зелёные
         env:
           BROWSER_RESULT: ${{ needs.browser.result }}
+          VISUAL_RESULT: ${{ needs.visual.result }}
           STARTERS_RESULT: ${{ needs.starters.result }}
           SITE_RESULT: ${{ needs.site.result }}
+          CANARY_RESULT: ${{ needs.canary.result }}
         run: |
-          echo "Тег, пример и сравнение: $BROWSER_RESULT; живые примеры: $STARTERS_RESULT; сайт: $SITE_RESULT"
+          echo "Тег, пример и сравнение: $BROWSER_RESULT; сравнение, другие части: $VISUAL_RESULT; живые примеры: $STARTERS_RESULT; сайт: $SITE_RESULT; контрольный запуск сайта: $CANARY_RESULT"
           test "$BROWSER_RESULT" = success
+          test "$VISUAL_RESULT" = success
           test "$STARTERS_RESULT" = success
           test "$SITE_RESULT" = success
+          test "$CANARY_RESULT" = success

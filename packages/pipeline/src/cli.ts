@@ -13,10 +13,10 @@
 // | pnpm mcp clients [--only=1,2…] [--model=…] [--limits] [--keep]
 // | pnpm sandbox [--port=N] [--browser=chrome|firefox|webkit | --check]
 // | pnpm example [--port=N] [--prod] [--webpack] | pnpm example --check [--browser=…] [--webpack]
-// | pnpm visual [id…] [--browser=…]
+// | pnpm visual [id…] [--browser=…] [--part=i/n]
 // | pnpm starters <пример> [--browser=…] | pnpm starters [пример…] --check [--browser=…] [--npm]
 // | pnpm starters [пример…] --lock
-// | pnpm site [--port=N] [--prod] [--account] | pnpm site --check [--browser=…] [--only=…] | pnpm site --live [--expect-build=…] [--base=…]
+// | pnpm site [--port=N] [--prod] [--account] | pnpm site --check [--browser=…] [--only=…|--skip=…] | pnpm site --live [--expect-build=…] [--base=…]
 // | pnpm site --refresh [--all] [--base=…] | pnpm site --refresh --wait=N --since=… --sets=… [--base=…]
 // | pnpm release bump [версия] | pnpm release prepare [--first] | pnpm release verify --plan=… [--wait=N]
 // | pnpm analytics [--weeks=N] [--base=…] | pnpm account build | pnpm account preview [--port=N] | pnpm account check [--expect-build=…] [--base=…]
@@ -302,7 +302,6 @@ import {
   checkSite,
   readCacheTags,
   SITE_STEPS,
-  type SiteStep,
   siteCheckFailed,
 } from "./site/check.js";
 import {
@@ -330,6 +329,7 @@ import {
   invalidateGroups,
   waitRefreshed,
 } from "./site/refresh.js";
+import { pickSteps, unknownSteps } from "./site/steps.js";
 import {
   cachedSourceDir,
   fetchSource,
@@ -373,6 +373,7 @@ import {
   setSummary,
   summaryText,
 } from "./update/summary.js";
+import { parsePart, partLabel, type VisualPart } from "./visual/part.js";
 import {
   formatVisual,
   markdownVisual,
@@ -561,6 +562,8 @@ const USAGE = `Использование:
                                       допуск — 0,5% пикселей иконки, больше — расхождение и код 1;
                                       отчёт .cache/reports/visual/index.html и summary.md для CI
       --browser=…                     только chrome, firefox или webkit
+      --part=i/n                      только i-я из n частей страниц: каждая n-я страница всех
+                                      наборов, начиная с i-й (в CI половины Chrome — на двух машинах)
   pnpm starters <пример>              живой пример (${STARTERS_DIR}, фаза 3, шаг 10; ADR-0050): html, react
                                       или next на пакетах этой ветки (pnpm pack) в окне браузера
                                       Playwright; иконки — с живых хостов; закрыть окно — остановить
@@ -585,6 +588,8 @@ const USAGE = `Использование:
       --browser=…                     с --check: только chrome, firefox или webkit
       --only=шаг,…                    с --check: только эти шаги браузерной части — ${SITE_STEPS.join(", ")};
                                       строки остальных — «не проверялось» (для отладки)
+      --skip=шаг,…                    с --check: все шаги, кроме этих (в CI — --skip=canary, а
+                                      контрольный запуск — своей задачей с --only=canary)
       --live                          живой ${LIVE_SITE}: страницы, заголовки, noindex, переходы
       --expect-build=…                с --live: ждать до 3 минут сборку с этой меткой
       --base=…                        с --live и --refresh: другой адрес, https://…
@@ -783,6 +788,9 @@ let refreshWait: number | undefined;
 let refreshSince: number | undefined;
 let refreshSets: string[] | undefined;
 let siteOnly: string[] | undefined;
+let siteSkip: string[] | undefined;
+// pnpm visual --part=i/n (ускорение CI, 9 декабря 2026): i-я из n частей страниц сравнения.
+let visualPart: VisualPart | undefined;
 let analyticsWeeks = DEFAULT_WEEKS;
 let analyticsBase: string | undefined;
 // pnpm mcp clients (шаг 12 фазы 4): сценарии, модель Claude Code, проверка лимитов, папки для разбора.
@@ -942,6 +950,20 @@ for (const flag of flags) {
       siteOnly = (value ?? "").split(",");
       continue;
     }
+    if (name === "--skip" && /^[a-z]+(,[a-z]+)*$/.test(value ?? "")) {
+      siteSkip = (value ?? "").split(",");
+      continue;
+    }
+  }
+  if (command === "visual" && name === "--part") {
+    const part = parsePart(value ?? "");
+    if (part === undefined) {
+      usageError(
+        `--part=${value ?? ""}: нужно i/n — i-я из n частей, 1 ≤ i ≤ n ≤ 99, например --part=1/2.`,
+      );
+    }
+    visualPart = part;
+    continue;
   }
   if (
     (command === "search-page" ||
@@ -1861,11 +1883,12 @@ try {
     });
     const browsers = browserName ? [browserName] : BROWSERS;
     console.log(
-      `Сравниваю: ${sets.map((s) => s.id).join(", ")} — ${browsers.map((b) => BROWSER_TITLES[b]).join(", ")}…`,
+      `Сравниваю: ${sets.map((s) => s.id).join(", ")} — ${browsers.map((b) => BROWSER_TITLES[b]).join(", ")}${visualPart === undefined ? "" : `, ${partLabel(visualPart)} страниц`}…`,
     );
     const results = await checkVisual({
       sets,
       browsers,
+      ...(visualPart === undefined ? {} : { part: visualPart }),
       server,
       react: await loadReact(root),
       log: (line) => console.log(`  ${line}`),
@@ -1901,16 +1924,21 @@ try {
         "--account — только для ручного запуска (с --prod или без него).",
       );
     }
-    if (siteOnly !== undefined) {
-      if (!checkBrowsers) usageError("--only — только вместе с --check.");
-      const unknown = siteOnly.filter(
-        (step) => !(SITE_STEPS as readonly string[]).includes(step),
-      );
+    for (const [flag, steps] of [
+      ["--only", siteOnly],
+      ["--skip", siteSkip],
+    ] as const) {
+      if (steps === undefined) continue;
+      if (!checkBrowsers) usageError(`${flag} — только вместе с --check.`);
+      const unknown = unknownSteps(steps);
       if (unknown.length > 0) {
         usageError(
-          `--only: нет шагов ${unknown.join(", ")}; шаги — ${SITE_STEPS.join(", ")}.`,
+          `${flag}: нет шагов ${unknown.join(", ")}; шаги — ${SITE_STEPS.join(", ")}.`,
         );
       }
+    }
+    if (siteOnly !== undefined && siteSkip !== undefined) {
+      usageError("--only и --skip — что-то одно.");
     }
     if (expectBuild && !siteLive) {
       usageError("--expect-build — только вместе с --live.");
@@ -2179,7 +2207,9 @@ try {
           sections,
           root,
           browsers,
-          ...(siteOnly === undefined ? {} : { only: siteOnly as SiteStep[] }),
+          ...(siteOnly === undefined && siteSkip === undefined
+            ? {}
+            : { only: pickSteps(siteOnly, siteSkip) ?? [] }),
           analytics: () => preview.analytics(),
           account: {
             origin: accountPreview.origin,
@@ -2204,7 +2234,14 @@ try {
       // Та же таблица в Markdown — её кладёт в сводку запуска CI задача site (ci.yml).
       await writeFile(
         join(reportDir, "check.md"),
-        markdownSiteCheck(results),
+        markdownSiteCheck(
+          results,
+          siteOnly !== undefined
+            ? `--only=${siteOnly.join(",")}`
+            : siteSkip !== undefined
+              ? `--skip=${siteSkip.join(",")}`
+              : "",
+        ),
         "utf8",
       );
       console.log(`Отчёт: ${htmlPath}`);

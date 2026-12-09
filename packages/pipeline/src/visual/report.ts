@@ -7,12 +7,24 @@ import { esc, htmlPage } from "../report/html.js";
 import { markdownTable, textTable } from "../report/table.js";
 import { BROWSER_TITLES } from "../sandbox/browser.js";
 import { CHUNK, MAX_SHOWN, SCALE, TOLERANCE } from "./config.js";
+import { partLabel } from "./part.js";
 import {
   type Mismatch,
   type Renderer,
   type VisualResult,
   visualFailed,
 } from "./run.js";
+
+/**
+ * Часть сравнения (--part, CI) словами: «часть 1 из 2 — каждая 2-я страница всех наборов»; всё
+ * сравнение — пустая строка.
+ */
+function partNote(results: VisualResult[]): string {
+  const part = results.find((r) => r.part !== undefined)?.part;
+  return part === undefined
+    ? ""
+    : `${partLabel(part)}: каждая ${part.count}-я страница всех наборов, начиная с ${part.index}-й; в «Имён» — имена этих страниц`;
+}
 
 const RENDERERS: [Renderer, string][] = [
   ["tag", "тег"],
@@ -74,7 +86,11 @@ const summary = (results: VisualResult[]) =>
     : "Итог: все иконки через пакет — тег и React — выглядят так же, как SVG статики, во всех проверенных браузерах.";
 
 export function formatVisual(results: VisualResult[]): string[] {
-  const lines = [textTable(head(results), rows(results), 1)];
+  const note = partNote(results);
+  const lines = [
+    ...(note === "" ? [] : [`Сравнение — ${note}.`, ""]),
+    textTable(head(results), rows(results), 1),
+  ];
   const time = results
     .filter((r) => !r.failure)
     .map(
@@ -102,10 +118,13 @@ export function formatVisual(results: VisualResult[]): string[] {
 export function markdownVisual(results: VisualResult[]): string {
   const smooth = noise(results);
   const list = problems(results);
+  const note = partNote(results);
+  const part = results.find((r) => r.part !== undefined)?.part;
   return [
-    "### Визуальное сравнение (pnpm visual)",
+    `### Визуальное сравнение (pnpm visual)${part === undefined ? "" : `, ${partLabel(part)}`}`,
     "",
     `Каждое имя набора — иконки и алиасы — через тег и React рядом с SVG статики; в ячейках — сколько имён разошлось больше допуска (${tolerance}).`,
+    ...(note === "" ? [] : ["", `Сравнение — ${note}.`]),
     "",
     markdownTable(head(results), rows(results)),
     "",
@@ -185,11 +204,12 @@ export function renderVisualReport(results: VisualResult[]): string {
     .join("\n");
   const mismatches = gallery(results, "shown");
   const examples = gallery(results, "noise");
+  const note = partNote(results);
   return htmlPage(
     "Визуальное сравнение: пакет и SVG статики",
     STYLE,
     `<h1>Визуальное сравнение: пакет и SVG статики</h1>
-<p class="muted">pnpm visual: каждое имя пяти наборов — иконки и алиасы — рисуется тегом &lt;iconavo-icon&gt; и компонентом React (серверный HTML, как у Next.js) рядом с эталоном — тем же SVG-файлом, что отдаёт cdn.iconavo.dev, открытым как картинка. Размер — ${SCALE} px на единицу сетки, страницы по ${CHUNK} имён. Сравнение — pixelmatch с порогом контроля качества: сглаживание краёв он не засчитывает. Расхождение — отличающихся пикселей больше допуска: ${tolerance}. SVG-картинку и тот же SVG в странице браузер сглаживает по-разному, поэтому у иконок с мелкими деталями расходятся несколько пикселей края — это «в допуске». На каждой странице есть контрольная клетка, которую пакет нарочно рисует иначе: проверка обязана её поймать.</p>
+${note === "" ? "" : `<p><strong>Сравнение — ${esc(note)}.</strong> Остальные части — в отчётах других задач того же запуска CI.</p>\n`}<p class="muted">pnpm visual: каждое имя наборов — иконки и алиасы — рисуется тегом &lt;iconavo-icon&gt; и компонентом React (серверный HTML, как у Next.js) рядом с эталоном — тем же SVG-файлом, что отдаёт cdn.iconavo.dev, открытым как картинка. Размер — ${SCALE} px на единицу сетки, страницы по ${CHUNK} имён. Сравнение — pixelmatch с порогом контроля качества: сглаживание краёв он не засчитывает. Расхождение — отличающихся пикселей больше допуска: ${tolerance}. SVG-картинку и тот же SVG в странице браузер сглаживает по-разному, поэтому у иконок с мелкими деталями расходятся несколько пикселей края — это «в допуске». На каждой странице есть контрольная клетка, которую пакет нарочно рисует иначе: проверка обязана её поймать.</p>
 <p class="${failed ? "stop" : "ok"}">${esc(summary(results))}</p>
 ${list.length > 0 ? `<h2>Проблемы</h2><ul>${list.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
 <table><thead><tr>${head(results)
