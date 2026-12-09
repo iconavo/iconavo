@@ -1,7 +1,6 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { useAccountsEnabled } from "../../lib/account";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { usePagePath } from "../../lib/page-path";
 import { PageLink } from "../PageLink";
@@ -21,8 +20,8 @@ const OTHER_SECTIONS = [
 
 /**
  * Разделы боковой панели по макету: Icon Sets, Subscribed, Docs, Tools, Github. Subscribed — раздел
- * подписок (PR 5б), пока аккаунты в закрытом режиме — «Soon», как инструменты. Текущий раздел — по адресу
- * страницы: клиентский компонент, потому что общая раскладка при переходах не пересобирается.
+ * подписок (PR 5б); Tools — «Soon». Текущий раздел — по адресу страницы: клиентский компонент, потому что
+ * общая раскладка при переходах не пересобирается.
  */
 export function SidebarNav({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
@@ -33,7 +32,6 @@ export function SidebarNav({ lang }: { lang: Lang }) {
   };
   const docs = pathname === "/docs" || pathname.startsWith("/docs/");
   const iconSets = !docs && !OTHER_SECTIONS.some(inSection);
-  const accounts = useAccountsEnabled();
   return (
     <nav aria-label={t.mainNav} className="sidebar-nav">
       <ul>
@@ -53,26 +51,19 @@ export function SidebarNav({ lang }: { lang: Lang }) {
           </PageLink>
         </li>
         <li>
-          {accounts ? (
-            <PageLink
-              lang={lang}
-              path="/subscribed"
-              className="sidebar-item"
-              aria-current={inSection("/subscribed") ? "page" : undefined}
-            >
-              <Icon
-                icon="site:add-alert-light"
-                className="sidebar-item-icon"
-                data-live="grow"
-              />
-              <span className="sidebar-label">{t.navSubscribed}</span>
-            </PageLink>
-          ) : (
-            <Soon lang={lang} className="sidebar-item">
-              <Icon icon="site:add-alert-light" className="sidebar-item-icon" />
-              <span className="sidebar-label">{t.navSubscribed}</span>
-            </Soon>
-          )}
+          <PageLink
+            lang={lang}
+            path="/subscribed"
+            className="sidebar-item"
+            aria-current={inSection("/subscribed") ? "page" : undefined}
+          >
+            <Icon
+              icon="site:add-alert-light"
+              className="sidebar-item-icon"
+              data-live="grow"
+            />
+            <span className="sidebar-label">{t.navSubscribed}</span>
+          </PageLink>
         </li>
         <li>
           <PageLink

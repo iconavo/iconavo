@@ -12,12 +12,16 @@ export const DEFAULT_TURNSTILE =
 /** Ключ сайта Turnstile (виджет iconavo.dev, режим Managed) — не секрет: его видит каждая страница. */
 export const TURNSTILE_SITE_KEY = "0x4AAAAAAGViq37MBjv_XEIP";
 
+/** localStorage: в этом браузере входили — после загрузки спросить сервис, кто вошёл (lib/account.ts). */
+export const SIGNED_KEY = "iconavo-signed-in";
+
 /**
- * Открыты ли аккаунты всем. До /security-review — нет (решение владельца 27 ноября 2026): кнопка аккаунта —
- * «Soon» у всех, а у владельца включается особой ссылкой ?accounts=on (lib/account.ts). Сервис всё равно
- * регистрирует только почты из списка закрытого режима.
+ * Скрипт в <head> (components/ThemeScript.tsx): здесь входили — у <html> отметка data-signed-in до первой
+ * отрисовки. Пока сайт не узнал у сервиса, кто вошёл, на месте «Log In» у такого человека — пустой кружок
+ * аватара, а не «Log In» (стили «до проверки сеанса» в app/globals.css): разметка на сервере и при гидратации
+ * одна, выбирают стили (регистрация открыта всем с 9 декабря 2026, ADR-0055).
  */
-export const ACCOUNTS_OPEN = false;
+export const SIGNED_SCRIPT = `try{if(localStorage.getItem(${JSON.stringify(SIGNED_KEY)})!==null)document.documentElement.dataset.signedIn=""}catch(e){}`;
 
 /** Адрес из окружения сборки, если он задан и это http(s); иначе — по умолчанию. */
 export function accountUrl(

@@ -84,9 +84,12 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
-  /** «closed» — регистрируются только адреса ACCOUNT_ALLOWLIST (до /security-review, решение 2). */
+  /**
+   * «open» — регистрация всем (с 9 декабря 2026); иначе — закрытый режим: регистрируются только адреса
+   * ACCOUNT_ALLOWLIST (так было до /security-review, решение 2; теперь это рубильник).
+   */
   ACCOUNT_ACCESS?: string;
-  /** Почты закрытого режима через запятую. */
+  /** Почты закрытого режима через запятую: нужны, только если регистрацию снова закроют. */
   ACCOUNT_ALLOWLIST?: string;
   /** Только у превью и тестов: адрес сайта, адрес сервиса, cookie без __Host-, своя проверка Turnstile. */
   SITE_ORIGIN?: string;

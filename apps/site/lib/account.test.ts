@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { runInNewContext } from "node:vm";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ACCOUNT,
-  accountsSwitch,
   clock,
   digitsOnly,
   googleReturn,
@@ -14,12 +14,14 @@ import {
   type Reply,
   request,
   secondsLeft,
+  sessionStore,
+  signOut,
   userOf,
   validEmail,
   withCaptcha,
   withoutAccountParams,
 } from "./account";
-import { ACCOUNTS_OPEN } from "./account-config";
+import { SIGNED_KEY, SIGNED_SCRIPT } from "./account-config";
 
 /** Подделка fetch: запоминает запросы, отвечает по очереди. */
 function fakeFetch(...replies: (Response | Error)[]) {
@@ -44,22 +46,60 @@ const json = (
     headers: { "content-type": "application/json", ...headers },
   });
 
-describe("закрытый режим (решение владельца 27 ноября 2026)", () => {
-  it("до /security-review интерфейс аккаунтов выключен; включает ?accounts=on", () => {
-    expect(ACCOUNTS_OPEN).toBe(false);
+describe("регистрация открыта всем (9 декабря 2026, ADR-0055)", () => {
+  it("сервис по умолчанию — живой", () => {
     expect(ACCOUNT).toBe("https://account.iconavo.dev");
-    expect(accountsSwitch("?accounts=on")).toBe("on");
-    expect(accountsSwitch("?q=house&accounts=off")).toBe("off");
-    expect(accountsSwitch("?accounts=yes")).toBeUndefined();
-    expect(accountsSwitch("")).toBeUndefined();
+  });
+
+  it("скрипт в <head>: здесь входили — отметка data-signed-in у <html>; нет — нет; хранилище закрыто — тихо", () => {
+    const run = (getItem: (key: string) => string | null) => {
+      const dataset: Record<string, string> = {};
+      runInNewContext(SIGNED_SCRIPT, {
+        localStorage: { getItem },
+        document: { documentElement: { dataset } },
+      });
+      return dataset;
+    };
+    expect(run((key) => (key === SIGNED_KEY ? "1" : null))).toEqual({
+      signedIn: "",
+    });
+    expect(run(() => null)).toEqual({});
+    expect(
+      run(() => {
+        throw new Error("SecurityError");
+      }),
+    ).toEqual({});
+  });
+});
+
+describe("выход", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    sessionStore.set({ status: "unknown" });
+  });
+
+  it("сервис ответил успехом — гость; не ответил или ответил ошибкой — остаёмся: сеанс на сервере мог остаться", async () => {
+    const user = { email: "ann@example.com", name: "Ann" };
+    const cases: [Response | Error, boolean][] = [
+      [json({ success: true }), true],
+      [json({ code: "RATE_LIMITED" }, 429), false],
+      [new Response("<html>", { status: 503 }), false],
+      [new TypeError("Failed to fetch"), false],
+    ];
+    for (const [reply, out] of cases) {
+      sessionStore.set({ status: "signed-in", user });
+      vi.stubGlobal("fetch", fakeFetch(reply).fn);
+      expect(await signOut()).toBe(out);
+      expect(sessionStore.get().status).toBe(out ? "guest" : "signed-in");
+    }
   });
 });
 
 describe("адрес страницы", () => {
   it("служебные параметры уходят, остальные остаются", () => {
-    expect(
-      withoutAccountParams("https://iconavo.dev/lucide?accounts=on&page=2"),
-    ).toBe("https://iconavo.dev/lucide?page=2");
+    // ?accounts=on закрытого режима больше ничего не значит — обычный параметр.
+    const old = "https://iconavo.dev/lucide?accounts=on&page=2";
+    expect(withoutAccountParams(old)).toBe(old);
     expect(
       withoutAccountParams(
         "https://iconavo.dev/ru?account=google-error&error=access_denied&error_description=x",
@@ -89,12 +129,12 @@ describe("адрес страницы", () => {
   });
 
   it("подключение Google возвращает в кабинет — с отметкой исхода", () => {
-    expect(
-      linkUrls("https://iconavo.dev/ru/account?accounts=on&account=linked#x"),
-    ).toEqual({
-      callbackURL: "https://iconavo.dev/ru/account?account=linked",
-      errorCallbackURL: "https://iconavo.dev/ru/account?account=link-error",
-    });
+    expect(linkUrls("https://iconavo.dev/ru/account?account=linked#x")).toEqual(
+      {
+        callbackURL: "https://iconavo.dev/ru/account?account=linked",
+        errorCallbackURL: "https://iconavo.dev/ru/account?account=link-error",
+      },
+    );
     expect(
       withoutAccountParams(
         "https://iconavo.dev/account?account=link-error&error=email_doesn%27t_match",
@@ -105,7 +145,7 @@ describe("адрес страницы", () => {
   it("Google возвращает на эту же страницу, без якоря и служебных параметров", () => {
     expect(
       googleUrls(
-        "https://iconavo.dev/ru/lucide?icon=lucide:house&accounts=on#x",
+        "https://iconavo.dev/ru/lucide?icon=lucide:house&account=google-error&error=x#x",
       ),
     ).toEqual({
       callbackURL: "https://iconavo.dev/ru/lucide?icon=lucide%3Ahouse",

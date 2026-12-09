@@ -11,7 +11,8 @@ name: Сервис аккаунтов
 # Выкладывает только «живой» запуск — из main, не «только показ», и когда main не ушёл вперёд.
 # Секреты окружения account (у API и MCP их нет): CLOUDFLARE_API_TOKEN (Account · Workers Scripts ·
 # Edit), BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, TURNSTILE_SECRET_KEY и
-# ACCOUNT_ALLOWLIST — почты закрытого режима; R2_ACCOUNT_ID — секрет репозитория. Нет секрета — выкладка
+# ACCOUNT_ALLOWLIST — почты закрытого режима (регистрация открыта с 9 декабря 2026, список нужен, только
+# если её снова закроют: ACCOUNT_ACCESS в config.ts); R2_ACCOUNT_ID — секрет репозитория. Нет секрета — выкладка
 # красная. Сменили ключ — ручной запуск с «выложить заново». Функцию, домен account.iconavo.dev и
 # выключенный workers.dev владелец настроил в панели один раз (ADR-0055). Откат — откат PR.
 # Что функция собирается, на каждом PR проверяет CI; PR с правкой этого файла — только показ.

@@ -2,7 +2,7 @@
 
 import { Icon } from "@iconavo-ui/react";
 import { useEffect, useRef, useState } from "react";
-import { openAuth, useAccountsEnabled, useSession } from "../../lib/account";
+import { openAuth, useSession } from "../../lib/account";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { playLive } from "../../lib/live-icons";
 import {
@@ -11,7 +11,6 @@ import {
   useSubscriptions,
 } from "../../lib/subscriptions";
 import { toastStore } from "../../lib/toast";
-import { Soon } from "../shell/Soon";
 
 /** Подписка поменялась не позже чем через столько после нажатия — это ответ на нажатие: значок «хлопает». */
 const POP_WINDOW_MS = 5000;
@@ -19,8 +18,8 @@ const POP_WINDOW_MS = 5000;
 /**
  * «Subscribe to updates» на странице набора (шаг 3 фазы 5, PR 5б; ADR-0055): гость — окно входа, и после
  * входа подписка оформится сама; вошедший — подписка, после неё «Subscribed» с галочкой; повторный щелчок
- * отписывает — сообщение с «Undo» (решение владельца 30 ноября 2026: состояния нет в макете). В закрытом
- * режиме — «Soon», как раньше.
+ * отписывает — сообщение с «Undo» (решение владельца 30 ноября 2026: состояния нет в макете). Пока неизвестно,
+ * подписан ли человек, — пустая кнопка (data-pending), а не «Subscribe».
  */
 export function SubscribeButton({
   lang,
@@ -32,7 +31,6 @@ export function SubscribeButton({
   name: string;
 }) {
   const t = DICTIONARIES[lang];
-  const enabled = useAccountsEnabled();
   const session = useSession();
   const subscriptions = useSubscriptions();
   const [busy, setBusy] = useState(false);
@@ -40,6 +38,17 @@ export function SubscribeButton({
     session.status === "signed-in" &&
     subscriptions.status === "ready" &&
     subscriptions.sets.some((s) => s.set === set);
+  // Пока неизвестно, подписан ли человек, кнопка пустая, а не «Subscribe», которая сменится на «Subscribed»:
+  // session — сайт ещё не узнал, кто вошёл (пустая только у того, кто здесь входил, — по отметке у <html>),
+  // list — вошёл, список подписок ещё грузится.
+  const pending =
+    session.status === "unknown"
+      ? "session"
+      : session.status === "signed-in" &&
+          (subscriptions.status === "unknown" ||
+            subscriptions.status === "loading")
+        ? "list"
+        : undefined;
   // Подписка поменялась после нажатия (или «Undo») — колокольчик «хлопает» в галочку и обратно (ADR-0038,
   // живые иконки). Значок меняется по ответу сервиса, а не в самом нажатии; при загрузке и входе — без хлопка.
   const button = useRef<HTMLButtonElement>(null);
@@ -52,15 +61,6 @@ export function SubscribeButton({
       playLive(button.current, "pop");
     }
   }, [on]);
-  if (!enabled) {
-    return (
-      <Soon lang={lang} className="subscribe">
-        <Icon icon="site:add-alert-light" className="pill-icon" />
-        <span>{t.setSubscribe}</span>
-      </Soon>
-    );
-  }
-
   const change = async (next: boolean) => {
     pressedAt.current = performance.now();
     setBusy(true);
@@ -91,10 +91,11 @@ export function SubscribeButton({
       ref={button}
       type="button"
       className="subscribe"
+      data-pending={pending}
       aria-pressed={on}
       aria-busy={busy || undefined}
       onClick={(e) => {
-        if (busy || session.status === "unknown") return;
+        if (busy || pending !== undefined) return;
         if (session.status !== "signed-in") {
           rememberIntent(set, name);
           openAuth("login", { opener: e.currentTarget });

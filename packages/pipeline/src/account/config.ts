@@ -21,8 +21,12 @@ export const ACCOUNT_COMPATIBILITY_FLAGS = ["nodejs_compat"] as const;
 /** База iconavo-account: D1 со строгой привязкой к ЕС (Jurisdiction EU), создана владельцем 27 ноября 2026. */
 export const ACCOUNT_DATABASE_ID = "e8e0aa82-9874-4bd2-b2f0-b67672c4a95e";
 
-/** Закрытый режим до /security-review (решение владельца 27 ноября 2026): регистрация — по списку. */
-export const ACCOUNT_ACCESS = "closed";
+/**
+ * Регистрация открыта всем с 9 декабря 2026 (решение владельца, ADR-0055). До /security-review был закрытый
+ * режим — «closed»: регистрируются только почты секрета ACCOUNT_ALLOWLIST, а вошедшие раньше входят как
+ * обычно. Это и рубильник: закрыть регистрацию снова — одна строка здесь.
+ */
+export const ACCOUNT_ACCESS: "open" | "closed" = "open";
 
 /**
  * Закрытый бакет фото профиля (шаг 3 фазы 5, PR 4а): R2 со строгой привязкой к ЕС (Jurisdiction EU), создан

@@ -1,20 +1,20 @@
 // Аккаунт на сайте (шаг 3 фазы 5, PR 3; ADR-0055): свой маленький клиент сервиса account.iconavo.dev —
 // запросы с cookie (credentials: "include"), без клиента Better Auth. Сайт статический (ADR-0039):
 // - гость сервис не спрашивает — браузер помнит только «здесь входили» (SIGNED_KEY) и лишь тогда узнаёт,
-//   кто вошёл;
-// - закрытый режим до /security-review (решение владельца 27 ноября 2026): у всех кнопка аккаунта —
-//   «Soon», у владельца интерфейс включает ссылка ?accounts=on (браузер её помнит, ?accounts=off —
-//   выключить); сервис всё равно регистрирует только почты из списка;
+//   кто вошёл; эту же отметку до первой отрисовки ставит у <html> скрипт в <head> (SIGNED_SCRIPT), чтобы
+//   у вошедшего не мелькала «Log In»;
+// - регистрация открыта всем с 9 декабря 2026 (ADR-0055); до /security-review у всех была «Soon», а
+//   интерфейс включала ссылка ?accounts=on;
 // - cookie сеанса сайту недоступна (HttpOnly у account.iconavo.dev): из ответов сайт берёт только почту
 //   и имя.
 // Окно входа (components/account/AuthDialog.tsx) и меню аккаунта ходят в сервис только через этот модуль.
 
 import { useSyncExternalStore } from "react";
 import {
-  ACCOUNTS_OPEN,
   accountUrl,
   DEFAULT_ACCOUNT,
   DEFAULT_TURNSTILE,
+  SIGNED_KEY,
 } from "./account-config";
 import type { Dictionary, Lang } from "./i18n";
 import { menuStore } from "./menu";
@@ -41,12 +41,7 @@ export const TURNSTILE_SCRIPT = accountUrl(
   DEFAULT_TURNSTILE,
 );
 
-/** localStorage: «on» — интерфейс аккаунтов включён в закрытом режиме. */
-export const ACCOUNTS_KEY = "iconavo-accounts";
-/** localStorage: в этом браузере входили — после загрузки спросить сервис, кто вошёл. */
-export const SIGNED_KEY = "iconavo-signed-in";
-/** ?accounts=on|off — включить или выключить интерфейс в закрытом режиме. */
-export const ACCOUNTS_PARAM = "accounts";
+export { SIGNED_KEY };
 /** ?account=welcome|google-error — возврат после Google (новый аккаунт или ошибка). */
 export const RETURN_PARAM = "account";
 
@@ -132,12 +127,6 @@ export function userOf(data: unknown): AccountUser | undefined {
   };
 }
 
-/** ?accounts=on|off в адресе. */
-export function accountsSwitch(search: string): "on" | "off" | undefined {
-  const value = new URLSearchParams(search).get(ACCOUNTS_PARAM);
-  return value === "on" || value === "off" ? value : undefined;
-}
-
 /**
  * Возврат после Google: вход — новый аккаунт или ошибка с кодом Better Auth; подключение в кабинете
  * (PR 4) — подключён или ошибка.
@@ -178,17 +167,15 @@ export function linkUrls(href: string): {
 }
 
 /**
- * Адрес без служебных параметров аккаунта: ?accounts= и возврата после Google (с error и
- * error_description, которые дописывает Better Auth). В ссылке, которой поделятся, их быть не должно.
+ * Адрес без служебных параметров аккаунта — возврата после Google (с error и error_description, которые
+ * дописывает Better Auth). В ссылке, которой поделятся, их быть не должно.
  */
 export function withoutAccountParams(href: string): string {
   const url = new URL(href);
-  const back = url.searchParams.has(RETURN_PARAM);
-  const names = back
-    ? [ACCOUNTS_PARAM, RETURN_PARAM, "error", "error_description"]
-    : [ACCOUNTS_PARAM];
-  if (!names.some((name) => url.searchParams.has(name))) return href;
-  for (const name of names) url.searchParams.delete(name);
+  if (!url.searchParams.has(RETURN_PARAM)) return href;
+  for (const name of [RETURN_PARAM, "error", "error_description"]) {
+    url.searchParams.delete(name);
+  }
   return url.toString();
 }
 
@@ -492,27 +479,6 @@ function listenersOf() {
   };
 }
 
-const enabledListeners = listenersOf();
-
-/** Включён ли интерфейс аккаунтов: всем — ACCOUNTS_OPEN, в закрытом режиме — по ?accounts=on. */
-export const accountsStore = {
-  get: (): boolean => ACCOUNTS_OPEN || storageGet(ACCOUNTS_KEY) === "on",
-  set(on: boolean) {
-    storageSet(ACCOUNTS_KEY, on ? "on" : null);
-    enabledListeners.notify();
-  },
-  subscribe: enabledListeners.subscribe,
-  notify: enabledListeners.notify,
-};
-
-/** На сервере и при гидратации — как у всех: в закрытом режиме интерфейса нет. */
-export const useAccountsEnabled = (): boolean =>
-  useSyncExternalStore(
-    accountsStore.subscribe,
-    accountsStore.get,
-    () => ACCOUNTS_OPEN,
-  );
-
 export type Session =
   | { status: "unknown" }
   | { status: "guest" }
@@ -532,11 +498,15 @@ export const sessionStore = {
   subscribe: sessionListeners.subscribe,
 };
 
-/** Кто вошёл; на сервере и до проверки — «неизвестно». */
+/**
+ * Кто вошёл; на сервере и до проверки — «неизвестно». В «неизвестно» компоненты рисуют одну разметку и для
+ * гостя, и для вошедшего, с пометкой data-pending: что из неё видно, решают стили по отметке data-signed-in у
+ * <html> (SIGNED_SCRIPT) — так серверный HTML и гидратация совпадают, а у вошедшего не мелькает «Log In».
+ */
 export const useSession = (): Session =>
   useSyncExternalStore(sessionStore.subscribe, sessionStore.get, () => UNKNOWN);
 
-/** Входили ли в этом браузере. */
+/** Входили ли в этом браузере. Только в браузере и не при отрисовке: на сервере хранилища нет. */
 export const wasSignedIn = (): boolean => storageGet(SIGNED_KEY) !== null;
 
 let checking: Promise<void> | undefined;
@@ -610,8 +580,9 @@ export function forgetSession(): void {
 }
 
 /**
- * Выйти: сервис закрывает сеанс, браузер забывает пометку. Не ответил — остаёмся (false), иначе — гость,
- * даже если сеанса у сервиса уже не было.
+ * Выйти: сервис закрывает сеанс, браузер забывает пометку. Better Auth отвечает успехом и тогда, когда
+ * сеанса у него уже не было. Не ответил или ответил ошибкой (429, 5xx) — остаёмся (false): сеанс на сервере
+ * мог остаться, и браузер не должен делать вид, что человек вышел (решение 9 декабря 2026, ADR-0055).
  */
 export async function signOut(): Promise<boolean> {
   await Promise.race([
@@ -619,7 +590,7 @@ export async function signOut(): Promise<boolean> {
     new Promise((resolve) => setTimeout(resolve, SIGN_OUT_WAIT_MS)),
   ]);
   const reply = await accountApi.signOut();
-  if (reply.status === 0) return false;
+  if (!reply.ok) return false;
   signedOut();
   return true;
 }
@@ -680,44 +651,33 @@ export function openAuth(
 }
 
 /**
- * Начало на странице: ?accounts= и возврат после Google убираются из адреса; интерфейс включён и здесь
- * входили — узнать, кто вошёл; после Google — окно «You’re all set» или ошибка, после подключения Google
- * в кабинете — сообщение (notify). Изменения в другой вкладке (вход, выход, ?accounts=) приходят событием
- * storage. Возвращает отписку.
+ * Начало на странице: возврат после Google убирается из адреса; здесь входили — узнать, кто вошёл; после
+ * Google — окно «You’re all set» или ошибка, после подключения Google в кабинете — сообщение (notify). Вход
+ * и выход в другой вкладке приходят событием storage. Возвращает отписку.
  */
 export function startAccount(
   notify: (kind: "linked" | "link-error", code: string) => void = () => {},
 ): () => void {
-  const switched = accountsSwitch(location.search);
-  if (switched !== undefined) accountsStore.set(switched === "on");
   const back = googleReturn(location.search);
   const clean = withoutAccountParams(location.href);
   if (clean !== location.href) history.replaceState(history.state, "", clean);
-  if (accountsStore.get()) {
-    void refreshSession().then(() => {
-      if (back === undefined) return;
-      if (back.kind === "welcome" && session.status === "signed-in") {
-        openAuth("signup-done");
-      } else if (back.kind === "error") {
-        openAuth("login", {
-          notice:
-            back.code === "SIGN_UP_CLOSED"
-              ? "authErrorSignUpClosed"
-              : "authErrorGoogle",
-        });
-      } else if (back.kind === "linked" || back.kind === "link-error") {
-        notify(back.kind, back.kind === "link-error" ? back.code : "");
-      }
-    });
-  }
-  const onStorage = (e: StorageEvent) => {
-    if (touchesKey(e.key, ACCOUNTS_KEY)) accountsStore.notify();
-    if (
-      (touchesKey(e.key, SIGNED_KEY) || touchesKey(e.key, ACCOUNTS_KEY)) &&
-      accountsStore.get()
-    ) {
-      void refreshSession();
+  void refreshSession().then(() => {
+    if (back === undefined) return;
+    if (back.kind === "welcome" && session.status === "signed-in") {
+      openAuth("signup-done");
+    } else if (back.kind === "error") {
+      openAuth("login", {
+        notice:
+          back.code === "SIGN_UP_CLOSED"
+            ? "authErrorSignUpClosed"
+            : "authErrorGoogle",
+      });
+    } else if (back.kind === "linked" || back.kind === "link-error") {
+      notify(back.kind, back.kind === "link-error" ? back.code : "");
     }
+  });
+  const onStorage = (e: StorageEvent) => {
+    if (touchesKey(e.key, SIGNED_KEY)) void refreshSession();
   };
   addEventListener("storage", onStorage);
   return () => removeEventListener("storage", onStorage);

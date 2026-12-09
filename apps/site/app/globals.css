@@ -7457,9 +7457,6 @@
   button.account-plan {
     cursor: pointer;
   }
-  button.account-plan[aria-disabled="true"] {
-    cursor: default;
-  }
   .account-plan .sidebar-plan-info,
   .account-plan .sidebar-plan-tier {
     min-width: 0;
@@ -7486,6 +7483,35 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /*
+   * До проверки сеанса (регистрация открыта всем с 9 декабря 2026, ADR-0055). Пока сайт не узнал у сервиса,
+   * кто вошёл, разметка одна — на сервере, при гидратации и до ответа: пустой круг аватара и «Log In»,
+   * блок «Account» и «Subscribe» с пометкой data-pending="session". Скрипт в <head> ставит у <html>
+   * data-signed-in, если здесь входили: тогда виден круг, а «Log In» и подписи спрятаны — у вошедшего они
+   * не мелькают. Гостю — «Log In» сразу. Вошёл, а список подписок ещё грузится (data-pending="list"), —
+   * «Subscribe» пустая у всех.
+   */
+  .account-pending {
+    display: none;
+  }
+  .subscribe[data-pending="list"] > * {
+    visibility: hidden;
+  }
+  :root[data-signed-in] .account-pending {
+    display: inline-flex;
+  }
+  :root[data-signed-in] .account-log-in[data-pending] {
+    display: none;
+  }
+  :root[data-signed-in] button.account-plan[data-pending] {
+    cursor: default;
+  }
+  :root[data-signed-in] .account-plan[data-pending] .sidebar-label,
+  :root[data-signed-in] .account-plan[data-pending] .account-plan-avatar > svg,
+  :root[data-signed-in] .subscribe[data-pending="session"] > * {
+    visibility: hidden;
   }
 
   /*

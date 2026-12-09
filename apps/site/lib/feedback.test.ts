@@ -40,7 +40,9 @@ describe("обратная связь (PR 6а)", () => {
 
   it("страница — без служебных параметров аккаунта и якоря; длинная — без параметров", () => {
     expect(
-      pageOf("https://iconavo.dev/lucide?accounts=on&icon=lucide:house#top"),
+      pageOf(
+        "https://iconavo.dev/lucide?account=google-error&error=x&icon=lucide:house#top",
+      ),
     ).toBe("https://iconavo.dev/lucide?icon=lucide%3Ahouse");
     const long = `https://iconavo.dev/search?q=${"a".repeat(400)}`;
     expect(pageOf(long)).toBe("https://iconavo.dev/search");

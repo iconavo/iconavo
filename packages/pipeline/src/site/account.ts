@@ -2,13 +2,14 @@
 // базой node:sqlite, письмами в памяти, подставным Turnstile (скрипт /__preview/turnstile.js и проверка
 // ответа) и подставным Google (переход к Google перехватывается, возврат с ошибкой — как у Google).
 //
-// Сценарий на компьютере: в закрытом режиме — «Soon» и ни одного запроса к сервису; ?accounts=on — «Log In»,
-// гость сервис не спрашивает; окно — фокус в поле, Esc и фокус назад; регистрация: почта → Turnstile → код
+// Сценарий на компьютере (регистрация открыта всем с 9 декабря 2026): гость видит «Log In» сразу, до скриптов
+// сайта, и сервис не спрашивает; окно — фокус в поле, Esc и фокус назад; регистрация: почта → Turnstile → код
 // (неверный — ошибка) → короткий пароль — ошибка → пароль → «You’re all set», аватар и «Logged in as»;
-// перезагрузка — тот же вход одним запросом сеанса; меню и выход — сообщение, «Log In», фокус; почта
-// занята; три неверных пароля → четвёртый вход с Turnstile; восстановление кодом → вход новым паролем;
-// Google — адрес Google с ключом и адресом возврата сервиса, отказ Google → окно с ошибкой. Плюс axe в
-// обеих темах, телефон (шторка окна и меню) и CSP. Контрольный запуск портит Turnstile и память о входе.
+// перезагрузка — тот же вход одним запросом сеанса, «Log In» не видна ни в одном кадре и до скриптов сайта;
+// меню и выход — сообщение, «Log In», фокус; почта занята; три неверных пароля → четвёртый вход с
+// Turnstile; восстановление кодом → вход новым паролем; Google — адрес Google с ключом и адресом возврата
+// сервиса, отказ Google → окно с ошибкой. Плюс axe в обеих темах, телефон (шторка окна и меню) и CSP.
+// Контрольный запуск портит Turnstile, память о входе и отметку «здесь входили» у <html>.
 
 import type { Browser, BrowserContext, Page } from "playwright";
 import { PREVIEW_GOOGLE_CLIENT } from "../account/config.js";
@@ -183,14 +184,95 @@ const turnstileRenders = (page: Page) =>
         .__previewTurnstile ?? 0,
   );
 
-/** Интерфейс аккаунтов включён (?accounts=on), страница готова. */
-export async function enable(page: Page, base: string): Promise<void> {
-  await page.goto(`${base}/?accounts=on`);
+/**
+ * Главная готова: сайт узнал, кто вошёл, — «Log In» или кнопка аккаунта (регистрация открыта с 9 декабря
+ * 2026; до того интерфейс аккаунтов включала ссылка ?accounts=on).
+ */
+export async function openHome(page: Page, base: string): Promise<void> {
+  await page.goto(base);
   await hydrated(page);
   await page
-    .locator("#account-log-in, #account-button")
+    .locator("#account-log-in:not([data-pending]), #account-button")
     .first()
     .waitFor({ timeout: WAIT });
+}
+
+/** Что видно на странице набора до скриптов сайта: верхняя полоса, блок «Account», «Subscribe». */
+export interface FirstPaint {
+  /** «Log In» в верхней полосе. */
+  logIn: boolean;
+  /** Пустой круг аватара на её месте. */
+  pending: boolean;
+  /** «Log In to Your Account» в блоке «Account». */
+  plan: boolean;
+  /** Надпись «Subscribe». */
+  subscribe: boolean;
+}
+
+/**
+ * Страница набора, какой её видят до скриптов сайта: их загрузка обрывается, работает только скрипт в
+ * <head>, — то есть серверный HTML со стилями и отметкой «здесь входили». Отдельная вкладка того же
+ * контекста: хранилище и cookie — те же.
+ */
+export async function firstPaint(
+  context: BrowserContext,
+  base: string,
+): Promise<FirstPaint> {
+  const page = await context.newPage();
+  await page.route(
+    (url) =>
+      url.pathname.startsWith("/_next/static/") && url.pathname.endsWith(".js"),
+    (route) => route.abort(),
+  );
+  await page.goto(`${base}/lucide`, { waitUntil: "load" });
+  const facts = await page.evaluate(() => {
+    const shown = (selector: string) => {
+      const el = document.querySelector(selector);
+      if (el === null) return false;
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      return (
+        style.display !== "none" &&
+        style.visibility !== "hidden" &&
+        box.width > 0 &&
+        box.height > 0
+      );
+    };
+    return {
+      logIn: shown("#account-log-in"),
+      pending: shown(".topbar .account-pending"),
+      plan: shown(".sidebar-plan .account-plan .sidebar-label"),
+      subscribe: shown("button.subscribe > span"),
+    };
+  });
+  await page.close();
+  return facts;
+}
+
+/** Считает кадры, в которых видна «Log In», — пока не появится кнопка аккаунта (не дольше 8 с). */
+function countLogInFrames(): void {
+  const w = window as unknown as { __logInFrames?: number };
+  w.__logInFrames = 0;
+  const tick = () => {
+    const el = document.getElementById("account-log-in");
+    if (el !== null) {
+      const box = el.getBoundingClientRect();
+      if (
+        getComputedStyle(el).display !== "none" &&
+        box.width > 0 &&
+        box.height > 0
+      ) {
+        w.__logInFrames = (w.__logInFrames ?? 0) + 1;
+      }
+    }
+    if (
+      document.getElementById("account-button") === null &&
+      performance.now() < 8_000
+    ) {
+      requestAnimationFrame(tick);
+    }
+  };
+  requestAnimationFrame(tick);
 }
 
 async function openLogIn(page: Page): Promise<void> {
@@ -259,7 +341,7 @@ export async function register(
 ): Promise<void> {
   const account = o.account;
   if (account === undefined) throw new Error("нет превью сервиса аккаунтов");
-  await enable(page, o.base);
+  await openHome(page, o.base);
   await openLogIn(page);
   await footerLink(page).click();
   await screenIs(page, "signup");
@@ -327,15 +409,10 @@ export async function signUpProblems(
     if (!ok) problems.push(message);
   };
   const sent = accountRequests(page, account.origin);
-  await enable(page, o.base);
-  await page
-    .waitForFunction(() => !location.search.includes("accounts="), undefined, {
-      timeout: WAIT,
-    })
-    .catch(() => problems.push("?accounts=on осталось в адресе"));
+  await openHome(page, o.base);
   no(
     await page.locator("#account-log-in").isVisible(),
-    "после ?accounts=on нет кнопки «Log In»",
+    "у гостя нет кнопки «Log In»",
   );
   await page.waitForTimeout(300);
   no(
@@ -465,8 +542,9 @@ export async function signUpProblems(
     "";
   no(plan === email, `в «Account» — «${plan}», а не почта`);
 
-  // Перезагрузка: тот же вход, одним запросом сеанса.
+  // Перезагрузка: тот же вход, одним запросом сеанса, и «Log In» не видна ни в одном кадре.
   const before = sent.length;
+  await page.addInitScript(countLogInFrames);
   await page.reload();
   await hydrated(page);
   const back = await page
@@ -483,6 +561,22 @@ export async function signUpProblems(
   no(
     sessions === 1,
     `после перезагрузки запросов сеанса — ${sessions}, а не 1`,
+  );
+  const frames = await page.evaluate(
+    () => (window as unknown as { __logInFrames?: number }).__logInFrames ?? -1,
+  );
+  no(
+    frames === 0,
+    frames < 0
+      ? "кадры перезагрузки не посчитаны"
+      : `при перезагрузке «Log In» видна в кадрах: ${frames}`,
+  );
+  // До скриптов сайта у вошедшего — пустой круг, а «Log In», надпись блока «Account» и «Subscribe» спрятаны:
+  // отметку «здесь входили» ставит скрипт в <head> (регистрация открыта, 9 декабря 2026).
+  const paint = await firstPaint(page.context(), o.base);
+  no(
+    !paint.logIn && paint.pending && !paint.plan && !paint.subscribe,
+    `вошедший до скриптов сайта: «Log In» — ${paint.logIn ? "видна" : "нет"}, круг — ${paint.pending ? "есть" : "нет"}, «Log In to Your Account» — ${paint.plan ? "видна" : "нет"}, «Subscribe» — ${paint.subscribe ? "видна" : "нет"}`,
   );
   return problems;
 }
@@ -694,27 +788,38 @@ async function afterSignUpProblems(
   return problems;
 }
 
-/** В закрытом режиме — «Soon» и ни одного запроса к сервису. */
-async function closedProblems(
+/**
+ * Гость (регистрация открыта, 9 декабря 2026): «Log In», «Log In to Your Account» и «Subscribe» видны сразу,
+ * до скриптов сайта; «Subscribed» в левой панели — ссылка; к сервису ни одного запроса.
+ */
+async function guestProblems(
   browser: Browser,
   o: AccountCheckOptions,
 ): Promise<string[]> {
   const context = await browser.newContext({ viewport: DESKTOP });
+  const problems: string[] = [];
+  const paint = await firstPaint(context, o.base);
+  if (!paint.logIn || paint.pending || !paint.plan || !paint.subscribe) {
+    problems.push(
+      `гость до скриптов сайта: «Log In» — ${paint.logIn ? "видна" : "нет"}, круг — ${paint.pending ? "есть" : "нет"}, «Log In to Your Account» — ${paint.plan ? "видна" : "нет"}, «Subscribe» — ${paint.subscribe ? "видна" : "нет"}`,
+    );
+  }
   const page = await context.newPage();
   const sent = accountRequests(page, o.account?.origin ?? "-");
-  await page.goto(o.base);
+  await page.goto(`${o.base}/lucide`);
   await hydrated(page);
   await page.waitForTimeout(500);
-  const problems: string[] = [];
-  if ((await page.locator(".topbar .topbar-account.soon").count()) !== 1) {
-    problems.push("в закрытом режиме кнопка аккаунта — не «Soon»");
+  if (!(await page.locator("#account-log-in").isVisible())) {
+    problems.push("у гостя нет кнопки «Log In»");
   }
-  if ((await page.locator("#account-log-in").count()) !== 0) {
-    problems.push("в закрытом режиме видна «Log In»");
+  if (
+    (await page.locator('.sidebar-nav a[href="/subscribed"]').count()) !== 1
+  ) {
+    problems.push("«Subscribed» в левой панели — не ссылка");
   }
   if (sent.length > 0) {
     problems.push(
-      `в закрытом режиме страница спросила сервис: ${sent.map((s) => s.path).join(", ")}`,
+      `гость спросил сервис: ${sent.map((s) => s.path).join(", ")}`,
     );
   }
   await context.close();
@@ -733,7 +838,7 @@ async function phoneProblems(
   const seen = watch(page);
   await recordViolations(page);
   const problems: string[] = [];
-  await enable(page, o.base);
+  await openHome(page, o.base);
   await openLogIn(page);
   await settle(page);
   const box = await page.evaluate(() => {
@@ -810,7 +915,7 @@ async function accessProblems(
       colorScheme: scheme,
     });
     const page = await context.newPage();
-    await enable(page, o.base);
+    await openHome(page, o.base);
     await openLogIn(page);
     // Пока окно проявляется, цвета полупрозрачные — контраст мерить рано.
     await settle(page);
@@ -835,7 +940,7 @@ export async function checkAccount(
   if (o.account === undefined)
     return fail("у проверки нет превью сервиса аккаунтов");
   const email = `${name}-ann@example.com`;
-  const problems = await closedProblems(browser, o);
+  const problems = await guestProblems(browser, o);
   const context = await browser.newContext({ viewport: DESKTOP });
   const page = await context.newPage();
   const seen = watch(page);
@@ -859,7 +964,7 @@ export async function checkAccount(
   await run("axe", () => accessProblems(browser, o));
   return problems.length === 0
     ? pass(
-        "закрытый режим — «Soon» без запросов; ?accounts=on — «Log In», гость сервис не спрашивает; окно: фокус в поле, лента справа едет, Esc; регистрация: ссылки на условия и приватность в новой вкладке, Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
+        "гость — «Log In» до скриптов сайта, без запросов к сервису, «Subscribed» — ссылка; окно: фокус в поле, лента справа едет, Esc; регистрация: ссылки на условия и приватность в новой вкладке, Turnstile, неверный код, короткий пароль, «You’re all set», аватар и «Logged in as», перезагрузка — один запрос сеанса, «Log In» не мелькает ни в кадрах, ни до скриптов сайта; меню, выход и сообщение; почта занята; три неверных пароля → вход с Turnstile; восстановление кодом и вход новым паролем; Google — адрес с ключом и возвратом, отказ — ошибка в окне; телефон — шторки окна и меню; axe в обеих темах; CSP",
       )
     : fail(problems.slice(0, 5).join("; "));
 }
@@ -904,6 +1009,26 @@ export async function spoilRibbon(context: BrowserContext): Promise<void> {
       }
       return animate.call(this, frames, options);
     };
+  });
+}
+
+/**
+ * Контрольная поломка: отметка «здесь входили» у <html> снимается сразу, как её поставил скрипт в <head>, —
+ * у вошедшего до скриптов сайта мелькает «Log In»; проверка обязана это заметить.
+ */
+export async function spoilSignedMark(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    // Наблюдатель — за самим документом: корневого элемента в этот момент ещё нет.
+    new MutationObserver(() => {
+      const root = document.documentElement;
+      if (root?.hasAttribute("data-signed-in")) {
+        root.removeAttribute("data-signed-in");
+      }
+    }).observe(document, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-signed-in"],
+    });
   });
 }
 

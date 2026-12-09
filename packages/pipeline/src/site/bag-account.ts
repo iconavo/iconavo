@@ -18,9 +18,9 @@ import {
 } from "../sandbox/verdict.js";
 import {
   type AccountCheckOptions,
-  enable,
   logIn,
   logOut,
+  openHome,
   register,
 } from "./account.js";
 import { DESKTOP, PANEL_WAIT_MS } from "./config.js";
@@ -115,7 +115,7 @@ export async function loginMergeProblems(
 ): Promise<string[]> {
   const origin = o.account?.origin;
   if (origin === undefined) return ["нет превью сервиса аккаунтов"];
-  await enable(page, o.base);
+  await openHome(page, o.base);
   await setLocalBag(page, GUEST);
   await register(page, o, email, PASS);
   const account = await until(
@@ -160,7 +160,7 @@ export async function checkBagSync(
 
     // Второй браузер входит тем же аккаунтом — в его рюкзаке те же три.
     const b = await open();
-    await enable(b.page, o.base);
+    await openHome(b.page, o.base);
     no(await logIn(b.page, email, PASS), "второй браузер не вошёл");
     const second = await until(
       () => localBag(b.page),
@@ -237,10 +237,10 @@ export async function checkBagSync(
       "рюкзак из 499 имён не записался",
     );
     const c = await open();
-    await enable(c.page, o.base);
+    await openHome(c.page, o.base);
     await setLocalBag(c.page, ["x:i0", "x:i1", "x:i2"]);
     // Рюкзак страница уже прочитала: свою запись в хранилище она увидит после перезагрузки.
-    await enable(c.page, o.base);
+    await openHome(c.page, o.base);
     no(await logIn(c.page, email, PASS), "третий браузер не вошёл");
     const toast = await c.page
       .locator(".toast", { hasText: "2 didn’t fit" })

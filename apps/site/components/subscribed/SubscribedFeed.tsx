@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { openAuth, useAccountsEnabled, useSession } from "../../lib/account";
+import { openAuth, useSession } from "../../lib/account";
 import { iconOpened } from "../../lib/analytics";
 import { getReleases, getSets, type Release } from "../../lib/catalog";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
@@ -71,13 +71,12 @@ function Skeleton({ label }: { label: string }) {
 
 /**
  * Лента раздела Subscribed (шаг 3 фазы 5, PR 5б): вкладки «All updates» и наборов, карточки выпусков свежие
- * сверху, «Show earlier updates». Состояния: закрытый режим — «скоро», гость — вход, нет подписок — пустой
- * экран макета, подписки без выпусков — «No updates yet». Набор вкладки — в адресе (?set=), панель иконки —
+ * сверху, «Show earlier updates». Состояния: гость — вход, нет подписок — пустой экран макета, подписки без
+ * выпусков — «No updates yet». Набор вкладки — в адресе (?set=), панель иконки —
  * тоже (?icon=), как на странице набора.
  */
 export function SubscribedFeed({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
-  const enabled = useAccountsEnabled();
   const session = useSession();
   const subscriptions = useSubscriptions();
   const { query, hrefOf, navigate } = useUrlQuery();
@@ -94,7 +93,7 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
   }, []);
   // «New» — от прошлого визита в этом браузере; этот визит запоминается сразу, один раз за показ раздела:
   // в режиме разработки React запускает эффект дважды, и второй запуск прочитал бы только что записанное.
-  const signedIn = enabled && session.status === "signed-in";
+  const signedIn = session.status === "signed-in";
   const [lastVisit, setLastVisit] = useState<number | undefined>();
   const visited = useRef(false);
   useEffect(() => {
@@ -151,9 +150,7 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
   );
 
   let body: ReactNode;
-  if (!enabled) {
-    body = <p className="cabinet-note">{t.accountSoon}</p>;
-  } else if (session.status === "guest") {
+  if (session.status === "guest") {
     body = (
       <div className="cabinet-note">
         <p>{t.subscribedGuest}</p>
