@@ -33022,7 +33022,36 @@
       ]
     },
     "braces-if": {
+      "en": {
+        "description": "Shows the letters IF inside curly braces, representing a conditional statement in programming.",
+        "synonyms": [
+          "condition",
+          "conditional",
+          "if statement",
+          "curly braces",
+          "code",
+          "programming",
+          "logic",
+          "syntax",
+          "branch"
+        ]
+      },
       "fingerprint": "498dc20a7a90",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение показывает букву «IF» внутри фигурных скобок, что обозначает условный оператор в программировании.",
+        "synonyms": [
+          "условие",
+          "если",
+          "условный оператор",
+          "фигурные скобки",
+          "код",
+          "программирование",
+          "логика",
+          "синтаксис",
+          "оператор if"
+        ]
+      },
       "tags": [
         "braces",
         "curly-brackets",
@@ -34610,7 +34639,36 @@
       ]
     },
     "brand-anthropic": {
+      "en": {
+        "description": "A black letter A beside a slanted slash, the logo of Anthropic, the company behind the Claude AI assistant.",
+        "synonyms": [
+          "logo",
+          "brand",
+          "ai",
+          "artificial intelligence",
+          "chatbot",
+          "llm",
+          "claude",
+          "language model",
+          "assistant"
+        ]
+      },
       "fingerprint": "6a609e8908b0",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная буква A и наклонная линия справа, это логотип компании Anthropic, которая делает ИИ-ассистента Claude.",
+        "synonyms": [
+          "логотип",
+          "бренд",
+          "ии",
+          "искусственный интеллект",
+          "нейросеть",
+          "чат-бот",
+          "клод",
+          "чатбот",
+          "языковая модель"
+        ]
+      },
       "tags": [
         "anthropic",
         "claude",
@@ -36565,7 +36623,36 @@
       ]
     },
     "brand-claude": {
+      "en": {
+        "description": "Black burst of rounded radiating spokes, the Claude AI assistant logo from Anthropic.",
+        "synonyms": [
+          "anthropic",
+          "ai",
+          "artificial intelligence",
+          "chatbot",
+          "llm",
+          "logo",
+          "assistant",
+          "starburst",
+          "asterisk"
+        ]
+      },
       "fingerprint": "84724a44eb08",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Чёрная звездообразная фигура из скруглённых лучей — логотип ИИ-ассистента Claude от Anthropic.",
+        "synonyms": [
+          "антропик",
+          "нейросеть",
+          "ии",
+          "искусственный интеллект",
+          "чат-бот",
+          "языковая модель",
+          "логотип",
+          "звезда",
+          "лучи"
+        ]
+      },
       "tags": [
         "claude",
         "anthropic",
@@ -36758,7 +36845,38 @@
       ]
     },
     "brand-cohere": {
+      "en": {
+        "description": "Shows three outlined rounded shapes: a large capsule, a small circle and a rounded blob, representing the Cohere brand logo.",
+        "synonyms": [
+          "logo",
+          "brand",
+          "company",
+          "ai",
+          "artificial intelligence",
+          "llm",
+          "language model",
+          "neural network",
+          "cohere",
+          "emblem"
+        ]
+      },
       "fingerprint": "ab7f7ee647a1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены три обводки разной формы: крупная капсула сверху, круг и скруглённая фигура справа внизу; значок логотипа бренда Cohere.",
+        "synonyms": [
+          "логотип",
+          "бренд",
+          "нейросеть",
+          "искусственный интеллект",
+          "ии",
+          "языковая модель",
+          "когир",
+          "ai",
+          "компания",
+          "лого"
+        ]
+      },
       "tags": [
         "cohere",
         "ai",
@@ -37580,7 +37698,37 @@
       ]
     },
     "brand-deepseek": {
+      "en": {
+        "description": "A round whale-like figure with a tail at top right and a dot eye, the DeepSeek AI brand logo.",
+        "synonyms": [
+          "whale",
+          "deepseek",
+          "ai",
+          "chatbot",
+          "llm",
+          "logo",
+          "brand",
+          "artificial intelligence",
+          "neural network",
+          "sea mammal"
+        ]
+      },
       "fingerprint": "0202f884b361",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Круглая фигура кита с хвостом сверху справа и точкой-глазом, логотип бренда DeepSeek в сфере ИИ.",
+        "synonyms": [
+          "кит",
+          "китенок",
+          "дипсик",
+          "нейросеть",
+          "чат-бот",
+          "ии",
+          "логотип",
+          "бренд",
+          "искусственный интеллект"
+        ]
+      },
       "tags": [
         "deepseek",
         "whale",
@@ -40024,7 +40172,38 @@
       ]
     },
     "brand-google-gemini": {
+      "en": {
+        "description": "Outline of a four-pointed concave star, representing Google's Gemini AI assistant or sparkle-style AI features.",
+        "synonyms": [
+          "star",
+          "sparkle",
+          "ai",
+          "artificial intelligence",
+          "four point star",
+          "gemini",
+          "chatbot",
+          "assistant",
+          "magic",
+          "shine"
+        ]
+      },
       "fingerprint": "ace5d547efe6",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Контур четырёхконечной звезды с плавно вогнутыми сторонами; обозначает ИИ-ассистент Gemini от Google.",
+        "synonyms": [
+          "звезда",
+          "искусственный интеллект",
+          "ии",
+          "нейросеть",
+          "четырехконечная звезда",
+          "сияние",
+          "блеск",
+          "ассистент",
+          "чат-бот",
+          "искра"
+        ]
+      },
       "tags": [
         "gemini",
         "google",
@@ -40476,7 +40655,35 @@
       ]
     },
     "brand-grok": {
+      "en": {
+        "description": "A stylized S shape crossed by a diagonal line inside a circle, representing the Grok AI chatbot logo from xAI.",
+        "synonyms": [
+          "ai",
+          "artificial intelligence",
+          "chatbot",
+          "llm",
+          "logo",
+          "xai",
+          "brand",
+          "language model",
+          "assistant"
+        ]
+      },
       "fingerprint": "d73c7380e3d1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Стилизованная буква S с диагональной линией внутри круга — логотип ИИ-чатбота Grok от xAI.",
+        "synonyms": [
+          "ии",
+          "нейросеть",
+          "чат-бот",
+          "искусственный интеллект",
+          "логотип",
+          "xai",
+          "языковая модель",
+          "бренд"
+        ]
+      },
       "tags": [
         "grok",
         "xai",
@@ -40825,7 +41032,38 @@
       ]
     },
     "brand-hugging-face": {
+      "en": {
+        "description": "A round smiling face with two hands hugging its sides, the Hugging Face logo, meaning AI platform or hugs.",
+        "synonyms": [
+          "hug",
+          "hugs",
+          "emoji",
+          "smiley",
+          "ai",
+          "machine learning",
+          "logo",
+          "smile",
+          "embrace",
+          "huggingface"
+        ]
+      },
       "fingerprint": "c4576962c1d3",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Круглое лицо с улыбающимися глазами и открытым ртом, по бокам две обнимающие руки; логотип Hugging Face, означает ИИ-платформу или объятия.",
+        "synonyms": [
+          "обнимашки",
+          "объятия",
+          "эмодзи",
+          "смайлик",
+          "ии",
+          "машинное обучение",
+          "логотип",
+          "обнимать",
+          "улыбка",
+          "хаггинг фейс"
+        ]
+      },
       "tags": [
         "hugging-face",
         "huggingface",
@@ -42378,7 +42616,35 @@
       ]
     },
     "brand-midjourney": {
+      "en": {
+        "description": "Two sails above waves, the Midjourney logo, representing AI image generation and creative tools.",
+        "synonyms": [
+          "midjourney",
+          "sailboat",
+          "ai",
+          "artificial intelligence",
+          "image generation",
+          "ai art",
+          "boat",
+          "generative ai",
+          "logo"
+        ]
+      },
       "fingerprint": "f0c2180a76f1",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Два паруса над волнами, логотип Midjourney, обозначающий генерацию изображений с помощью ИИ.",
+        "synonyms": [
+          "midjourney",
+          "миджорни",
+          "парусник",
+          "лодка",
+          "ии",
+          "искусственный интеллект",
+          "генерация изображений",
+          "нейросеть"
+        ]
+      },
       "tags": [
         "midjourney",
         "sailboat",
@@ -44716,7 +44982,36 @@
       ]
     },
     "brand-qwen": {
+      "en": {
+        "description": "Interlocking angular loops form a stylized knot, the logo of the Qwen AI model from Alibaba.",
+        "synonyms": [
+          "alibaba",
+          "tongyi",
+          "artificial intelligence",
+          "ai",
+          "llm",
+          "chatbot",
+          "logo",
+          "brand",
+          "language model"
+        ]
+      },
       "fingerprint": "bb0fd1e12805",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Переплетённые угловатые петли образуют стилизованный узел, логотип ИИ-модели Qwen от Alibaba.",
+        "synonyms": [
+          "алибаба",
+          "альибаба",
+          "тунъи",
+          "нейросеть",
+          "искусственный интеллект",
+          "чат-бот",
+          "логотип",
+          "языковая модель",
+          "ии"
+        ]
+      },
       "tags": [
         "qwen",
         "alibaba",
@@ -46080,7 +46375,34 @@
       ]
     },
     "brand-stability-ai": {
+      "en": {
+        "description": "Letter S followed by a dot, the Stability AI logo, representing the company's AI image-generation brand.",
+        "synonyms": [
+          "logo",
+          "brand",
+          "stable diffusion",
+          "ai",
+          "artificial intelligence",
+          "image generation",
+          "neural network",
+          "machine learning"
+        ]
+      },
       "fingerprint": "89d512149f01",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Буква S с точкой справа — логотип компании Stability AI, связанной с генерацией изображений ИИ.",
+        "synonyms": [
+          "логотип",
+          "бренд",
+          "нейросеть",
+          "искусственный интеллект",
+          "ии",
+          "генерация изображений",
+          "stable diffusion",
+          "стабилити ai"
+        ]
+      },
       "tags": [
         "stability-ai",
         "stable-diffusion",
@@ -77514,7 +77836,38 @@
       ]
     },
     "circles-dots": {
+      "en": {
+        "description": "Shows eight circles arranged around a square, some solid dots and some rings, usually representing a group, pattern, or cluster of items.",
+        "synonyms": [
+          "dots",
+          "circles",
+          "group",
+          "pattern",
+          "bubbles",
+          "cluster",
+          "network",
+          "rings",
+          "round",
+          "shapes"
+        ]
+      },
       "fingerprint": "76e0459e4641",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображение показывает восемь кругов по периметру квадрата: одни сплошные точки, другие кольца; обычно обозначает группу, сетку или набор элементов.",
+        "synonyms": [
+          "точки",
+          "кружки",
+          "круги",
+          "группа",
+          "узор",
+          "сетка",
+          "кластер",
+          "сеть",
+          "кольца",
+          "фигуры"
+        ]
+      },
       "tags": [
         "circles",
         "dots",
@@ -78329,7 +78682,38 @@
       ]
     },
     "circuit-resistor-iec": {
+      "en": {
+        "description": "A rectangle with leads on both sides, the IEC symbol for a resistor in electrical schematics.",
+        "synonyms": [
+          "resistor",
+          "resistance",
+          "ohm",
+          "circuit",
+          "electronics",
+          "schematic",
+          "electrical",
+          "component",
+          "diagram",
+          "electric"
+        ]
+      },
       "fingerprint": "f2fa761d73f7",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображён прямоугольник с выводами по бокам — условное обозначение резистора по стандарту IEC на электрической схеме.",
+        "synonyms": [
+          "резистор",
+          "сопротивление",
+          "омы",
+          "электросхема",
+          "электроника",
+          "схема",
+          "электрика",
+          "компонент схемы",
+          "плата",
+          "радиодеталь"
+        ]
+      },
       "tags": [
         "resistor",
         "resistance",
@@ -134095,7 +134479,36 @@
       ]
     },
     "gift-open": {
+      "en": {
+        "description": "An open gift box with a bow and rays, symbolizing a surprise, celebration, or reward.",
+        "synonyms": [
+          "present",
+          "box",
+          "open gift",
+          "surprise",
+          "celebration",
+          "bonus",
+          "reward",
+          "birthday",
+          "unboxing"
+        ]
+      },
       "fingerprint": "73a9d386b486",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Открытая подарочная коробка с бантом и лучами, символ сюрприза, праздника или бонуса.",
+        "synonyms": [
+          "подарок",
+          "коробка",
+          "открыть подарок",
+          "сюрприз",
+          "праздник",
+          "бонус",
+          "награда",
+          "день рождения",
+          "распаковка"
+        ]
+      },
       "tags": [
         "gift",
         "present",
@@ -187407,7 +187820,38 @@
       ]
     },
     "number-100-dots": {
+      "en": {
+        "description": "Shows the number 100 above a grid of dots in three rows of six, indicating a count, quantity, or hundred.",
+        "synonyms": [
+          "hundred",
+          "100",
+          "number",
+          "numeral",
+          "dots",
+          "grid",
+          "count",
+          "counting",
+          "math",
+          "quantity"
+        ]
+      },
       "fingerprint": "25689166afa5",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены цифры 100 над сеткой из точек трёх рядов по шесть; обозначает число сто, подсчёт или количество.",
+        "synonyms": [
+          "сто",
+          "100",
+          "число",
+          "цифры",
+          "точки",
+          "сетка",
+          "счёт",
+          "подсчёт",
+          "математика",
+          "количество"
+        ]
+      },
       "tags": [
         "hundred",
         "number",
@@ -216473,7 +216917,33 @@
       ]
     },
     "rotate-key": {
+      "en": {
+        "description": "Shows a circular arrow rotating around a key; usually means renewing or rotating an access key or password.",
+        "synonyms": [
+          "renew password",
+          "regenerate key",
+          "refresh access",
+          "change password",
+          "key rotation",
+          "reset credentials",
+          "security key"
+        ]
+      },
       "fingerprint": "eca1d831797d",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стрелка, закруглённо вращающаяся вокруг ключа; обычно означает обновление или смену ключа доступа или пароля.",
+        "synonyms": [
+          "обновить ключ",
+          "сменить пароль",
+          "ротация ключа",
+          "вращение",
+          "обновить доступ",
+          "регенерация",
+          "перевыпуск ключа",
+          "безопасность"
+        ]
+      },
       "tags": [
         "rotate",
         "rotation",
@@ -242543,7 +243013,38 @@
       ]
     },
     "sun-arrow-up": {
+      "en": {
+        "description": "An upward arrow surrounded by sun rays, usually meaning sunrise, rising light, or increased brightness.",
+        "synonyms": [
+          "sunrise",
+          "sunshine",
+          "up arrow",
+          "brightness up",
+          "daylight",
+          "rise",
+          "increase",
+          "dawn",
+          "uv index",
+          "weather"
+        ]
+      },
       "fingerprint": "1470e8450bbc",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображена стрелка вверх, окружённая лучами солнца; обозначает восход, рост или увеличение яркости.",
+        "synonyms": [
+          "восход",
+          "рассвет",
+          "солнце",
+          "стрелка вверх",
+          "увеличить яркость",
+          "яркость",
+          "рост",
+          "подъём",
+          "солнечно",
+          "свет"
+        ]
+      },
       "tags": [
         "sun",
         "sunrise",
@@ -260873,7 +261374,36 @@
       ]
     },
     "video-conference": {
+      "en": {
+        "description": "A rounded rectangle containing three people silhouettes, usually meaning a group video call or meeting with participants.",
+        "synonyms": [
+          "video call",
+          "meeting",
+          "webinar",
+          "group call",
+          "participants",
+          "team",
+          "online meeting",
+          "remote work",
+          "people"
+        ]
+      },
       "fingerprint": "7755996d0aa4",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Прямоугольник с тремя силуэтами людей обозначает групповой видеозвонок или совещание с участниками.",
+        "synonyms": [
+          "видеозвонок",
+          "совещание",
+          "созвон",
+          "участники",
+          "группа людей",
+          "вебинар",
+          "онлайн встреча",
+          "удаленка",
+          "люди"
+        ]
+      },
       "tags": [
         "video",
         "conference",
