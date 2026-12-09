@@ -46,7 +46,10 @@ export function Pagination({
           {page > 1 ? (
             link(
               page - 1,
-              <Icon icon="material-symbols:keyboard-arrow-left" />,
+              <Icon
+                icon="material-symbols:keyboard-arrow-left"
+                data-live="left"
+              />,
               t.pagePrev,
             )
           ) : (
@@ -68,7 +71,10 @@ export function Pagination({
           {page < pages ? (
             link(
               page + 1,
-              <Icon icon="material-symbols:keyboard-arrow-right" />,
+              <Icon
+                icon="material-symbols:keyboard-arrow-right"
+                data-live="right"
+              />,
               t.pageNext,
             )
           ) : (

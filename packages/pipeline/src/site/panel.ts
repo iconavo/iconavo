@@ -296,6 +296,92 @@ function scrollFacts() {
   };
 }
 
+/** Копия панели для прогрева (apps/site/components/icon/PanelWarmup.tsx): какой она появилась и когда ушла. */
+interface WarmupFacts {
+  added: number;
+  removed?: number;
+  inert: boolean;
+  hidden: string | null;
+  opacity: number;
+  asides: number;
+  icon: string | null;
+  previews: number;
+}
+
+/**
+ * Следить за копией панели для прогрева с самого начала страницы — скрипт до страницы. Выполняется в
+ * браузере.
+ */
+function watchWarmup() {
+  const w = window as unknown as { __warmup: WarmupFacts[] };
+  w.__warmup = [];
+  const isWarmup = (n: Node): n is HTMLElement =>
+    n instanceof HTMLElement && n.classList.contains("panel-warmup");
+  new MutationObserver((list) => {
+    for (const m of list) {
+      for (const n of m.addedNodes) {
+        if (!isWarmup(n)) continue;
+        w.__warmup.push({
+          added: performance.now(),
+          inert: n.inert,
+          hidden: n.getAttribute("aria-hidden"),
+          opacity: Number(getComputedStyle(n).opacity),
+          asides: n.querySelectorAll("aside").length,
+          icon:
+            n
+              .querySelector("[data-panel-icon]")
+              ?.getAttribute("data-panel-icon") ?? null,
+          previews: [...n.querySelectorAll(".panel-preview svg")].filter(
+            (svg) => svg.childNodes.length > 0,
+          ).length,
+        });
+      }
+      for (const n of m.removedNodes) {
+        const last = w.__warmup.at(-1);
+        if (isWarmup(n) && last !== undefined) last.removed = performance.now();
+      }
+    }
+  }).observe(document, { childList: true, subtree: true });
+}
+
+/** Прогрев этой страницы: ждать, пока копия появится и уйдёт, — не дольше WARMUP_WAIT_MS. */
+async function warmupFacts(page: Page): Promise<WarmupFacts[]> {
+  await page
+    .waitForFunction(
+      () =>
+        (window as unknown as { __warmup?: WarmupFacts[] }).__warmup?.[0]
+          ?.removed !== undefined,
+      null,
+      { timeout: WARMUP_WAIT_MS },
+    )
+    .catch(() => {});
+  return page.evaluate(
+    () => (window as unknown as { __warmup?: WarmupFacts[] }).__warmup ?? [],
+  );
+}
+
+/** Сколько ждать прогрева после загрузки: простой страницы — до 2 с (WARMUP_IDLE_MS), с запасом. */
+const WARMUP_WAIT_MS = 8_000;
+
+/**
+ * Прокрутка страницы после каждого из n кадров подряд. Чтение — после отрисовки кадра (кадр → задача), а не в
+ * его начале: там другие обработчики кадра её ещё не поправили, и число не то, что видно. Выполняется в
+ * браузере.
+ */
+function scrollTrail(n: number) {
+  return new Promise<number[]>((done) => {
+    const ys: number[] = [];
+    const tick = () => {
+      setTimeout(() => {
+        ys.push(Math.round(window.scrollY));
+        if (ys.length >= n) done(ys);
+        else requestAnimationFrame(tick);
+      }, 0);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
 /** Имя иконки n-й карточки сетки. */
 const cardName = (page: Page, n: number) =>
   page.locator("a.icon-card-link").nth(n).getAttribute("data-icon");
@@ -311,6 +397,238 @@ const cardTop = (page: Page, name: string) =>
     }
     return Number.NaN;
   }, name);
+
+/** Как закрывают панель: Esc, ✕ и «назад» браузера. */
+const CLOSE_WAYS = ["Esc", "✕", "«назад»"] as const;
+
+async function closePanel(page: Page, how: (typeof CLOSE_WAYS)[number]) {
+  if (how === "Esc") await page.keyboard.press("Escape");
+  else if (how === "✕")
+    await page.getByRole("button", { name: /^(Close|Закрыть)$/ }).click();
+  else await page.goBack();
+}
+
+/**
+ * Иконка превью ленты для проверки: первая в карточке после карточки с самым длинным списком имён — при
+ * открытии и закрытии панели над ней больше всего переносов; иначе — в последней карточке с превью.
+ * Выполняется в браузере.
+ */
+function feedIcon(): string | null {
+  const cards = [...document.querySelectorAll<HTMLElement>(".update-card")];
+  let longest = -1;
+  let most = -1;
+  cards.forEach((card, i) => {
+    const names = card.querySelectorAll("li.update-name").length;
+    if (names > most) {
+      most = names;
+      longest = i;
+    }
+  });
+  const withPreview = (card: HTMLElement) =>
+    card.querySelector("a.update-icon") !== null;
+  const card =
+    cards.slice(longest + 1).find(withPreview) ??
+    [...cards].reverse().find(withPreview);
+  return (
+    card?.querySelector<HTMLElement>("a.update-icon")?.dataset.icon ?? null
+  );
+}
+
+/** Верх иконки превью ленты в окне; иконка посреди окна, если center. Выполняется в браузере. */
+function feedIconTop([icon, center]: [string, boolean]): number {
+  for (const a of document.querySelectorAll<HTMLElement>("a.update-icon")) {
+    if (a.dataset.icon !== icon) continue;
+    if (center)
+      scrollBy({
+        top: a.getBoundingClientRect().top - 450,
+        behavior: "instant",
+      });
+    return Math.round(a.getBoundingClientRect().top);
+  }
+  return Number.NaN;
+}
+
+/**
+ * Строка посреди окна — опора, как у сайта (apps/site/lib/panel-anchor.ts): из видных целиком кандидатов
+ * колонки (.with-panel) — ближайший к середине окна. Запоминается до закрытия панели. Через late мс после
+ * начала удержания (data-panel-anchor у <html>) содержимое колонки опускается на 100 px — поздний сдвиг,
+ * как перестройка превью выпусков на медленном компьютере: сайт обязан держать строку и тогда. Возвращает
+ * верх строки и её описание. Выполняется в браузере.
+ */
+function markFeedAnchor(late: number): { top: number; at: string } | null {
+  const viewport = document.documentElement.clientHeight;
+  const root = document.querySelector(".with-panel");
+  let anchor: Element | undefined;
+  let best = Number.POSITIVE_INFINITY;
+  for (const e of root?.querySelectorAll(
+    "a.icon-card-link, a.update-icon, li, h2, h3, p, header",
+  ) ?? []) {
+    if (e.closest(".select-bar") !== null) continue;
+    const r = e.getBoundingClientRect();
+    if (r.height <= 0 || r.top < 0 || r.bottom > viewport) continue;
+    const d = Math.abs((r.top + r.bottom) / 2 - viewport / 2);
+    if (d < best) {
+      best = d;
+      anchor = e;
+    }
+  }
+  if (anchor === undefined) return null;
+  const html = document.documentElement;
+  const shifted = root?.firstElementChild as HTMLElement | null | undefined;
+  const watch = new MutationObserver(() => {
+    if (!html.hasAttribute("data-panel-anchor")) return;
+    watch.disconnect();
+    setTimeout(() => shifted?.style.setProperty("margin-top", "100px"), late);
+  });
+  watch.observe(html, {
+    attributes: true,
+    attributeFilter: ["data-panel-anchor"],
+  });
+  (window as unknown as { checkAnchor: Element }).checkAnchor = anchor;
+  return {
+    top: Math.round(anchor.getBoundingClientRect().top),
+    at: `${anchor.tagName.toLowerCase()}.${anchor.className}`,
+  };
+}
+
+/**
+ * Верх запомненной строки после каждого из n кадров подряд — после отрисовки кадра, как scrollTrail; и стоит
+ * ли страница у конца (дальше прокрутить нельзя). Выполняется в браузере.
+ */
+function feedAnchorTrail(n: number) {
+  const anchor = (window as unknown as { checkAnchor: Element }).checkAnchor;
+  return new Promise<{ tops: number[]; end: boolean }>((done) => {
+    const tops: number[] = [];
+    const tick = () => {
+      setTimeout(() => {
+        tops.push(Math.round(anchor.getBoundingClientRect().top));
+        if (tops.length < n) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        const page = document.scrollingElement ?? document.documentElement;
+        done({
+          tops,
+          end: page.scrollTop >= page.scrollHeight - page.clientHeight - 1,
+        });
+      }, 0);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+/**
+ * Лента выпусков с панелью иконки («Что нового», Subscribed; 8 декабря 2026): карточек сетки в ней нет, а
+ * длинные списки имён в узкой колонке переносятся по-новому, и всё ниже уезжало на сотни пикселей. Опора
+ * прокрутки там — иконка превью или строка посреди окна (apps/site/lib/panel-anchor.ts). На 1040 px, где
+ * колонка с панелью узкая: открытие не сдвигает иконку; закрытие после прокрутки (Esc, ✕ и «назад») не
+ * сдвигает строку посреди окна ни в одном кадре — и когда, пока сайт её держит, содержимое опускается на
+ * 100 px (поздний сдвиг). У конца страницы — один шаг без возврата: дальше прокрутить нельзя.
+ */
+export async function feedScrollProblems(
+  page: Page,
+  base: string,
+  path: string,
+  label: string,
+): Promise<string[]> {
+  const problems: string[] = [];
+  const no = (ok: boolean, message: string) => {
+    if (!ok) problems.push(`${label}: ${message}`);
+  };
+  const viewport = page.viewportSize();
+  await page.setViewportSize(NARROW);
+  await page.goto(`${base}${path}`);
+  await hydrated(page);
+  await page
+    .locator(".update-card a.update-icon")
+    .first()
+    .waitFor({ timeout: PANEL_WAIT_MS })
+    .catch(() => {});
+  await settled(page);
+  const icon = await page.evaluate(feedIcon);
+  if (icon === null) {
+    no(false, "в ленте нет иконок превью");
+    if (viewport !== null) await page.setViewportSize(viewport);
+    return problems;
+  }
+  for (const how of CLOSE_WAYS) {
+    await page.evaluate(feedIconTop, [icon, true] as [string, boolean]);
+    await settled(page);
+    const before = await page.evaluate(feedIconTop, [icon, false] as [
+      string,
+      boolean,
+    ]);
+    const clicked = await page
+      .locator(`a.update-icon[data-icon="${icon}"]`)
+      .first()
+      .click({ timeout: 10_000 })
+      .then(() => "")
+      .catch(async (e: unknown) => {
+        // Что мешает щелчку: сколько таких иконок, где они и что лежит поверх первой.
+        const seen = await page.evaluate((name) => {
+          const all = [
+            ...document.querySelectorAll<HTMLElement>("a.update-icon"),
+          ].filter((a) => a.dataset.icon === name);
+          const r = all[0]?.getBoundingClientRect();
+          const top =
+            r === undefined
+              ? null
+              : document.elementFromPoint(
+                  r.left + r.width / 2,
+                  r.top + r.height / 2,
+                );
+          return `${all.length} шт., первая ${r === undefined ? "—" : `${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}×${Math.round(r.height)}`}, сверху ${top === null ? "ничего" : `${top.tagName.toLowerCase()}.${top.className}`}`;
+        }, icon);
+        return `${String(e).split("\n")[0]} (${seen})`;
+      });
+    if (clicked !== "") {
+      no(false, `щелчок по иконке превью ${icon} не прошёл: ${clicked}`);
+      break;
+    }
+    await shown(page, icon);
+    const open = await page.evaluate(feedIconTop, [icon, false] as [
+      string,
+      boolean,
+    ]);
+    no(
+      Math.abs(open - before) <= 2,
+      `открытие панели сдвинуло иконку ${icon}: ${before} → ${open} px`,
+    );
+    await page.evaluate(() => scrollBy({ top: 700, behavior: "instant" }));
+    await settled(page);
+    const anchor = await page.evaluate(markFeedAnchor, 100);
+    no(anchor !== null, "при открытой панели посреди окна нет строки ленты");
+    if (anchor === null) {
+      await closePanel(page, how);
+      await closed(page);
+      continue;
+    }
+    const trail = page.evaluate(feedAnchorTrail, 60);
+    await closePanel(page, how);
+    const { tops, end } = await trail;
+    await closed(page);
+    const last = tops.at(-1) ?? anchor.top;
+    const off = (top: number) => Math.abs(top - anchor.top) > 2;
+    // У конца страницы опора может встать ниже — одним шагом: кадров «не там и не в конце» быть не должно.
+    const jumped = end
+      ? tops.some((top) => off(top) && Math.abs(top - last) > 2)
+      : tops.some(off);
+    no(
+      !jumped,
+      `закрытие (${how}) после прокрутки сдвинуло строку посреди окна (${anchor.at}): ${anchor.top} → ${Math.min(...tops)} … ${Math.max(...tops)} → ${last} px`,
+    );
+    await page.evaluate(() =>
+      (
+        document.querySelector(".with-panel")?.firstElementChild as
+          | HTMLElement
+          | null
+          | undefined
+      )?.style.removeProperty("margin-top"),
+    );
+  }
+  if (viewport !== null) await page.setViewportSize(viewport);
+  return problems;
+}
 
 /**
  * Ширина, на которой с открытой панелью левая колонка узкая: шапка набора и строка поиска в ней выше —
@@ -331,11 +649,42 @@ export async function panelProblems(
   const no = (ok: boolean, message: string) => {
     if (!ok) problems.push(message);
   };
+  await page.addInitScript(watchWarmup);
   await page.setViewportSize(DESKTOP);
   await page.goto(`${base}/${CATALOG_SET}`);
   await hydrated(page);
   const first = (await cardName(page, 0)) ?? "";
   const second = (await cardName(page, 1)) ?? "";
+
+  // Прогрев (8 декабря 2026, components/icon/PanelWarmup.tsx): пока страница простаивает, копия панели для
+  // первой иконки сетки рисуется один раз почти прозрачной вне раскладки и уходит — видеокарта готовит всё,
+  // что рисует панель, и первое открытие не стоит. Копия не видна, не фокусируется и не читается (inert,
+  // aria-hidden), не aside — aside.icon-panel на странице только настоящая панель.
+  const warmups = await warmupFacts(page);
+  const warm = warmups[0];
+  no(
+    warmups.length === 1,
+    `копия панели для прогрева появилась ${warmups.length} раз, а ждали один`,
+  );
+  if (warm !== undefined) {
+    no(
+      warm.inert && warm.hidden === "true",
+      `копия для прогрева без inert и aria-hidden: inert=${warm.inert}, aria-hidden=${warm.hidden}`,
+    );
+    no(
+      warm.opacity > 0 && warm.opacity < 0.01,
+      `прозрачность копии для прогрева — ${warm.opacity}: нужна больше 0 (иначе браузер её не рисует) и меньше 0,01`,
+    );
+    no(warm.asides === 0, "копия для прогрева — aside, как настоящая панель");
+    no(
+      warm.icon === first && warm.previews === 2,
+      `копия для прогрева — ${warm.icon} с ${warm.previews} превью, а ждали ${first} с двумя`,
+    );
+    no(
+      warm.removed !== undefined && warm.removed - warm.added < 1_000,
+      `копия для прогрева не ушла за секунду: ${warm.removed === undefined ? "осталась" : `${Math.round(warm.removed - warm.added)} мс`}`,
+    );
+  }
   const start = await facts(page);
 
   // Мышью: открыть, сменить, Esc. Пока панель открывается, страница не шире окна и не уезжает вбок.
@@ -358,6 +707,10 @@ export async function panelProblems(
   );
   no(f.focusTitle, "фокус после открытия — не на заголовке панели");
   no(f.drawn === 2, "превью в панели не нарисованы");
+  no(
+    (await page.locator(".panel-warmup").count()) === 0,
+    "при открытой панели на странице осталась копия для прогрева",
+  );
   no(f.history === start.history + 1, "открытие не добавило запись истории");
   no(f.marker, "у записи открытия нет пометки панели");
   no(f.color, `у ${first} (Lucide) нет выбора цвета`);
@@ -537,6 +890,63 @@ export async function panelProblems(
     );
   }
 
+  // Страницу прокрутили при открытой панели — закрытие её не уводит (8 декабря 2026). Закрытие — шаг «назад»
+  // по записи панели, и браузер восстанавливал прокрутку, запомненную при открытии, плавно (scroll-behavior:
+  // smooth), а сайт держал карточку и в конце возвращал страницу: она уезжала вверх и прыгала вниз. Сдвиг
+  // прокрутки при закрытии — не больше одного: им сайт держит карточку, когда шапка в широкой колонке ниже.
+  // И через ✕: WebKit восстанавливает прокрутку позже, при первой раскладке после шага, и после щелчка она
+  // успевала попасть в кадр.
+  for (const how of CLOSE_WAYS) {
+    await page.locator("a.icon-card-link").nth(n).click();
+    await shown(page, card);
+    await page.evaluate(() => scrollBy({ top: 400, behavior: "instant" }));
+    await settled(page);
+    const trail = page.evaluate(scrollTrail, 60);
+    await closePanel(page, how);
+    const ys = await trail;
+    await closed(page);
+    const steps = ys.filter((y, i) => i > 0 && y !== ys[i - 1]).length;
+    no(
+      steps <= 1,
+      `после прокрутки при открытой панели закрытие (${how}) двигало страницу ${steps} кадров: ${ys[0]} → ${Math.min(...ys)} … ${Math.max(...ys)} → ${ys.at(-1)} px`,
+    );
+  }
+
+  // То же, когда в набор пришли переходом по сайту, а не по адресу, и панель открыли вверху страницы
+  // (9 декабря 2026, жалоба владельца). Подписка на «назад» со страницы набора стояла тогда позади
+  // обработчика popstate у Next.js: React отрисовывал закрытую панель в нём, шаг панели не узнавался, и
+  // браузер плавно уводил страницу к месту открытия — в самый верх. Теперь подписка — в каркасе
+  // (components/shell/PanelSteps.tsx).
+  await page.goto(`${base}/`);
+  await hydrated(page);
+  await page.locator(`a[href="/${CATALOG_SET}"]:visible`).first().click();
+  await page.waitForURL(`${base}/${CATALOG_SET}`, { timeout: PANEL_WAIT_MS });
+  await page.locator("a.icon-card-link").first().waitFor();
+  await settled(page);
+  const near = (await cardName(page, 0)) ?? "";
+  for (const how of CLOSE_WAYS) {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await settled(page);
+    await page.locator("a.icon-card-link").first().click();
+    await shown(page, near);
+    await page.evaluate(() => scrollBy({ top: 400, behavior: "instant" }));
+    await settled(page);
+    const trail = page.evaluate(scrollTrail, 60);
+    await closePanel(page, how);
+    const ys = await trail;
+    await closed(page);
+    const steps = ys.filter((y, i) => i > 0 && y !== ys[i - 1]).length;
+    no(
+      steps <= 1,
+      `в набор пришли с главной, панель открыли вверху: после прокрутки закрытие (${how}) двигало страницу ${steps} кадров: ${ys[0]} → ${Math.min(...ys)} … ${Math.max(...ys)} → ${ys.at(-1)} px`,
+    );
+  }
+
+  // Лента выпусков «Что нового» — без карточек сетки (8 декабря 2026).
+  problems.push(
+    ...(await feedScrollProblems(page, base, "/changelog", "«Что нового»")),
+  );
+
   // Движение начинается с прежнего вида (18 ноября 2026): страница перестраивается один раз, а карточки,
   // строка поиска и кнопки доезжают до новых мест сдвигом — в первом кадре они там же, где были, и ничего
   // не перескакивает; панель выезжает из-за края и не лежит на том, что ещё едет. Страница в самом верху и
@@ -703,7 +1113,7 @@ export async function checkPanel(
   await context.close();
   return problems.length === 0
     ? pass(
-        "мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px); вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
+        "прогрев: копия панели почти прозрачной вне раскладки, inert и aria-hidden, один раз и на миг; мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд», ссылка с ?icon=; при открытии и закрытии страница не шире окна и не уезжает вбок; колесо над панелью крутит только её, над сеткой — страницу; движение начинается с прежнего вида — карточки, поле поиска и кнопки доезжают сдвигом, колонка под панель сразу своей ширины; сетка не прыгает при открытии и закрытии (1040 px), и после прокрутки при открытой панели — через Esc, ✕ и «назад», и когда в набор пришли с главной; лента «Что нового» — иконка превью на месте при открытии, строка посреди окна — при закрытии после прокрутки и позднем сдвиге; вторая страница сетки и поиск с панелью; цвет и толщина — где положено; несуществующая иконка — «нет»; axe в обеих темах",
       )
     : fail(problems.slice(0, 4).join("; "));
 }

@@ -27,7 +27,7 @@ import {
   settle,
 } from "./account.js";
 import { DESKTOP, PANEL_WAIT_MS, PHONE } from "./config.js";
-import { hydrated } from "./panel.js";
+import { feedScrollProblems, hydrated } from "./panel.js";
 
 const PASS = "subs check 12345";
 const WAIT = PANEL_WAIT_MS;
@@ -446,6 +446,10 @@ export async function checkSubscriptions(
     }
     await run("подписка гостя", () => intentProblems(a.page, o, email));
     await run("лента", () => feedProblems(a.page, o, name === "chrome"));
+    // Закрытие панели после прокрутки не сдвигает строку посреди окна (8 декабря 2026) — как у «Что нового».
+    await run("лента не прыгает", () =>
+      feedScrollProblems(a.page, o.base, "/subscribed", "Subscribed"),
+    );
     await run("вторая подписка и вкладки", async () => {
       const found: string[] = [];
       await setPage(a.page, o.base, "ph");

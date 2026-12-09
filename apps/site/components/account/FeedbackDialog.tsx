@@ -319,7 +319,7 @@ function ScreenshotDrop({
           aria-label={t.feedbackShotRemove}
           onClick={() => onFile(null)}
         >
-          <Icon icon="material-symbols:close" />
+          <Icon icon="material-symbols:close" data-live="turn" />
         </button>
       </div>
     );
@@ -431,6 +431,7 @@ function FamilyMenu({
           <Icon
             icon="material-symbols:keyboard-arrow-down"
             className="feedback-select-icon"
+            data-live="menu"
           />
         </button>
       </Primitive.Trigger>

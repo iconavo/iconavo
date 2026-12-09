@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepsPanelMarker } from "./url-query";
+import { keepsPanelMarker, panelStep } from "./url-query";
 
 const q = (text: string) => new URLSearchParams(text);
 
@@ -18,5 +18,33 @@ describe("пометка панели при замене записи исто�
     expect(
       keepsPanelMarker(q("icon=lucide:a&style=fill"), q("icon=lucide:a")),
     ).toBe(false);
+  });
+});
+
+describe("шаг истории только про панель (8 декабря 2026)", () => {
+  it("та же страница и те же параметры, панель открылась, закрылась или сменила иконку — да", () => {
+    expect(panelStep("/lucide", "/lucide?icon=lucide:house")).toBe(true);
+    expect(panelStep("/lucide?icon=lucide:house", "/lucide")).toBe(true);
+    expect(
+      panelStep(
+        "/search?q=home&icon=lucide:house&set=lucide,ph",
+        "/search?set=lucide,ph&q=home",
+      ),
+    ).toBe(true);
+    expect(panelStep("/lucide?icon=lucide:a", "/lucide?icon=lucide:b")).toBe(
+      true,
+    );
+  });
+
+  it("другая страница, другие параметры или панель та же — нет: прокрутку восстанавливает браузер", () => {
+    expect(panelStep("/lucide?icon=lucide:house", "/ph")).toBe(false);
+    expect(panelStep("/lucide?icon=lucide:house", "/search?q=house")).toBe(
+      false,
+    );
+    expect(panelStep("/lucide?icon=lucide:a&page=2", "/lucide")).toBe(false);
+    expect(panelStep("/lucide?icon=lucide:a", "/lucide?icon=lucide:a")).toBe(
+      false,
+    );
+    expect(panelStep("/lucide", "/lucide?page=2")).toBe(false);
   });
 });

@@ -60,6 +60,7 @@ export function PanelSize({ lang, s }: { lang: Lang; s: IconSettings }) {
             <Icon
               icon="material-symbols:keyboard-arrow-down"
               className="panel-icon"
+              data-live="menu"
             />
           </button>
         </DropdownMenuTrigger>
@@ -246,6 +247,7 @@ export function PanelName({ lang, name }: { lang: Lang; name: string }) {
               <Icon
                 icon="material-symbols:keyboard-arrow-down"
                 className="panel-icon"
+                data-live="menu"
               />
             </button>
           </DropdownMenuTrigger>

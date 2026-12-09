@@ -147,7 +147,11 @@ export function CabinetDialog({
         <span className="auth-handle" aria-hidden="true" />
         <div className="cabinet-dialog-head">
           <button type="button" className="auth-nav-button" onClick={onClose}>
-            <Icon icon="material-symbols:close" className="auth-nav-icon" />
+            <Icon
+              icon="material-symbols:close"
+              className="auth-nav-icon"
+              data-live="turn"
+            />
             {t.authClose}
           </button>
           <h2 id={titleId} ref={heading} tabIndex={-1} className="auth-title">

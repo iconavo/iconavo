@@ -42,6 +42,12 @@ export const SET_FORMS: Record<Lang, Forms> = {
   ru: { one: "набор", few: "набора", many: "наборов", other: "набора" },
 };
 
+/** Слово «выпуск» по языку: строка сведений ленты «Что нового». */
+export const RELEASE_FORMS: Record<Lang, Forms> = {
+  en: { one: "release", other: "releases" },
+  ru: { one: "выпуск", few: "выпуска", many: "выпусков", other: "выпуска" },
+};
+
 /** «из 5 наборов» — подзаголовок главной: у русского — родительный падеж. */
 export const FAMILY_FORMS: Record<Lang, Forms> = {
   en: { one: "open-source family", other: "open-source families" },

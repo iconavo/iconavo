@@ -2,7 +2,7 @@ import type { SidebarGroup } from "../../lib/catalog-view";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PlanBlock } from "../account/PlanBlock";
 import { PageLink } from "../PageLink";
-import { Logo, LogoMark } from "./Logo";
+import { Logo } from "./Logo";
 import { MenuClose } from "./Menu";
 import { SidebarNav } from "./SidebarNav";
 import { SidebarTabs } from "./SidebarTabs";
@@ -28,7 +28,6 @@ export function Sidebar({
       <div className="sidebar-head">
         <PageLink lang={lang} path="/" className="sidebar-brand">
           <Logo className="sidebar-logo" />
-          <LogoMark className="sidebar-mark" />
           <span className="sr-only">Iconavo</span>
         </PageLink>
         <SidebarToggle lang={lang} />

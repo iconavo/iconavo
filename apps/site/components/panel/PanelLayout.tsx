@@ -211,6 +211,8 @@ export class PanelLayout extends Component<{
 }> {
   private readonly root = createRef<HTMLDivElement>();
 
+  // «Назад» и «вперёд» панели держит каркас — components/shell/PanelSteps.tsx (9 декабря 2026): подписка
+  // отсюда после перехода по сайту стояла позади обработчика Next.js.
   componentDidMount() {
     // Длительность перехода — заранее, пока панель закрыта: при первом открытии её чтение шло бы до
     // удержания опоры (componentDidUpdate) и давало Chrome держать прокрутку самому.

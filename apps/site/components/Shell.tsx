@@ -6,10 +6,13 @@ import { AccountHost } from "./account/AccountHost";
 import { BagPanel } from "./bag/BagPanel";
 import { Footer } from "./Footer";
 import { SettingsPanel } from "./settings/SettingsPanel";
+import { ButtonLight } from "./shell/ButtonLight";
 import { HotKey } from "./shell/HotKey";
 import { MenuController } from "./shell/Menu";
 import { PageView } from "./shell/PageView";
+import { PanelSteps } from "./shell/PanelSteps";
 import { ScrollbarActivity } from "./shell/ScrollbarActivity";
+import { SelectMotion } from "./shell/SelectMotion";
 import { Sidebar } from "./shell/Sidebar";
 import { SmoothWheel } from "./shell/SmoothWheel";
 import { TopBar } from "./shell/TopBar";
@@ -40,7 +43,10 @@ export function Shell({
     <IconavoProvider icons={icons}>
       <ThemeSync />
       <ScrollbarActivity />
+      <ButtonLight />
+      <SelectMotion />
       <SmoothWheel />
+      <PanelSteps />
       <PageView />
       <a className="skip-link" href="#content">
         {DICTIONARIES[lang].skip}

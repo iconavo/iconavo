@@ -578,7 +578,7 @@ export function signedIn(user: AccountUser): void {
   sessionStore.set({ status: "signed-in", user });
 }
 
-/** Кабинет поменял имя, фото или почту — меню и «Your Plan» показывают новое сразу (PR 4). */
+/** Кабинет поменял имя, фото или почту — меню и «Account» показывают новое сразу (PR 4). */
 export function patchUser(patch: Partial<AccountUser>): void {
   if (session.status !== "signed-in") return;
   const user: AccountUser = { ...session.user, ...patch };

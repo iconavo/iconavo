@@ -35,6 +35,7 @@ import {
   register,
   signUpProblems,
   spoilCaptcha,
+  spoilRibbon,
   spoilSignedMemory,
 } from "./account.js";
 import { analyticsProblems, checkAnalytics, spoilEvents } from "./analytics.js";
@@ -157,12 +158,12 @@ export const CHECKS = [
   ["phone", "Ширина 375 px: без горизонтальной прокрутки"],
   [
     "theme",
-    "Кнопка темы с клавиатуры: до нажатия — как в системе, нажатие — другая тема, второе — тема системы; тема — до отрисовки, без <style> и нарушений CSP",
+    "Кнопка темы с клавиатуры: до нажатия — как в системе, нажатие — другая тема, второе — тема системы; тема — до отрисовки, без <style> и нарушений CSP; меню языка — Enter, Tab на ссылку, Esc и щелчок мимо",
   ],
   ["copy", "Кнопка Copy копирует код"],
   [
     "panel",
-    "Панель иконки мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд»; сетка не прыгает при открытии и закрытии; вторая страница сетки и поиск с панелью; толщина и цвет; axe",
+    "Панель иконки мышью и с клавиатуры: адрес, фокус, Esc, ✕, «назад» и «вперёд»; прогрев до первого открытия; сетка не прыгает при открытии и закрытии; лента «Что нового» — тоже, и после прокрутки при позднем сдвиге; вторая страница сетки и поиск с панелью; толщина и цвет; axe",
   ],
   [
     "layout",
@@ -206,7 +207,7 @@ export const CHECKS = [
   ],
   [
     "account",
-    "Вход: закрытый режим — «Soon» без запросов; «Log In» и окно; регистрация — ссылки на условия, Turnstile и код, неверный код, пароль; аватар, перезагрузка, меню и выход; почта занята; три неверных пароля → Turnstile; восстановление; Google; телефон, axe, CSP",
+    "Вход: закрытый режим — «Soon» без запросов; «Log In» и окно, лента в нём едет; регистрация — ссылки на условия, Turnstile и код, неверный код, пароль; аватар, перезагрузка, меню и выход; почта занята; три неверных пароля → Turnstile; восстановление; Google; телефон, axe, CSP",
   ],
   [
     "cabinet",
@@ -222,7 +223,7 @@ export const CHECKS = [
   ],
   [
     "subscriptions",
-    "Подписки: закрытый режим — «Soon»; гость — вход и подписка сама; раздел Subscribed — вкладки, карточки как в журнале, «New», превью и «+N», панель, группы, «Show earlier updates»; отписка и «Undo»; пустой экран; телефон, axe, CSP",
+    "Подписки: закрытый режим — «Soon»; гость — вход и подписка сама; раздел Subscribed — вкладки, карточки как в журнале, «New», превью и «+N», панель — и закрытие после прокрутки не сдвигает строку посреди окна, группы, «Show earlier updates»; отписка и «Undo»; пустой экран; телефон, axe, CSP",
   ],
   [
     "digest",
@@ -1181,6 +1182,41 @@ async function checkTheme(
     if ((await background(page)) !== system) {
       problems.push(`система ${title}: второе нажатие — фон не вернулся`);
     }
+    // Меню языка (8 декабря 2026, components/LanguageSwitch.tsx): кнопка с флагом раскрывает список; Enter
+    // открывает, Tab — на ссылку другого языка, Esc закрывает и возвращает фокус, щелчок мимо закрывает.
+    const lang = page.locator(".topbar .lang-menu");
+    const langButton = lang.locator("button");
+    const langList = lang.locator(".lang-menu-list");
+    await langButton.focus();
+    await page.keyboard.press("Enter");
+    if (!(await langList.isVisible())) {
+      problems.push(`система ${title}: Enter не открыл меню языка`);
+    }
+    await page.keyboard.press("Tab");
+    const onLink = await page.evaluate(() =>
+      document.activeElement?.getAttribute("hreflang"),
+    );
+    if (onLink !== "ru") {
+      problems.push(
+        `система ${title}: Tab из меню языка — не на ссылку «Русский» (hreflang=${onLink})`,
+      );
+    }
+    await page.keyboard.press("Escape");
+    const back = await page.evaluate(
+      () =>
+        document.activeElement?.closest(".lang-menu") !== null &&
+        document.activeElement?.tagName === "BUTTON",
+    );
+    if (!(await langList.isHidden()) || !back) {
+      problems.push(
+        `система ${title}: Esc не закрыл меню языка или фокус не на кнопке`,
+      );
+    }
+    await langButton.click();
+    await page.mouse.click(2, DESKTOP.height - 2);
+    if (!(await langList.isHidden())) {
+      problems.push(`система ${title}: щелчок мимо не закрыл меню языка`);
+    }
     problems.push(
       ...(await allViolations(page)).map((x) => `CSP: ${x}`),
       ...[...new Set(seen.errors)].map((e) => `ошибка: ${e}`),
@@ -1191,7 +1227,7 @@ async function checkTheme(
   result.verdicts.theme =
     problems.length === 0
       ? pass(
-          "с клавиатуры: до нажатия — как в системе, нажатие — другая тема, фокус на кнопке; тема стоит до <body>; второе нажатие — тема системы; без <style> и нарушений CSP",
+          "с клавиатуры: до нажатия — как в системе, нажатие — другая тема, фокус на кнопке; тема стоит до <body>; второе нажатие — тема системы; без <style> и нарушений CSP; меню языка — Enter открывает, Tab на «Русский», Esc закрывает с фокусом на кнопке, щелчок мимо закрывает",
         )
       : fail(problems.slice(0, 5).join("; "));
 }
@@ -1445,6 +1481,86 @@ async function checkCanary(
       },
     ],
     [
+      // Сайт не ставит прокрутку обратно после шага истории панели (keepScrollOnPanelSteps,
+      // lib/panel-anchor.ts): браузер восстанавливает запомненную при открытии, и закрытие после прокрутки
+      // уводит страницу вверх, а удержание карточки возвращает её прыжком. И режим восстановления у записи
+      // не меняется: WebKit, который восстанавливает позже, иначе не восстановил бы вовсе.
+      "закрытие панели после прокрутки уводит страницу",
+      () => {
+        Object.defineProperty(History.prototype, "scrollRestoration", {
+          configurable: true,
+          get: () => "auto",
+          set: () => {},
+        });
+        let popped = Number.NEGATIVE_INFINITY;
+        addEventListener(
+          "popstate",
+          () => {
+            popped = performance.now();
+          },
+          true,
+        );
+        const to = window.scrollTo.bind(window);
+        window.scrollTo = ((...args: unknown[]) => {
+          const options = args[0] as ScrollToOptions | number | undefined;
+          if (
+            typeof options === "object" &&
+            options.behavior === "instant" &&
+            performance.now() - popped < 500
+          )
+            return;
+          (to as (...a: unknown[]) => void)(...args);
+        }) as typeof window.scrollTo;
+      },
+    ],
+    [
+      // Лента «Что нового» без опоры (8 декабря 2026): карточек сетки в ней нет, и сайт не держал прокрутку —
+      // длинные списки имён в широкой колонке короче, и при закрытии панели всё ниже прыгало вверх.
+      "лента прыгает при закрытии панели",
+      () => {
+        const by = window.scrollBy.bind(window);
+        window.scrollBy = ((...args: Parameters<typeof window.scrollBy>) => {
+          if (
+            document.documentElement.hasAttribute("data-panel-anchor") &&
+            location.pathname.endsWith("/changelog")
+          )
+            return;
+          (by as (...a: unknown[]) => void)(...args);
+        }) as typeof window.scrollBy;
+      },
+    ],
+    [
+      // Поздние сдвиги без присмотра (8 декабря 2026): пока сайт держит опору, он не следит за переменами
+      // страницы (MutationObserver и ResizeObserver удержания, lib/panel-anchor.ts) — превью выпусков,
+      // перестроенные после кадра, сдвигали страницу, а удержание возвращало её прыжком.
+      "поздние сдвиги не держатся",
+      () => {
+        for (const Observer of [MutationObserver, ResizeObserver]) {
+          const observe = Observer.prototype.observe as (
+            this: unknown,
+            ...args: unknown[]
+          ) => void;
+          Observer.prototype.observe = function (
+            this: unknown,
+            ...args: unknown[]
+          ) {
+            if (document.documentElement.hasAttribute("data-panel-anchor"))
+              return;
+            observe.apply(this, args);
+          } as typeof Observer.prototype.observe;
+        }
+      },
+    ],
+    [
+      // Прогрева нет (components/icon/PanelWarmup.tsx): простой страницы не наступает — первое открытие
+      // панели после запуска браузера снова стоит, пока видеокарта готовит её рисунок.
+      "панель без прогрева",
+      () => {
+        window.requestIdleCallback = (() =>
+          0) as unknown as typeof window.requestIdleCallback;
+      },
+    ],
+    [
       // Панель не прокручивается сама — как до 18 ноября 2026, пока она «дорастала»: колесо над ней
       // крутит страницу.
       "колесо над панелью крутит страницу",
@@ -1642,6 +1758,7 @@ async function checkCanary(
     ][] = [
       ["Turnstile не уходит в сервис", "captcha", spoilCaptcha],
       ["вход не переживает перезагрузку", "memory", spoilSignedMemory],
+      ["лента окна входа стоит", "ribbon", spoilRibbon],
     ];
     for (const [title, tag, spoil] of accountBreaks) {
       const ctx = await browser.newContext({ viewport: DESKTOP });
@@ -1779,7 +1896,7 @@ async function checkCanary(
   result.verdicts.canary =
     missed.length === 0
       ? pass(
-          `замечены все ${o.account === undefined ? "тридцать одна" : "тридцать девять"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки, рюкзак не слился с аккаунтом, подписка не сохранилась, отписка от письма не дошла"}${stoppedNote}`,
+          `замечены все ${o.account === undefined ? "тридцать пять" : "сорок четыре"}: кнопка без подписи, style, нарушение CSP до перехода, ширина, иконка-блок, robots, битая ссылка, гидратация, чужой lang, нет ссылки на другой язык, переход не туда, нет скрипта темы, сетка без списка имён, поиск без полной выдачи, Esc не закрывает панель, фокус не возвращается, другая страница сетки закрывает панель, сетка прыгает при открытии и закрытии панели, закрытие панели после прокрутки уводит страницу, лента прыгает при закрытии панели, поздние сдвиги не держатся, панель без прогрева, колесо над панелью крутит страницу, страница шире окна при открытии панели, карточки перескакивают, панель без своей колонки, старое имя без перехода, метка catalog у страницы иконки, менеджер пакетов не запоминается, SVG-код не как у адреса, пустой PNG, сумка не переживает перезагрузку, ZIP без лицензий, настройки не сохраняются, событие не по списку${o.account === undefined ? "" : ", Turnstile не уходит в сервис, вход не переживает перезагрузку, лента окна входа стоит, фото не показывается, после смены пароля вход потерян, обратная связь не доходит до поддержки, рюкзак не слился с аккаунтом, подписка не сохранилась, отписка от письма не дошла"}${stoppedNote}`,
         )
       : fail(
           `проверка слепая: не замечено — ${missed.join(", ")}${stoppedNote}`,

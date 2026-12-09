@@ -28,7 +28,7 @@ export async function HomeIntro({ lang }: { lang: Lang }) {
           <span>{t.vscodeExtension}</span>
         </Soon>
         <a href="https://github.com/iconavo/iconavo" className="hero-link">
-          <Icon icon="site:github" className="pill-icon" />
+          <Icon icon="site:github" className="pill-icon" data-live="grow" />
           <span>GitHub</span>
         </a>
       </div>

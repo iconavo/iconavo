@@ -44,7 +44,11 @@ export function SidebarNav({ lang }: { lang: Lang }) {
             className="sidebar-item"
             aria-current={iconSets ? "page" : undefined}
           >
-            <Icon icon="material-symbols:home" className="sidebar-item-icon" />
+            <Icon
+              icon="material-symbols:home"
+              className="sidebar-item-icon"
+              data-live="grow"
+            />
             <span className="sidebar-label">{t.navIconSets}</span>
           </PageLink>
         </li>
@@ -56,7 +60,11 @@ export function SidebarNav({ lang }: { lang: Lang }) {
               className="sidebar-item"
               aria-current={inSection("/subscribed") ? "page" : undefined}
             >
-              <Icon icon="site:add-alert-light" className="sidebar-item-icon" />
+              <Icon
+                icon="site:add-alert-light"
+                className="sidebar-item-icon"
+                data-live="grow"
+              />
               <span className="sidebar-label">{t.navSubscribed}</span>
             </PageLink>
           ) : (
@@ -76,6 +84,7 @@ export function SidebarNav({ lang }: { lang: Lang }) {
             <Icon
               icon="material-symbols:auto-stories"
               className="sidebar-item-icon"
+              data-live="grow"
             />
             <span className="sidebar-label">{t.docs}</span>
           </PageLink>
@@ -90,9 +99,26 @@ export function SidebarNav({ lang }: { lang: Lang }) {
           </Soon>
         </li>
         <li>
-          <a href="https://github.com/iconavo/iconavo" className="sidebar-item">
-            <Icon icon="site:github" className="sidebar-item-icon" />
-            <span className="sidebar-label">GitHub</span>
+          {/* Сторонний сайт — в новой вкладке, значок справа это и говорит (решение владельца 8 декабря 2026). */}
+          <a
+            href="https://github.com/iconavo/iconavo"
+            className="sidebar-item"
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon
+              icon="site:github"
+              className="sidebar-item-icon"
+              data-live="grow"
+            />
+            <span className="sidebar-label">
+              GitHub<span className="sr-only">{t.menuNewTab}</span>
+            </span>
+            <Icon
+              icon="material-symbols:open-in-new"
+              className="sidebar-external"
+              data-live="out"
+            />
           </a>
         </li>
       </ul>

@@ -447,7 +447,11 @@ function DocsLink({
       <PageLink lang={lang} path={path}>
         {label}
       </PageLink>
-      <Icon icon="material-symbols:arrow-outward" className="panel-icon" />
+      <Icon
+        icon="material-symbols:arrow-outward"
+        className="panel-icon"
+        data-live="out"
+      />
     </p>
   );
 }

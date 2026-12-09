@@ -138,7 +138,7 @@ export function FilterSheet({
             aria-label={t.panelClose}
             onClick={close}
           >
-            <Icon icon="material-symbols:close" />
+            <Icon icon="material-symbols:close" data-live="turn" />
           </button>
         </div>
         <div className="filter-sheet-list">

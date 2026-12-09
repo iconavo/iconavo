@@ -42,15 +42,21 @@ export function ThemeToggle({
       className="top-circle theme-toggle"
       aria-label={t.themeToggle}
       aria-pressed={dark}
-      onClick={() => store.set(isDark() ? "light" : "dark")}
+      onClick={() => {
+        // Тему сменили кнопкой — новый значок поворачивается (ADR-0038, живые иконки); при загрузке — нет.
+        document.documentElement.setAttribute("data-theme-switched", "");
+        store.set(isDark() ? "light" : "dark");
+      }}
     >
       <Icon
         icon="material-symbols:moon-stars"
         className="theme-icon theme-icon-dark"
+        data-live="theme"
       />
       <Icon
         icon="material-symbols:wb-sunny"
         className="theme-icon theme-icon-light"
+        data-live="theme"
       />
     </button>
   );

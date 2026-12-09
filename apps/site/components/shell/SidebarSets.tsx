@@ -5,6 +5,7 @@ import { useState } from "react";
 import { filterGroups, type SidebarGroup } from "../../lib/catalog-view";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { usePagePath } from "../../lib/page-path";
+import { FILTER_KEY_X, useSpotlight } from "../../lib/spotlight";
 import { PageLink } from "../PageLink";
 
 /**
@@ -60,7 +61,10 @@ export function SidebarSets({
   );
 }
 
-/** Поле «Filter by name»: прячет строки наборов на месте, без запросов (левая панель и шторка фильтра). */
+/**
+ * Поле «Filter by name»: прячет строки наборов на месте, без запросов (левая панель и шторка фильтра). Рамку
+ * фокуса и свет за курсором рисует прожектор (lib/spotlight.ts).
+ */
 export function NameFilter({
   lang,
   value,
@@ -71,8 +75,9 @@ export function NameFilter({
   onChange: (value: string) => void;
 }) {
   const t = DICTIONARIES[lang];
+  const spotlight = useSpotlight<HTMLDivElement>(FILTER_KEY_X);
   return (
-    <div className="sidebar-filter">
+    <div ref={spotlight} className="sidebar-filter spot">
       <Icon icon="material-symbols:search" className="sidebar-filter-icon" />
       <input
         type="search"

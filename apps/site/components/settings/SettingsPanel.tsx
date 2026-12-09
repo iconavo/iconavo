@@ -190,7 +190,7 @@ export function SettingsPanel({ lang }: { lang: Lang }) {
             aria-label={t.panelClose}
             onClick={close}
           >
-            <Icon icon="material-symbols:close" />
+            <Icon icon="material-symbols:close" data-live="turn" />
           </button>
         </div>
         <div className="settings-body">

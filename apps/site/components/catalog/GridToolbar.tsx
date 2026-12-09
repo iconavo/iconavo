@@ -11,6 +11,7 @@ import {
 } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { QUERY_MAX_LENGTH, TYPING_PAUSE_MS } from "../../lib/search";
+import { SEARCH_KEY_X, useSpotlight } from "../../lib/spotlight";
 import {
   SETTINGS_PANEL_ID,
   VIEW_ICONS,
@@ -41,6 +42,8 @@ export function GridToolbar({
   const [text, setText] = useState(query);
   const committed = useRef(query);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // Рамку фокуса и свет за курсором рисует прожектор, как у поля поиска (lib/spotlight.ts).
+  const spotlight = useSpotlight<HTMLFormElement>(SEARCH_KEY_X);
 
   // Адрес сменился не из поля — «назад», ссылка, «Очистить»: поле показывает его.
   useEffect(() => {
@@ -66,7 +69,8 @@ export function GridToolbar({
       <div className="grid-toolbar">
         <search className="grid-search">
           <form
-            className="hero-field grid-field"
+            ref={spotlight}
+            className="hero-field grid-field spot"
             onSubmit={(e) => {
               e.preventDefault();
               commit(text);
@@ -130,7 +134,7 @@ export function ViewSwitch({ lang }: { lang: Lang }) {
             checked={settings.view === view}
             onChange={() => gridStore.set({ ...settings, view })}
           />
-          <Icon icon={VIEW_ICONS[view]} />
+          <Icon icon={VIEW_ICONS[view]} data-live="grow" />
           <span className="sr-only">{labels[view]}</span>
         </label>
       ))}
@@ -154,7 +158,11 @@ export function GridSettings({ lang }: { lang: Lang }) {
       aria-controls={SETTINGS_PANEL_ID}
       onClick={(e) => settingsPanelStore.set(!open, e.currentTarget)}
     >
-      <Icon icon="material-symbols:settings" className="grid-settings-icon" />
+      <Icon
+        icon="material-symbols:settings"
+        className="grid-settings-icon"
+        data-live="spin"
+      />
       <span className="grid-settings-label" aria-hidden="true">
         {t.gridSettings}
       </span>

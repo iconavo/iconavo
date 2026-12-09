@@ -60,6 +60,7 @@ export function DocPage({
             <Icon
               icon="material-symbols:keyboard-arrow-down"
               className="docs-menu-chevron"
+              data-live="menu"
             />
           </summary>
           <nav aria-label="Documentation">

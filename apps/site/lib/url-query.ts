@@ -56,6 +56,20 @@ export function keepsPanelMarker(
   return rest(current) === rest(next);
 }
 
+/**
+ * Шаг между двумя адресами одной страницы, который только открывает, закрывает или меняет панель иконки:
+ * путь и остальные параметры те же, иконка панели — другая. Адреса — путь с параметрами.
+ */
+export function panelStep(before: string, after: string): boolean {
+  const a = new URL(before, "http://site");
+  const b = new URL(after, "http://site");
+  return (
+    a.pathname === b.pathname &&
+    a.searchParams.get(PANEL_PARAM) !== b.searchParams.get(PANEL_PARAM) &&
+    keepsPanelMarker(a.searchParams, b.searchParams)
+  );
+}
+
 export interface NavigateOptions {
   /** Заменить запись истории, а не добавить (набор текста, смена иконки в панели). */
   replace?: boolean;

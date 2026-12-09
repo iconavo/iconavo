@@ -15,6 +15,7 @@ import { cn } from "../../lib/cn";
 import { saveFile } from "../../lib/download";
 import { countOf, type Forms, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { playLive } from "../../lib/live-icons";
 import { SELECT_LIMIT, toggleSelected } from "../../lib/selection";
 
 /** «Download 8 Icons» — слово с большой буквы, как в макете; по-русски — обычные формы. */
@@ -117,7 +118,11 @@ export function SelectionBar({
           aria-disabled={busy}
           onClick={download}
         >
-          <Icon icon="material-symbols:download" className="panel-icon" />
+          <Icon
+            icon="material-symbols:download"
+            className="panel-icon"
+            data-live="down"
+          />
           <span>
             {t.selDownload.replace(
               "{count}",
@@ -130,7 +135,11 @@ export function SelectionBar({
           className="panel-btn select-cancel"
           onClick={selection.clear}
         >
-          <Icon icon="material-symbols:close" className="panel-icon" />
+          <Icon
+            icon="material-symbols:close"
+            className="panel-icon"
+            data-live="turn"
+          />
           <span>{t.selCancel}</span>
         </button>
       </div>
@@ -194,11 +203,15 @@ export function CardTools({
             ? fullText
             : (inBag ? t.selBagIn : t.selBag).replace("{name}", label)
         }
-        onClick={() => bagStore.toggle(name)}
+        onClick={(e) => {
+          if (bagStore.toggle(name) !== "full")
+            playLive(e.currentTarget, "pop");
+        }}
       >
         <Icon
           icon={inBag ? "material-symbols:check" : "site:backpack-add"}
           className="card-tool-icon"
+          data-live={inBag ? "done" : "bag"}
         />
       </button>
       <label className={cn("card-tool card-check", picked && "card-tool-on")}>
@@ -207,7 +220,10 @@ export function CardTools({
           className="card-check-input"
           checked={picked}
           disabled={!picked && full}
-          onChange={() => onToggle(name)}
+          onChange={(e) => {
+            onToggle(name);
+            playLive(e.currentTarget.parentElement, "pop");
+          }}
           aria-label={t.selPick.replace("{name}", label)}
         />
         <Icon
@@ -217,6 +233,7 @@ export function CardTools({
               : "material-symbols:check-box-outline-blank"
           }
           className="card-tool-icon"
+          data-live="check"
         />
       </label>
     </>

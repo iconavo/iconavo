@@ -1,15 +1,28 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { type ReactNode, type Ref, useId, useState } from "react";
+import {
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { CODE_LENGTH, digitsOnly, type MessageKey } from "../../lib/account";
 import type { Dictionary } from "../../lib/i18n";
+import { motionMs, reducedMotion } from "../../lib/motion";
+import { useSpotlight, useSpotlightCells } from "../../lib/spotlight";
+
+/** Моргание глаза пароля, мс, — если стили не прочитались (--motion-blink в app/globals.css). */
+const BLINK_MS = 260;
 
 /**
  * Поле окна входа (компонент Input макета): подпись внутри рамки 44 px. Пустое поле — подпись вместо
  * подсказки; в фокусе — подпись сверху мелко, значение ниже; заполненное без фокуса — только значение
- * (подпись остаётся для скринридера). Всё это — стилями по :focus-within и :placeholder-shown, без
- * JavaScript. Ошибка — красная рамка и текст под полем, подсказка — серым там же.
+ * (подпись остаётся для скринридера). Всё это — стилями по :focus-within и :placeholder-shown. Рамку
+ * фокуса и свет за курсором рисует прожектор (lib/spotlight.ts, ADR-0038). Ошибка — красная рамка и текст
+ * под полем, подсказка — серым там же.
  */
 export function Field({
   t,
@@ -43,13 +56,15 @@ export function Field({
   maxLength?: number;
 }) {
   const note = `${id}-note`;
+  const spotlight = useSpotlight<HTMLDivElement>();
   return (
     <div
       className="auth-input"
       data-invalid={error === undefined ? undefined : ""}
     >
       <div
-        className="auth-field"
+        ref={spotlight}
+        className="auth-field spot"
         data-trailing={trailing === undefined ? undefined : ""}
       >
         <input
@@ -110,12 +125,13 @@ export function TextArea({
   maxLength?: number;
 }) {
   const note = `${id}-note`;
+  const spotlight = useSpotlight<HTMLDivElement>();
   return (
     <div
       className="auth-input"
       data-invalid={error === undefined ? undefined : ""}
     >
-      <div className="auth-field auth-field-area">
+      <div ref={spotlight} className="auth-field auth-field-area spot">
         <textarea
           id={id}
           className="auth-field-textarea"
@@ -139,11 +155,35 @@ export function TextArea({
   );
 }
 
-/** Пароль с кнопкой «показать» (значок глаза макета). */
+/**
+ * Пароль с кнопкой «показать» (значок глаза макета). Глаз «моргает» (ADR-0038, уточнение «движение полей
+ * ввода»): сжимается по высоте, посередине моргания меняется рисунок; поле и кнопка меняются сразу. С
+ * «уменьшить движение» — без моргания.
+ */
 export function PasswordField(
   props: Omit<Parameters<typeof Field>[0], "type" | "trailing">,
 ) {
   const [shown, setShown] = useState(false);
+  /** Какой глаз нарисован: отстаёт от shown на половину моргания. */
+  const [drawn, setDrawn] = useState(false);
+  /** Набор кадров моргания: смена «1» ↔ «2» начинает его заново (app/globals.css). */
+  const [blink, setBlink] = useState<"1" | "2">();
+  const swap = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(swap.current), []);
+  const toggle = () => {
+    const next = !shown;
+    setShown(next);
+    clearTimeout(swap.current);
+    if (reducedMotion()) {
+      setDrawn(next);
+      return;
+    }
+    setBlink((b) => (b === "1" ? "2" : "1"));
+    swap.current = setTimeout(
+      () => setDrawn(next),
+      motionMs("--motion-blink", BLINK_MS) / 2,
+    );
+  };
   return (
     <Field
       {...props}
@@ -154,11 +194,12 @@ export function PasswordField(
           className="auth-eye"
           aria-label={props.t.authShowPassword}
           aria-pressed={shown}
-          onClick={() => setShown((v) => !v)}
+          data-blink={blink}
+          onClick={toggle}
         >
           <Icon
             icon={
-              shown
+              drawn
                 ? "material-symbols:visibility-off"
                 : "material-symbols:visibility"
             }
@@ -172,7 +213,8 @@ export function PasswordField(
 /**
  * Код из письма (компонент Code Input макета): шесть клеток 52 × 56 — рисунок, а вводит одно настоящее поле
  * поверх них, прозрачное. Так работают вставка целиком, подсказка кода из письма у телефона
- * (autocomplete=one-time-code) и скринридер: для него это одно поле «Код из письма».
+ * (autocomplete=one-time-code) и скринридер: для него это одно поле «Код из письма». Курсор над клетками —
+ * свет по их рамкам (lib/spotlight.ts); активная клетка — рамкой и кареткой.
  */
 export function CodeField({
   t,
@@ -191,12 +233,13 @@ export function CodeField({
   const note = `${id}-note`;
   const [focused, setFocused] = useState(false);
   const active = Math.min(value.length, CODE_LENGTH - 1);
+  const spotlight = useSpotlightCells<HTMLDivElement>(".auth-code-cell");
   return (
     <div
       className="auth-input auth-code"
       data-invalid={error === undefined ? undefined : ""}
     >
-      <div className="auth-code-box">
+      <div ref={spotlight} className="auth-code-box">
         <input
           ref={inputRef}
           id={id}
@@ -213,20 +256,24 @@ export function CodeField({
           onBlur={() => setFocused(false)}
         />
         <span className="auth-code-cells" aria-hidden="true">
-          {Array.from({ length: CODE_LENGTH }, (_, i) => (
-            <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: клетки постоянные, по порядку
-              key={i}
-              className="auth-code-cell"
-              data-active={
-                focused && i === active && value.length < CODE_LENGTH
-                  ? ""
-                  : undefined
-              }
-            >
-              {value[i] ?? ""}
-            </span>
-          ))}
+          {Array.from({ length: CODE_LENGTH }, (_, i) => {
+            // Активная — первая пустая клетка: в ней вместо цифры каретка.
+            const caret = focused && i === active && value.length < CODE_LENGTH;
+            return (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: клетки постоянные, по порядку
+                key={i}
+                className="auth-code-cell spot"
+                data-active={caret ? "" : undefined}
+              >
+                {caret ? (
+                  <span className="auth-code-caret" />
+                ) : (
+                  (value[i] ?? "")
+                )}
+              </span>
+            );
+          })}
         </span>
       </div>
       {error === undefined ? null : (

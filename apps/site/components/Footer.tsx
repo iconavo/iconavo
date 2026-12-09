@@ -32,7 +32,7 @@ export function Footer({
           <span>{t.vscodeExtension}</span>
         </Soon>
         <a href="https://github.com/iconavo/iconavo" className="footer-link">
-          <Icon icon="site:github" className="pill-icon" />
+          <Icon icon="site:github" className="pill-icon" data-live="grow" />
           <span>GitHub</span>
         </a>
         <span className="topbar-divider footer-divider" aria-hidden="true" />
@@ -62,7 +62,7 @@ export function Footer({
         </PageLink>
         <span className="topbar-divider" aria-hidden="true" />
         {languageSwitch ? (
-          <LanguageSwitch variant="flag" className="top-circle" />
+          <LanguageSwitch className="top-circle" above />
         ) : null}
         <BagButton lang={lang} variant="icon" />
       </div>

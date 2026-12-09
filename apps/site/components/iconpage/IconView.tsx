@@ -83,6 +83,8 @@ function CopyLink({ lang, icon }: { lang: Lang; icon: string }) {
     >
       <Icon
         icon={copied ? "material-symbols:check" : "material-symbols:link-2"}
+        data-live="copy"
+        data-live-state={copied ? "done" : undefined}
       />
     </button>
   );
@@ -275,6 +277,7 @@ export function IconView({ lang, page }: { lang: Lang; page: IconPageData }) {
         <Icon
           icon="material-symbols:keyboard-arrow-left"
           className="pill-chevron"
+          data-live="left"
         />
         {setName}
       </PageLink>

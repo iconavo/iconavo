@@ -16,6 +16,7 @@ import { saveFile } from "../../lib/download";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import type { IconDetails, IconSetSummary } from "../../lib/icon";
 import type { IconSettings } from "../../lib/icon-settings";
+import { playLive } from "../../lib/live-icons";
 import { panelSettings } from "../../lib/panel-code";
 import { iconDataOf } from "../icon/useIconData";
 import { useCopied } from "./parts";
@@ -103,6 +104,8 @@ export function PanelActions({
             copied ? "material-symbols:check" : "material-symbols:content-copy"
           }
           className="panel-icon"
+          data-live="copy"
+          data-live-state={copied ? "done" : undefined}
         />
         {/* Ширина кнопки — по более длинной из двух надписей: «Copied» не сдвигает соседей. */}
         <span className="label-swap">
@@ -122,6 +125,7 @@ export function PanelActions({
         <Icon
           icon="material-symbols:download"
           className="panel-icon panel-icon-muted"
+          data-live="down"
         />
         <span>{t.pDownload}</span>
       </button>
@@ -132,10 +136,17 @@ export function PanelActions({
         aria-disabled={bagFull || undefined}
         title={bagFull ? fullText : undefined}
         aria-label={bagFull ? fullText : inBag ? t.pBagRemove : t.pBagAdd}
-        onClick={() => bagStore.toggle(name)}
+        onClick={(e) => {
+          if (bagStore.toggle(name) === "added")
+            playLive(e.currentTarget, "hop");
+        }}
       >
         <span aria-hidden="true">{inBag ? "✓" : "+"}</span>
-        <Icon icon="material-symbols:backpack" className="panel-icon" />
+        <Icon
+          icon="material-symbols:backpack"
+          className="panel-icon"
+          data-live="bag"
+        />
       </button>
     </div>
   );
