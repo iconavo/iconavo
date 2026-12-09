@@ -5,7 +5,7 @@
   },
   "lucide": {
     "type": "git",
-    "commit": "2f44fd7ca3943a86f73de4416ab316c8261eb232"
+    "commit": "e284334dbe0a2d4ec1d6656f829b9c86355b9d8a"
   },
   "material-symbols": {
     "type": "npm",
@@ -19,7 +19,7 @@
   },
   "tabler": {
     "type": "npm",
-    "version": "3.55.0",
-    "integrity": "sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg=="
+    "version": "3.56.0",
+    "integrity": "sha512-kQ5lou/qy7PxE6DekLxGWC/DV9F2OXEwDBQ/RhSc7NbB/XvZijZBLFGLHvPJRcKabqjKgCkR3VhbasZe1eaM9w=="
   }
 }

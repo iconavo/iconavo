@@ -20,8 +20,20 @@ const tableHead = (results: SiteResult[]) => [
   ...results.map((r) => BROWSER_TITLES[r.browser]),
 ];
 
+/**
+ * Строки, которые этот запуск проверял. С --only и --skip остальные — «не проверялось» во всех
+ * браузерах, и в таблицах их нет: в CI у задач site и canary — каждая со своими строками (9 декабря
+ * 2026). Сбой браузера показывает все строки.
+ */
+const checkedRows = (results: SiteResult[]) =>
+  CHECKS.filter(([id]) =>
+    results.some(
+      (r) => r.failure !== undefined || r.verdicts[id] !== undefined,
+    ),
+  );
+
 const tableRows = (results: SiteResult[]) =>
-  CHECKS.map(([id, title]) => [
+  checkedRows(results).map(([id, title]) => [
     title,
     ...results.map((r) => (r.failure ? "сбой" : mark(r.verdicts[id]))),
   ]);
@@ -52,10 +64,11 @@ export function formatSiteCheck(results: SiteResult[]): string[] {
   return lines;
 }
 
-export function markdownSiteCheck(results: SiteResult[]): string {
+/** Сводка для страницы запуска CI; `flags` — выбор шагов запуска, «--skip=canary», для заголовка. */
+export function markdownSiteCheck(results: SiteResult[], flags = ""): string {
   const list = problems(results);
   return [
-    "### Сайт (pnpm site --check)",
+    `### Сайт (pnpm site --check${flags === "" ? "" : ` ${flags}`})`,
     "",
     markdownTable(tableHead(results), tableRows(results)),
     "",
@@ -86,10 +99,12 @@ export function renderSiteCheckPage(results: SiteResult[]): string {
   const head = results
     .map((r) => `<th>${esc(BROWSER_TITLES[r.browser])}</th>`)
     .join("");
-  const rows = CHECKS.map(
-    ([id, title]) =>
-      `<tr><td>${esc(title)}</td>${results.map((r) => cell(r, id)).join("")}</tr>`,
-  ).join("\n");
+  const rows = checkedRows(results)
+    .map(
+      ([id, title]) =>
+        `<tr><td>${esc(title)}</td>${results.map((r) => cell(r, id)).join("")}</tr>`,
+    )
+    .join("\n");
   const failures = results
     .filter((r) => r.failure)
     .map(
