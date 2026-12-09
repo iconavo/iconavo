@@ -44,9 +44,18 @@ export function HomeGroups({
 
 /**
  * «See all» у группы на телефоне: карточки группы идут в ряд с прокруткой, кнопка раскрывает их сеткой.
- * На компьютере сетка видна сразу, кнопки нет (CSS).
+ * На компьютере сетка видна сразу, кнопки нет (CSS). label — своя подпись («Все темы» пустой страницы
+ * поиска); по умолчанию — «See all» / «Все наборы».
  */
-export function SeeAll({ lang, group }: { lang: Lang; group: string }) {
+export function SeeAll({
+  lang,
+  group,
+  label,
+}: {
+  lang: Lang;
+  group: string;
+  label?: string;
+}) {
   const t = DICTIONARIES[lang];
   const [open, setOpen] = useState(false);
   return (
@@ -62,7 +71,7 @@ export function SeeAll({ lang, group }: { lang: Lang; group: string }) {
           ?.toggleAttribute("data-expanded", !open);
       }}
     >
-      {open ? t.groupShowLess : t.groupSeeAll}
+      {open ? t.groupShowLess : (label ?? t.groupSeeAll)}
       <Icon
         icon={
           open

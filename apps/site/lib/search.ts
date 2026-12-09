@@ -49,11 +49,179 @@ const RETRY_AFTER_MAX_S = 600;
 /** Длина запроса — как у API (QUERY_MAX_LENGTH). */
 export const QUERY_MAX_LENGTH = 100;
 
-/** Примеры запросов до ввода: имя, слово и разговорное слово на языке страницы. */
+/**
+ * Примеры запросов до ввода (чипсы «Try» пустой страницы поиска, решение владельца 9 декабря 2026): имена и
+ * фразы — поиск понимает и то и другое; на языке страницы, без упоминания других языков.
+ */
 export const SEARCH_EXAMPLES: Record<"en" | "ru", string[]> = {
-  en: ["house", "trash can", "arrow right", "heart", "settings", "download"],
-  ru: ["дом", "мусорка", "стрелка вправо", "сердце", "настройки", "скачать"],
+  en: [
+    "house",
+    "arrow right",
+    "save changes",
+    "dark mode",
+    "send a message",
+    "delivery",
+  ],
+  ru: [
+    "дом",
+    "стрелка вправо",
+    "сохранить изменения",
+    "ночной режим",
+    "отправить сообщение",
+    "доставка",
+  ],
 };
+
+/** Тема пустой страницы поиска: название и запрос на языках сайта, витрина 3 × 3 — полные имена иконок. */
+export interface SearchTopic {
+  id: string;
+  title: Record<"en" | "ru", string>;
+  query: Record<"en" | "ru", string>;
+  icons: readonly string[];
+}
+
+/**
+ * Темы пустой страницы поиска (вариант «Темы», решение владельца 9 декабря 2026): карточки как у наборов на
+ * главной — название и запрос слева, витрина 3 × 3 справа; щелчок — поиск по запросу темы во всех наборах.
+ * Витрины — Lucide, у эмодзи — цветные Fluent Emoji Flat; иконки — в серверном HTML (SearchPage), имена
+ * проверяет тест: все есть в data/.
+ */
+export const SEARCH_TOPICS: readonly SearchTopic[] = [
+  {
+    id: "arrows",
+    title: { en: "Arrows", ru: "Стрелки" },
+    query: { en: "arrow", ru: "стрелка" },
+    icons: [
+      "arrow-right",
+      "arrow-up-right",
+      "chevron-down",
+      "corner-down-left",
+      "move",
+      "navigation",
+      "undo-2",
+      "refresh-cw",
+      "arrow-down-to-line",
+    ],
+  },
+  {
+    id: "files",
+    title: { en: "Files", ru: "Файлы" },
+    query: { en: "file", ru: "файл" },
+    icons: [
+      "file",
+      "file-text",
+      "folder",
+      "folder-open",
+      "clipboard",
+      "paperclip",
+      "file-image",
+      "archive",
+      "file-plus",
+    ],
+  },
+  {
+    id: "messages",
+    title: { en: "Messages", ru: "Сообщения" },
+    query: { en: "message", ru: "сообщение" },
+    icons: [
+      "mail",
+      "message-circle",
+      "send",
+      "phone",
+      "bell",
+      "at-sign",
+      "inbox",
+      "message-square-text",
+      "megaphone",
+    ],
+  },
+  {
+    id: "shopping",
+    title: { en: "Shopping", ru: "Покупки" },
+    query: { en: "shopping", ru: "покупки" },
+    icons: [
+      "shopping-cart",
+      "shopping-bag",
+      "credit-card",
+      "wallet",
+      "tag",
+      "receipt",
+      "store",
+      "package",
+      "truck",
+    ],
+  },
+  {
+    id: "weather",
+    title: { en: "Weather", ru: "Погода" },
+    query: { en: "weather", ru: "погода" },
+    icons: [
+      "sun",
+      "cloud",
+      "cloud-rain",
+      "snowflake",
+      "wind",
+      "thermometer",
+      "cloud-lightning",
+      "umbrella",
+      "moon",
+    ],
+  },
+  {
+    id: "media",
+    title: { en: "Media", ru: "Медиа" },
+    query: { en: "media", ru: "медиа" },
+    icons: [
+      "play",
+      "pause",
+      "music",
+      "camera",
+      "image",
+      "video",
+      "mic",
+      "volume-2",
+      "headphones",
+    ],
+  },
+  {
+    id: "people",
+    title: { en: "People", ru: "Люди" },
+    query: { en: "person", ru: "человек" },
+    icons: [
+      "user",
+      "users",
+      "user-plus",
+      "contact",
+      "smile",
+      "baby",
+      "user-check",
+      "hand",
+      "user-round",
+    ],
+  },
+  {
+    id: "emoji",
+    title: { en: "Emoji", ru: "Эмодзи" },
+    query: { en: "emoji", ru: "эмодзи" },
+    icons: [
+      "grinning-face",
+      "red-heart",
+      "party-popper",
+      "thumbs-up",
+      "fire",
+      "rocket",
+      "star-struck",
+      "clapping-hands",
+      "sparkles",
+    ],
+  },
+].map((topic) => ({
+  ...topic,
+  icons: topic.icons.map(
+    (name) =>
+      `${topic.id === "emoji" ? "fluent-emoji-flat" : "lucide"}:${name}`,
+  ),
+}));
 
 /** Лицензии, которые разрешают коммерческое использование: конвейер принимает только их (ADR-0017). */
 export const COMMERCIAL_LICENSES = ["Apache-2.0", "ISC", "MIT"];

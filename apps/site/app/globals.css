@@ -2289,7 +2289,9 @@
     border-bottom: 0;
   }
   .set-head.search-head {
-    grid-template-areas: "title";
+    grid-template-areas:
+      "title"
+      "meta";
     grid-template-columns: minmax(0, 1fr);
   }
   .search-toolbar-box {
@@ -2921,7 +2923,9 @@
       font-size: var(--text-body-sm);
       line-height: var(--text-body-sm--line-height);
     }
-    .home-groups .set-grid {
+    /* Темы пустой страницы поиска (SearchIdle) — так же, как группы главной. */
+    .home-groups .set-grid,
+    .search-topics .set-grid {
       gap: 0.75rem;
       grid-auto-columns: min(17rem, 80vw);
       grid-auto-flow: column;
@@ -2929,14 +2933,50 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
     }
-    .home-groups .set-grid[data-expanded] {
+    .home-groups .set-grid[data-expanded],
+    .search-topics .set-grid[data-expanded] {
       grid-auto-flow: row;
       grid-template-columns: minmax(0, 1fr);
       overflow: visible;
     }
-    .home-groups .set-card {
+    .home-groups .set-card,
+    .search-topics .set-card {
       scroll-snap-align: start;
     }
+  }
+
+  /*
+   * Пустая страница поиска (SearchIdle, решение владельца 9 декабря 2026): недавние запросы и примеры —
+   * чипсами фильтров, темы — карточками наборов главной; между блоками — как между группами главной.
+   */
+  .search-idle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .search-idle-chips {
+    display: grid;
+    gap: 0.75rem;
+  }
+  /* До запроса строке статуса нечего сказать: место под неё не нужно, чипсы — ближе к полю. */
+  .search-results[data-search="idle"] .search-status {
+    min-height: 0;
+  }
+  .chips-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.1875rem;
+    cursor: pointer;
+  }
+  .chips-clear:hover {
+    color: var(--color-text-primary);
   }
 
   /* Фильтры «чипсами»: ссылки с параметрами адреса. */

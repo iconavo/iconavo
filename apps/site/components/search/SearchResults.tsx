@@ -26,6 +26,7 @@ import { useGridColumns } from "../../lib/grid-columns";
 import { useKeptPage, usePerPage } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
+import { RECENT_SETTLE_MS, recentSearches } from "../../lib/recent-searches";
 import { revealCards } from "../../lib/reveal";
 import {
   activeFilters,
@@ -41,6 +42,7 @@ import {
   SEARCH_PAGE_SIZE,
   type SearchAnswer,
   type SearchCard,
+  type SearchTopic,
   searchApiUrl,
   searchStatus,
   withFilters,
@@ -59,6 +61,7 @@ import { SEARCH_INPUT_ID } from "../shell/HotKey";
 import { Button } from "../ui/button";
 import { FilterSheet } from "./FilterSheet";
 import { ResultGrid } from "./ResultGrid";
+import { SearchIdle } from "./SearchIdle";
 import { SearchStatus } from "./SearchStatus";
 
 /** Полные ответы этой вкладки: «назад» и смена страниц — без новых запросов и без лимита. */
@@ -116,6 +119,7 @@ export function SearchResults({
   licenses,
   groups,
   examples,
+  topics,
   panelSets,
 }: {
   lang: Lang;
@@ -128,7 +132,9 @@ export function SearchResults({
   /** Наборы по группам с числом иконок — для шторки фильтра. */
   groups: SidebarGroup[];
   /** Примеры запросов до ввода. */
-  examples: string[];
+  examples: readonly string[];
+  /** Темы пустой страницы: карточки с витриной 3 × 3. */
+  topics: readonly SearchTopic[];
 }) {
   const t = DICTIONARIES[lang];
   const { query, ready, hrefOf, navigate } = useUrlQuery();
@@ -338,6 +344,16 @@ export function SearchResults({
   // Ушли со страницы поиска — запрос закончен.
   useEffect(() => () => searchLeft(), []);
 
+  // Недавние запросы пустой страницы (lib/recent-searches.ts): выдача простояла 2 с — запрос запоминается;
+  // открыли карточку — сразу (openResult).
+  const shownQ =
+    phase.kind === "answer" && phase.answer.cards.length > 0 ? state.q : "";
+  useEffect(() => {
+    if (shownQ === "") return;
+    const id = setTimeout(() => recentSearches.add(shownQ), RECENT_SETTLE_MS);
+    return () => clearTimeout(id);
+  }, [shownQ]);
+
   // Отсчёт после 429 — раз в секунду, пока ждём.
   useEffect(() => {
     if (phase.kind !== "limited") return;
@@ -404,6 +420,7 @@ export function SearchResults({
         else if (other >= 0) resultOpened(icon, other + 1);
         else iconOpened(icon, "search");
       }
+      if (state.q !== "") recentSearches.add(state.q);
       panel.onCardClick(e, icon);
     },
   );
@@ -429,37 +446,20 @@ export function SearchResults({
   let body: ReactNode;
   const stale = last.current;
   switch (phase.kind) {
-    case "idle":
+    case "idle": {
+      const searchOf = (q: string) =>
+        withParams(new URLSearchParams(), { q, icon: panel.icon });
       body = (
-        <div className="search-idle">
-          <p>{t.searchHint}</p>
-          <p>
-            {t.searchExamples}{" "}
-            {examples.map((example, i) => {
-              const next = withParams(new URLSearchParams(), {
-                q: example,
-                icon: panel.icon,
-              });
-              return (
-                <span key={example}>
-                  {i > 0 ? " · " : null}
-                  <a
-                    href={hrefOf(next)}
-                    onClick={(e) => {
-                      if (!plainClick(e)) return;
-                      e.preventDefault();
-                      navigate(next);
-                    }}
-                  >
-                    {example}
-                  </a>
-                </span>
-              );
-            })}
-          </p>
-        </div>
+        <SearchIdle
+          lang={lang}
+          examples={examples}
+          topics={topics}
+          hrefFor={(q) => hrefOf(searchOf(q))}
+          onSearch={(q) => navigate(searchOf(q))}
+        />
       );
       break;
+    }
     case "loading":
       body =
         stale === undefined ? (

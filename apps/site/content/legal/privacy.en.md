@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 30 November 2026
+Last updated: 9 December 2026
 
 This policy explains what data Iconavo processes, why, for how long and who helps us process it. It covers the site iconavo.dev, accounts, the API, the icon files, the MCP server for AI assistants and the Iconavo npm packages.
 
@@ -34,7 +34,7 @@ If your browser sends Global Privacy Control or Do Not Track, nothing is recorde
 
 ### In your browser
 
-The site keeps your settings in your browser’s storage: the theme, the grid view, the contents of your backpack, the code formats you chose, when you last opened Subscribed (to mark new updates), and a mark that you have logged in on this browser. They stay on your device and aren’t sent to us — except the backpack while you’re logged in: then it is also kept in your account.
+The site keeps your settings in your browser’s storage: the theme, the grid view, the contents of your backpack, the code formats you chose, your last eight searches (shown on the empty search page), when you last opened Subscribed (to mark new updates), and a mark that you have logged in on this browser. They stay on your device and aren’t sent to us — except the backpack while you’re logged in: then it is also kept in your account.
 
 ## With an account
 
