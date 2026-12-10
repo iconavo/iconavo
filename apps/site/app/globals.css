@@ -2721,13 +2721,6 @@
     font-size: var(--text-body-base);
     line-height: var(--text-body-base--line-height);
   }
-  /* На главной у групп на компьютере описания нет: заголовок и через 12 px карточки (макет 7 декабря 2026,
-     решение владельца); на телефоне описание остаётся, как в макете. */
-  @media (min-width: 64rem) {
-    .home-groups .set-group-text {
-      display: none;
-    }
-  }
   .set-grid {
     display: grid;
     gap: 1rem;

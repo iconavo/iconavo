@@ -70,7 +70,6 @@ export async function Home({ lang }: { lang: Lang }) {
                 </span>
               </h2>
               {g.ids.length > 1 ? <SeeAll lang={lang} group={g.id} /> : null}
-              <p className="set-group-text">{t[text(g.id).text]}</p>
             </div>
             <div id={`group-grid-${g.id}`} className="set-grid">
               {g.ids.flatMap((id) => {
