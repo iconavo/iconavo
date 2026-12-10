@@ -30076,6 +30076,90 @@
         "all"
       ]
     },
+    "border-all-open-bottom": {
+      "fingerprint": "6d2e2256391e",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "open",
+        "bottom",
+        "rows",
+        "columns"
+      ]
+    },
+    "border-all-open-left": {
+      "fingerprint": "3eb164034f0e",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "open",
+        "left",
+        "rows",
+        "columns"
+      ]
+    },
+    "border-all-open-right": {
+      "fingerprint": "48ea64991ac4",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "open",
+        "right",
+        "rows",
+        "columns"
+      ]
+    },
+    "border-all-open-top": {
+      "fingerprint": "706969e49c6d",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "open",
+        "top",
+        "rows",
+        "columns"
+      ]
+    },
+    "border-all-split-horizontal": {
+      "fingerprint": "10c6e9f45809",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "split",
+        "horizontal",
+        "rows",
+        "columns"
+      ]
+    },
+    "border-all-split-vertical": {
+      "fingerprint": "5e30c45b7fa6",
+      "tags": [
+        "table",
+        "cell",
+        "spreadsheet",
+        "grid",
+        "border",
+        "split",
+        "vertical",
+        "rows",
+        "columns"
+      ]
+    },
     "border-bottom": {
       "en": {
         "description": "A grid of dots with a thick solid line along the bottom, meaning the bottom edge of a table cell.",
@@ -32977,6 +33061,21 @@
         "inside",
         "inner-spacing",
         "whitespace"
+      ]
+    },
+    "box-shapes": {
+      "fingerprint": "823d68c988ca",
+      "tags": [
+        "box",
+        "shapes",
+        "star",
+        "diamond",
+        "assets",
+        "collection",
+        "toys",
+        "container",
+        "elements",
+        "library"
       ]
     },
     "braces": {
@@ -53986,6 +54085,21 @@
         "military",
         "defense",
         "tower",
+        "building"
+      ]
+    },
+    "building-garage": {
+      "fingerprint": "1861d92ed73d",
+      "tags": [
+        "garage",
+        "house",
+        "home",
+        "door",
+        "gate",
+        "shutter",
+        "car",
+        "parking",
+        "storage",
         "building"
       ]
     },
@@ -133170,6 +133284,21 @@
         "off"
       ]
     },
+    "gaussian-distribution": {
+      "fingerprint": "6e5013171490",
+      "tags": [
+        "gaussian",
+        "normal",
+        "distribution",
+        "bell-curve",
+        "statistics",
+        "probability",
+        "density",
+        "math",
+        "curve",
+        "mean"
+      ]
+    },
     "gavel": {
       "en": {
         "description": "Outlined judge's gavel above a horizontal base, usually representing law, court rulings, justice or auctions.",
@@ -202915,6 +203044,23 @@
         "waypoint"
       ]
     },
+    "pin-off": {
+      "fingerprint": "40d8f358bd61",
+      "tags": [
+        "pushpin",
+        "thumbtack",
+        "tack",
+        "pinned",
+        "attach",
+        "sticky",
+        "keep",
+        "bookmark",
+        "noticeboard",
+        "pin",
+        "disabled",
+        "off"
+      ]
+    },
     "ping-pong": {
       "en": {
         "description": "Shows a table tennis paddle with a small ball beside it, representing ping pong or table tennis games.",
@@ -215467,6 +215613,21 @@
         "off"
       ]
     },
+    "robot-user": {
+      "fingerprint": "79ee358ad98a",
+      "tags": [
+        "robot",
+        "user",
+        "bot",
+        "ai",
+        "agent",
+        "assistant",
+        "avatar",
+        "chatbot",
+        "android",
+        "automation"
+      ]
+    },
     "rocket": {
       "en": {
         "description": "A rocket drawn diagonally pointing up-right, commonly representing launch, startup, speed, or deployment.",
@@ -217386,6 +217547,21 @@
         "navigation",
         "map",
         "trip"
+      ]
+    },
+    "route-text": {
+      "fingerprint": "889630ffbecb",
+      "tags": [
+        "route",
+        "text",
+        "path",
+        "document",
+        "flow",
+        "steps",
+        "nodes",
+        "connection",
+        "outline",
+        "journey"
       ]
     },
     "route-x": {
@@ -233240,6 +233416,66 @@
         "button",
         "up",
         "north"
+      ]
+    },
+    "square-corner-bottom-left": {
+      "fingerprint": "1753fb35185f",
+      "tags": [
+        "square",
+        "corner",
+        "bottom",
+        "left",
+        "layout",
+        "position",
+        "dock",
+        "panel",
+        "placement",
+        "anchor"
+      ]
+    },
+    "square-corner-bottom-right": {
+      "fingerprint": "d14eea67fa72",
+      "tags": [
+        "square",
+        "corner",
+        "bottom",
+        "right",
+        "layout",
+        "position",
+        "dock",
+        "panel",
+        "placement",
+        "anchor"
+      ]
+    },
+    "square-corner-top-left": {
+      "fingerprint": "2b3df0ed2207",
+      "tags": [
+        "square",
+        "corner",
+        "top",
+        "left",
+        "layout",
+        "position",
+        "dock",
+        "panel",
+        "placement",
+        "anchor"
+      ]
+    },
+    "square-corner-top-right": {
+      "fingerprint": "3f4fd0525f91",
+      "tags": [
+        "square",
+        "corner",
+        "top",
+        "right",
+        "layout",
+        "position",
+        "dock",
+        "panel",
+        "placement",
+        "anchor"
       ]
     },
     "square-dashed": {
@@ -256031,6 +256267,20 @@
         "polygons"
       ]
     },
+    "triangular-distribution": {
+      "fingerprint": "a72b1b90b670",
+      "tags": [
+        "triangular",
+        "triangle",
+        "distribution",
+        "statistics",
+        "probability",
+        "density",
+        "math",
+        "peak",
+        "mode"
+      ]
+    },
     "trident": {
       "en": {
         "description": "A trident drawn as a long shaft with three upward arrow-tipped prongs; it usually represents a weapon, Poseidon, or a fork-like tool.",
@@ -257349,6 +257599,20 @@
         "ride",
         "one-wheel",
         "bike"
+      ]
+    },
+    "uniform-distribution": {
+      "fingerprint": "39a6e56f89ed",
+      "tags": [
+        "uniform",
+        "rectangular",
+        "distribution",
+        "statistics",
+        "probability",
+        "density",
+        "math",
+        "constant",
+        "flat"
       ]
     },
     "universe": {

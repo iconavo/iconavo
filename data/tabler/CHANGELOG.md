@@ -4,6 +4,14 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 10 декабря 2026 · версия 79b1560d
+
+Прошлая версия: 8b8e4f8c · источник: 3.57.0 · иконок: 6 934.
+
+**Изменения**
+
+- Добавлены (18): `border-all-open-bottom`, `border-all-open-left`, `border-all-open-right`, `border-all-open-top`, `border-all-split-horizontal`, `border-all-split-vertical`, `box-shapes`, `building-garage`, `gaussian-distribution`, `pin-off`, `robot-user`, `route-text`, `square-corner-bottom-left`, `square-corner-bottom-right`, `square-corner-top-left`, `square-corner-top-right`, `triangular-distribution`, `uniform-distribution`
+
 ## 8 декабря 2026 · версия 8b8e4f8c
 
 Прошлая версия: eac0fd6e · источник: 3.56.0 · иконок: 6 916.
