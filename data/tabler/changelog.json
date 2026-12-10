@@ -3,6 +3,33 @@
   "releases": [
     {
       "added": [
+        "border-all-open-bottom",
+        "border-all-open-left",
+        "border-all-open-right",
+        "border-all-open-top",
+        "border-all-split-horizontal",
+        "border-all-split-vertical",
+        "box-shapes",
+        "building-garage",
+        "gaussian-distribution",
+        "pin-off",
+        "robot-user",
+        "route-text",
+        "square-corner-bottom-left",
+        "square-corner-bottom-right",
+        "square-corner-top-left",
+        "square-corner-top-right",
+        "triangular-distribution",
+        "uniform-distribution"
+      ],
+      "date": "2026-12-10T18:10:09Z",
+      "previous": "8b8e4f8c",
+      "revision": "3.57.0",
+      "total": 6934,
+      "version": "79b1560d"
+    },
+    {
+      "added": [
         "braces-if",
         "brand-anthropic",
         "brand-claude",
