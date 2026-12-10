@@ -786,6 +786,14 @@
       ):not(.soon, [aria-disabled="true"], :disabled):active {
       scale: 0.92;
     }
+    /* Выпадающее меню измеряет кнопку при открытии. Её края должны оставаться на месте до отпускания. */
+    button[aria-haspopup="menu"] {
+      scale: none;
+    }
+    button[aria-haspopup="menu"]:not(.topbar-account, .feedback-select):active
+      > [data-live="menu"] {
+      scale: 0.92;
+    }
   }
   /* Кнопки со светом: лимонные и красная — белый блик, остальные — свечение accent/highlight-subtle. */
   :where(
@@ -3219,6 +3227,7 @@
    */
   .sets-page,
   .news-page,
+  .subscribed-page,
   .licenses-page {
     padding-block: 0;
   }
@@ -4078,14 +4087,7 @@
       grid-row: 4;
     }
     :is(.set-page, .find-page, .subscribed-page, .news-page)
-      > :is(
-        .set-head,
-        .set-body,
-        .hero,
-        .find-body,
-        .subscribed-head,
-        .subscribed-body
-      ) {
+      > :is(.set-head, .set-body, .hero, .find-body) {
       grid-column: 1;
       min-width: 0;
     }
@@ -4095,14 +4097,7 @@
     :is(.set-page, .find-page, .subscribed-page, .news-page):has(
         > .page-panel > .icon-panel
       )
-      > :is(
-        .set-head,
-        .set-body,
-        .hero,
-        .find-body,
-        .subscribed-head,
-        .subscribed-body
-      ) {
+      > :is(.set-head, .set-body, .hero, .find-body) {
       --page-x-end: var(--page-x);
     }
     :is(.set-page, .find-page, .subscribed-page, .news-page) > .page-panel {
@@ -4398,18 +4393,44 @@
   .panel-icon-muted {
     opacity: 0.5;
   }
-  /* Списки полей панели не шире места в окне (Radix считает его с отступом collisionPadding): длинное
-     имя в строке формата уходит в «…», подпись формата видна (замечание владельца 13 ноября 2026). */
+  /* Списки полей панели не шире места в окне с учётом отступа collisionPadding. */
   .panel-menu {
     max-width: var(--radix-dropdown-menu-content-available-width);
     max-height: 20rem;
     overflow-y: auto;
   }
-  .name-format-code {
+  .menu-glass.name-format-menu {
+    container: name-formats / inline-size;
+    max-height: min(26rem, var(--radix-dropdown-menu-content-available-height));
+    overscroll-behavior: contain;
+    background-color: color-mix(
+      in srgb,
+      var(--color-bg-surface) 80%,
+      var(--color-bg-icon-card)
+    );
+  }
+  .name-format-option {
+    display: grid;
+    flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    gap: 0.125rem;
+  }
+  .name-format-code {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .name-format-label {
+    color: var(--color-text-secondary);
+    font-size: var(--text-body-xs);
+    line-height: var(--text-body-xs--line-height);
+    font-weight: 400;
+  }
+  @container name-formats (min-width: 30rem) {
+    .name-format-option {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: center;
+      gap: 0.75rem;
+    }
   }
   .panel-color {
     cursor: default;
@@ -5032,13 +5053,6 @@
     --shadow-md: --theme(--shadow-md inline);
     --shadow-panel: --theme(--shadow-panel inline);
     /* biome-ignore-end lint/correctness/noMissingVarFunction: конец значений из @theme */
-  }
-  /* Подпись формата в списке Name панели иконки (шаг 5 фазы 4). */
-  .name-format-label {
-    flex: none;
-    color: var(--color-text-secondary);
-    font-size: 0.75rem;
-    white-space: nowrap;
   }
   /*
    * Выделение и рюкзак по макету (редизайн, шаг 5; сценарии «Выделение» и «Рюкзак» Figma). Кнопки
@@ -7385,6 +7399,15 @@
   button.topbar-account {
     cursor: pointer;
   }
+  /* Radix выравнивает меню по кнопке. При нажатии сжимаем только сам аватар. */
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar-account[aria-haspopup="menu"] > .account-avatar {
+      transition: inherit;
+    }
+    .topbar-account[aria-haspopup="menu"]:active > .account-avatar {
+      scale: 0.97;
+    }
+  }
 
   /* Меню аккаунта на компьютере (кадр «A1 · Account / Account Menu»): 224 px, пункты 30 px со значком. */
   .account-menu {
@@ -7459,13 +7482,28 @@
     white-space: nowrap;
   }
   /* Меню на телефоне (кадр «A1 · Account / Mobile — Account Menu»): шторка с ручкой и теми же пунктами. */
+  .account-sheet {
+    /* 100% учитывает полосу прокрутки, 100vw ограничивает шторку при увеличенном тексте. */
+    width: min(100%, 100vw);
+    overscroll-behavior-y: contain;
+  }
+  .account-sheet .ip-sheet-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 env(safe-area-inset-right) max(1rem, env(safe-area-inset-bottom))
+      env(safe-area-inset-left);
+  }
   .account-sheet-grabber {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 0 0 0.25rem;
+    min-height: 2.75rem;
+    padding: 0;
     border: 0;
-    background: none;
+    background: var(--color-bg-surface);
     cursor: pointer;
   }
   .account-sheet-grabber .ip-sheet-handle {
@@ -7473,9 +7511,34 @@
   }
   .account-sheet-list {
     display: grid;
+    justify-self: center;
+    width: 100%;
+    max-width: 36rem;
     margin: 0;
-    padding: 0.25rem 0.5rem 0.625rem;
+    padding: 0 0.5rem;
     list-style: none;
+  }
+  .account-sheet .account-menu-item {
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.625rem 0.5rem;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .account-sheet .account-menu-item:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: -2px;
+  }
+  .account-sheet .account-menu-icon {
+    font-size: 1.25rem;
+  }
+  .account-sheet .account-menu-caption {
+    font-size: var(--text-body-base);
+    line-height: var(--text-body-base--line-height);
+  }
+  .account-sheet .account-menu-email {
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
   .account-sheet-separated {
     margin-top: 0.25rem;
@@ -7860,6 +7923,13 @@
   .auth-field:focus-within .auth-field-input {
     padding-top: 0.875rem;
   }
+  /* Пока подпись уменьшается, её широкая строка не должна добавлять прокрутку окну. */
+  .auth-label-clip {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
   .auth-field-label {
     position: absolute;
     top: 50%;
@@ -7872,7 +7942,6 @@
     text-overflow: ellipsis;
     translate: 0 -50%;
     transform-origin: 0 50%;
-    pointer-events: none;
   }
   /* Наведение на поле без фокуса — подпись ближе к основному цвету текста: в тёмной теме светлеет, в светлой —
      темнеет. */
@@ -8694,7 +8763,6 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     transform-origin: 0 50%;
-    pointer-events: none;
   }
   @media (hover: hover) {
     .auth-field-area:hover:not(:focus-within) .auth-area-label {
@@ -8893,31 +8961,18 @@
     color: var(--color-status-success);
   }
   /*
-   * Раздел Subscribed (шаг 3 фазы 5, PR 5б; макет «Подписки (Subscribed)», компонент «Set Update»): шапка как
-   * у кабинета, вкладки наборов, под ними черта и лента карточек; на телефоне вкладки прокручиваются вбок,
-   * карточка — с полями 16 px, строка сведений переносится без разделителей.
+   * Шапка «Подписок» как у каталога. Под вкладками наборов — черта и лента карточек «Set Update».
+   * На телефоне вкладки прокручиваются вбок, у карточек поля 16 px, сведения переносятся без разделителей.
    */
-  .subscribed-head {
-    display: grid;
-    gap: 0.5rem;
-    padding: 2rem var(--page-x-end) 0 var(--page-x);
-    min-width: 0;
-  }
-  .subscribed-title {
-    margin: 0;
-    font-size: var(--text-display);
-    font-weight: 500;
-    line-height: var(--text-display--line-height);
-  }
-  .subscribed-lead {
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: var(--text-body-base);
-    line-height: var(--text-body-base--line-height);
+  .subscribed-page > .set-head {
+    grid-template: "title" auto / minmax(0, 1fr);
   }
   .subscribed-body {
-    min-width: 0;
-    padding-top: 1.5rem;
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+  .subscribed-body > .page-note {
+    padding-inline: var(--page-x) var(--page-x-end);
   }
   .subscribed-tabs {
     position: relative;
@@ -9243,9 +9298,6 @@
     height: 2.5rem;
   }
   @media (max-width: 47.99rem) {
-    .subscribed-head {
-      padding-top: 1.5rem;
-    }
     .subscribed-feed {
       padding-top: 1rem;
     }

@@ -62,7 +62,12 @@ export function Shell({
         <BagPanel lang={lang} />
         <SettingsPanel lang={lang} />
       </div>
-      <AccountHost lang={lang} />
+      <AccountHost
+        lang={lang}
+        families={Object.fromEntries(
+          groups.flatMap(({ sets }) => sets.map(({ id, name }) => [id, name])),
+        )}
+      />
       <HotKey lang={lang} />
       {/* Переход по ссылке на эту же страницу с другими параметрами (С-1): useSearchParams — под своим
           Suspense, в серверном HTML пусто, остальная страница статическая. */}

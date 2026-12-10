@@ -252,7 +252,24 @@ export async function settingsProblems(
   await hydrated(page);
   await ready(page);
   const before = await settled(page, 96);
-  await page.locator(".grid-bar-top .per-page").click();
+  const perPage = page.locator(".grid-bar-top .per-page");
+  await perPage.hover();
+  const width = await perPage.evaluate(
+    (el) => el.getBoundingClientRect().width,
+  );
+  await page.mouse.down();
+  try {
+    const pressed = await perPage.evaluate(async (el) => {
+      await Promise.allSettled(el.getAnimations().map((a) => a.finished));
+      return el.getBoundingClientRect().width;
+    });
+    if (Math.abs(pressed - width) > 0.5)
+      problems.push(
+        "при нажатии меняется ширина кнопки, по которой выравнивается меню",
+      );
+  } finally {
+    await page.mouse.up();
+  }
   await page.locator('[role="menuitemradio"]').nth(3).click();
   await page.waitForFunction(
     (was) => new URL(location.href).searchParams.get("page") !== was,

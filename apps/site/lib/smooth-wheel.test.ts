@@ -150,7 +150,8 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
   let y = 0;
   let id = 0;
   const frames = new Map<number, (time: number) => void>();
-  let listener: ((e: WheelEvent) => void) | undefined;
+  const listeners = new Map<string, (event: Event) => void>();
+  let focusedRole = "";
   const page = {
     scrollHeight: height,
     clientHeight: viewport,
@@ -177,12 +178,12 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
     document: {
       scrollingElement: page,
       documentElement: page,
-      addEventListener: (_type: string, l: (e: WheelEvent) => void) => {
-        listener = l;
+      activeElement: {
+        matches: (selector: string) => selector === `[role="${focusedRole}"]`,
       },
-      removeEventListener: () => {
-        listener = undefined;
-      },
+      addEventListener: (type: string, listener: (event: Event) => void) =>
+        listeners.set(type, listener),
+      removeEventListener: (type: string) => listeners.delete(type),
     },
   };
   let now = 0;
@@ -211,7 +212,7 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
     /** Колесо: true — сглаживание взяло его себе (preventDefault). */
     wheel(init: Partial<WheelLike>, target: ScrollBox | null = null) {
       let prevented = false;
-      listener?.({
+      listeners.get("wheel")?.({
         ...wheel(init),
         defaultPrevented: false,
         target,
@@ -220,6 +221,20 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
         },
       } as unknown as WheelEvent);
       return prevented;
+    },
+    focus(role: string) {
+      focusedRole = role;
+      listeners.get("focusin")?.(new Event("focusin"));
+    },
+    press(selector: string, input: string | number) {
+      const target = {
+        closest: (query: string) => query.split(", ").includes(selector),
+      };
+      const event =
+        typeof input === "string"
+          ? { type: "keydown", key: input, target }
+          : { type: "pointerdown", button: input, target };
+      listeners.get(event.type)?.(event as unknown as Event);
     },
   };
 }
@@ -251,6 +266,50 @@ describe("плавное колесо на странице", () => {
     smoothWheel(w.win);
     expect(w.wheel({ deltaY: 7.5 })).toBe(false);
   });
+
+  it("открытие меню останавливает докрутку, следующее движение колеса начинается с этого места", () => {
+    const w = fakeWindow();
+    smoothWheel(w.win);
+    w.wheel({ deltaY: 100 });
+    w.run(16);
+    const first = w.y;
+    w.focus("button");
+    w.run(16);
+    const atOpen = w.y;
+    expect(atOpen).toBeGreaterThan(first);
+    w.focus("menu");
+    w.run(1000);
+    expect(w.y).toBe(atOpen);
+    w.wheel({ deltaY: 100 });
+    w.focus("menuitem");
+    w.run(1000);
+    expect(w.y).toBeCloseTo(atOpen + 100);
+  });
+
+  it.each([
+    ['[aria-haspopup="menu"]', "ArrowDown"],
+    ['[aria-haspopup="menu"]', 0],
+    ["[data-dropdown-trigger]", "Enter"],
+    ["[data-dropdown-trigger]", " "],
+  ] as const)(
+    "останавливает колесо на кнопке %s при %s, до появления списка",
+    (selector, input) => {
+      const w = fakeWindow();
+      smoothWheel(w.win);
+      w.wheel({ deltaY: 100 });
+      w.run(16);
+      const initial = w.y;
+      w.press("button", input);
+      w.press(selector, "Tab");
+      w.press(selector, 2);
+      w.run(16);
+      const pressed = w.y;
+      expect(pressed).toBeGreaterThan(initial);
+      w.press(selector, input);
+      w.run(1000);
+      expect(w.y).toBe(pressed);
+    },
+  );
 
   it("кто-то другой прокрутил страницу — сглаживание уступает", () => {
     const w = fakeWindow();

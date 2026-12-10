@@ -18,7 +18,13 @@ const FeedbackDialog = lazy(loadFeedbackDialog);
  * Аккаунт на странице (шаг 3 фазы 5, PR 3): начало (lib/account.ts — ?accounts=, кто вошёл, возврат после
  * Google), окно входа — отдельным куском сборки, только после первого открытия, и всплывающее сообщение.
  */
-export function AccountHost({ lang }: { lang: Lang }) {
+export function AccountHost({
+  lang,
+  families,
+}: {
+  lang: Lang;
+  families: Record<string, string>;
+}) {
   const open = usePanelOpen(authPanelStore);
   const [loaded, setLoaded] = useState(false);
 
@@ -89,7 +95,7 @@ export function AccountHost({ lang }: { lang: Lang }) {
       ) : null}
       {feedbackLoaded ? (
         <Suspense fallback={null}>
-          <FeedbackDialog lang={lang} />
+          <FeedbackDialog lang={lang} families={families} />
         </Suspense>
       ) : null}
     </>

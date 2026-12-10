@@ -56,7 +56,13 @@ const THANKS: Record<FeedbackKind, MessageKey> = {
  * как окно входа. Оболочка — окно кабинета (CabinetDialog): 440 px, «Cancel» и главная кнопка, на телефоне —
  * шторка. После отправки — сообщение «Thanks! We got your report» (K3).
  */
-export default function FeedbackDialog({ lang }: { lang: Lang }) {
+export default function FeedbackDialog({
+  lang,
+  families,
+}: {
+  lang: Lang;
+  families: Record<string, string>;
+}) {
   const t = DICTIONARIES[lang];
   const open = usePanelOpen(feedbackPanelStore);
   const request = useFeedbackRequest();
@@ -208,7 +214,12 @@ export default function FeedbackDialog({ lang }: { lang: Lang }) {
             }}
             error={errors.icons}
           />
-          <FamilyMenu lang={lang} value={family} onChange={setFamily} />
+          <FamilyMenu
+            lang={lang}
+            families={families}
+            value={family}
+            onChange={setFamily}
+          />
           <TextArea
             t={t}
             id={ids.use}
@@ -374,16 +385,19 @@ function ScreenshotDrop({
  */
 function FamilyMenu({
   lang,
+  families,
   value,
   onChange,
 }: {
   lang: Lang;
+  families: Record<string, string>;
   value: string;
   onChange: (value: string) => void;
 }) {
   const t = DICTIONARIES[lang];
   const [open, setOpen] = useState(false);
-  const [sets, setSets] = useState<{ id: string; name: string }[]>([]);
+  const [sets, setSets] = useState(families);
+  const latest = useRef<Record<string, string> | null>(null);
   const [container, setContainer] = useState<HTMLElement | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -392,11 +406,9 @@ function FamilyMenu({
     getSets().then(
       (all) => {
         if (!live) return;
-        setSets(
-          orderSets(Object.keys(all)).map((id) => ({
-            id,
-            name: all[id]?.name ?? id,
-          })),
+        // Свежие наборы попадут в следующее открытие. Текущий список остаётся под курсором.
+        latest.current = Object.fromEntries(
+          Object.entries(all).map(([id, set]) => [id, set.name]),
         );
       },
       () => {},
@@ -406,17 +418,17 @@ function FamilyMenu({
     };
   }, []);
 
-  const current =
-    value === ""
-      ? t.feedbackAnyFamily
-      : (sets.find((s) => s.id === value)?.name ?? value);
+  const current = value === "" ? t.feedbackAnyFamily : (sets[value] ?? value);
 
   return (
     <Primitive.Root
       modal={false}
       open={open}
       onOpenChange={(next) => {
-        if (next) setContainer(trigger.current?.closest("dialog") ?? null);
+        if (next) {
+          setSets(latest.current ?? families);
+          setContainer(trigger.current?.closest("dialog") ?? null);
+        }
         setOpen(next);
       }}
     >
@@ -448,10 +460,10 @@ function FamilyMenu({
           }}
         >
           <Primitive.RadioGroup value={value} onValueChange={onChange}>
-            {[{ id: "", name: t.feedbackAnyFamily }, ...sets].map((s) => (
+            {["", ...orderSets(Object.keys(sets))].map((id) => (
               <Primitive.RadioItem
-                key={s.id === "" ? "any" : s.id}
-                value={s.id}
+                key={id}
+                value={id}
                 className="feedback-menu-item"
               >
                 <span className="feedback-menu-check">
@@ -459,7 +471,7 @@ function FamilyMenu({
                     <Icon icon="material-symbols:check" />
                   </Primitive.ItemIndicator>
                 </span>
-                {s.name}
+                {id === "" ? t.feedbackAnyFamily : sets[id]}
               </Primitive.RadioItem>
             ))}
           </Primitive.RadioGroup>

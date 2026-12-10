@@ -29,10 +29,12 @@ The sets are Lucide, Tabler Icons, Material Symbols, Phosphor and Fluent Emoji F
 | `packages` | The packages above, the pipeline that builds the icon data, and its schemas |
 | `apps/api` | The edge API at `api.iconavo.dev` |
 | `apps/site` | The site at `iconavo.dev` |
+| `apps/mcp` | The MCP server for AI assistants |
+| `apps/account` | Sign-in, profiles, and icon set subscriptions |
 | `data` | The icon sets, built by the pipeline from their authors' sources |
 | `sources` | Where each set comes from |
 | `examples` | Live examples and a Next.js example |
-| `docs` | Project docs: the plan and decisions, in Russian |
+| `docs` | [Development guide](docs/README.md), architecture decisions, and roadmap in Russian |
 
 ## License
 

@@ -833,7 +833,7 @@ async function phoneProblems(
   email: string,
   shots: Shots,
 ): Promise<string[]> {
-  const context = await browser.newContext({ viewport: PHONE });
+  const context = await browser.newContext({ viewport: PHONE, hasTouch: true });
   const page = await context.newPage();
   const seen = watch(page);
   await recordViolations(page);
@@ -875,7 +875,7 @@ async function phoneProblems(
   await primary(page).click();
   await page.locator("#account-button").waitFor({ timeout: WAIT });
   await closedDialog(page);
-  await page.locator("#account-button").click();
+  await page.locator("#account-button").tap();
   const sheet = page.locator("dialog.account-sheet[open]");
   const opened = await sheet.waitFor({ timeout: WAIT }).then(
     () => true,
@@ -883,8 +883,28 @@ async function phoneProblems(
   );
   if (!opened) problems.push("на телефоне меню аккаунта — не шторка");
   else {
+    const fits = await sheet.evaluate((dialog) => {
+      const right = document.documentElement.clientWidth;
+      const elements = [
+        dialog,
+        ...dialog.querySelectorAll(
+          ".account-menu-item, .account-menu-soon, .account-menu-email",
+        ),
+      ];
+      return elements.every((element) => {
+        const box = element.getBoundingClientRect();
+        return box.left >= -1 && box.right <= right + 1;
+      });
+    });
+    if (!fits) problems.push("шторка аккаунта или её пункты шире экрана");
+    const tooSmall = await sheet
+      .locator(".account-menu-item, .account-sheet-grabber")
+      .evaluateAll((items) =>
+        items.some((item) => item.getBoundingClientRect().height < 44),
+      );
+    if (tooSmall) problems.push("пункт или ручка шторки аккаунта меньше 44 px");
     await photo(page, seen, shots, "Меню аккаунта на телефоне");
-    await sheet.locator("button.account-sheet-grabber").click();
+    await sheet.locator("button.account-sheet-grabber").tap();
     await page
       .waitForFunction(
         () =>

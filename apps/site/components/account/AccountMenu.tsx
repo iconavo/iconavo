@@ -3,7 +3,7 @@
 import { Icon } from "@iconavo-ui/react";
 import Link from "next/link";
 import { DropdownMenu as Primitive } from "radix-ui";
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useRef } from "react";
 import {
   type AccountUser,
   initialOf,
@@ -11,8 +11,8 @@ import {
   signOut,
 } from "../../lib/account";
 import { type FeedbackKind, openFeedback } from "../../lib/feedback";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
-import { PHONE } from "../../lib/panel-store";
 import { toastStore } from "../../lib/toast";
 import { DropdownMenu, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { ACCOUNT_BUTTON_ID, focusAccountButton } from "./ids";
@@ -120,7 +120,7 @@ export function Avatar({
  */
 export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
   const t = DICTIONARIES[lang];
-  const [open, setOpen] = useState(false);
+  const phone = usePhone();
   const sheet = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
 
@@ -138,26 +138,17 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
     </span>
   );
 
-  return (
-    <>
-      <DropdownMenu
-        open={open}
-        onOpenChange={(next) => {
-          if (next && window.matchMedia(PHONE).matches) {
-            sheet.current?.showModal();
-            body.current?.focus();
-            return;
-          }
-          setOpen(next);
-        }}
-      >
+  const triggerProps = {
+    id: ACCOUNT_BUTTON_ID,
+    className: "topbar-account",
+    "aria-label": t.accountOf.replace("{email}", user.email),
+  };
+
+  if (!phone) {
+    return (
+      <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            id={ACCOUNT_BUTTON_ID}
-            className="topbar-account"
-            aria-label={t.accountOf.replace("{email}", user.email)}
-          >
+          <button type="button" {...triggerProps}>
             <Avatar user={user} />
             <Icon
               icon="material-symbols:keyboard-arrow-down"
@@ -239,9 +230,29 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
           </Primitive.Content>
         </Primitive.Portal>
       </DropdownMenu>
+    );
+  }
+
+  return (
+    <>
+      {/* Открываем по click: у Radix на pointerdown завершение того же тапа попадает в затемнение. */}
+      <button
+        type="button"
+        {...triggerProps}
+        aria-haspopup="dialog"
+        aria-controls="account-sheet"
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          sheet.current?.showModal();
+          body.current?.focus({ preventScroll: true });
+        }}
+      >
+        <Avatar user={user} />
+      </button>
       {/* Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры шторку закрывают Esc и ручка-кнопка */}
       <dialog
+        id="account-sheet"
         ref={sheet}
         className="ip-sheet account-sheet"
         aria-label={t.account}
