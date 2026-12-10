@@ -39,7 +39,11 @@ export function SetCard({
 }) {
   const Heading = heading;
   return (
-    <PageLink lang={lang} path={`/${set.id}`} className="set-card">
+    <PageLink
+      lang={lang}
+      path={`/${set.id}`}
+      className="set-card set-card-showcase"
+    >
       <div className="set-card-info">
         <Heading className="set-card-title">{set.name}</Heading>
         <p className="set-card-meta">{set.license}</p>
