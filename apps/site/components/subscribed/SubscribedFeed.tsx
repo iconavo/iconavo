@@ -260,7 +260,7 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
       />
     );
   return (
-    <div className="subscribed-body">
+    <>
       <PanelLayout
         open={panel.icon !== undefined}
         slot={slot}
@@ -276,6 +276,6 @@ export function SubscribedFeed({ lang }: { lang: Lang }) {
       {feed !== undefined && visible.length > 0 ? (
         <PanelWarmup lang={lang} open={panel.icon !== undefined} />
       ) : null}
-    </div>
+    </>
   );
 }

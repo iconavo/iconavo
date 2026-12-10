@@ -91,6 +91,7 @@ export function LanguageSwitch({
         ref={button}
         type="button"
         className={className}
+        data-dropdown-trigger=""
         aria-expanded={open}
         aria-controls={id}
         aria-label={`${t.languageMenu}: ${currentName}`}

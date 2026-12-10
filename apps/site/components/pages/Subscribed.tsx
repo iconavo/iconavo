@@ -1,5 +1,8 @@
+import { Icon } from "@iconavo-ui/react";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { PAGE_PANEL_ID } from "../../lib/panel-layout";
+import { Crumbs } from "../Crumbs";
+import { PageLink } from "../PageLink";
 import { SubscribedFeed } from "../subscribed/SubscribedFeed";
 
 /**
@@ -11,11 +14,28 @@ export function SubscribedPage({ lang }: { lang: Lang }) {
   const t = DICTIONARIES[lang];
   return (
     <main id="content" className="page subscribed-page">
-      <header className="subscribed-head">
-        <h1 className="subscribed-title">{t.subscribedTitle}</h1>
-        <p className="subscribed-lead">{t.subscribedLead}</p>
+      <header className="set-head">
+        <div className="set-head-title">
+          <Crumbs
+            lang={lang}
+            items={[{ path: "/", label: t.navIconSets }]}
+            current={t.subscribedTitle}
+          />
+          <PageLink lang={lang} path="/" className="set-back">
+            <Icon
+              icon="material-symbols:keyboard-arrow-left"
+              className="pill-chevron"
+              data-live="left"
+            />
+            {t.navIconSets}
+          </PageLink>
+          <h1 className="set-title">{t.subscribedTitle}</h1>
+        </div>
       </header>
-      <SubscribedFeed lang={lang} />
+      <div className="set-body subscribed-body">
+        <p className="page-note">{t.subscribedLead}</p>
+        <SubscribedFeed lang={lang} />
+      </div>
       {/* Место панели иконки во всю высоту страницы (lib/panel-layout.ts). */}
       <div id={PAGE_PANEL_ID} className="page-panel" />
     </main>

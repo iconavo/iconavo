@@ -54,7 +54,7 @@ export function DocPage({
           <Pages pages={pages} current={page} />
         </nav>
         <details className="docs-menu">
-          <summary>
+          <summary data-dropdown-trigger="">
             <Icon icon="material-symbols:menu" className="docs-menu-icon" />
             Menu
             <Icon

@@ -85,8 +85,8 @@ export function Field({
           {...(onBlur === undefined ? {} : { onBlur })}
           {...(maxLength === undefined ? {} : { maxLength })}
         />
-        <label className="auth-field-label" htmlFor={id}>
-          {label}
+        <label className="auth-label-clip" htmlFor={id}>
+          <span className="auth-field-label">{label}</span>
         </label>
         {trailing}
       </div>
@@ -142,8 +142,8 @@ export function TextArea({
           onChange={(e) => onChange(e.currentTarget.value)}
           {...(maxLength === undefined ? {} : { maxLength })}
         />
-        <label className="auth-area-label" htmlFor={id}>
-          {label}
+        <label className="auth-label-clip" htmlFor={id}>
+          <span className="auth-area-label">{label}</span>
         </label>
       </div>
       {error === undefined ? null : (

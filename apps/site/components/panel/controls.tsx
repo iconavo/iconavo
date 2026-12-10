@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { useId, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { track } from "../../lib/analytics";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import {
@@ -220,13 +220,26 @@ export function PanelName({ lang, name }: { lang: Lang; name: string }) {
   const t = DICTIONARIES[lang];
   const format = useChoice(nameStore);
   const shown = formatName(name, format);
+  const row = useRef<HTMLDivElement>(null);
+  // Меню в портале, поэтому берём ширину строки вместе с кнопкой копирования до отрисовки меню.
+  const fitMenu = useCallback((menu: HTMLDivElement | null) => {
+    const field = row.current;
+    if (!field || !menu) return;
+    const resize = () => {
+      menu.style.width = `${field.clientWidth}px`;
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, []);
   const labels: Record<NameFormat, string> = {
     path: t.namePath,
     iconify: t.nameIconify,
     component: t.nameComponent,
     tailwind: "Tailwind CSS",
-    unocss: "UnoCSS",
-    unocssDash: "UnoCSS",
+    unocss: t.nameUnoColon,
+    unocssDash: t.nameUnoDash,
     bare: t.nameBare,
     cssClass: t.nameCssClass,
   };
@@ -235,12 +248,13 @@ export function PanelName({ lang, name }: { lang: Lang; name: string }) {
       <span className="panel-label" id="panel-name-label">
         {t.pName}
       </span>
-      <div className="panel-name-row">
+      <div className="panel-name-row" ref={row}>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
               className="panel-control panel-name"
+              title={shown}
               aria-label={`${t.iconNameFormat}: ${shown}`}
             >
               <span className="panel-control-text">{shown}</span>
@@ -252,20 +266,24 @@ export function PanelName({ lang, name }: { lang: Lang; name: string }) {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
+            ref={fitMenu}
+            aria-labelledby="panel-name-label"
             align="start"
             collisionPadding={16}
-            className="panel-menu"
+            className="panel-menu name-format-menu min-w-0"
           >
             <DropdownMenuRadioGroup
               value={format}
               onValueChange={(value) => nameStore.set(value as NameFormat)}
             >
               {NAME_FORMATS.map((f) => (
-                <DropdownMenuRadioItem key={f} value={f}>
-                  <code className="name-format-code">
-                    {formatName(name, f)}
-                  </code>
-                  <span className="name-format-label">{labels[f]}</span>
+                <DropdownMenuRadioItem key={f} value={f} textValue={labels[f]}>
+                  <span className="name-format-option">
+                    <code className="name-format-code">
+                      {formatName(name, f)}
+                    </code>
+                    <span className="name-format-label">{labels[f]}</span>
+                  </span>
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>

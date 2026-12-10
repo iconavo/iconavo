@@ -1,15 +1,17 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
-import { DropdownMenu as Primitive } from "radix-ui";
+import { DropdownMenu as Primitive, Slot } from "radix-ui";
 import {
   Fragment,
   type ReactElement,
   type RefObject,
+  useEffect,
   useId,
   useRef,
   useState,
 } from "react";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { DropdownMenu, DropdownMenuTrigger } from "../ui/dropdown-menu";
 
@@ -20,9 +22,6 @@ export interface ChoiceItem {
   checked?: boolean;
   separated?: boolean;
 }
-
-/** Телефон — как раскладка сайта (до 64rem): вместо выпадающего меню — шторка снизу. */
-const PHONE = "(max-width: 63.98rem)";
 
 /**
  * Меню выбора страницы иконки по макету (Copy Menu, «Bottom Sheet — Copy as»): на компьютере —
@@ -51,33 +50,34 @@ export function ChoiceMenu({
   children: ReactElement;
 }) {
   const t = DICTIONARIES[lang];
-  const [open, setOpen] = useState(false);
-  const [offset, setOffset] = useState(0);
+  const phone = usePhone();
+  const [offset, setOffset] = useState<number | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  useEffect(() => {
+    if (phone) setOffset(null);
+  }, [phone]);
   const choose = (id: string) => {
     sheet.current?.close();
     onChoose(id);
   };
-  return (
-    <>
+  if (!phone) {
+    return (
       <DropdownMenu
-        open={open}
+        open={offset !== null}
         onOpenChange={(next) => {
-          if (next && window.matchMedia(PHONE).matches) {
-            sheet.current?.showModal();
-            body.current?.focus();
+          if (!next) {
+            setOffset(null);
             return;
           }
-          if (next && anchor?.current && trigger.current) {
-            setOffset(
-              anchor.current.getBoundingClientRect().left -
-                trigger.current.getBoundingClientRect().left,
-            );
-          }
-          setOpen(next);
+          const shift =
+            anchor?.current && trigger.current
+              ? anchor.current.getBoundingClientRect().left -
+                trigger.current.getBoundingClientRect().left
+              : 0;
+          setOffset(shift);
         }}
       >
         <DropdownMenuTrigger asChild ref={trigger}>
@@ -86,7 +86,7 @@ export function ChoiceMenu({
         <Primitive.Portal>
           <Primitive.Content
             align="start"
-            alignOffset={offset}
+            alignOffset={offset ?? 0}
             sideOffset={8}
             className="ip-menu"
             aria-label={title}
@@ -114,9 +114,36 @@ export function ChoiceMenu({
           </Primitive.Content>
         </Primitive.Portal>
       </DropdownMenu>
+    );
+  }
+
+  const openSheet = () => {
+    trigger.current?.focus({ preventScroll: true });
+    sheet.current?.showModal();
+    body.current?.focus({ preventScroll: true });
+  };
+  return (
+    <>
+      {/* Открываем по завершённому тапу, чтобы его же отпускание не закрыло шторку через затемнение. */}
+      <Slot.Root
+        ref={trigger}
+        aria-haspopup="dialog"
+        aria-controls={`${titleId}-sheet`}
+        data-dropdown-trigger=""
+        onClick={openSheet}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            openSheet();
+          }
+        }}
+      >
+        {children}
+      </Slot.Root>
       {/* Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры шторку закрывают Esc и кнопка ✕ */}
       <dialog
+        id={`${titleId}-sheet`}
         ref={sheet}
         className="ip-sheet"
         aria-labelledby={titleId}

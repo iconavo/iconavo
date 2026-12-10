@@ -197,10 +197,36 @@ export function smoothWheel(win: Window): () => void {
     if (frame === 0) frame = win.requestAnimationFrame(tick);
   };
 
-  doc.addEventListener("wheel", onWheel, { passive: false });
-  return () => {
-    if (frame !== 0) win.cancelAnimationFrame(frame);
+  const stop = () => {
+    win.cancelAnimationFrame(frame);
     frame = 0;
+  };
+
+  // Останавливаем докрутку до первого замера меню, в том числе при открытии с клавиатуры.
+  // У списков ссылок (языки, документация) фокус остаётся на кнопке.
+  const onTrigger = (event: PointerEvent | KeyboardEvent) => {
+    if (frame === 0) return;
+    if ("key" in event && !["Enter", " ", "ArrowDown"].includes(event.key))
+      return;
+    if ("button" in event && event.button !== 0) return;
+    const target = event.target as Element | null;
+    if (target?.closest?.('[aria-haspopup="menu"], [data-dropdown-trigger]'))
+      stop();
+  };
+
+  const onFocusIn = () => {
+    if (frame !== 0 && doc.activeElement?.matches('[role="menu"]')) stop();
+  };
+
+  doc.addEventListener("wheel", onWheel, { passive: false });
+  doc.addEventListener("pointerdown", onTrigger, true);
+  doc.addEventListener("keydown", onTrigger, true);
+  doc.addEventListener("focusin", onFocusIn);
+  return () => {
+    if (frame !== 0) stop();
     doc.removeEventListener("wheel", onWheel);
+    doc.removeEventListener("pointerdown", onTrigger, true);
+    doc.removeEventListener("keydown", onTrigger, true);
+    doc.removeEventListener("focusin", onFocusIn);
   };
 }

@@ -201,6 +201,29 @@ async function requestProblems(
   await openFromMenu(page, "Request new icons");
   const icons = dialog(page, "icons");
   await icons.waitFor({ timeout: WAIT });
+  await settle(page);
+  const stable = await icons.evaluate(async (box) => {
+    const before = box.getBoundingClientRect();
+    for (const selector of ["textarea", "input.auth-field-input"]) {
+      const field = box.querySelector<HTMLElement>(selector);
+      if (field === null) return false;
+      field.focus();
+      await new Promise<void>((done) => requestAnimationFrame(() => done()));
+      const after = box.getBoundingClientRect();
+      if (
+        box.scrollWidth > box.clientWidth + 1 ||
+        Math.abs(after.top - before.top) > 1 ||
+        Math.abs(after.height - before.height) > 1
+      ) {
+        return false;
+      }
+    }
+    return true;
+  });
+  no(
+    stable,
+    "при смене поля окно прыгает или появляется горизонтальная прокрутка",
+  );
   await icons.locator("input.auth-field-input").fill("chef hat, whisk");
   const select = icons.locator("button.feedback-select");
   await select.click();
