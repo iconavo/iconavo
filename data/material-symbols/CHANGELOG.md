@@ -4,6 +4,18 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 11 декабря 2026 · версия ba95d657
+
+Прошлая версия: 1a136c1e · источник: 0.51.0 · иконок: 15 851.
+
+**Требуют вашего одобрения**
+
+- Переименованы — старое имя ведёт на новое (7): `eyeglasses-2` → `ai-glasses`, `eyeglasses-2-outline-sharp` → `ai-glasses-outline-sharp`, `eyeglasses-2-sharp` → `ai-glasses-sharp`, `eyeglasses-2-sound` → `ai-glasses-sound`, `eyeglasses-2-sound-outline-sharp` → `ai-glasses-sound-outline-sharp`, `eyeglasses-2-sound-rounded` → `ai-glasses-sound-rounded`, `eyeglasses-2-sound-sharp` → `ai-glasses-sound-sharp`
+
+**Изменения**
+
+- Добавлены (12): `beam-high`, `beam-high-outline`, `beam-high-outline-rounded`, `beam-high-rounded`, `beam-low`, `beam-low-outline`, `beam-low-outline-rounded`, `beam-low-rounded`, `beam-mid`, `beam-mid-outline`, `beam-mid-outline-rounded`, `beam-mid-rounded`
+
 ## 4 декабря 2026 · версия 1a136c1e
 
 Прошлая версия: 4149b6cc · источник: 0.50.0 · иконок: 15 839.

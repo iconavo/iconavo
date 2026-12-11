@@ -7923,6 +7923,117 @@
         "agriculture"
       ]
     },
+    "ai-glasses": {
+      "en": {
+        "description": "Thick-framed eyeglasses drawn in black on white; usually signals eyewear, vision, or optical services.",
+        "synonyms": [
+          "glasses",
+          "spectacles",
+          "eyewear",
+          "frames",
+          "vision",
+          "optician",
+          "reading glasses",
+          "sunglasses",
+          "optometry"
+        ]
+      },
+      "fingerprint": "7d6d6eb49354",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены очки с толстой чёрной оправой на белом фоне; обычно означают очки, зрение или оптику.",
+        "synonyms": [
+          "очки",
+          "оправа",
+          "зрение",
+          "оптика",
+          "очки для зрения",
+          "солнцезащитные очки",
+          "окуляры",
+          "диоптрии",
+          "магазин очков"
+        ]
+      },
+      "tags": [
+        "ai",
+        "glasses"
+      ]
+    },
+    "ai-glasses-outline-sharp": {
+      "fingerprint": "92486df8f592",
+      "tags": [
+        "ai",
+        "glasses"
+      ]
+    },
+    "ai-glasses-sharp": {
+      "fingerprint": "e524c1e763be",
+      "tags": [
+        "ai",
+        "glasses"
+      ]
+    },
+    "ai-glasses-sound": {
+      "en": {
+        "description": "Shows eyeglasses with a sound level bars symbol at the lower right, usually meaning audio or sound settings.",
+        "synonyms": [
+          "eyeglasses",
+          "glasses",
+          "audio",
+          "sound",
+          "equalizer",
+          "volume",
+          "music",
+          "sound bars",
+          "spectacles"
+        ]
+      },
+      "fingerprint": "19da0cc23a03",
+      "promptVersion": 1,
+      "ru": {
+        "description": "Изображены очки с символом звуковых волн или эквалайзера внизу справа; обозначает аудио или звуковой режим.",
+        "synonyms": [
+          "очки",
+          "аудио",
+          "звук",
+          "эквалайзер",
+          "громкость",
+          "музыка",
+          "волны",
+          "наушники",
+          "слуховой аппарат"
+        ]
+      },
+      "tags": [
+        "ai",
+        "glasses",
+        "sound"
+      ]
+    },
+    "ai-glasses-sound-outline-sharp": {
+      "fingerprint": "08879ac1bc8a",
+      "tags": [
+        "ai",
+        "glasses",
+        "sound"
+      ]
+    },
+    "ai-glasses-sound-rounded": {
+      "fingerprint": "5ee8e4091838",
+      "tags": [
+        "ai",
+        "glasses",
+        "sound"
+      ]
+    },
+    "ai-glasses-sound-sharp": {
+      "fingerprint": "4a841ca53e4f",
+      "tags": [
+        "ai",
+        "glasses",
+        "sound"
+      ]
+    },
     "air": {
       "en": {
         "description": "Three horizontal lines with curled ends show moving air, usually meaning wind or airflow.",
@@ -25799,6 +25910,90 @@
       "tags": [
         "beach",
         "access"
+      ]
+    },
+    "beam-high": {
+      "fingerprint": "0ab4b075716d",
+      "tags": [
+        "beam",
+        "high"
+      ]
+    },
+    "beam-high-outline": {
+      "fingerprint": "a1b7e501e87e",
+      "tags": [
+        "beam",
+        "high"
+      ]
+    },
+    "beam-high-outline-rounded": {
+      "fingerprint": "356ee9306a87",
+      "tags": [
+        "beam",
+        "high"
+      ]
+    },
+    "beam-high-rounded": {
+      "fingerprint": "bb1d01d1ef7e",
+      "tags": [
+        "beam",
+        "high"
+      ]
+    },
+    "beam-low": {
+      "fingerprint": "65e6795afa01",
+      "tags": [
+        "beam",
+        "low"
+      ]
+    },
+    "beam-low-outline": {
+      "fingerprint": "8b392432a3a5",
+      "tags": [
+        "beam",
+        "low"
+      ]
+    },
+    "beam-low-outline-rounded": {
+      "fingerprint": "8d2eb15c4c4c",
+      "tags": [
+        "beam",
+        "low"
+      ]
+    },
+    "beam-low-rounded": {
+      "fingerprint": "db2a6f082398",
+      "tags": [
+        "beam",
+        "low"
+      ]
+    },
+    "beam-mid": {
+      "fingerprint": "e077a9e2599b",
+      "tags": [
+        "beam",
+        "mid"
+      ]
+    },
+    "beam-mid-outline": {
+      "fingerprint": "52c51a1c826e",
+      "tags": [
+        "beam",
+        "mid"
+      ]
+    },
+    "beam-mid-outline-rounded": {
+      "fingerprint": "f125bd5f3319",
+      "tags": [
+        "beam",
+        "mid"
+      ]
+    },
+    "beam-mid-rounded": {
+      "fingerprint": "8d737b30a072",
+      "tags": [
+        "beam",
+        "mid"
       ]
     },
     "bed": {
@@ -74489,117 +74684,6 @@
       },
       "tags": [
         "eyeglasses"
-      ]
-    },
-    "eyeglasses-2": {
-      "en": {
-        "description": "Thick-framed eyeglasses drawn in black on white; usually signals eyewear, vision, or optical services.",
-        "synonyms": [
-          "glasses",
-          "spectacles",
-          "eyewear",
-          "frames",
-          "vision",
-          "optician",
-          "reading glasses",
-          "sunglasses",
-          "optometry"
-        ]
-      },
-      "fingerprint": "7d6d6eb49354",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены очки с толстой чёрной оправой на белом фоне; обычно означают очки, зрение или оптику.",
-        "synonyms": [
-          "очки",
-          "оправа",
-          "зрение",
-          "оптика",
-          "очки для зрения",
-          "солнцезащитные очки",
-          "окуляры",
-          "диоптрии",
-          "магазин очков"
-        ]
-      },
-      "tags": [
-        "eyeglasses",
-        "2"
-      ]
-    },
-    "eyeglasses-2-outline-sharp": {
-      "fingerprint": "92486df8f592",
-      "tags": [
-        "eyeglasses",
-        "2"
-      ]
-    },
-    "eyeglasses-2-sharp": {
-      "fingerprint": "e524c1e763be",
-      "tags": [
-        "eyeglasses",
-        "2"
-      ]
-    },
-    "eyeglasses-2-sound": {
-      "en": {
-        "description": "Shows eyeglasses with a sound level bars symbol at the lower right, usually meaning audio or sound settings.",
-        "synonyms": [
-          "eyeglasses",
-          "glasses",
-          "audio",
-          "sound",
-          "equalizer",
-          "volume",
-          "music",
-          "sound bars",
-          "spectacles"
-        ]
-      },
-      "fingerprint": "19da0cc23a03",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены очки с символом звуковых волн или эквалайзера внизу справа; обозначает аудио или звуковой режим.",
-        "synonyms": [
-          "очки",
-          "аудио",
-          "звук",
-          "эквалайзер",
-          "громкость",
-          "музыка",
-          "волны",
-          "наушники",
-          "слуховой аппарат"
-        ]
-      },
-      "tags": [
-        "eyeglasses",
-        "2",
-        "sound"
-      ]
-    },
-    "eyeglasses-2-sound-outline-sharp": {
-      "fingerprint": "08879ac1bc8a",
-      "tags": [
-        "eyeglasses",
-        "2",
-        "sound"
-      ]
-    },
-    "eyeglasses-2-sound-rounded": {
-      "fingerprint": "5ee8e4091838",
-      "tags": [
-        "eyeglasses",
-        "2",
-        "sound"
-      ]
-    },
-    "eyeglasses-2-sound-sharp": {
-      "fingerprint": "4a841ca53e4f",
-      "tags": [
-        "eyeglasses",
-        "2",
-        "sound"
       ]
     },
     "eyeglasses-3": {
