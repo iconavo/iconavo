@@ -446,6 +446,34 @@ export async function codeProblems(
     await codeBlock(page, "SVG", panelSvg),
     panelSvg,
   );
+  const panel = page.locator("aside.icon-panel");
+  const hex = panel.locator("input.color-hex");
+  const previews = panel.locator(".panel-preview svg");
+  await previews.nth(1).waitFor();
+  const colors = () =>
+    previews.evaluateAll((icons) =>
+      icons.map((icon) => getComputedStyle(icon).color),
+    );
+  const auto = await colors();
+  await hex.fill("FFFFFE");
+  no(
+    (await colors()).every((color) => color === "rgb(255, 255, 254)"),
+    "в превью панели не применился HEX FFFFFE",
+  );
+  await hex.fill("FFFFFF");
+  const white = await colors();
+  no(
+    auto[0] !== auto[1] && white[0] === auto[0] && white[1] === auto[1],
+    `при FFFFFF превью панели должны работать как Auto (${auto.join(", ")}), сейчас ${white.join(", ")}`,
+  );
+  const whiteSvg = await (
+    await fetch(`${o.api}${iconPath(CODE_ICON)}.svg?width=24&color=ffffff`)
+  ).text();
+  same(
+    "код SVG в панели сохраняет белый цвет",
+    await codeBlock(page, "SVG", whiteSvg),
+    whiteSvg,
+  );
   return problems;
 }
 

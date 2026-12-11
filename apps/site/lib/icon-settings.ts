@@ -11,6 +11,11 @@ import { useSyncExternalStore } from "react";
 
 export * from "@iconavo-ui/snippets/settings";
 
+/** В панели чистый белый отображается как Auto. Для экспорта остаётся выбранный цвет. */
+export function panelPreviewSettings(s: IconSettings): IconSettings {
+  return s.color === "#ffffff" ? { ...s, color: undefined } : s;
+}
+
 // Хранилище вкладки: панель и страница иконки видят одно и то же.
 let current: IconSettings = DEFAULT_SETTINGS;
 const listeners = new Set<() => void>();

@@ -59,6 +59,8 @@ export function usePanel(
   const [focus, setFocus] = useState(0);
   const opener = useRef<HTMLElement | null>(null);
   const last = useRef<string | undefined>(undefined);
+  // Пока «назад» закрывает панель, повторный запрос не уходит на предыдущую страницу.
+  const pendingBack = useRef(false);
   // Аналитика (шаг 2 фазы 5): первая панель на странице, открытая не щелчком, а адресом с ?icon=, —
   // «прямая ссылка». Щелчок по карточке событие отправил сам (сетки набора и поиска).
   const clicked = useRef(false);
@@ -70,6 +72,7 @@ export function usePanel(
   }, [icon]);
 
   useEffect(() => {
+    pendingBack.current = false;
     if (icon !== undefined) {
       last.current = icon;
       return;
@@ -99,15 +102,18 @@ export function usePanel(
   );
 
   const close = useCallback(() => {
+    const current = new URLSearchParams(window.location.search);
+    if (pendingBack.current || panelIcon(current) === undefined) return;
     if (panelMarker() !== undefined) {
+      pendingBack.current = true;
       window.history.back();
       return;
     }
-    navigate(withParams(query, { [PANEL_PARAM]: undefined }), {
+    navigate(withParams(current, { [PANEL_PARAM]: undefined }), {
       replace: true,
       panel: null,
     });
-  }, [query, navigate]);
+  }, [navigate]);
 
   const onCardClick = useCallback(
     (e: MouseEvent<HTMLAnchorElement>, name: string) => {

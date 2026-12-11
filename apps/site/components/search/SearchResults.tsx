@@ -22,6 +22,7 @@ import { API } from "../../lib/api";
 import { type PanelSet, pageSizeFor } from "../../lib/catalog";
 import type { SidebarGroup } from "../../lib/catalog-view";
 import { filterSheetStore } from "../../lib/filter-sheet";
+import { countOf, ICON_FORMS } from "../../lib/format";
 import { useGridColumns } from "../../lib/grid-columns";
 import { useKeptPage, usePerPage } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
@@ -39,6 +40,8 @@ import {
   REPEAT_DELAYS_MS,
   readSearchState,
   retryAfterSeconds,
+  SEARCH_FIELD_STATUS_ID,
+  SEARCH_PAGE_COUNT_ID,
   SEARCH_PAGE_SIZE,
   type SearchAnswer,
   type SearchCard,
@@ -57,7 +60,6 @@ import { IconPanel } from "../icon/IconPanel";
 import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
-import { SEARCH_INPUT_ID } from "../shell/HotKey";
 import { Button } from "../ui/button";
 import { FilterSheet } from "./FilterSheet";
 import { ResultGrid } from "./ResultGrid";
@@ -142,8 +144,14 @@ export function SearchResults({
   const panel = usePanel(query, navigate);
   // Панель — во всю высоту страницы (lib/panel-layout.ts): её место справа от всей страницы поиска.
   const [panelSlot, setPanelSlot] = useState<HTMLElement | null>(null);
+  const [fieldStatusSlot, setFieldStatusSlot] = useState<HTMLElement | null>(
+    null,
+  );
+  const [pageCountSlot, setPageCountSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
     setPanelSlot(document.getElementById(PAGE_PANEL_ID));
+    setFieldStatusSlot(document.getElementById(SEARCH_FIELD_STATUS_ID));
+    setPageCountSlot(document.getElementById(SEARCH_PAGE_COUNT_ID));
   }, []);
   const selection = useSelection();
   const known = useMemo(
@@ -304,15 +312,6 @@ export function SearchResults({
     const body = top.current?.querySelector(".search-body");
     if (body) revealCards(body, refined.old);
   }, [refined, key]);
-  // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен.
-  const editQuery = () => {
-    const input = document.getElementById(SEARCH_INPUT_ID);
-    if (input instanceof HTMLInputElement) {
-      input.focus();
-      input.select();
-    }
-  };
-
   // Без запроса — примеры; запрос есть, а колонки ещё не посчитаны или ответа нет — загрузка.
   const phase: Phase =
     state.q === ""
@@ -445,6 +444,12 @@ export function SearchResults({
   let status: ReactNode = null;
   let body: ReactNode;
   const stale = last.current;
+  const shownCount =
+    phase.kind === "answer"
+      ? phase.answer.cards.length
+      : phase.kind !== "idle"
+        ? stale?.cards.length
+        : undefined;
   switch (phase.kind) {
     case "idle": {
       const searchOf = (q: string) =>
@@ -531,6 +536,7 @@ export function SearchResults({
       status = (
         <SearchStatus
           lang={lang}
+          fieldSlot={fieldStatusSlot}
           status={searchStatus({
             repeating: phase.repeating,
             slow: phase.slow,
@@ -541,7 +547,6 @@ export function SearchResults({
             refined: refined?.key === key ? refined : undefined,
           })}
           onRetry={() => setAttempt((n) => n + 1)}
-          onEdit={editQuery}
         />
       );
       if (cards.length > 0 || phase.repeating) {
@@ -687,8 +692,7 @@ export function SearchResults({
             {t.searchResults}
           </h2>
           {bar(true)}
-          {/* Строка статуса — в зазоре между строкой номеров и сеткой: место под неё есть всегда, и
-              сообщение не сдвигает выдачу (ADR-0040). */}
+          {/* Над выдачей — сообщения и действия. Временные индикаторы видны в поле поиска (ADR-0040). */}
           <p className="search-status" role="status">
             {status}
             {query.get("timing") === "1" && timing !== undefined ? (
@@ -708,6 +712,12 @@ export function SearchResults({
       </PanelLayout>
       {panelSlot !== null && panelNode !== null
         ? createPortal(panelNode, panelSlot)
+        : null}
+      {pageCountSlot !== null && shownCount !== undefined
+        ? createPortal(
+            countOf(lang, shownCount, ICON_FORMS[lang]),
+            pageCountSlot,
+          )
         : null}
       <PanelWarmup
         lang={lang}

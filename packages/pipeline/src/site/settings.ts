@@ -474,6 +474,40 @@ export async function checkSettings(
         title: "Настройки сетки на телефоне",
         png: await shot(p, pageSeen),
       });
+      await p.setViewportSize({ width: 390, height: 420 });
+      const short = await p
+        .waitForFunction(
+          () => {
+            const panel = document.querySelector("dialog#settings-panel");
+            const head = panel
+              ?.querySelector(".sheet-header")
+              ?.getBoundingClientRect();
+            const body = panel?.querySelector<HTMLElement>(".settings-body");
+            const foot = panel
+              ?.querySelector(".settings-foot")
+              ?.getBoundingClientRect();
+            return (
+              head !== undefined &&
+              body != null &&
+              foot !== undefined &&
+              head.top >= 0 &&
+              foot.bottom <= innerHeight + 1 &&
+              body.clientHeight > 0 &&
+              body.scrollHeight > body.clientHeight
+            );
+          },
+          undefined,
+          { timeout: 5000 },
+        )
+        .then(
+          () => true,
+          () => false,
+        );
+      if (!short)
+        problems.push(
+          "на низком экране шторка настроек скрывает кнопки или не прокручивается",
+        );
+      await p.setViewportSize(PHONE);
     } else if (scheme === "light") {
       shots.push({ title: "Настройки сетки", png: await shot(p, pageSeen) });
     }
@@ -483,6 +517,47 @@ export async function checkSettings(
       `/${CATALOG_SET}, настройки, ${viewport.width} px, ${scheme}`,
       axePages,
     );
+    if (viewport === PHONE) {
+      const sheet = p.locator("dialog#settings-panel");
+      const grip = await sheet.locator(".sheet-grip").boundingBox();
+      if (grip !== null) {
+        const x = grip.x + grip.width / 2;
+        const y = grip.y + grip.height / 2;
+        await p.mouse.move(x, y);
+        await p.mouse.down();
+        await p.mouse.move(x, y + 100, { steps: 6 });
+        const trace = await sheet.evaluateHandle((el: HTMLDialogElement) => {
+          const positions = [el.getBoundingClientRect().top];
+          const until = performance.now() + 1000;
+          const frames = new Promise<number[]>((resolve) => {
+            const read = () => {
+              if (!el.open || performance.now() >= until) {
+                resolve(positions);
+                return;
+              }
+              positions.push(el.getBoundingClientRect().top);
+              requestAnimationFrame(read);
+            };
+            requestAnimationFrame(read);
+          });
+          return { frames };
+        });
+        await p.mouse.up();
+        const positions = await trace.evaluate(({ frames }) => frames);
+        await trace.dispose();
+        const direction = positions.every(
+          (top, index) => top >= (positions[index - 1] ?? top) - 1,
+        );
+        if (
+          !direction ||
+          (await sheet.evaluate((el: HTMLDialogElement) => el.open))
+        ) {
+          problems.push(
+            "при закрытии свайпом шторка настроек отскакивает вверх или остаётся открытой",
+          );
+        }
+      }
+    }
     problems.push(...(await allViolations(p)).map((x) => `CSP: ${x}`));
     await themed.close();
   }

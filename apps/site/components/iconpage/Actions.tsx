@@ -148,7 +148,6 @@ export function CopyAction({
       <ChoiceMenu
         lang={lang}
         title={t.ipCopyAs}
-        titleIcon="material-symbols:content-copy"
         items={COPY_FORMATS.map((f) => ({
           id: f,
           label: f === "png" ? t.ipPngImage : FORMAT_NAMES[f],
@@ -233,7 +232,6 @@ export function DownloadAction({
     <ChoiceMenu
       lang={lang}
       title={t.pDownload}
-      titleIcon="material-symbols:download"
       items={[
         { id: "svg", label: t.ipDownloadSvg },
         ...PNG_SCALES.map((k, i) => ({

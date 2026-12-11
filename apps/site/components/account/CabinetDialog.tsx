@@ -9,8 +9,12 @@ import {
   useRef,
 } from "react";
 import { FIRST_FIELD, OPEN_DIALOG } from "../../lib/account";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
-import { PHONE } from "../../lib/panel-store";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
+import { closeAnimated } from "../../lib/panel-store";
+import { SheetHeader } from "../ui/MobileSheet";
+import { useSheetDiscard } from "./useSheetDiscard";
 
 /**
  * Окно кабинета (кадры C2, D2, E2, F2 и B2 макета «Личный кабинет»): 440 px посередине на bg/surfaceMuted, «×
@@ -28,6 +32,7 @@ export function CabinetDialog({
   action,
   danger,
   busy,
+  dirty = false,
   onSubmit,
   back,
   name,
@@ -45,6 +50,7 @@ export function CabinetDialog({
   /** Главная кнопка — красная (удаление). */
   danger?: boolean;
   busy?: boolean;
+  dirty?: boolean;
   onSubmit: () => void;
   /** «Back» вместо «Cancel» — у второго шага (код). */
   back?: () => void;
@@ -62,17 +68,28 @@ export function CabinetDialog({
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const returnTo = useRef<Element | null>(null);
-  const pressedOutside = useRef(false);
+  const phone = usePhone();
   // Открыто ли окно по мнению страницы: закрыл браузер (Esc) — сказать странице; закрыла сама страница
   // (окно сменилось другим) — молчать, иначе событие close закрыло бы и новое окно.
   const wanted = useRef(open);
   const titleId = useId();
+  const { requestClose, prompt } = useSheetDiscard(
+    lang,
+    open,
+    phone && dirty,
+    () => {
+      if (phone && dialog.current !== null) closeAnimated(dialog.current);
+      else onClose();
+    },
+  );
+  const dismiss = useDialogDismiss(requestClose);
+  useMobileSheet(dialog);
 
   /** Фокус — в первое поле; на телефоне и без полей — на заголовок (клавиатура не закрывает шторку). */
   const focusFirst = () => {
     const field = dialog.current?.querySelector<HTMLInputElement>(FIRST_FIELD);
-    if (field == null || window.matchMedia(PHONE).matches) {
-      heading.current?.focus();
+    if (field == null || phone) {
+      heading.current?.focus({ preventScroll: true });
     } else {
       field.focus();
     }
@@ -115,13 +132,13 @@ export function CabinetDialog({
   };
 
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры окно закрывают Esc и «Close»
     <dialog
       ref={dialog}
-      className="cabinet-dialog"
+      className="mobile-sheet cabinet-dialog"
       aria-labelledby={titleId}
       data-dialog={name}
       onClose={() => {
+        if (dialog.current?.open) return;
         if (wanted.current) {
           wanted.current = false;
           onClose();
@@ -133,43 +150,62 @@ export function CabinetDialog({
           back.isConnected &&
           document.querySelector(OPEN_DIALOG) === null
         ) {
-          back.focus();
+          back.focus({ preventScroll: true });
         }
       }}
-      onPointerDown={(e) => {
-        pressedOutside.current = e.target === e.currentTarget;
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget && pressedOutside.current) onClose();
-      }}
+      {...dismiss}
     >
       <form className="cabinet-dialog-form" noValidate onSubmit={submit}>
-        <span className="auth-handle" aria-hidden="true" />
-        <div className="cabinet-dialog-head">
-          <button type="button" className="auth-nav-button" onClick={onClose}>
-            <Icon
-              icon="material-symbols:close"
-              className="auth-nav-icon"
-              data-live="turn"
-            />
-            {t.authClose}
-          </button>
-          <h2 id={titleId} ref={heading} tabIndex={-1} className="auth-title">
-            {title}
-          </h2>
-          {description === undefined ? null : (
-            <p className="auth-description">{description}</p>
+        {phone ? (
+          <SheetHeader
+            lang={lang}
+            id={titleId}
+            heading={heading}
+            title={title}
+            onBack={back}
+            onClose={requestClose}
+          />
+        ) : null}
+        <div className="sheet-scroll cabinet-scroll">
+          <div className="cabinet-dialog-head">
+            {phone ? null : (
+              <>
+                <button
+                  type="button"
+                  className="auth-nav-button"
+                  onClick={onClose}
+                >
+                  <Icon
+                    icon="material-symbols:close"
+                    className="auth-nav-icon"
+                    data-live="turn"
+                  />
+                  {t.authClose}
+                </button>
+                <h2
+                  id={titleId}
+                  ref={heading}
+                  tabIndex={-1}
+                  className="auth-title"
+                >
+                  {title}
+                </h2>
+              </>
+            )}
+            {description === undefined ? null : (
+              <p className="auth-description">{description}</p>
+            )}
+          </div>
+          {children === undefined ? null : (
+            <div className="cabinet-dialog-body">{children}</div>
           )}
         </div>
-        {children === undefined ? null : (
-          <div className="cabinet-dialog-body">{children}</div>
-        )}
         <div className="auth-divider" />
         <div className="cabinet-dialog-foot">
           <button
             type="button"
             className="cabinet-secondary"
-            onClick={back ?? onClose}
+            onClick={back ?? requestClose}
           >
             {back === undefined ? t.cancel : t.authBack}
           </button>
@@ -182,6 +218,7 @@ export function CabinetDialog({
           </button>
         </div>
       </form>
+      {phone ? prompt : null}
     </dialog>
   );
 }

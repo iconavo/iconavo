@@ -2,8 +2,15 @@
 
 import { Icon } from "@iconavo-ui/react";
 import { DropdownMenu as Primitive } from "radix-ui";
-import { type DragEvent, useEffect, useId, useRef, useState } from "react";
-import type { MessageKey } from "../../lib/account";
+import {
+  type DragEvent,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { type MessageKey, useSession } from "../../lib/account";
 import { getSets, orderSets } from "../../lib/catalog";
 import {
   browserOf,
@@ -13,6 +20,7 @@ import {
   feedbackApi,
   feedbackErrorOf,
   feedbackPanelStore,
+  feedbackRequestStore,
   pageOf,
   SCREENSHOT,
   screenshotProblem,
@@ -25,6 +33,45 @@ import { CabinetDialog } from "./CabinetDialog";
 import { Field, TextArea } from "./fields";
 
 type Errors = Partial<Record<FeedbackField | "form", MessageKey>>;
+
+type Draft = {
+  text: string;
+  icons: string;
+  family: string;
+  use: string;
+  feature: string;
+  why: string;
+  rating: number;
+  file: File | null;
+};
+
+const EMPTY_DRAFT: Draft = {
+  text: "",
+  icons: "",
+  family: "",
+  use: "",
+  feature: "",
+  why: "",
+  rating: 0,
+  file: null,
+};
+const drafts = new Map<string, Partial<Record<FeedbackKind, Draft>>>();
+const listeners = new Set<() => void>();
+
+function subscribeDrafts(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function writeDraft(owner: string, kind: FeedbackKind, draft?: Draft) {
+  const forms = drafts.get(owner) ?? {};
+  if (draft === undefined) delete forms[kind];
+  else forms[kind] = draft;
+  drafts.set(owner, forms);
+  for (const listener of listeners) listener();
+}
 
 const TITLES: Record<FeedbackKind, MessageKey> = {
   bug: "feedbackBugTitle",
@@ -67,6 +114,19 @@ export default function FeedbackDialog({
   const open = usePanelOpen(feedbackPanelStore);
   const request = useFeedbackRequest();
   const kind = request.kind;
+  const session = useSession();
+  const owner = session.status === "signed-in" ? session.user.email : "";
+  const draft = useSyncExternalStore(
+    subscribeDrafts,
+    () => drafts.get(owner)?.[kind] ?? EMPTY_DRAFT,
+    () => EMPTY_DRAFT,
+  );
+  const { text, icons, family, use, feature, why, rating, file } = draft;
+  const edit = (patch: Partial<Draft>) =>
+    writeDraft(owner, kind, {
+      ...(drafts.get(owner)?.[kind] ?? EMPTY_DRAFT),
+      ...patch,
+    });
   const opener = useRef<HTMLElement | null>(null);
   const ids = {
     text: useId(),
@@ -76,30 +136,13 @@ export default function FeedbackDialog({
     why: useId(),
     better: useId(),
   };
-  const [text, setText] = useState("");
-  const [icons, setIcons] = useState("");
-  const [family, setFamily] = useState("");
-  const [use, setUse] = useState("");
-  const [feature, setFeature] = useState("");
-  const [why, setWhy] = useState("");
-  const [rating, setRating] = useState(0);
-  const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const working = useRef(false);
 
-  // Новое открытие — поля с чистого листа, фокус потом — на кнопку, которая открыла окно.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: только при новом открытии
+  // biome-ignore lint/correctness/useExhaustiveDependencies: request.serial changes for each opening
   useEffect(() => {
     opener.current = request.opener;
-    setText("");
-    setIcons("");
-    setFamily("");
-    setUse("");
-    setFeature("");
-    setWhy("");
-    setRating(0);
-    setFile(null);
     setErrors({});
   }, [request.serial]);
 
@@ -148,10 +191,13 @@ export default function FeedbackDialog({
     try {
       const reply = await feedbackApi.send(form);
       if (reply.ok) {
-        feedbackPanelStore.set(false);
+        if (drafts.get(owner)?.[kind] === draft) writeDraft(owner, kind);
+        if (feedbackRequestStore.get().serial === request.serial)
+          feedbackPanelStore.set(false);
         toastStore.show(t[THANKS[kind]], undefined, "success");
         return;
       }
+      if (feedbackRequestStore.get().serial !== request.serial) return;
       const error = feedbackErrorOf(reply.code);
       setErrors({ [error.field ?? "form"]: error.message });
     } finally {
@@ -182,7 +228,7 @@ export default function FeedbackDialog({
             value={text}
             maxLength={FEEDBACK_LIMITS.text}
             onChange={(value) => {
-              setText(value);
+              edit({ text: value });
               clear("text");
             }}
             error={errors.text}
@@ -192,7 +238,7 @@ export default function FeedbackDialog({
             file={file}
             error={errors.file}
             onFile={(next) => {
-              setFile(next);
+              edit({ file: next });
               clear("file");
             }}
             onProblem={() => setErrors({ file: "feedbackErrorFile" })}
@@ -209,7 +255,7 @@ export default function FeedbackDialog({
             maxLength={FEEDBACK_LIMITS.short}
             autoComplete="off"
             onChange={(value) => {
-              setIcons(value);
+              edit({ icons: value });
               clear("icons");
             }}
             error={errors.icons}
@@ -218,7 +264,7 @@ export default function FeedbackDialog({
             lang={lang}
             families={families}
             value={family}
-            onChange={setFamily}
+            onChange={(value) => edit({ family: value })}
           />
           <TextArea
             t={t}
@@ -226,7 +272,7 @@ export default function FeedbackDialog({
             label={t.feedbackIconsUse}
             value={use}
             maxLength={FEEDBACK_LIMITS.text}
-            onChange={setUse}
+            onChange={(value) => edit({ use: value })}
           />
         </>
       ) : null}
@@ -240,7 +286,7 @@ export default function FeedbackDialog({
             maxLength={FEEDBACK_LIMITS.short}
             autoComplete="off"
             onChange={(value) => {
-              setFeature(value);
+              edit({ feature: value });
               clear("feature");
             }}
             error={errors.feature}
@@ -251,7 +297,7 @@ export default function FeedbackDialog({
             label={t.feedbackFeatureWhy}
             value={why}
             maxLength={FEEDBACK_LIMITS.text}
-            onChange={setWhy}
+            onChange={(value) => edit({ why: value })}
           />
         </>
       ) : null}
@@ -262,7 +308,7 @@ export default function FeedbackDialog({
             value={rating}
             error={errors.rating}
             onChange={(value) => {
-              setRating(value);
+              edit({ rating: value });
               clear("rating");
             }}
           />
@@ -272,7 +318,7 @@ export default function FeedbackDialog({
             label={t.feedbackBetter}
             value={text}
             maxLength={FEEDBACK_LIMITS.text}
-            onChange={setText}
+            onChange={(value) => edit({ text: value })}
           />
         </>
       ) : null}

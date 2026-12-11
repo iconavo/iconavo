@@ -152,11 +152,14 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
   const frames = new Map<number, (time: number) => void>();
   const listeners = new Map<string, (event: Event) => void>();
   let focusedRole = "";
+  let sheetOpen = false;
   const page = {
     scrollHeight: height,
     clientHeight: viewport,
     scrollTop: 0,
     parentElement: null,
+    hasAttribute: (name: string) =>
+      name === "data-mobile-sheet-open" && sheetOpen,
   };
   const win = {
     get scrollY() {
@@ -190,6 +193,9 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
   return {
     win: win as unknown as Window,
     page,
+    setSheetOpen(open: boolean) {
+      sheetOpen = open;
+    },
     get y() {
       return y;
     },
@@ -240,6 +246,21 @@ function fakeWindow(height = 3000, viewport = 900, reduce = false) {
 }
 
 describe("плавное колесо на странице", () => {
+  it("останавливает прокрутку страницы при открытии мобильной шторки", () => {
+    const w = fakeWindow();
+    smoothWheel(w.win);
+    expect(w.wheel({ deltaY: 100 })).toBe(true);
+    w.run(48);
+    const held = w.y;
+    w.setSheetOpen(true);
+    w.run(500);
+    expect(w.wheel({ deltaY: 100 })).toBe(false);
+    expect(w.y).toBe(held);
+    w.setSheetOpen(false);
+    expect(w.wheel({ deltaY: 100 })).toBe(true);
+    w.run(700);
+    expect(w.y).toBe(held + 100);
+  });
   it("щелчок колеса — страница доезжает до места за несколько кадров", () => {
     const w = fakeWindow();
     smoothWheel(w.win);

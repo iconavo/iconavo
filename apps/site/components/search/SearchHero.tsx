@@ -12,7 +12,12 @@ import {
 } from "react";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { usePagePath } from "../../lib/page-path";
-import { QUERY_MAX_LENGTH, TYPING_PAUSE_MS } from "../../lib/search";
+import {
+  QUERY_MAX_LENGTH,
+  SEARCH_FIELD_STATUS_ID,
+  SEARCH_PAGE_COUNT_ID,
+  TYPING_PAUSE_MS,
+} from "../../lib/search";
 import { takeHandoff } from "../../lib/search-handoff";
 import { SEARCH_KEY_X, useSpotlight } from "../../lib/spotlight";
 import { useUrlQuery, withParams } from "../../lib/url-query";
@@ -171,7 +176,9 @@ export function SearchHero({
   const field = (
     <div
       ref={spotlight}
-      className={onSearch ? "hero-field grid-field spot" : "hero-field spot"}
+      className={
+        onSearch ? "hero-field grid-field search-field spot" : "hero-field spot"
+      }
     >
       <Icon icon="material-symbols:search" className="hero-field-icon" />
       <label htmlFor={SEARCH_INPUT_ID} className="sr-only">
@@ -204,10 +211,33 @@ export function SearchHero({
           typing.current = false;
         }}
       />
-      <span className="hero-keys" aria-hidden="true">
-        <kbd>Ctrl</kbd>
-        <kbd>K</kbd>
-      </span>
+      {onSearch ? (
+        <span
+          id={SEARCH_FIELD_STATUS_ID}
+          className="search-field-status"
+          data-stale={value.trim() !== urlQ.trim() ? "" : undefined}
+          aria-hidden="true"
+        />
+      ) : null}
+      {onSearch && value !== "" ? (
+        <button
+          type="button"
+          className="search-field-clear"
+          aria-label={t.searchClearQuery}
+          onClick={() => {
+            setValue("");
+            commit("");
+            input.current?.focus();
+          }}
+        >
+          <Icon icon="material-symbols:close" />
+        </button>
+      ) : (
+        <span className="hero-keys" aria-hidden="true">
+          <kbd>Ctrl</kbd>
+          <kbd>K</kbd>
+        </span>
+      )}
     </div>
   );
 
@@ -259,6 +289,7 @@ export function SearchHero({
           </search>
           {onSearch ? (
             <>
+              <span id={SEARCH_PAGE_COUNT_ID} className="search-page-count" />
               <FilterButton lang={lang} />
               <ViewSwitch lang={lang} />
               <GridSettings lang={lang} />

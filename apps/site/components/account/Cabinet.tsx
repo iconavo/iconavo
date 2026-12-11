@@ -214,6 +214,10 @@ function CabinetView({
       setNext("");
       setCode("");
     }
+    if (next === null) {
+      setNewEmail("");
+      setTyped("");
+    }
     if (next === "delete") {
       setTyped("");
       setCurrent("");
@@ -844,6 +848,7 @@ function CabinetView({
         name={dialog === "email-code" ? "email-code" : "email"}
         step={dialog === "email-code" ? "code" : "email"}
         open={dialog === "email" || dialog === "email-code"}
+        dirty={newEmail !== "" || current !== "" || code !== ""}
         onClose={() => open(null)}
         {...(dialog === "email-code"
           ? {
@@ -947,6 +952,7 @@ function CabinetView({
         opener={opener}
         name="password"
         open={dialog === "password"}
+        dirty={current !== "" || next !== ""}
         onClose={() => open(null)}
         title={t.passwordTitle}
         description={t.passwordText}
@@ -1010,6 +1016,7 @@ function CabinetView({
         opener={opener}
         name="disconnect"
         open={dialog === "disconnect"}
+        dirty={current !== ""}
         onClose={() => open(null)}
         title={t.disconnectTitle}
         description={
@@ -1059,6 +1066,7 @@ function CabinetView({
         opener={opener}
         name="delete"
         open={dialog === "delete"}
+        dirty={typed !== "" || current !== ""}
         onClose={() => open(null)}
         title={t.deleteTitle}
         description={t.deleteText}

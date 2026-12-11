@@ -3,7 +3,7 @@
 import { Icon } from "@iconavo-ui/react";
 import Link from "next/link";
 import { DropdownMenu as Primitive } from "radix-ui";
-import { Fragment, useRef } from "react";
+import { Fragment, useId, useRef } from "react";
 import {
   type AccountUser,
   initialOf,
@@ -13,8 +13,11 @@ import {
 import { type FeedbackKind, openFeedback } from "../../lib/feedback";
 import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
+import { closeAnimated } from "../../lib/panel-store";
 import { toastStore } from "../../lib/toast";
 import { DropdownMenu, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { SheetHeader } from "../ui/MobileSheet";
 import { ACCOUNT_BUTTON_ID, focusAccountButton } from "./ids";
 
 interface Item {
@@ -122,7 +125,13 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
   const t = DICTIONARIES[lang];
   const phone = usePhone();
   const sheet = useRef<HTMLDialogElement>(null);
-  const body = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const titleId = useId();
+  const close = () => {
+    if (sheet.current !== null) closeAnimated(sheet.current);
+  };
+  const dismiss = useDialogDismiss(close);
+  useMobileSheet(sheet, phone);
 
   async function logOut() {
     sheet.current?.close();
@@ -244,32 +253,28 @@ export function AccountMenu({ lang, user }: { lang: Lang; user: AccountUser }) {
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
           sheet.current?.showModal();
-          body.current?.focus({ preventScroll: true });
+          heading.current?.focus({ preventScroll: true });
         }}
       >
         <Avatar user={user} />
       </button>
       {/* Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры шторку закрывают Esc и ручка-кнопка */}
       <dialog
         id="account-sheet"
         ref={sheet}
-        className="ip-sheet account-sheet"
-        aria-label={t.account}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close();
-        }}
+        className="mobile-sheet ip-sheet account-sheet"
+        aria-labelledby={titleId}
+        {...dismiss}
       >
-        <div ref={body} className="ip-sheet-body" tabIndex={-1}>
-          <button
-            type="button"
-            className="account-sheet-grabber"
-            aria-label={t.panelClose}
-            onClick={() => sheet.current?.close()}
-          >
-            <span className="ip-sheet-handle" />
-          </button>
-          <ul className="account-sheet-list">
+        <div className="ip-sheet-body">
+          <SheetHeader
+            lang={lang}
+            id={titleId}
+            heading={heading}
+            title={t.account}
+            onClose={close}
+          />
+          <ul className="account-sheet-list sheet-scroll">
             {ITEMS.map((item) => (
               <li
                 key={item.id}

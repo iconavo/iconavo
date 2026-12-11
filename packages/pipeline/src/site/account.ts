@@ -839,7 +839,13 @@ async function phoneProblems(
   await recordViolations(page);
   const problems: string[] = [];
   await openHome(page, o.base);
-  await openLogIn(page);
+  const menu = page.locator("#menu-button");
+  await menu.tap();
+  await page.locator(".sidebar-plan button.account-plan").tap();
+  await screenIs(page, "login");
+  if ((await menu.getAttribute("aria-expanded")) !== "false") {
+    problems.push("при входе из боковой панели меню осталось открытым");
+  }
   await settle(page);
   const box = await page.evaluate(() => {
     const r = document
@@ -871,6 +877,31 @@ async function phoneProblems(
   }
   await photo(page, seen, shots, "Окно входа на телефоне");
   await emailInput(page).fill(email);
+  await page.keyboard.press("Escape");
+  const discard = page.getByRole("alertdialog", { name: "Discard changes?" });
+  await discard.getByRole("button", { name: "Stay here" }).click();
+  if ((await emailInput(page).inputValue()) !== email) {
+    problems.push("при возврате из подтверждения потерялась почта");
+  }
+  await page.keyboard.press("Escape");
+  await discard.getByRole("button", { name: "Close without saving" }).click();
+  await closedDialog(page);
+  await page
+    .waitForFunction(
+      () => document.activeElement?.id === "menu-button",
+      undefined,
+      { timeout: WAIT },
+    )
+    .catch(() =>
+      problems.push(
+        "после входа из боковой панели фокус не вернулся на кнопку меню",
+      ),
+    );
+  await openLogIn(page);
+  if ((await emailInput(page).inputValue()) !== "") {
+    problems.push("после закрытия без сохранения осталось изменённое поле");
+  }
+  await emailInput(page).fill(email);
   await passwordInput(page).fill(NEW_PASSWORD);
   await primary(page).click();
   await page.locator("#account-button").waitFor({ timeout: WAIT });
@@ -898,13 +929,14 @@ async function phoneProblems(
     });
     if (!fits) problems.push("шторка аккаунта или её пункты шире экрана");
     const tooSmall = await sheet
-      .locator(".account-menu-item, .account-sheet-grabber")
+      .locator(".account-menu-item, .sheet-header-button")
       .evaluateAll((items) =>
         items.some((item) => item.getBoundingClientRect().height < 44),
       );
-    if (tooSmall) problems.push("пункт или ручка шторки аккаунта меньше 44 px");
+    if (tooSmall)
+      problems.push("пункт или кнопка закрытия шторки аккаунта меньше 44 px");
     await photo(page, seen, shots, "Меню аккаунта на телефоне");
-    await sheet.locator("button.account-sheet-grabber").tap();
+    await sheet.locator("button.sheet-grip").tap();
     await page
       .waitForFunction(
         () =>
@@ -914,6 +946,15 @@ async function phoneProblems(
         { timeout: WAIT },
       )
       .catch(() => problems.push("ручка не закрывает шторку меню"));
+  }
+  await menu.tap();
+  await page.locator(".sidebar-plan a.account-plan .account-plan-avatar").tap();
+  await page.locator("main.account-page h1").waitFor({ timeout: WAIT });
+  if (new URL(page.url()).pathname !== "/account") {
+    problems.push("ссылка в боковой панели не ведёт в кабинет");
+  }
+  if ((await menu.getAttribute("aria-expanded")) !== "false") {
+    problems.push("после перехода в кабинет боковая панель осталась открытой");
   }
   problems.push(
     ...(await allViolations(page)).map((x) => `телефон, CSP: ${x}`),

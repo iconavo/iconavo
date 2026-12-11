@@ -18,9 +18,11 @@ import {
   settingsPanelStore,
   useGridSettings,
   usePerPage,
+  usePhone,
   useSettingsPanel,
 } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
 import {
   useCloseOnEscape,
   useCloseOnOutsideClick,
@@ -28,11 +30,10 @@ import {
 } from "../../lib/panel-store";
 import "../../lib/iconavo";
 
+import { SheetHeader } from "../ui/MobileSheet";
+
 /** id панели — для aria-controls кнопок Settings. */
 export const SETTINGS_PANEL_ID = "settings-panel";
-
-/** Протяжка ручки шторки вниз дальше этого — закрыть (как у рюкзака). */
-const DRAG = 24;
 
 export const VIEW_ICONS: Readonly<Record<GridView, string>> = {
   grid: "material-symbols:grid-on",
@@ -108,8 +109,7 @@ export function SettingsPanel({ lang }: { lang: Lang }) {
   const sizeId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const drag = useRef<number | undefined>(undefined);
-  const dragged = useRef(false);
+  const phone = usePhone();
   const labels = viewLabels(lang);
   const size = iconSizeOf(settings);
   const close = () => settingsPanelStore.set(false);
@@ -121,79 +121,55 @@ export function SettingsPanel({ lang }: { lang: Lang }) {
 
   // Esc закрывает панель первой — раньше панели иконки; открытое меню — ещё раньше (lib/panel-store.ts).
   useCloseOnEscape(open, settingsPanelStore);
+  useMobileSheet(dialog);
+  const dismiss = useDialogDismiss(close);
 
   // Щелчок мимо панели закрывает её (lib/panel-store.ts).
   useCloseOnOutsideClick(open, dialog, settingsPanelStore, SETTINGS_PANEL_ID);
 
   return (
     // Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. С клавиатуры — Esc и ✕.
-    // biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры панель закрывают Esc и кнопка ✕
     <dialog
       ref={dialog}
       id={SETTINGS_PANEL_ID}
-      className="bag-panel settings-panel"
+      className="mobile-sheet bag-panel settings-panel"
       aria-labelledby={titleId}
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
+      {...dismiss}
     >
       <div className="bag-panel-body">
-        <button
-          type="button"
-          className="bag-grabber"
-          aria-label={t.panelClose}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = e.clientY;
-            dragged.current = false;
-          }}
-          onPointerUp={(e) => {
-            const from = drag.current;
-            drag.current = undefined;
-            if (from === undefined) return;
-            const dy = e.clientY - from;
-            // Протяжка, а не нажатие: щелчок, который браузер пришлёт следом, не закрывает шторку —
-            // закрывает только протяжка вниз (ревизия фазы 5, С-30).
-            if (Math.abs(dy) > DRAG) dragged.current = true;
-            if (dy > DRAG) close();
-          }}
-          onPointerCancel={() => {
-            drag.current = undefined;
-          }}
-          onClick={() => {
-            if (dragged.current) dragged.current = false;
-            else close();
-          }}
-        >
-          <span className="bag-grabber-bar" />
-        </button>
-        <div className="bag-panel-head">
-          <h2
+        {phone ? (
+          <SheetHeader
+            lang={lang}
             id={titleId}
-            ref={heading}
-            tabIndex={-1}
-            className="bag-panel-title"
-          >
-            <Icon
-              icon="material-symbols:settings"
-              className="bag-panel-title-icon"
-            />
-            {t.gridSettings}
-          </h2>
-          <button
-            type="button"
-            className="bag-panel-close"
-            aria-label={t.panelClose}
-            onClick={close}
-          >
-            <Icon icon="material-symbols:close" data-live="turn" />
-          </button>
-        </div>
-        <div className="settings-body">
+            heading={heading}
+            title={t.gridSettings}
+            onClose={close}
+          />
+        ) : (
+          <div className="bag-panel-head">
+            <h2
+              id={titleId}
+              ref={heading}
+              tabIndex={-1}
+              className="bag-panel-title"
+            >
+              <Icon
+                icon="material-symbols:settings"
+                className="bag-panel-title-icon"
+              />
+              {t.gridSettings}
+            </h2>
+            <button
+              type="button"
+              className="bag-panel-close"
+              aria-label={t.panelClose}
+              onClick={close}
+            >
+              <Icon icon="material-symbols:close" data-live="turn" />
+            </button>
+          </div>
+        )}
+        <div className="settings-body sheet-scroll">
           <section className="settings-section">
             <p id={viewLabel} className="settings-label">
               {t.viewLabel}

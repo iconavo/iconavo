@@ -33,18 +33,53 @@ import {
   validEmail,
   withCaptcha,
 } from "../../lib/account";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
-import { PHONE, usePanelOpen } from "../../lib/panel-store";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
+import { closeAnimated, usePanelOpen } from "../../lib/panel-store";
 import { isDark } from "../../lib/theme";
 import { captchaToken } from "../../lib/turnstile";
 import { GoogleLogo } from "../shell/Logos";
+import { SheetHeader } from "../ui/MobileSheet";
 import { CodeField, Field, PasswordField } from "./fields";
 import { IconRibbon } from "./IconRibbon";
 import { focusAccountButton } from "./ids";
+import { useSheetDiscard } from "./useSheetDiscard";
 
 type Errors = Partial<
   Record<"email" | "password" | "code" | "form", MessageKey>
 >;
+
+const AUTH_TITLES: Record<AuthScreen, MessageKey> = {
+  login: "authLoginTitle",
+  signup: "authSignUpTitle",
+  "signup-code": "authCodeTitle",
+  "signup-password": "authPasswordTitle",
+  "signup-done": "authDoneTitle",
+  reset: "authResetTitle",
+  "reset-code": "authCodeTitle",
+  "reset-password": "authNewPasswordTitle",
+  "reset-done": "authResetDoneTitle",
+};
+
+const AUTH_ACTIONS: Record<AuthScreen, MessageKey> = {
+  login: "authLogIn",
+  signup: "authContinue",
+  "signup-code": "authConfirm",
+  "signup-password": "authCreateAccount",
+  "signup-done": "authStart",
+  reset: "authSendCode",
+  "reset-code": "authConfirm",
+  "reset-password": "authSavePassword",
+  "reset-done": "authContinue",
+};
+
+const AUTH_PREVIOUS: Partial<Record<AuthScreen, AuthScreen>> = {
+  "signup-code": "signup",
+  reset: "login",
+  "reset-code": "reset",
+  "reset-password": "reset-code",
+};
 
 /** Ошибки кода — под клетками; остальное — общей строкой формы. */
 const CODE_ERRORS = new Set([
@@ -78,10 +113,11 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
   const first = useRef<HTMLInputElement>(null);
   const passwordInput = useRef<HTMLInputElement>(null);
   const captchaBox = useRef<HTMLDivElement>(null);
-  const pressedOutside = useRef(false);
+  const phone = usePhone();
   // Запрос уже идёт — второй щелчок до перерисовки не отправит второй (busy — для вида кнопок).
   const working = useRef(false);
   const titleId = useId();
+  const formId = useId();
   const emailId = useId();
   const passwordId = useId();
 
@@ -109,6 +145,22 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
     setCode("");
   }
 
+  const doneScreen = screen === "signup-done" || screen === "reset-done";
+  const dirty =
+    !doneScreen &&
+    (email !== (request.email ?? "") || password !== "" || code !== "");
+  const { requestClose, prompt } = useSheetDiscard(
+    lang,
+    open,
+    phone && dirty,
+    () => {
+      if (phone && dialog.current !== null) closeAnimated(dialog.current);
+      else close();
+    },
+  );
+  const dismiss = useDialogDismiss(requestClose);
+  useMobileSheet(dialog);
+
   useEffect(() => {
     const el = dialog.current;
     if (el === null) return;
@@ -120,12 +172,12 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: фокус — при открытии и смене экрана
   useEffect(() => {
     if (!open || dialog.current?.open !== true) return;
-    if (first.current === null || window.matchMedia(PHONE).matches) {
-      title.current?.focus();
+    if (first.current === null || phone) {
+      title.current?.focus({ preventScroll: true });
     } else {
       first.current.focus();
     }
-  }, [open, screen, serial]);
+  }, [open, phone, screen, serial]);
 
   // Esc закрывает только окно: панель иконки за ним его не получает.
   useEffect(() => {
@@ -153,12 +205,14 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
 
   // Окно закрылось (Esc, ✕, щелчок мимо, готово): хранилище — в лад, пароль и код забыты, фокус — назад.
   function closed() {
+    if (dialog.current?.open) return;
     if (authPanelStore.get()) authPanelStore.set(false);
     setPassword("");
     setCode("");
+    if (phone) setEmail(request.email ?? "");
     setBusy(false);
     const opener = authPanelStore.takeOpener();
-    if (opener?.isConnected) opener.focus();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
     else focusAccountButton();
   }
 
@@ -423,43 +477,52 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
 
   // ——— Разметка ———
 
-  const nav = (back?: AuthScreen) => (
-    <div className="auth-nav">
-      {back === undefined ? null : (
+  const back = AUTH_PREVIOUS[screen];
+  const nav = () =>
+    phone ? null : (
+      <div className="auth-nav">
+        {back === undefined ? null : (
+          <button
+            type="button"
+            className="auth-nav-button"
+            onClick={() => go(back)}
+          >
+            <Icon
+              icon="material-symbols:keyboard-arrow-left"
+              className="auth-nav-icon"
+              data-live="left"
+            />
+            {t.authBack}
+          </button>
+        )}
         <button
           type="button"
           className="auth-nav-button"
-          onClick={() => go(back)}
+          onClick={requestClose}
         >
           <Icon
-            icon="material-symbols:keyboard-arrow-left"
+            icon="material-symbols:close"
             className="auth-nav-icon"
-            data-live="left"
+            data-live="turn"
           />
-          {t.authBack}
+          {t.authClose}
         </button>
-      )}
-      <button type="button" className="auth-nav-button" onClick={close}>
-        <Icon
-          icon="material-symbols:close"
-          className="auth-nav-icon"
-          data-live="turn"
-        />
-        {t.authClose}
-      </button>
-    </div>
-  );
+      </div>
+    );
 
-  const heading = (text: string, description?: ReactNode) => (
-    <div className="auth-title-group">
-      <h2 id={titleId} ref={title} tabIndex={-1} className="auth-title">
-        {text}
-      </h2>
-      {description === undefined ? null : (
-        <p className="auth-description">{description}</p>
-      )}
-    </div>
-  );
+  const heading = (description?: ReactNode) =>
+    !phone || description !== undefined ? (
+      <div className="auth-title-group">
+        {phone ? null : (
+          <h2 id={titleId} ref={title} tabIndex={-1} className="auth-title">
+            {t[AUTH_TITLES[screen]]}
+          </h2>
+        )}
+        {description === undefined ? null : (
+          <p className="auth-description">{description}</p>
+        )}
+      </div>
+    ) : null;
 
   const googleButton = (label: string) => (
     <button
@@ -482,13 +545,15 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
 
   const captcha = <div ref={captchaBox} className="auth-captcha" />;
 
-  const primary = (label: string) => (
+  const primary = (form?: string) => (
     <button
-      type="submit"
+      type={doneScreen ? "button" : "submit"}
+      form={form}
+      onClick={doneScreen ? close : undefined}
       className="auth-primary"
       aria-disabled={busy ? "true" : undefined}
     >
-      {label}
+      {t[AUTH_ACTIONS[screen]]}
     </button>
   );
 
@@ -549,17 +614,15 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
     />
   );
 
-  const done = (head: string, text: ReactNode, button: string) => (
+  const done = (text: ReactNode) => (
     <>
       <div className="auth-head">{nav()}</div>
       <div className="auth-done">
         <span className="auth-badge" aria-hidden="true">
           <Icon icon="material-symbols:check" />
         </span>
-        {heading(head, text)}
-        <button type="button" className="auth-primary" onClick={close}>
-          {button}
-        </button>
+        {heading(text)}
+        {phone ? null : primary()}
       </div>
     </>
   );
@@ -571,11 +634,16 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
         <>
           <div className="auth-head">
             {nav()}
-            {heading(t.authLoginTitle)}
+            {heading()}
             {googleButton(t.authLoginGoogle)}
           </div>
           <div className="auth-divider" />
-          <form className="auth-form" noValidate onSubmit={submit(logIn)}>
+          <form
+            id={formId}
+            className="auth-form"
+            noValidate
+            onSubmit={submit(logIn)}
+          >
             <p className="auth-lead">{t.authLoginEmail}</p>
             <div className="auth-fields">
               {emailField}
@@ -599,7 +667,7 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
             </button>
             {formError}
             {captcha}
-            {primary(t.authLogIn)}
+            {phone ? null : primary()}
           </form>
           {footer(t.authNoAccount, t.authCreateFree, "signup")}
         </>
@@ -610,16 +678,21 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
         <>
           <div className="auth-head">
             {nav()}
-            {heading(t.authSignUpTitle)}
+            {heading()}
             {googleButton(t.authSignUpGoogle)}
           </div>
           <div className="auth-divider" />
-          <form className="auth-form" noValidate onSubmit={submit(startSignUp)}>
+          <form
+            id={formId}
+            className="auth-form"
+            noValidate
+            onSubmit={submit(startSignUp)}
+          >
             <p className="auth-lead">{t.authSignUpEmail}</p>
             {emailField}
             {formError}
             {captcha}
-            {primary(t.authContinue)}
+            {phone ? null : primary()}
             {/* Условия и приватность — в новой вкладке: начатая регистрация в окне не пропадает (PR 6б). */}
             <p className="auth-terms">
               {t.authTermsBefore}
@@ -652,9 +725,8 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
       body = (
         <>
           <div className="auth-head">
-            {nav(back)}
+            {nav()}
             {heading(
-              t.authCodeTitle,
               <>
                 {t.authCodeSent}
                 {strong(email)}
@@ -663,7 +735,12 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
             )}
           </div>
           <div className="auth-divider" />
-          <form className="auth-form" noValidate onSubmit={submit(confirmCode)}>
+          <form
+            id={formId}
+            className="auth-form"
+            noValidate
+            onSubmit={submit(confirmCode)}
+          >
             <CodeField
               t={t}
               value={code}
@@ -672,7 +749,7 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
               inputRef={first}
             />
             {formError}
-            {primary(t.authConfirm)}
+            {phone ? null : primary()}
             <p className="auth-resend">
               {wait > 0 ? (
                 t.authResendIn.replace(
@@ -707,7 +784,6 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
           <div className="auth-head">
             {nav()}
             {heading(
-              t.authPasswordTitle,
               <>
                 {t.authPasswordFor}
                 {strong(email)}
@@ -716,6 +792,7 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
           </div>
           <div className="auth-divider" />
           <form
+            id={formId}
             className="auth-form"
             noValidate
             onSubmit={submit(createPassword)}
@@ -723,34 +800,37 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
             {username}
             {newPasswordField(t.authPassword)}
             {formError}
-            {primary(t.authCreateAccount)}
+            {phone ? null : primary()}
           </form>
         </>
       );
       break;
     case "signup-done":
       body = done(
-        t.authDoneTitle,
         <>
           {t.authDoneText}
           {strong(session.status === "signed-in" ? session.user.email : email)}
         </>,
-        t.authStart,
       );
       break;
     case "reset":
       body = (
         <>
           <div className="auth-head">
-            {nav("login")}
-            {heading(t.authResetTitle, t.authResetText)}
+            {nav()}
+            {heading(t.authResetText)}
           </div>
           <div className="auth-divider" />
-          <form className="auth-form" noValidate onSubmit={submit(startReset)}>
+          <form
+            id={formId}
+            className="auth-form"
+            noValidate
+            onSubmit={submit(startReset)}
+          >
             {emailField}
             {formError}
             {captcha}
-            {primary(t.authSendCode)}
+            {phone ? null : primary()}
           </form>
           {footer(t.authRemember, t.authLogIn, "login")}
         </>
@@ -760,9 +840,8 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
       body = (
         <>
           <div className="auth-head">
-            {nav("reset-code")}
+            {nav()}
             {heading(
-              t.authNewPasswordTitle,
               <>
                 {t.authNewPasswordFor}
                 {strong(email)}
@@ -771,6 +850,7 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
           </div>
           <div className="auth-divider" />
           <form
+            id={formId}
             className="auth-form"
             noValidate
             onSubmit={submit(savePassword)}
@@ -778,37 +858,50 @@ export default function AuthDialog({ lang }: { lang: Lang }) {
             {username}
             {newPasswordField(t.authNewPassword)}
             {formError}
-            {primary(t.authSavePassword)}
+            {phone ? null : primary()}
           </form>
         </>
       );
       break;
     case "reset-done":
-      body = done(t.authResetDoneTitle, t.authResetDoneText, t.authContinue);
+      body = done(t.authResetDoneText);
       break;
   }
 
   return (
     // Щелчок по затемнению попадает в сам <dialog>: закрыть, если и нажали мимо окна (выделение текста,
     // отпущенное за краем, окно не закрывает).
-    // biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры окно закрывают Esc и «Close»
     <dialog
       ref={dialog}
-      className="auth-dialog"
+      className="mobile-sheet auth-dialog"
       aria-labelledby={titleId}
       data-screen={screen}
       onClose={closed}
-      onPointerDown={(e) => {
-        pressedOutside.current = e.target === e.currentTarget;
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget && pressedOutside.current) close();
-      }}
+      {...dismiss}
     >
       <div className="auth-panel">
-        <span className="auth-handle" aria-hidden="true" />
-        {body}
+        {phone ? (
+          <>
+            <SheetHeader
+              lang={lang}
+              id={titleId}
+              heading={title}
+              title={t[AUTH_TITLES[screen]]}
+              onBack={back === undefined ? undefined : () => go(back)}
+              onClose={requestClose}
+            />
+            <div className="sheet-scroll auth-sheet-scroll" key={screen}>
+              {body}
+            </div>
+            <div className="auth-sheet-foot">
+              {primary(doneScreen ? undefined : formId)}
+            </div>
+          </>
+        ) : (
+          body
+        )}
       </div>
+      {phone ? prompt : null}
       <div className="auth-art preview-dark" aria-hidden="true">
         <IconRibbon lang={lang} />
       </div>

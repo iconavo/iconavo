@@ -128,6 +128,7 @@ export function PhotoDialog({
       lang={lang}
       name="crop"
       open={open}
+      dirty={image !== null}
       onClose={onClose}
       title={t.cropTitle}
       description={t.cropText}

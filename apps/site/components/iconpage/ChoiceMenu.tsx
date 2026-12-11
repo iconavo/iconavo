@@ -13,7 +13,10 @@ import {
 } from "react";
 import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
+import { closeAnimated } from "../../lib/panel-store";
 import { DropdownMenu, DropdownMenuTrigger } from "../ui/dropdown-menu";
+import { SheetHeader } from "../ui/MobileSheet";
 
 /** Пункт меню: подпись, отмечен ли галочкой, отделён ли чертой сверху. */
 export interface ChoiceItem {
@@ -33,7 +36,6 @@ export interface ChoiceItem {
 export function ChoiceMenu({
   lang,
   title,
-  titleIcon,
   items,
   onChoose,
   anchor,
@@ -42,7 +44,6 @@ export function ChoiceMenu({
   lang: Lang;
   /** Заголовок шторки и подпись меню для скринридера. */
   title: string;
-  titleIcon: string;
   items: ChoiceItem[];
   onChoose: (id: string) => void;
   anchor?: RefObject<HTMLElement | null>;
@@ -54,7 +55,12 @@ export function ChoiceMenu({
   const [offset, setOffset] = useState<number | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
-  const body = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const close = () => {
+    if (sheet.current !== null) closeAnimated(sheet.current);
+  };
+  const dismiss = useDialogDismiss(close);
+  useMobileSheet(sheet, phone);
   const titleId = useId();
   useEffect(() => {
     if (phone) setOffset(null);
@@ -120,7 +126,7 @@ export function ChoiceMenu({
   const openSheet = () => {
     trigger.current?.focus({ preventScroll: true });
     sheet.current?.showModal();
-    body.current?.focus({ preventScroll: true });
+    heading.current?.focus({ preventScroll: true });
   };
   return (
     <>
@@ -141,33 +147,22 @@ export function ChoiceMenu({
         {children}
       </Slot.Root>
       {/* Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры шторку закрывают Esc и кнопка ✕ */}
       <dialog
         id={`${titleId}-sheet`}
         ref={sheet}
-        className="ip-sheet"
+        className="mobile-sheet ip-sheet"
         aria-labelledby={titleId}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close();
-        }}
+        {...dismiss}
       >
-        <div ref={body} className="ip-sheet-body" tabIndex={-1}>
-          <span className="ip-sheet-handle" aria-hidden="true" />
-          <div className="ip-sheet-head">
-            <Icon icon={titleIcon} className="ip-sheet-icon" />
-            <span id={titleId} className="ip-sheet-title">
-              {title}
-            </span>
-            <button
-              type="button"
-              className="ip-sheet-close"
-              aria-label={t.panelClose}
-              onClick={() => sheet.current?.close()}
-            >
-              <Icon icon="material-symbols:close" data-live="turn" />
-            </button>
-          </div>
-          <ul className="ip-sheet-list">
+        <div className="ip-sheet-body">
+          <SheetHeader
+            lang={lang}
+            id={titleId}
+            heading={heading}
+            title={title}
+            onClose={close}
+          />
+          <ul className="ip-sheet-list sheet-scroll">
             {items.map((item) => (
               <li
                 key={item.id}
