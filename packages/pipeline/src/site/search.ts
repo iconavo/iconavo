@@ -70,6 +70,7 @@ function searchFacts() {
   const steps = document.querySelector(".search-steps");
   const words = steps?.querySelector<HTMLElement>(".search-step-words");
   const meaning = steps?.querySelector<HTMLElement>(".search-step-meaning");
+  const pageCount = document.querySelector<HTMLElement>(".search-page-count");
   const clear = document
     .querySelector(".search-field-clear")
     ?.getBoundingClientRect();
@@ -87,6 +88,7 @@ function searchFacts() {
       (s) => getComputedStyle(s).visibility === "visible",
     ).length,
     status: document.querySelector(".search-status")?.textContent?.trim() ?? "",
+    pageCount: pageCount?.offsetWidth ? pageCount.innerText.trim() : "",
     // Метки шагов поиска (ADR-0040, 9 декабря 2026): «По словам · N» и «По смыслу» с состоянием; пометка
     // «≈ По смыслу», когда по словам ничего.
     steps: {
@@ -468,6 +470,9 @@ async function pendingProblems(
       `неполная выдача: клеток ${partial.facts.icons.length}, скелетонов ${partial.facts.skeletons}`,
     );
   }
+  if (partial.facts.pageCount !== (options.phone ? "3 icons" : "")) {
+    problems.push(`счётчик неполной выдачи: «${partial.facts.pageCount}»`);
+  }
   // В поле — оба шага на компьютере, только поиск по смыслу на телефоне.
   if (
     !partial.facts.steps.inField ||
@@ -505,6 +510,16 @@ async function pendingProblems(
     }
     if (full.facts.steps.left !== partial.facts.steps.left) {
       problems.push("индикаторы сдвинулись при появлении числа новых иконок");
+    }
+    if (options.phone) {
+      const count = full.facts.icons.length;
+      if (
+        full.facts.pageCount !== `${count} ${count === 1 ? "icon" : "icons"}`
+      ) {
+        problems.push(
+          `счётчик полной выдачи: «${full.facts.pageCount}» при ${count} карточках`,
+        );
+      }
     }
     const quiet = await waitFor(
       page,

@@ -22,6 +22,7 @@ import { API } from "../../lib/api";
 import { type PanelSet, pageSizeFor } from "../../lib/catalog";
 import type { SidebarGroup } from "../../lib/catalog-view";
 import { filterSheetStore } from "../../lib/filter-sheet";
+import { countOf, ICON_FORMS } from "../../lib/format";
 import { useGridColumns } from "../../lib/grid-columns";
 import { useKeptPage, usePerPage } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
@@ -40,6 +41,7 @@ import {
   readSearchState,
   retryAfterSeconds,
   SEARCH_FIELD_STATUS_ID,
+  SEARCH_PAGE_COUNT_ID,
   SEARCH_PAGE_SIZE,
   type SearchAnswer,
   type SearchCard,
@@ -146,9 +148,11 @@ export function SearchResults({
   const [fieldStatusSlot, setFieldStatusSlot] = useState<HTMLElement | null>(
     null,
   );
+  const [pageCountSlot, setPageCountSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
     setPanelSlot(document.getElementById(PAGE_PANEL_ID));
     setFieldStatusSlot(document.getElementById(SEARCH_FIELD_STATUS_ID));
+    setPageCountSlot(document.getElementById(SEARCH_PAGE_COUNT_ID));
   }, []);
   const selection = useSelection();
   const known = useMemo(
@@ -450,6 +454,12 @@ export function SearchResults({
   let status: ReactNode = null;
   let body: ReactNode;
   const stale = last.current;
+  const shownCount =
+    phase.kind === "answer"
+      ? phase.answer.cards.length
+      : phase.kind !== "idle"
+        ? stale?.cards.length
+        : undefined;
   switch (phase.kind) {
     case "idle": {
       const searchOf = (q: string) =>
@@ -713,6 +723,12 @@ export function SearchResults({
       </PanelLayout>
       {panelSlot !== null && panelNode !== null
         ? createPortal(panelNode, panelSlot)
+        : null}
+      {pageCountSlot !== null && shownCount !== undefined
+        ? createPortal(
+            countOf(lang, shownCount, ICON_FORMS[lang]),
+            pageCountSlot,
+          )
         : null}
       <PanelWarmup
         lang={lang}

@@ -15,6 +15,7 @@ import { usePagePath } from "../../lib/page-path";
 import {
   QUERY_MAX_LENGTH,
   SEARCH_FIELD_STATUS_ID,
+  SEARCH_PAGE_COUNT_ID,
   TYPING_PAUSE_MS,
 } from "../../lib/search";
 import { takeHandoff } from "../../lib/search-handoff";
@@ -288,6 +289,7 @@ export function SearchHero({
           </search>
           {onSearch ? (
             <>
+              <span id={SEARCH_PAGE_COUNT_ID} className="search-page-count" />
               <FilterButton lang={lang} />
               <ViewSwitch lang={lang} />
               <GridSettings lang={lang} />

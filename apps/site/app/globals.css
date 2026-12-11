@@ -2347,6 +2347,9 @@
     flex: 1;
     min-width: 0;
   }
+  .search-page-count {
+    display: none;
+  }
   .search-form .search-field {
     padding-block: 0;
   }
@@ -4061,6 +4064,24 @@
     }
     .search-toolbar-box .grid-search {
       flex-basis: 100%;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .search-toolbar-box .grid-search {
+      flex-basis: 100%;
+    }
+    .search-page-count {
+      display: block;
+      flex: 1;
+      align-self: center;
+      color: var(--color-text-secondary);
+      font-size: var(--text-body-sm);
+      line-height: var(--text-body-sm--line-height);
+    }
+    .search-results .search-steps[data-meaning="off"],
+    .search-results .search-steps[data-meaning="slow"] .search-step-words {
+      display: none;
     }
   }
 
