@@ -6,7 +6,7 @@ import { SearchStatus } from "./SearchStatus";
 const meta = {
   title: "Search/SearchStatus",
   component: SearchStatus,
-  args: { lang: "en", onRetry: () => {}, onEdit: () => {} },
+  args: { lang: "en", onRetry: () => {} },
   decorators: [
     (Story) => (
       <div className="page">

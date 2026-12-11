@@ -2695,20 +2695,6 @@
     font-size: var(--text-subheadline);
     line-height: 1;
   }
-  .search-edit {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-text-primary);
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.1875rem;
-    cursor: pointer;
-  }
-  .search-edit:hover {
-    text-decoration-thickness: 2px;
-  }
   @media (prefers-reduced-motion: reduce) {
     .search-step-ring,
     .search-steps[data-meaning="done"] {

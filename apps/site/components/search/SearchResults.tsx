@@ -60,7 +60,6 @@ import { IconPanel } from "../icon/IconPanel";
 import { PanelWarmup } from "../icon/PanelWarmup";
 import { usePanel } from "../icon/usePanel";
 import { PanelLayout } from "../panel/PanelLayout";
-import { SEARCH_INPUT_ID } from "../shell/HotKey";
 import { Button } from "../ui/button";
 import { FilterSheet } from "./FilterSheet";
 import { ResultGrid } from "./ResultGrid";
@@ -313,15 +312,6 @@ export function SearchResults({
     const body = top.current?.querySelector(".search-body");
     if (body) revealCards(body, refined.old);
   }, [refined, key]);
-  // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен.
-  const editQuery = () => {
-    const input = document.getElementById(SEARCH_INPUT_ID);
-    if (input instanceof HTMLInputElement) {
-      input.focus();
-      input.select();
-    }
-  };
-
   // Без запроса — примеры; запрос есть, а колонки ещё не посчитаны или ответа нет — загрузка.
   const phase: Phase =
     state.q === ""
@@ -557,7 +547,6 @@ export function SearchResults({
             refined: refined?.key === key ? refined : undefined,
           })}
           onRetry={() => setAttempt((n) => n + 1)}
-          onEdit={editQuery}
         />
       );
       if (cards.length > 0 || phase.repeating) {

@@ -9,7 +9,7 @@ import { Button } from "../ui/button";
 
 /**
  * Временные индикаторы поиска — в поле общей раскладки (ADR-0040). Сообщения о сбоях и объяснение
- * похожей выдачи остаются перед результатами, вместе с действиями «Повторить» и «Изменить запрос».
+ * похожей выдачи остаются перед результатами. После тайм-аута доступна кнопка «Повторить».
  * Экранному диктору — отдельная фраза в строке role="status".
  */
 export function SearchStatus({
@@ -17,13 +17,11 @@ export function SearchStatus({
   fieldSlot,
   status,
   onRetry,
-  onEdit,
 }: {
   lang: Lang;
   fieldSlot?: HTMLElement | null;
   status: Status;
   onRetry: () => void;
-  onEdit: () => void;
 }) {
   const t = DICTIONARIES[lang];
   if (status.kind === "none") return null;
@@ -35,9 +33,6 @@ export function SearchStatus({
           {t.searchStepMeaning}
         </span>
         <span>{t.searchNoExact}</span>
-        <button type="button" className="search-edit" onClick={onEdit}>
-          {t.searchEdit}
-        </button>
       </>
     );
   }

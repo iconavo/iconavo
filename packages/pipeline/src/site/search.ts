@@ -750,31 +750,14 @@ async function emptyProblems(
     waitUntil: "load",
   });
   const hint = await waitFor(meaningPage, final(`?q=${SEARCH_QUERY}`));
-  if (!hint.ok || hint.facts.status === "") {
+  if (!hint.ok || !hint.facts.status.includes("No exact matches")) {
     problems.push(
-      `«похожие по смыслу»: строка статуса пустая («${hint.facts.state}»)`,
+      `«похожие по смыслу»: нет пояснения о выдаче («${hint.facts.state}»)`,
     );
   } else if (!hint.facts.badge) {
     problems.push("«похожие по смыслу»: нет пометки «≈ По смыслу»");
-  } else {
-    // «Изменить запрос» — как Ctrl K: курсор в поле поиска, текст выделен целиком.
-    await meaningPage.locator(".search-status button.search-edit").click();
-    const edit = await meaningPage.evaluate(() => {
-      const input = document.activeElement as HTMLInputElement | null;
-      return {
-        id: input?.id ?? "",
-        all:
-          input !== null &&
-          input.value.length > 0 &&
-          input.selectionStart === 0 &&
-          input.selectionEnd === input.value.length,
-      };
-    });
-    if (edit.id !== "hero-search" || !edit.all) {
-      problems.push(
-        `«Изменить запрос»: фокус «${edit.id}», текст выделен целиком — ${edit.all ? "да" : "нет"}`,
-      );
-    }
+  } else if ((await meaningPage.locator(".search-status button").count()) > 0) {
+    problems.push("«похожие по смыслу»: в пояснении появилась кнопка");
   }
   await meaning.close();
 
@@ -1051,7 +1034,7 @@ export async function checkSearchPage(
   problems.push(...(await idleProblems(browser, o)));
   return problems.length === 0
     ? pass(
-        "пустая страница — «Search icons», чипсы «Try», восемь тем с витринами, тема ищет без перезагрузки, «Recent» после поиска и «Clear», axe; набор с главной, Ctrl K и «Поиск» в верхней полосе — без перезагрузки, фокус в поле; шапка «Search Results»; стиль и набор в левой панели, «назад» из памяти, страница 2 целыми рядами, ссылка с фильтрами — как у API; шторка фильтра на телефоне; по словам → полная без сдвигов, метки шагов «по словам · 3» и «по смыслу» — ищем, готово с числом новых, гаснут; «ничего», «по смыслу» — пометка «≈» и «Изменить запрос» (фокус и выделение в поле), «с фильтрами пусто», 429; axe и 375 px",
+        "пустая страница — «Search icons», чипсы «Try», восемь тем с витринами, тема ищет без перезагрузки, «Recent» после поиска и «Clear», axe; набор с главной, Ctrl K и «Поиск» в верхней полосе — без перезагрузки, фокус в поле; шапка «Search Results»; стиль и набор в левой панели, «назад» из памяти, страница 2 целыми рядами, ссылка с фильтрами — как у API; шторка фильтра на телефоне; по словам → полная без сдвигов, метки шагов «по словам · 3» и «по смыслу» — ищем, готово с числом новых, гаснут; «ничего», «по смыслу» — пометка «≈» и пояснение, «с фильтрами пусто», 429; axe и 375 px",
       )
     : fail(problems.slice(0, 4).join("; "));
 }
