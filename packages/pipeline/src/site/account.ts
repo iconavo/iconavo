@@ -949,7 +949,10 @@ async function phoneProblems(
   }
   await menu.tap();
   await page.locator(".sidebar-plan a.account-plan .account-plan-avatar").tap();
-  await page.waitForURL(`${o.base}/account`, { timeout: WAIT });
+  await page.locator("main.account-page h1").waitFor({ timeout: WAIT });
+  if (new URL(page.url()).pathname !== "/account") {
+    problems.push("ссылка в боковой панели не ведёт в кабинет");
+  }
   if ((await menu.getAttribute("aria-expanded")) !== "false") {
     problems.push("после перехода в кабинет боковая панель осталась открытой");
   }

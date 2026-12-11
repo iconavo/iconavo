@@ -424,6 +424,10 @@ async function pendingProblems(
   const page = await context.newPage();
   const api = new URL(o.api);
   let calls = 0;
+  let releaseFirstResponse: (() => void) | undefined;
+  const firstResponse = new Promise<void>((resolve) => {
+    releaseFirstResponse = resolve;
+  });
   const routeProblems: string[] = [];
   await page.route(
     (url) => url.origin === api.origin && url.pathname === "/search",
@@ -432,8 +436,8 @@ async function pendingProblems(
       const json = (await response.json()) as Record<string, unknown>;
       calls++;
       if (calls === 1 || options.pendingForever) {
-        // Первый ответ задержан: сначала — скелетоны «загрузки».
-        if (calls === 1) await new Promise((r) => setTimeout(r, 800));
+        // Первый ответ ждёт, пока проверка замерит скелетоны загрузки.
+        if (calls === 1) await firstResponse;
         json.semantic = "pending";
         json.results = (json.results as unknown[]).slice(0, 3);
         json.icons = (json.icons as unknown[]).slice(0, 3);
@@ -445,19 +449,24 @@ async function pendingProblems(
     }),
   );
   const problems: string[] = [];
-  await page.goto(`${o.base}/search?q=${SEARCH_PAGES_QUERY}`, {
-    waitUntil: "load",
-  });
-  await page.waitForTimeout(400);
-  const loading = await page.evaluate(searchFacts);
-  // С этого кадра сдвигов быть не должно: скелетоны загрузки, неполная и полная выдача встают в те же
-  // клетки. Точка отсчёта — до неполной выдачи: сдвиг её кадра браузер отмечает временем отрисовки, и
-  // отсчёт после неё ловил бы его, только если успел раньше кадра (на машине CI — не всегда).
-  const since = await page.evaluate(() => performance.now());
-  if (loading.state !== "loading" || loading.skeletons === 0) {
-    problems.push(
-      `загрузка: выдача «${loading.state}», видимых скелетонов ${loading.skeletons}`,
+  let since: number;
+  try {
+    await page.goto(`${o.base}/search?q=${SEARCH_PAGES_QUERY}`, {
+      waitUntil: "load",
+    });
+    const { facts: loading, ok } = await waitFor(
+      page,
+      (f) => f.state === "loading" && f.skeletons > 0,
     );
+    if (!ok) {
+      problems.push(
+        `загрузка: выдача «${loading.state}», видимых скелетонов ${loading.skeletons}`,
+      );
+    }
+    // С этого кадра скелетоны и обе стадии выдачи должны оставаться в тех же клетках.
+    since = await page.evaluate(() => performance.now());
+  } finally {
+    releaseFirstResponse?.();
   }
   const partial = await waitFor(page, (f) => f.state === "partial");
   if (!partial.ok) {

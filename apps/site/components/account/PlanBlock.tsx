@@ -26,7 +26,7 @@ export function PlanBlock({ lang }: { lang: Lang }) {
         lang={lang}
         path="/account"
         className="sidebar-plan-button account-plan"
-        aria-label={`${t.menuMyAccount}. ${t.planLoggedInAs} ${name}`}
+        aria-description={t.menuMyAccount}
       >
         <span className="sidebar-plan-info">
           <span className="sidebar-plan-label">{t.planLoggedInAs}</span>

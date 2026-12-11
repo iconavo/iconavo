@@ -47,10 +47,7 @@ export function Legal({ page, lang }: { page: LegalPage; lang: Lang }) {
         {links ? (
           <details className="docs-menu legal-toc-menu">
             <summary data-dropdown-trigger="">
-              <Icon
-                icon="material-symbols:format-list-bulleted"
-                className="docs-menu-icon"
-              />
+              <Icon icon="material-symbols:toc" className="docs-menu-icon" />
               {t.onThisPage}
               <Icon
                 icon="material-symbols:keyboard-arrow-down"
