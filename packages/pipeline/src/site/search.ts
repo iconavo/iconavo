@@ -870,6 +870,19 @@ async function sheetProblems(
     await context.close();
     return ["шторка фильтра не открылась"];
   }
+  await page.setViewportSize({ width: 320, height: 568 });
+  const fits = await sheet.locator(".filter-sheet-list").evaluate((el) => {
+    const root = document.documentElement;
+    root.style.fontSize = "24px";
+    const fits = el.scrollWidth <= el.clientWidth + 1;
+    root.style.removeProperty("font-size");
+    return fits;
+  });
+  if (!fits)
+    problems.push(
+      "список фильтров шире шторки на 320 px с увеличенным текстом",
+    );
+  await page.setViewportSize(PHONE);
   await sheet.locator(".filter-option", { hasText: "Phosphor" }).click();
   await sheet.locator(".filter-option", { hasText: "Filled" }).click();
   await page.waitForTimeout(300);

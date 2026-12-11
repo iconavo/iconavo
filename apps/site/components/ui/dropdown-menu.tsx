@@ -7,8 +7,9 @@
 
 import { Icon } from "@iconavo-ui/react";
 import { DropdownMenu as Primitive } from "radix-ui";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useContext } from "react";
 import { cn } from "../../lib/cn";
+import { SheetMenuContainer } from "./MobileSheet";
 
 export function DropdownMenu(
   props: Omit<ComponentProps<typeof Primitive.Root>, "modal">,
@@ -24,8 +25,9 @@ export function DropdownMenuContent({
   sideOffset = 4,
   ...props
 }: ComponentProps<typeof Primitive.Content>) {
+  const container = useContext(SheetMenuContainer);
   return (
-    <Primitive.Portal>
+    <Primitive.Portal container={container}>
       <Primitive.Content
         sideOffset={sideOffset}
         className={cn("menu-glass z-50 min-w-40 text-text-primary", className)}

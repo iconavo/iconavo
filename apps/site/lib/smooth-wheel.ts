@@ -149,7 +149,7 @@ export function smoothWheel(win: Window): () => void {
 
   const tick = (now: number) => {
     frame = 0;
-    if (moved()) {
+    if (moved() || doc.documentElement.hasAttribute("data-mobile-sheet-open")) {
       time = 0;
       return;
     }
@@ -163,7 +163,12 @@ export function smoothWheel(win: Window): () => void {
   };
 
   const onWheel = (e: WheelEvent) => {
-    if (e.defaultPrevented || reduce.matches) return;
+    if (
+      e.defaultPrevented ||
+      reduce.matches ||
+      doc.documentElement.hasAttribute("data-mobile-sheet-open")
+    )
+      return;
     const wheel = wheelOf(e);
     if (!isMouseNotch(wheel)) return;
     if (

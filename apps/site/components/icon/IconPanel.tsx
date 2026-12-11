@@ -4,13 +4,16 @@ import { getIcon, hasStrokeWidth } from "@iconavo-ui/core/internal";
 import { Icon } from "@iconavo-ui/react";
 import { useEffect, useRef, useState } from "react";
 import type { PanelSet } from "../../lib/catalog";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, href, type Lang } from "../../lib/i18n";
 import { bareName, type IconSetSummary, iconPagePath } from "../../lib/icon";
 import {
   iconProps,
+  panelPreviewSettings,
   settingsParams,
   useIconSettings,
 } from "../../lib/icon-settings";
+import { cycleSheetFocus, useMobileSheet } from "../../lib/mobile-sheet";
 import { panelSettings } from "../../lib/panel-code";
 import { fitPanel } from "../../lib/panel-fit";
 import { PanelActions } from "../panel/actions";
@@ -23,6 +26,7 @@ import {
 import { PanelCode } from "../panel/PanelCode";
 import { PanelCredits } from "../panel/PanelCredits";
 import { useSetInfo } from "../panel/useSetInfo";
+import { SheetHeader, SheetMenuContainer } from "../ui/MobileSheet";
 import { useIconData } from "./useIconData";
 import { knownSetCredits, useIconDetails } from "./useIconDetails";
 
@@ -38,15 +42,12 @@ function typing(target: EventTarget | null): boolean {
   );
 }
 
-/** Протяжка ручки шторки дальше этого — жест, ближе — нажатие. */
-const DRAG = 24;
-
 /**
  * Панель иконки по макету «Icon Panel» (Figma «Iconavo — Макеты», 355 px; решения владельца 12 ноября
  * 2026): имя и набор, превью на светлом и тёмном фоне, Size и Color, Copy Icon, Download и сумка, Name и
  * Stroke Width, блок кода, внизу — автор и лицензия. Немодальная: сетку рядом можно листать и щёлкать.
- * На компьютере — колонка справа от сетки; на телефоне — шторка снизу (560 px из 844, как в макете): ручка
- * раскрывает её почти на весь экран, протяжка вниз сворачивает и закрывает, тап по затемнению — закрывает.
+ * На компьютере — колонка справа от сетки; на телефоне — высокая шторка снизу, как у заполненной сумки.
+ * Свайп за ручку вниз и тап по затемнению закрывают шторку.
  * - Первое открытие — фокус на заголовок; смена иконки щелчком в сетке фокус не трогает, новое имя
  *   объявляет строка состояния.
  * - ✕ и Esc закрывают; Esc в полях ввода вне панели остаётся их.
@@ -82,29 +83,32 @@ export function IconPanel({
   const t = DICTIONARIES[lang];
   const prefix = icon.slice(0, icon.indexOf(":"));
   const s = useIconSettings();
+  const settings = panelSettings(s);
   // Настройки переходят на страницу иконки через адрес (решение владельца 2 ноября 2026, ADR-0041): новая
   // вкладка не видит хранилища настроек этой.
-  const pageQuery = settingsParams(panelSettings(s)).toString();
+  const pageQuery = settingsParams(settings).toString();
   const data = useIconData(icon, true);
   const info = useSetInfo(prefix, sets?.[prefix]);
   const { details, state } = useIconDetails(icon, undefined, !warmup);
-  const [expanded, setExpanded] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  /** Где нажали на ручку; после протяжки щелчок, который браузер пришлёт следом, — не в счёт. */
-  const drag = useRef<number | undefined>(undefined);
-  const dragged = useRef(false);
+  const phone = usePhone();
+  const backdrop = useRef<HTMLDivElement>(null);
+  const [menuContainer, setMenuContainer] = useState<HTMLDivElement | null>(
+    null,
+  );
+  useMobileSheet(panel, !warmup, backdrop);
 
   // Без прокрутки к заголовку: панель и так в окне, а пока её колонка раздвигалась, браузер прокручивал
   // к нему всю страницу вбок (18 ноября 2026). И в следующем кадре, а не сразу: фокусу нужны свежие стили,
   // и сразу после запуска переезда карточек браузер пересчитывал бы их лишний раз — в задаче щелчка.
   useEffect(() => {
-    if (focus === 0) return;
+    if (warmup || (focus === 0 && !phone)) return;
     const frame = requestAnimationFrame(() =>
       heading.current?.focus({ preventScroll: true }),
     );
     return () => cancelAnimationFrame(frame);
-  }, [focus]);
+  }, [focus, phone, warmup]);
 
   // На компьютере панель всегда помещается в видимую часть окна (lib/panel-fit.ts); высоту первого кадра
   // ставит раскладка панели (PanelLayout) — до того, как запустит переезд карточек.
@@ -116,7 +120,12 @@ export function IconPanel({
   useEffect(() => {
     if (warmup) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (
+        e.key !== "Escape" ||
+        e.defaultPrevented ||
+        document.querySelector("dialog:modal") !== null
+      )
+        return;
       const inside = panel.current?.contains(e.target as Node) ?? false;
       if (!inside && typing(e.target)) return;
       e.preventDefault();
@@ -146,7 +155,7 @@ export function IconPanel({
           ...(credits === undefined ? {} : { credits }),
         };
   const preview = {
-    ...iconProps(panelSettings(s), { palette, strokes }),
+    ...iconProps(panelPreviewSettings(settings), { palette, strokes }),
     className: "panel-preview-svg",
   };
   // Копия для прогрева — div: aside.icon-panel на странице — только настоящая панель (по нему её ищут проверки
@@ -154,120 +163,131 @@ export function IconPanel({
   const Root = (warmup ? "div" : "aside") as "aside";
   const titleId = warmup ? undefined : "icon-panel-title";
 
-  return (
+  const openPage = missing ? null : (
+    <a
+      href={`${href(lang, iconPagePath(icon))}${pageQuery === "" ? "" : `?${pageQuery}`}`}
+      className="panel-head-button"
+      aria-label={t.panelOpenPage}
+      target="_blank"
+      rel="noopener"
+    >
+      <Icon icon="material-symbols:open-in-new" data-live="out" />
+    </a>
+  );
+  const topContent = (
     <>
-      <div className="panel-backdrop" aria-hidden="true" onClick={onClose} />
-      <Root
-        ref={panel}
-        className="icon-panel"
-        aria-labelledby={titleId}
-        data-expanded={expanded ? "" : undefined}
-        data-panel-icon={icon}
-      >
-        <button
-          type="button"
-          className="panel-handle"
-          aria-label={t.pHandle}
-          aria-expanded={expanded}
-          onPointerDown={(e) => {
-            // Захват: мышь, уведённая с ручки, всё равно отпускается на ней.
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = e.clientY;
-            dragged.current = false;
-          }}
-          onPointerUp={(e) => {
-            const from = drag.current;
-            drag.current = undefined;
-            if (from === undefined) return;
-            const dy = e.clientY - from;
-            if (Math.abs(dy) <= DRAG) return;
-            dragged.current = true;
-            if (dy < 0) setExpanded(true);
-            else if (expanded) setExpanded(false);
-            else onClose();
-          }}
-          onPointerCancel={() => {
-            drag.current = undefined;
-          }}
-          onClick={() => {
-            // Нажатие без протяжки и с клавиатуры — раскрыть или свернуть.
-            if (dragged.current) dragged.current = false;
-            else setExpanded((v) => !v);
-          }}
-        />
-        <div className="panel-top">
-          <div className="panel-head">
-            <h2 id={titleId} ref={heading} tabIndex={-1}>
-              <span className="panel-title">{bareName(icon)}</span>
-              <span className="panel-set">{info?.name ?? prefix}</span>
-            </h2>
-            <div className="panel-head-actions">
-              {missing ? null : (
-                <a
-                  href={`${href(lang, iconPagePath(icon))}${pageQuery === "" ? "" : `?${pageQuery}`}`}
-                  className="panel-head-button"
-                  aria-label={t.panelOpenPage}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Icon icon="material-symbols:open-in-new" data-live="out" />
-                </a>
-              )}
-              <button
-                type="button"
-                className="panel-head-button"
-                aria-label={t.panelClose}
-                onClick={onClose}
-              >
-                <Icon icon="material-symbols:close" data-live="turn" />
-              </button>
+      {missing ? (
+        <p className="panel-missing">
+          {t.panelMissing.replace("{set}", info?.name ?? prefix)}
+        </p>
+      ) : (
+        <>
+          <div className="panel-previews">
+            <div className="panel-preview preview-light">
+              <Icon icon={icon} {...preview} />
+            </div>
+            <div className="panel-preview preview-dark">
+              <Icon icon={icon} {...preview} />
             </div>
           </div>
-          {missing ? (
-            <p className="panel-missing">
-              {t.panelMissing.replace("{set}", info?.name ?? prefix)}
-            </p>
-          ) : (
-            <>
-              <div className="panel-previews">
-                <div className="panel-preview preview-light">
-                  <Icon icon={icon} {...preview} />
-                </div>
-                <div className="panel-preview preview-dark">
-                  <Icon icon={icon} {...preview} />
-                </div>
-              </div>
-              <div className="panel-pair">
-                <PanelSize lang={lang} s={s} />
-                {palette ? null : <PanelColor lang={lang} s={s} />}
-              </div>
-              <PanelActions
-                lang={lang}
-                name={icon}
-                s={s}
-                applies={applies}
-                set={set}
-                credits={state === "ready" ? details?.credits : undefined}
-              />
-            </>
-          )}
-        </div>
-        {missing ? null : (
+          <div className="panel-pair">
+            <PanelSize lang={lang} s={s} />
+            {palette ? null : <PanelColor lang={lang} s={s} />}
+          </div>
+          <PanelActions
+            lang={lang}
+            name={icon}
+            s={s}
+            applies={applies}
+            set={set}
+            credits={state === "ready" ? details?.credits : undefined}
+          />
+        </>
+      )}
+    </>
+  );
+  const sections = (
+    <>
+      {missing ? null : (
+        <>
+          <div className="panel-section panel-name-section">
+            <PanelName lang={lang} name={icon} />
+            {strokes ? <PanelStroke lang={lang} s={s} /> : null}
+          </div>
+          <div className="panel-section panel-code-section">
+            <PanelCode
+              lang={lang}
+              name={icon}
+              icon={data}
+              s={s}
+              applies={applies}
+            />
+          </div>
+          <PanelCredits lang={lang} name={icon} set={set} />
+        </>
+      )}
+    </>
+  );
+  return (
+    <>
+      <div
+        ref={backdrop}
+        className="panel-backdrop"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <Root
+        ref={panel}
+        className="mobile-sheet icon-panel"
+        role={phone && !warmup ? "dialog" : undefined}
+        aria-modal={phone && !warmup ? true : undefined}
+        aria-labelledby={titleId}
+        data-missing={missing ? "" : undefined}
+        data-panel-icon={icon}
+        onKeyDown={phone && !warmup ? cycleSheetFocus : undefined}
+      >
+        {phone ? (
+          <SheetMenuContainer.Provider value={menuContainer}>
+            <SheetHeader
+              lang={lang}
+              id={titleId}
+              heading={heading}
+              title={bareName(icon)}
+              secondary={
+                <span className="sheet-secondary">{info?.name ?? prefix}</span>
+              }
+              actions={openPage}
+              onClose={onClose}
+            />
+            <div className="sheet-scroll icon-sheet-scroll">
+              <div className="panel-top">{topContent}</div>
+              {sections}
+            </div>
+            <div ref={setMenuContainer} />
+          </SheetMenuContainer.Provider>
+        ) : (
           <>
-            <div className="panel-section panel-name-section">
-              <PanelName lang={lang} name={icon} />
-              {strokes ? <PanelStroke lang={lang} s={s} /> : null}
+            <div className="panel-top">
+              <div className="panel-head">
+                <h2 id={titleId} ref={heading} tabIndex={-1}>
+                  <span className="panel-title">{bareName(icon)}</span>
+                  <span className="panel-set">{info?.name ?? prefix}</span>
+                </h2>
+                <div className="panel-head-actions">
+                  {openPage}
+                  <button
+                    type="button"
+                    className="panel-head-button"
+                    aria-label={t.panelClose}
+                    onClick={onClose}
+                  >
+                    <Icon icon="material-symbols:close" data-live="turn" />
+                  </button>
+                </div>
+              </div>
+              {topContent}
             </div>
-            <div className="panel-section panel-code-section">
-              <PanelCode
-                lang={lang}
-                name={icon}
-                icon={data}
-                s={s}
-                applies={applies}
-              />
-            </div>
-            <PanelCredits lang={lang} name={icon} set={set} />
+            {sections}
           </>
         )}
         <p className="sr-only" role="status">

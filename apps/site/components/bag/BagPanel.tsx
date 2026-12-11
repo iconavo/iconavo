@@ -14,8 +14,10 @@ import {
 import { type BagLook, SPRITE_NAME, ZIP_NAME } from "../../lib/bag-files";
 import { saveFile } from "../../lib/download";
 import { countOf, ICON_FORMS } from "../../lib/format";
+import { usePhone } from "../../lib/grid-settings";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { playLive } from "../../lib/live-icons";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
 import {
   useCloseOnEscape,
   useCloseOnOutsideClick,
@@ -25,11 +27,10 @@ import {
 import "../../lib/iconavo";
 import { ColorField, StrokeField } from "../panel/controls";
 
+import { SheetHeader } from "../ui/MobileSheet";
+
 /** id панели — для aria-controls кнопок Bag. */
 export const BAG_PANEL_ID = "bag-panel";
-
-/** Протяжка ручки шторки вниз дальше этого — закрыть. */
-const DRAG = 24;
 
 /**
  * Рюкзак по макету (сценарий «Рюкзак», кадры Backpack и Backpack-Empty; решения владельца 13 ноября 2026):
@@ -49,8 +50,8 @@ export function BagPanel({ lang }: { lang: Lang }) {
   const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const drag = useRef<number | undefined>(undefined);
-  const dragged = useRef(false);
+  const phone = usePhone();
+  const close = () => bagPanelStore.set(false);
   const [color, setColor] = useState<string>();
   const [stroke, setStroke] = useState<number>();
   const [withoutFill, setWithoutFill] = useState(false);
@@ -78,6 +79,8 @@ export function BagPanel({ lang }: { lang: Lang }) {
 
   // Esc закрывает панель первой — раньше панели иконки; открытое меню — ещё раньше (lib/panel-store.ts).
   useCloseOnEscape(open, bagPanelStore);
+  useMobileSheet(dialog);
+  const dismiss = useDialogDismiss(close);
 
   useEffect(() => {
     if (!open || bag.length > 0) setCleared(undefined);
@@ -166,75 +169,49 @@ export function BagPanel({ lang }: { lang: Lang }) {
 
   return (
     // Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. С клавиатуры — Esc и ✕.
-    // biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры панель закрывают Esc и кнопка ✕
     <dialog
       ref={dialog}
       id={BAG_PANEL_ID}
-      className="bag-panel"
+      className="mobile-sheet bag-panel"
       aria-labelledby={titleId}
       data-empty={bag.length === 0 ? "" : undefined}
-      onCancel={(e) => {
-        e.preventDefault();
-        bagPanelStore.set(false);
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) bagPanelStore.set(false);
-      }}
+      {...dismiss}
     >
       <div className="bag-panel-body">
-        <button
-          type="button"
-          className="bag-grabber"
-          aria-label={t.panelClose}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = e.clientY;
-            dragged.current = false;
-          }}
-          onPointerUp={(e) => {
-            const from = drag.current;
-            drag.current = undefined;
-            if (from === undefined) return;
-            const dy = e.clientY - from;
-            // Протяжка, а не нажатие: щелчок, который браузер пришлёт следом, не закрывает шторку —
-            // закрывает только протяжка вниз (ревизия фазы 5, С-30).
-            if (Math.abs(dy) > DRAG) dragged.current = true;
-            if (dy > DRAG) bagPanelStore.set(false);
-          }}
-          onPointerCancel={() => {
-            drag.current = undefined;
-          }}
-          onClick={() => {
-            if (dragged.current) dragged.current = false;
-            else bagPanelStore.set(false);
-          }}
-        >
-          <span className="bag-grabber-bar" />
-        </button>
-        <div className="bag-panel-head">
-          <h2
+        {phone ? (
+          <SheetHeader
+            lang={lang}
             id={titleId}
-            ref={heading}
-            tabIndex={-1}
-            className="bag-panel-title"
-          >
-            <Icon
-              icon="material-symbols:backpack"
-              className="bag-panel-title-icon"
-            />
-            {t.bagTitle}
-          </h2>
-          <button
-            type="button"
-            className="bag-panel-close"
-            aria-label={t.panelClose}
-            onClick={() => bagPanelStore.set(false)}
-          >
-            <Icon icon="material-symbols:close" data-live="turn" />
-          </button>
-        </div>
+            heading={heading}
+            title={t.bagTitle}
+            onClose={close}
+          />
+        ) : (
+          <div className="bag-panel-head">
+            <h2
+              id={titleId}
+              ref={heading}
+              tabIndex={-1}
+              className="bag-panel-title"
+            >
+              <Icon
+                icon="material-symbols:backpack"
+                className="bag-panel-title-icon"
+              />
+              {t.bagTitle}
+            </h2>
+            <button
+              type="button"
+              className="bag-panel-close"
+              aria-label={t.panelClose}
+              onClick={() => bagPanelStore.set(false)}
+            >
+              <Icon icon="material-symbols:close" data-live="turn" />
+            </button>
+          </div>
+        )}
         {bag.length === 0 ? (
-          <div className="bag-empty">
+          <div className="bag-empty sheet-scroll">
             <Icon icon="material-symbols:toc" className="bag-empty-icon" />
             {cleared === undefined ? (
               <p className="bag-empty-text">{t.bagEmpty}</p>
@@ -257,86 +234,88 @@ export function BagPanel({ lang }: { lang: Lang }) {
           </div>
         ) : (
           <>
-            <div className="bag-panel-list">
-              <div className="bag-picked-row">
-                <p className="bag-picked">
-                  {t.bagPicked.replace(
-                    "{count}",
-                    countOf(lang, bag.length, ICON_FORMS[lang]),
-                  )}
-                </p>
-                <button
-                  ref={clearButton}
-                  type="button"
-                  className="bag-clear"
-                  onClick={clear}
-                >
-                  {t.bagClear}
-                </button>
+            <div className="bag-panel-content sheet-scroll">
+              <div className="bag-panel-list">
+                <div className="bag-picked-row">
+                  <p className="bag-picked">
+                    {t.bagPicked.replace(
+                      "{count}",
+                      countOf(lang, bag.length, ICON_FORMS[lang]),
+                    )}
+                  </p>
+                  <button
+                    ref={clearButton}
+                    type="button"
+                    className="bag-clear"
+                    onClick={clear}
+                  >
+                    {t.bagClear}
+                  </button>
+                </div>
+                <ul className="bag-list">
+                  {bag.map((name) => (
+                    <li key={name} className="bag-item" data-icon={name}>
+                      {/* Как в файлах: общий цвет (если он вшивается) и толщина линии рюкзака — цветные и
+                          иконки без линий их не берут (правка владельца 25 ноября 2026). */}
+                      <Icon
+                        icon={name}
+                        className="bag-item-icon"
+                        color={look.color}
+                        strokeWidth={look.stroke}
+                      />
+                      <span className="bag-item-name" title={name}>
+                        {name}
+                      </span>
+                      <button
+                        type="button"
+                        className="bag-item-remove"
+                        aria-label={t.bagRemove.replace("{name}", name)}
+                        onClick={() => bagStore.remove(name)}
+                      >
+                        <Icon icon="material-symbols:close" data-live="turn" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="bag-list">
-                {bag.map((name) => (
-                  <li key={name} className="bag-item" data-icon={name}>
-                    {/* Как в файлах: общий цвет (если он вшивается) и толщина линии рюкзака — цветные и
-                        иконки без линий их не берут (правка владельца 25 ноября 2026). */}
-                    <Icon
-                      icon={name}
-                      className="bag-item-icon"
-                      color={look.color}
-                      strokeWidth={look.stroke}
+              {applies.color || applies.stroke ? (
+                <div className="bag-panel-section bag-options">
+                  {applies.color ? (
+                    <ColorField lang={lang} value={color} onChange={setColor} />
+                  ) : null}
+                  {applies.stroke ? (
+                    <StrokeField
+                      lang={lang}
+                      value={stroke}
+                      onChange={setStroke}
                     />
-                    <span className="bag-item-name" title={name}>
-                      {name}
-                    </span>
-                    <button
-                      type="button"
-                      className="bag-item-remove"
-                      aria-label={t.bagRemove.replace("{name}", name)}
-                      onClick={() => bagStore.remove(name)}
-                    >
-                      <Icon icon="material-symbols:close" data-live="turn" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {applies.color || applies.stroke ? (
-              <div className="bag-panel-section bag-options">
-                {applies.color ? (
-                  <ColorField lang={lang} value={color} onChange={setColor} />
-                ) : null}
-                {applies.stroke ? (
-                  <StrokeField
-                    lang={lang}
-                    value={stroke}
-                    onChange={setStroke}
+                  ) : null}
+                </div>
+              ) : null}
+              {applies.color ? (
+                <label className="bag-panel-section bag-without-fill">
+                  <span>{t.bagWithoutFill}</span>
+                  <input
+                    type="checkbox"
+                    className="bag-check-input"
+                    checked={withoutFill}
+                    onChange={(e) => {
+                      setWithoutFill(e.target.checked);
+                      playLive(e.currentTarget.parentElement, "pop");
+                    }}
                   />
-                ) : null}
-              </div>
-            ) : null}
-            {applies.color ? (
-              <label className="bag-panel-section bag-without-fill">
-                <span>{t.bagWithoutFill}</span>
-                <input
-                  type="checkbox"
-                  className="bag-check-input"
-                  checked={withoutFill}
-                  onChange={(e) => {
-                    setWithoutFill(e.target.checked);
-                    playLive(e.currentTarget.parentElement, "pop");
-                  }}
-                />
-                <Icon
-                  icon={
-                    withoutFill
-                      ? "material-symbols:check-box"
-                      : "material-symbols:check-box-outline-blank"
-                  }
-                  className="bag-check-icon"
-                  data-live="check"
-                />
-              </label>
-            ) : null}
+                  <Icon
+                    icon={
+                      withoutFill
+                        ? "material-symbols:check-box"
+                        : "material-symbols:check-box-outline-blank"
+                    }
+                    className="bag-check-icon"
+                    data-live="check"
+                  />
+                </label>
+              ) : null}
+            </div>
             <div className="bag-panel-section bag-downloads">
               <button
                 type="button"

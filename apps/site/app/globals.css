@@ -100,10 +100,8 @@
   /* Боковая панель каркаса по макету: 224 px, свёрнутая — 64 px. */
   --width-sidebar: 14rem;
   --width-sidebar-collapsed: 4rem;
-  /* Панель иконки по макету «Icon Panel»: 355 px. На телефоне — шторка: над ней, как в кадре 390 × 844,
-     остаются верхние 284 px страницы (шторка 560 px), но не меньше половины экрана. */
+  /* Панель иконки по макету «Icon Panel»: 355 px на компьютере. */
   --width-panel: 22.1875rem;
-  --height-sheet: max(50dvh, 100dvh - 17.75rem);
   /*
    * Микроанимация панели иконки (решение владельца 12 ноября 2026): длительности и кривые. Переход
    * карточек и строк над сеткой (components/panel/PanelLayout.tsx) берёт --motion-panel-in отсюда, его
@@ -712,10 +710,7 @@
       [aria-disabled="true"],
       :disabled,
       [role="menuitem"],
-      .bag-grabber,
-      .panel-handle,
-      .ip-sheet-handle,
-      .account-sheet-grabber,
+      .sheet-grip,
       .ip-sheet-item,
       .account-menu-item,
       .feedback-select,
@@ -747,10 +742,7 @@
           [aria-disabled="true"],
           :disabled,
           [role="menuitem"],
-          .bag-grabber,
-          .panel-handle,
-          .ip-sheet-handle,
-          .account-sheet-grabber,
+          .sheet-grip,
           .ip-sheet-item,
           .account-menu-item,
           .feedback-select,
@@ -780,7 +772,7 @@
         .search-filter-button,
         .bag-square,
         .topbar-menu,
-        .ip-sheet-close,
+        .sheet-header-button,
         .chip,
         .pill-option
       ):not(.soon, [aria-disabled="true"], :disabled):active {
@@ -3233,6 +3225,9 @@
   button.subscribe:hover {
     background: var(--color-bg-hover);
   }
+  .subscribe:not([data-pending], [aria-busy="true"]) {
+    cursor: pointer;
+  }
   /* Подписан (PR 5б; состояния нет в макете): поверхность без обводки, с галочкой. */
   .subscribe[aria-pressed="true"] {
     border-color: transparent;
@@ -4356,7 +4351,6 @@
     overscroll-behavior: auto;
   }
   .panel-backdrop,
-  .panel-handle,
   .panel-cover {
     display: none;
   }
@@ -4982,21 +4976,10 @@
     color: var(--color-link-unicode);
   }
 
-  /*
-   * Телефон (кадры «Icon Set Page / Mobile — Selected Icon» и «Panel Expanded»): шторка снизу
-   * высотой --height-sheet поверх затемнения; ручка раскрывает её до 44 px от верха экрана, тап по
-   * затемнению закрывает.
-   */
+  /* Телефон: высокая шторка снизу и её затемнение. */
   @media (max-width: 63.98rem) {
     .icon-panel {
-      position: fixed;
-      inset: auto 0 0;
       z-index: 41;
-      max-height: var(--height-sheet);
-      border-radius: 1rem 1rem 0 0;
-    }
-    .icon-panel[data-expanded] {
-      max-height: calc(100dvh - 2.75rem);
     }
     .panel-backdrop {
       position: fixed;
@@ -5004,31 +4987,6 @@
       z-index: 31;
       display: block;
       background: var(--color-bg-overlay);
-    }
-    .panel-handle {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      display: flex;
-      flex: none;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 1.25rem;
-      padding: 0;
-      border: 0;
-      background: var(--color-bg-surface);
-      cursor: grab;
-      touch-action: none;
-    }
-    .panel-handle::before {
-      content: "";
-      width: 2.25rem;
-      height: 0.25rem;
-      border-radius: 9999px;
-      background: var(--color-border-primary);
-      /* Посередине шторки, а не её содержимого: справа — дорожка полосы. */
-      translate: calc(var(--scrollbar-lane) / 2) 0;
     }
     .panel-top {
       padding-top: 0.75rem;
@@ -5042,7 +5000,7 @@
    *   запускает PanelLayout (у уходящей копии — класс .panel-slides), анимаций в стилях у неё нет.
    * - Панель рядом с сеткой (без места во всю высоту) проявляется и въезжает справа на 24 px, уходит —
    *   гаснет и уезжает.
-   * - Телефон: шторка выезжает снизу, затемнение проявляется; раскрытие шторки ручкой — плавная высота.
+   * - Телефон: шторка выезжает снизу, затемнение проявляется.
    * Закрытие — копия панели (PanelLayout) на прежнем месте поверх страницы уходит и удаляется.
    * «Уменьшить движение» в системе — всё мгновенно.
    */
@@ -5070,7 +5028,6 @@
   @media (max-width: 63.98rem) and (prefers-reduced-motion: no-preference) {
     .icon-panel {
       animation: sheet-in var(--motion-sheet-in) var(--motion-ease-out) both;
-      transition: max-height var(--motion-sheet-in) var(--motion-ease-out);
     }
     .icon-panel.panel-leaving {
       animation: sheet-out var(--motion-sheet-out) var(--motion-ease-in)
@@ -5100,7 +5057,8 @@
   }
   @keyframes sheet-in {
     from {
-      translate: 0 100%;
+      /* Жест меняет translate, поэтому открытие продолжает свою анимацию. */
+      transform: translateY(100%);
     }
   }
   @keyframes sheet-out {
@@ -5372,9 +5330,6 @@
     flex-direction: column;
     height: 100%;
   }
-  .bag-grabber {
-    display: none;
-  }
   .bag-panel-head {
     display: flex;
     flex: none;
@@ -5629,23 +5584,6 @@
     }
     .bag-panel[data-empty] {
       height: auto;
-    }
-    .bag-grabber {
-      display: flex;
-      flex: none;
-      justify-content: center;
-      width: 100%;
-      padding: 0.5rem 0 0.25rem;
-      border: 0;
-      background: none;
-      cursor: grab;
-      touch-action: none;
-    }
-    .bag-grabber-bar {
-      width: 2.25rem;
-      height: 0.25rem;
-      border-radius: 9999px;
-      background: var(--color-border-primary);
     }
     .bag-panel-head {
       padding: 0.25rem 0.5rem 0.5rem 1rem;
@@ -6192,38 +6130,6 @@
     padding: 0.5rem 0 1rem;
     outline: none;
   }
-  .ip-sheet-handle {
-    justify-self: center;
-    width: 2.25rem;
-    height: 0.25rem;
-    margin-bottom: 0.5rem;
-    border-radius: 9999px;
-    background: var(--color-border-primary);
-  }
-  .ip-sheet-head {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem 1rem;
-    border-bottom: 1px solid var(--color-border-secondary-20);
-  }
-  .ip-sheet-icon {
-    flex: none;
-    font-size: 1rem;
-    opacity: 0.5;
-  }
-  .ip-sheet-title {
-    flex: 1;
-  }
-  .ip-sheet-close {
-    display: inline-flex;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-size: 1.25rem;
-    cursor: pointer;
-  }
   .ip-sheet-list {
     display: grid;
     margin: 0;
@@ -6264,7 +6170,7 @@
   }
   @keyframes ip-sheet-in {
     from {
-      translate: 0 100%;
+      transform: translateY(100%);
     }
   }
 
@@ -6742,52 +6648,6 @@
     flex-direction: column;
     height: 100%;
   }
-  .filter-sheet .bag-grabber {
-    display: flex;
-    flex: none;
-    justify-content: center;
-    width: 100%;
-    padding: 0.5rem 0 0.25rem;
-    border: 0;
-    background: none;
-    cursor: grab;
-    touch-action: none;
-  }
-  .filter-sheet .bag-grabber-bar {
-    width: 2.25rem;
-    height: 0.25rem;
-    border-radius: 9999px;
-    background: var(--color-border-primary);
-  }
-  .filter-sheet-head {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.25rem 0.5rem 0.5rem 1.25rem;
-  }
-  .filter-sheet-heading {
-    display: grid;
-    gap: 0.125rem;
-  }
-  .filter-sheet-title {
-    margin: 0;
-    font-size: var(--text-heading-md);
-    font-weight: 600;
-    line-height: var(--text-heading-md--line-height);
-    outline: none;
-  }
-  .filter-sheet-count {
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: var(--text-body-sm);
-    line-height: var(--text-body-sm--line-height);
-  }
-  .filter-sheet .bag-panel-close {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
   .filter-sheet-list {
     display: grid;
     flex: 1;
@@ -7214,23 +7074,53 @@
     }
   }
   /*
-   * «Privacy» и «Terms of Use» (PR 6б): раскладка документации без меню разделов — текст, а с 80rem справа
-   * «On this page». Дата обновления — под заголовком, вторичным цветом.
+   * Юридические страницы: шапка каталога и колонка чтения с оглавлением.
    */
-  .legal-updated {
+  .legal-head.set-head {
+    grid-template-areas: "title";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legal-head .set-title,
+  .legal-body .prose,
+  .legal-body .toc {
+    overflow-wrap: anywhere;
+  }
+  .legal-head .legal-updated {
     margin: 0;
     color: var(--color-text-secondary);
     font-size: var(--text-body-sm);
     line-height: var(--text-body-sm--line-height);
   }
-  @media (min-width: 48rem) {
-    .legal-body {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .legal-body {
+    display: grid;
+    grid-template-columns: minmax(0, var(--width-text));
+    gap: 1.5rem 2.5rem;
+  }
+  .legal-toc-menu {
+    display: block;
+  }
+  .legal-toc-menu .toc {
+    position: static;
+    display: block;
+    max-height: none;
+    padding: 0.5rem 0.875rem;
+    overflow: visible;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface);
+  }
+  :where(.legal-toc-menu) .toc a {
+    padding-block: 0.5rem;
   }
   @media (min-width: 80rem) {
     .legal-body {
-      grid-template-columns: minmax(0, 1fr) var(--width-toc);
+      grid-template-columns: minmax(0, var(--width-text)) var(--width-toc);
+    }
+    .legal-body > .toc {
+      padding-inline-start: 1rem;
+      border-inline-start: 1px solid var(--color-border-secondary-20);
+    }
+    .legal-toc-menu {
+      display: none;
     }
   }
   /*
@@ -7602,28 +7492,6 @@
     width: min(100%, 100vw);
     overscroll-behavior-y: contain;
   }
-  .account-sheet .ip-sheet-body {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0 env(safe-area-inset-right) max(1rem, env(safe-area-inset-bottom))
-      env(safe-area-inset-left);
-  }
-  .account-sheet-grabber {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: var(--color-bg-surface);
-    cursor: pointer;
-  }
-  .account-sheet-grabber .ip-sheet-handle {
-    margin: 0;
-  }
   .account-sheet-list {
     display: grid;
     justify-self: center;
@@ -7661,12 +7529,10 @@
     border-top: 1px solid var(--color-border-secondary);
   }
 
-  /* «Your Plan»: гостю — вход, вошедшему — аватар 24 px и имя или почта, длинное — многоточием. */
-  div.account-plan {
-    cursor: default;
-  }
-  button.account-plan {
+  /* «Account»: гостю — вход, вошедшему — ссылка в кабинет с аватаром и именем. */
+  .account-plan {
     cursor: pointer;
+    text-decoration: none;
   }
   .account-plan .sidebar-plan-info,
   .account-plan .sidebar-plan-tier {
@@ -7694,6 +7560,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .account-plan:hover .account-plan-name {
+    text-decoration: underline;
+    text-underline-offset: 0.125em;
   }
 
   /*
@@ -7909,9 +7779,6 @@
     .ribbon-label {
       transition: none;
     }
-  }
-  .auth-handle {
-    display: none;
   }
   .auth-head {
     display: grid;
@@ -8366,16 +8233,6 @@
       width: 100%;
       min-height: 100%;
     }
-    .auth-handle {
-      display: block;
-      flex: none;
-      align-self: center;
-      width: 2.25rem;
-      height: 0.25rem;
-      margin-top: 0.5rem;
-      border-radius: 9999px;
-      background: var(--color-border-primary);
-    }
   }
   @media (max-width: 63.98rem) and (prefers-reduced-motion: no-preference) {
     .auth-dialog[open] {
@@ -8827,15 +8684,6 @@
       max-height: calc(100dvh - 2.75rem);
       margin: 0;
       border-radius: 1rem 1rem 0 0;
-    }
-    .cabinet-dialog .auth-handle {
-      display: block;
-      align-self: center;
-      width: 2.25rem;
-      height: 0.25rem;
-      margin-top: 0.5rem;
-      border-radius: 9999px;
-      background: var(--color-border-primary);
     }
   }
   @media (max-width: 63.98rem) and (prefers-reduced-motion: no-preference) {
@@ -9429,6 +9277,331 @@
     }
     .subscribed-empty {
       padding-block: 6rem;
+    }
+  }
+
+  .bag-panel-content,
+  .cabinet-scroll {
+    display: contents;
+  }
+
+  .sheet-discard {
+    inset-block-end: var(--sheet-bottom, 0px);
+    width: min(25rem, calc(100% - 2rem));
+    max-height: calc(var(--sheet-viewport, 100dvh) - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: var(--color-bg-surface-muted);
+    color: var(--color-text-primary);
+  }
+  .sheet-discard::backdrop {
+    background: var(--color-bg-overlay);
+  }
+  .sheet-discard-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .sheet-discard-title {
+    font-size: var(--text-heading-md);
+    font-weight: 600;
+    line-height: var(--text-heading-md--line-height);
+  }
+  .sheet-discard-text {
+    color: var(--color-text-secondary);
+  }
+  .sheet-discard-actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .sheet-discard-actions .sheet-discard-stay {
+    background: var(--color-accent-lemon);
+    color: var(--color-text-on-accent);
+  }
+
+  @media (max-width: 63.98rem) {
+    :root[data-mobile-sheet-open],
+    :root[data-mobile-sheet-open] body {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    .mobile-sheet {
+      --sheet-room: min(100dvh, var(--sheet-viewport, 100dvh));
+      --sheet-tall: max(0px, calc(var(--sheet-room) - 2.75rem));
+      --sheet-short: calc(var(--sheet-room) * 0.85);
+      --sheet-safe-bottom: max(
+        0px,
+        calc(env(safe-area-inset-bottom) - var(--sheet-bottom, 0px))
+      );
+      position: fixed;
+      inset: auto auto var(--sheet-bottom, 0px) 0;
+      width: 100vw;
+      max-width: 100vw;
+      max-height: var(--sheet-tall);
+      margin: 0;
+      padding: 0 env(safe-area-inset-right) var(--sheet-safe-bottom)
+        env(safe-area-inset-left);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      border-radius: 1rem 1rem 0 0;
+    }
+    .mobile-sheet[data-sheet-dragging] {
+      translate: 0 var(--sheet-drag, 0px);
+      animation-play-state: paused;
+      transition: none;
+    }
+    .mobile-sheet::backdrop,
+    .panel-backdrop {
+      touch-action: none;
+    }
+    .panel-backdrop {
+      width: 100vw;
+    }
+    .sheet-header {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      flex: none;
+      grid-template-columns: minmax(0, 1fr);
+      border-bottom: 1px solid var(--color-border-secondary-20);
+    }
+    .sheet-grip {
+      display: grid;
+      width: 100%;
+      height: 1.75rem;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      background: none;
+      cursor: grab;
+      touch-action: none;
+    }
+    .sheet-grip::before {
+      width: 2.25rem;
+      height: 0.25rem;
+      border-radius: 9999px;
+      background: var(--color-border-primary);
+      content: "";
+    }
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 0.5rem 0.375rem 1rem;
+    }
+    .sheet-heading {
+      flex: 1;
+      min-width: 0;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: var(--text-heading-md);
+      font-weight: 600;
+      line-height: var(--text-heading-md--line-height);
+      outline: none;
+      overflow-wrap: anywhere;
+    }
+    .sheet-secondary {
+      display: block;
+      margin: 0.125rem 0 0;
+      color: var(--color-text-secondary);
+      font-size: var(--text-body-sm);
+      line-height: var(--text-body-sm--line-height);
+    }
+    .sheet-header-button,
+    .sheet-header .panel-head-button {
+      display: grid;
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: none;
+      color: var(--color-text-primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .sheet-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-padding-block: 0.5rem;
+    }
+    .ip-sheet.mobile-sheet {
+      max-height: var(--sheet-short);
+    }
+    .ip-sheet-body {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      max-height: calc(var(--sheet-short) - var(--sheet-safe-bottom));
+      padding: 0;
+    }
+    .account-sheet-list {
+      align-self: center;
+      padding-bottom: 0.75rem;
+    }
+    .ip-sheet-list {
+      padding-bottom: 0.75rem;
+    }
+    .bag-panel.mobile-sheet,
+    .icon-panel.mobile-sheet:where(:not([data-missing])) {
+      height: var(--sheet-tall);
+    }
+    .bag-panel[data-empty],
+    .bag-panel.settings-panel {
+      height: auto;
+    }
+    .bag-panel-body {
+      max-height: calc(var(--sheet-tall) - var(--sheet-safe-bottom));
+    }
+    .bag-panel:not([data-empty], .settings-panel) .bag-panel-body {
+      container: bag-sheet / size;
+    }
+    .bag-panel-content {
+      display: block;
+    }
+    .bag-panel-content .bag-panel-list {
+      overflow: visible;
+      scrollbar-gutter: auto;
+    }
+    @container bag-sheet (min-height: 28rem) {
+      .bag-panel-content {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .bag-panel-content .bag-panel-list {
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+    }
+    .filter-sheet.mobile-sheet {
+      height: min(42.5rem, var(--sheet-tall));
+    }
+    .filter-sheet-list,
+    .filter-sheet :is(.filter-section, .filter-group, .filter-list) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .filter-sheet .sidebar-filter input {
+      min-width: 0;
+    }
+    .filter-sheet-foot {
+      flex-wrap: wrap;
+    }
+    .filter-sheet-foot > button {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .icon-panel.mobile-sheet {
+      --panel-x-end: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .icon-panel.mobile-sheet .sheet-title-row {
+      padding-inline: var(--panel-x-end);
+    }
+    .icon-panel.mobile-sheet.panel-leaving {
+      inset: var(--leave-top) auto auto var(--leave-left);
+      width: var(--leave-width);
+      height: var(--leave-height);
+      max-height: none;
+    }
+    .icon-sheet-scroll {
+      container-type: inline-size;
+      scrollbar-gutter: stable both-edges;
+    }
+    .icon-sheet-scroll > .panel-top {
+      padding-top: 1rem;
+    }
+    .icon-sheet-scroll
+      :is(.panel-actions, .code-block-head, .code-block-actions) {
+      flex-wrap: wrap;
+    }
+    .icon-sheet-scroll .panel-actions .panel-btn {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    @container (max-width: 22rem) {
+      .icon-sheet-scroll .panel-actions .panel-btn {
+        padding-inline: 0.5rem;
+      }
+    }
+    .auth-dialog.mobile-sheet {
+      height: var(--sheet-tall);
+    }
+    .auth-panel {
+      min-height: 0;
+    }
+    .auth-sheet-scroll > .auth-head:empty {
+      display: none;
+    }
+    .auth-sheet-foot {
+      flex: none;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--color-border-secondary-20);
+    }
+    .cabinet-dialog-form {
+      max-height: calc(var(--sheet-tall) - var(--sheet-safe-bottom));
+    }
+    .cabinet-scroll {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    .cabinet-dialog-head {
+      gap: 0;
+      padding: 1rem 1rem 0.75rem;
+    }
+    .cabinet-dialog-head:empty {
+      display: none;
+    }
+    .cabinet-dialog-body {
+      padding: 0.75rem 1rem 1rem;
+    }
+    .cabinet-dialog-foot {
+      flex: none;
+      padding: 0.75rem 1rem;
+    }
+  }
+  @media (max-width: 63.98rem) and (prefers-reduced-motion: no-preference) {
+    .mobile-sheet {
+      transition: translate var(--motion-sheet-in) var(--motion-ease-out);
+    }
+    .mobile-sheet[data-sheet-dragging] {
+      transition: none;
+    }
+    .mobile-sheet[data-closing] {
+      --sheet-room: var(--sheet-exit-room);
+      bottom: var(--sheet-exit-bottom);
+      height: var(--sheet-exit-height);
+      max-height: none;
+      translate: var(--sheet-exit-translate, none);
+      pointer-events: none;
+      animation: sheet-dismiss var(--motion-sheet-out) var(--motion-ease-in)
+        forwards;
+      transition: none;
+    }
+    .mobile-sheet[data-closing]::backdrop {
+      animation: fade-out var(--motion-sheet-out) var(--motion-ease-in) forwards;
+    }
+    .icon-panel.mobile-sheet.panel-leaving {
+      transition: none;
+    }
+  }
+  @keyframes sheet-dismiss {
+    from {
+      transform: var(--sheet-exit-transform, none);
+    }
+    to {
+      transform: translateY(var(--sheet-exit-distance));
     }
   }
 }

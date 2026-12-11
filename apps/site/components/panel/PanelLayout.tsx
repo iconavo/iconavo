@@ -15,6 +15,7 @@ import {
 } from "../../lib/motion";
 import { type Anchor, findAnchor, holdAnchor } from "../../lib/panel-anchor";
 import { fitNow } from "../../lib/panel-fit";
+import { clearSheetDrag } from "../../lib/panel-store";
 
 // Микроанимация открытия и закрытия панели иконки (решение владельца 12 ноября 2026). Панель
 // открывается и закрывается и через историю браузера (✕ и Esc уходят «назад»), поэтому переход
@@ -127,7 +128,7 @@ const SLIDES = "panel-slides";
 interface Leaving {
   node: HTMLElement;
   box: Box;
-  scrollTop: number;
+  scroll: { el: HTMLElement; top: number; left: number }[];
   /** Уезжает сдвигом вправо на столько пикселей; нет — анимацией ухода из стилей. */
   slide?: number;
 }
@@ -146,6 +147,35 @@ const HOLD_STILL_MS = 100;
 /** Копия уходящей панели (и затемнения на телефоне): без id, недоступная, со своим местом. */
 function copyOf(element: HTMLElement, slide?: number): Leaving {
   const node = element.cloneNode(true) as HTMLElement;
+  const selector = "pre";
+  const scrollers = [
+    element,
+    ...element.querySelectorAll<HTMLElement>(selector),
+  ];
+  const copies = [node, ...node.querySelectorAll<HTMLElement>(selector)];
+  const scroll = copies.map((el, i) => ({
+    el,
+    top: scrollers[i]?.scrollTop ?? 0,
+    left: scrollers[i]?.scrollLeft ?? 0,
+  }));
+  const sourceScroller =
+    element.querySelector<HTMLElement>(".icon-sheet-scroll");
+  const copyScroller = node.querySelector<HTMLElement>(".icon-sheet-scroll");
+  if (sourceScroller !== null && copyScroller !== null) {
+    // Уходящая копия сохраняет видимую часть. WebKit может сбросить scrollTop
+    // при снятии модальности и разблокировке страницы в том же кадре.
+    copyScroller.style.overflow = "clip";
+    const viewport = sourceScroller.getBoundingClientRect();
+    const content = sourceScroller.firstElementChild?.getBoundingClientRect();
+    const gutter = content ? Math.max(0, content.left - viewport.left) : 0;
+    copyScroller.style.paddingInline = `${gutter}px`;
+    for (const child of copyScroller.children) {
+      if (child instanceof HTMLElement) {
+        child.style.translate = `0 ${-sourceScroller.scrollTop}px`;
+      }
+    }
+  }
+  clearSheetDrag(node);
   for (const each of [node, ...node.querySelectorAll("*")]) {
     each.removeAttribute("id");
   }
@@ -157,7 +187,7 @@ function copyOf(element: HTMLElement, slide?: number): Leaving {
   return {
     node,
     box: boxOf(element),
-    scrollTop: element.scrollTop,
+    scroll,
     ...(slide === undefined ? {} : { slide }),
   };
 }
@@ -168,13 +198,16 @@ function copyOf(element: HTMLElement, slide?: number): Leaving {
  * шторка и затемнение на телефоне) — анимацией ухода из стилей (.panel-leaving).
  */
 function playLeaving(root: HTMLElement, leaving: Leaving[], duration: number) {
-  for (const { node, box, scrollTop, slide } of leaving) {
+  for (const { node, box, scroll, slide } of leaving) {
     node.style.setProperty("--leave-left", `${box.left}px`);
     node.style.setProperty("--leave-top", `${box.top}px`);
     node.style.setProperty("--leave-width", `${box.width}px`);
     node.style.setProperty("--leave-height", `${box.height}px`);
     root.append(node);
-    node.scrollTop = scrollTop;
+    for (const { el, top, left } of scroll) {
+      if (top !== 0) el.scrollTop = top;
+      if (left !== 0) el.scrollLeft = left;
+    }
     const remove = () => node.remove();
     if (slide === undefined) {
       node.addEventListener("animationend", (e) => {

@@ -98,34 +98,68 @@ const closing = new WeakMap<HTMLDialogElement, () => void>();
 /** Запас, если конец анимации не пришёл (вкладка в фоне, стили не успели): панель всё равно закрывается. */
 const CLOSE_FALLBACK_MS = 600;
 
+/** Возвращает управление положением шторки стилям после жеста. */
+export function clearSheetDrag(el: HTMLElement): void {
+  delete el.dataset.sheetDragging;
+  el.style.removeProperty("--sheet-drag");
+}
+
 /**
  * Закрыть с анимацией (решение владельца 23 ноября 2026): у <dialog> — data-closing, и стили увозят панель
  * вправо, а шторку — вниз, затемнение гаснет (globals.css); по концу анимации — close(). При «уменьшить
  * движение» — сразу.
  */
-function closeAnimated(el: HTMLDialogElement, done: () => void): void {
+export function closeAnimated(el: HTMLDialogElement, done?: () => void): void {
+  if (!el.open || closing.has(el)) return;
   if (reducedMotion()) {
+    clearSheetDrag(el);
     el.close();
-    done();
+    done?.();
     return;
+  }
+  if (window.matchMedia(PHONE).matches && el.matches(".mobile-sheet:modal")) {
+    const style = getComputedStyle(el);
+    const height = el.offsetHeight;
+    const bottom = Number.parseFloat(style.bottom) || 0;
+    el.style.setProperty("--sheet-exit-translate", style.translate);
+    el.style.setProperty("--sheet-exit-transform", style.transform);
+    el.style.setProperty("--sheet-exit-bottom", style.bottom);
+    el.style.setProperty("--sheet-exit-height", `${height}px`);
+    el.style.setProperty("--sheet-exit-distance", `${height + bottom}px`);
+    el.style.setProperty(
+      "--sheet-exit-room",
+      style.getPropertyValue("--sheet-room"),
+    );
+    clearSheetDrag(el);
   }
   let timer: ReturnType<typeof setTimeout> | undefined;
   const onEnd = (e: AnimationEvent) => {
     // Свои анимации у детей и у затемнения (::backdrop) — не в счёт.
     if (e.target === el && e.pseudoElement === "") finish();
   };
+  const onClose = () => {
+    if (!el.open) stop();
+  };
   const stop = () => {
     clearTimeout(timer);
     el.removeEventListener("animationend", onEnd);
+    el.removeEventListener("close", onClose);
     delete el.dataset.closing;
+    el.style.removeProperty("--sheet-exit-translate");
+    el.style.removeProperty("--sheet-exit-transform");
+    el.style.removeProperty("--sheet-exit-bottom");
+    el.style.removeProperty("--sheet-exit-height");
+    el.style.removeProperty("--sheet-exit-distance");
+    el.style.removeProperty("--sheet-exit-room");
     closing.delete(el);
   };
   const finish = () => {
     stop();
     el.close();
-    done();
+    done?.();
   };
   el.addEventListener("animationend", onEnd);
+  el.addEventListener("close", onClose);
   timer = setTimeout(finish, CLOSE_FALLBACK_MS);
   el.dataset.closing = "";
   closing.set(el, stop);
@@ -150,16 +184,22 @@ export function useSidePanel(
     if (open) {
       closing.get(el)?.();
       markShown(id);
-      if (!el.open) {
-        if (window.matchMedia(PHONE).matches) el.showModal();
-        else el.show();
-      }
-      heading.current?.focus();
-      return;
+      const phone = window.matchMedia(PHONE);
+      const show = () => {
+        if (el.open && el.matches(":modal") !== phone.matches) el.close();
+        if (!el.open) {
+          if (phone.matches) el.showModal();
+          else el.show();
+        }
+        heading.current?.focus({ preventScroll: true });
+      };
+      show();
+      phone.addEventListener("change", show);
+      return () => phone.removeEventListener("change", show);
     }
     if (!el.open || closing.has(el)) return;
     const opener = store.takeOpener();
-    opener?.focus();
+    opener?.focus({ preventScroll: true });
     closeAnimated(el, () => {
       markHidden(id);
       const active = document.activeElement;
@@ -167,7 +207,7 @@ export function useSidePanel(
         opener !== null &&
         (active === null || active === document.body || el.contains(active))
       ) {
-        opener.focus();
+        opener.focus({ preventScroll: true });
       }
     });
   }, [open, dialog, heading, store, id]);
@@ -189,6 +229,11 @@ export function useCloseOnOutsideClick(
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
+      if (
+        window.matchMedia(PHONE).matches ||
+        document.querySelector("dialog:modal") !== null
+      )
+        return;
       const el = dialog.current;
       const target = e.target;
       if (el === null || !(target instanceof Element) || el.contains(target)) {
@@ -228,6 +273,11 @@ export function useCloseOnEscape(open: boolean, store: PanelStore): void {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented || inMenu(e.target)) return;
+      if (
+        window.matchMedia(PHONE).matches ||
+        document.querySelector("dialog:modal") !== null
+      )
+        return;
       e.preventDefault();
       store.set(false);
     };

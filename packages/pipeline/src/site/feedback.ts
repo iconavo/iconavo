@@ -369,6 +369,24 @@ async function phoneProblems(
     );
   }
   await photo(page, seen, shots, "Обратная связь на телефоне");
+  const review = dialog(page, "feedback");
+  const draft = "Keep this feedback in this tab";
+  await review.locator("textarea").fill(draft);
+  await review.locator(".sheet-header-button").click();
+  await closed(page);
+  await page.locator("#account-button").click();
+  await sheet.getByRole("button", { name: "Report a bug" }).click();
+  const bug = dialog(page, "bug");
+  if ((await bug.locator("textarea").inputValue()) !== "") {
+    problems.push("черновик отзыва появился в другой форме");
+  }
+  await page.keyboard.press("Escape");
+  await closed(page);
+  await page.locator("#account-button").click();
+  await sheet.getByRole("button", { name: "Send feedback" }).click();
+  if ((await review.locator("textarea").inputValue()) !== draft) {
+    problems.push("после повторного открытия потерялся черновик отзыва");
+  }
   problems.push(
     ...(await allViolations(page)).map((x) => `телефон, CSP: ${x}`),
     ...[...new Set(seen.errors)].map((x) => `телефон, ошибка: ${x}`),

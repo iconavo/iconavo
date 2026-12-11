@@ -9,15 +9,15 @@ import {
   useFilterSheet,
 } from "../../lib/filter-sheet";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
+import { useDialogDismiss, useMobileSheet } from "../../lib/mobile-sheet";
+import { closeAnimated } from "../../lib/panel-store";
 import { activeFilters, type FilterState } from "../../lib/search";
 import { NameFilter } from "../shell/SidebarSets";
+import { SheetHeader } from "../ui/MobileSheet";
 import { LicenseChecks, SetChecks, StyleChoice } from "./SearchFilters";
 
 /** id шторки — для aria-controls кнопки фильтра. */
 export const FILTER_SHEET_ID = "filter-sheet";
-
-/** Протяжка ручки шторки вниз дальше этого — закрыть, как у рюкзака. */
-const DRAG = 24;
 
 /**
  * Шторка фильтра на телефоне по макету (кадр «Search Results / Mobile — Filter»): снизу, с затемнением;
@@ -47,7 +47,6 @@ export function FilterSheet({
   const styleName = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const drag = useRef<number | undefined>(undefined);
   const [draft, setDraft] = useState<FilterState>(value);
   const [needle, setNeedle] = useState("");
 
@@ -61,9 +60,9 @@ export function FilterSheet({
     if (open && !el.open) {
       el.showModal();
       heading.current?.focus();
-    } else if (!open && el.open) {
-      el.close();
-      filterSheetStore.takeOpener()?.focus();
+    } else if (!open) {
+      if (el.open) el.close();
+      filterSheetStore.takeOpener()?.focus({ preventScroll: true });
     }
   }, [open]);
 
@@ -79,69 +78,39 @@ export function FilterSheet({
   }
 
   const close = () => filterSheetStore.set(false);
+  const requestClose = () => {
+    if (dialog.current !== null) closeAnimated(dialog.current, close);
+  };
+  const dismiss = useDialogDismiss(requestClose);
+  useMobileSheet(dialog);
   const selected = activeFilters({ q: "", page: 1, ...draft });
 
   return (
     // Щелчок мимо шторки попадает в сам <dialog> (его ::backdrop) — закрыть. С клавиатуры — Esc и ✕.
-    // biome-ignore lint/a11y/useKeyWithClickEvents: с клавиатуры шторку закрывают Esc и кнопка ✕
     <dialog
       ref={dialog}
       id={FILTER_SHEET_ID}
-      className="filter-sheet"
+      className="mobile-sheet filter-sheet"
       aria-labelledby={titleId}
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
+      {...dismiss}
     >
       <div className="filter-sheet-body">
-        <button
-          type="button"
-          className="bag-grabber"
-          aria-label={t.panelClose}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = e.clientY;
-          }}
-          onPointerUp={(e) => {
-            const from = drag.current;
-            drag.current = undefined;
-            if (from !== undefined && e.clientY - from > DRAG) close();
-          }}
-          onPointerCancel={() => {
-            drag.current = undefined;
-          }}
-          onClick={close}
-        >
-          <span className="bag-grabber-bar" />
-        </button>
-        <div className="filter-sheet-head">
-          <div className="filter-sheet-heading">
-            <h2
-              id={titleId}
-              ref={heading}
-              tabIndex={-1}
-              className="filter-sheet-title"
+        <SheetHeader
+          lang={lang}
+          id={titleId}
+          heading={heading}
+          title={t.filterTitle}
+          secondary={
+            <p
+              className="sheet-secondary filter-sheet-count"
+              aria-live="polite"
             >
-              {t.filterTitle}
-            </h2>
-            <p className="filter-sheet-count" aria-live="polite">
               {t.filterSelected.replace("{n}", String(selected))}
             </p>
-          </div>
-          <button
-            type="button"
-            className="bag-panel-close"
-            aria-label={t.panelClose}
-            onClick={close}
-          >
-            <Icon icon="material-symbols:close" data-live="turn" />
-          </button>
-        </div>
-        <div className="filter-sheet-list">
+          }
+          onClose={requestClose}
+        />
+        <div className="filter-sheet-list sheet-scroll">
           <fieldset className="filter-section">
             <legend className="filter-section-title">{t.sidebarTabSets}</legend>
             <NameFilter lang={lang} value={needle} onChange={setNeedle} />

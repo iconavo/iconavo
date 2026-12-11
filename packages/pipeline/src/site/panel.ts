@@ -1622,7 +1622,7 @@ export async function checkLayout(
     : fail(problems.slice(0, 4).join("; "));
 }
 
-/** Шторка на телефоне: снизу, затемнение закрывает, ручка раскрывает и сворачивает, «назад», без прокрутки вбок. */
+/** Высокая шторка иконки: положение, прокрутка, свайп, затемнение и история. */
 export async function sheetProblems(
   page: Page,
   base: string,
@@ -1643,36 +1643,198 @@ export async function sheetProblems(
       f.right >= f.backdrop - 1,
     `шторка не во всю ширину снизу: ${Math.round(f.left)}–${Math.round(f.right)} × ${Math.round(f.top)}–${Math.round(f.bottom)} px`,
   );
-  no(
-    f.top >= f.height * 0.2 && f.top <= f.height * 0.5,
-    `шторка начинается на ${Math.round(f.top)} из ${f.height} px`,
-  );
   no(!f.wide, "с открытой шторкой страница шире экрана");
-  const low = f.top;
-  const handle = page.locator(`${PANEL} .panel-handle`);
-  await handle.click();
+  const backdropY = Math.max(1, Math.floor(f.top / 2));
+  const beforeWheel = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(20, backdropY);
+  await page.mouse.wheel(0, 300);
   await settled(page);
-  f = await facts(page);
   no(
-    (await handle.getAttribute("aria-expanded")) === "true" && f.top < low - 50,
-    `ручка не раскрыла шторку: верх ${Math.round(low)} → ${Math.round(f.top)} px`,
+    (await page.evaluate(() => window.scrollY)) === beforeWheel,
+    "колесо прокручивает страницу за шторкой",
   );
-  await handle.click();
-  await settled(page);
-  f = await facts(page);
-  no(
-    (await handle.getAttribute("aria-expanded")) === "false" &&
-      Math.abs(f.top - low) <= 2,
-    `ручка не свернула шторку: верх ${Math.round(f.top)}, а ждали ${Math.round(low)} px`,
-  );
+  const handle = page.locator(`${PANEL} .sheet-grip`);
+  const start = await handle.boundingBox();
+  if (start !== null) {
+    const x = start.x + start.width / 2;
+    const y = start.y + start.height / 2;
+    for (const dy of [-32, 32]) {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + dy, { steps: 4 });
+      await page.mouse.up();
+      const top = await page.locator(PANEL).evaluate(async (el) => {
+        await new Promise<void>((done) => requestAnimationFrame(() => done()));
+        return el.getBoundingClientRect().top;
+      });
+      no(
+        top >= f.top - 2 && top <= f.top + Math.max(0, dy) + 2,
+        `шторка перескочила с ${Math.round(f.top)} на ${Math.round(top)} px после жеста на ${dy} px`,
+      );
+      await settled(page);
+      no(
+        Math.abs((await facts(page)).top - f.top) <= 1,
+        `шторка не вернулась на место после жеста на ${dy} px`,
+      );
+    }
+  }
   await page
     .locator("#page-panel > .panel-backdrop")
-    .click({ position: { x: 20, y: 120 } });
+    .click({ position: { x: 20, y: backdropY } });
   f = await closed(page);
   no(!f.open, "затемнение над шторкой не закрыло её");
   no(f.search === "", `после затемнения в адресе осталось «${f.search}»`);
   await page.locator("a.icon-card-link").nth(0).click();
   await shown(page, first);
+  const content = page.locator(`${PANEL} .sheet-scroll`);
+  for (const viewport of [PHONE, { width: 834, height: 1194 }]) {
+    await page.setViewportSize(viewport);
+    await settled(page);
+    const layout = await page.locator(PANEL).evaluate((panel) => {
+      const { top, bottom, left, right } = panel.getBoundingClientRect();
+      const rem = Number.parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const previews = panel
+        .querySelector(".panel-previews")
+        ?.getBoundingClientRect();
+      const title = panel.querySelector(".sheet-title-row");
+      const titleStyle = title ? getComputedStyle(title) : null;
+      return {
+        top,
+        bottom,
+        expectedTop: 2.75 * rem,
+        start: previews ? previews.left - left : null,
+        end: previews ? right - previews.right : null,
+        titleAligned:
+          titleStyle !== null &&
+          titleStyle.paddingLeft === titleStyle.paddingRight,
+      };
+    });
+    no(
+      Math.abs(layout.top - layout.expectedTop) <= 1 &&
+        Math.abs(layout.bottom - viewport.height) <= 1,
+      `${viewport.width} px: края шторки ${Math.round(layout.top)}–${Math.round(layout.bottom)} px, как у заполненной сумки должно быть ${layout.expectedTop}–${viewport.height} px`,
+    );
+    no(
+      layout.titleAligned &&
+        layout.start !== null &&
+        layout.end !== null &&
+        Math.abs(layout.start - layout.end) <= 1,
+      `${viewport.width} px: боковые отступы содержимого ${layout.start} и ${layout.end} px, отступы заголовка ${layout.titleAligned ? "равны" : "различаются"}`,
+    );
+  }
+  await page.setViewportSize({ width: 320, height: 568 });
+  const fits = await content.evaluate((el) => {
+    const root = document.documentElement;
+    root.style.fontSize = "24px";
+    const fits = el.scrollWidth <= el.clientWidth + 1;
+    root.style.removeProperty("font-size");
+    return fits;
+  });
+  no(fits, "панель иконки прокручивается вбок на 320 px с увеличенным текстом");
+  await page.setViewportSize(PHONE);
+  await settled(page);
+  await content.evaluate((el) => {
+    el.scrollTop = 160;
+  });
+  // Пока «назад» ждёт обработки, даже открывающаяся панель должна держать
+  // верхний край там, где пользователь её отпустил.
+  await page.locator(PANEL).evaluate((el: HTMLElement) => {
+    el.style.setProperty("--motion-sheet-in", "1400ms");
+    el.style.animationPlayState = "paused";
+    const opening = el
+      .getAnimations()
+      .find(
+        (animation) =>
+          animation instanceof CSSAnimation &&
+          animation.animationName === "sheet-in",
+      );
+    if (opening !== undefined) opening.currentTime = 350;
+  });
+  const grip = await handle.boundingBox();
+  if (grip !== null) {
+    const x = grip.x + grip.width / 2;
+    const y = grip.y + grip.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 100, { steps: 6 });
+    await page.locator(PANEL).evaluate((el: HTMLElement) => {
+      el.style.removeProperty("animation-play-state");
+    });
+    const released = await page.locator(PANEL).boundingBox();
+    const releasedOffset = await content.evaluate((el) => {
+      const scroller = el.getBoundingClientRect();
+      const first = el.firstElementChild?.getBoundingClientRect();
+      return {
+        top: (first?.top ?? 0) - scroller.top,
+        left: (first?.left ?? 0) - scroller.left,
+      };
+    });
+    await page.evaluate(() => {
+      const back = window.history.back;
+      window.history.back = () => {
+        window.history.back = back;
+        window.setTimeout(() => back.call(window.history), 120);
+      };
+    });
+    await page.mouse.up();
+    const leaving = await page
+      .waitForFunction(
+        () => {
+          const copy = document.querySelector("aside.icon-panel.panel-leaving");
+          const scroller = copy?.querySelector(".sheet-scroll");
+          const first = scroller?.firstElementChild;
+          return copy === null || scroller == null || first == null
+            ? null
+            : {
+                top: copy.getBoundingClientRect().top,
+                offsetTop:
+                  first.getBoundingClientRect().top -
+                  scroller.getBoundingClientRect().top,
+                offsetLeft:
+                  first.getBoundingClientRect().left -
+                  scroller.getBoundingClientRect().left,
+              };
+        },
+        undefined,
+        { timeout: 1_000 },
+      )
+      .then((handle) => handle.jsonValue())
+      .catch(() => null);
+    no(
+      leaving !== null &&
+        released !== null &&
+        leaving.top >= released.y - 2 &&
+        releasedOffset.top < -100 &&
+        Math.abs(leaving.offsetTop - releasedOffset.top) <= 1 &&
+        Math.abs(leaving.offsetLeft - releasedOffset.left) <= 1,
+      `при отпускании ручки: верх ${released?.y} → ${leaving?.top}, положение содержимого (${releasedOffset.left}, ${releasedOffset.top}) → (${leaving?.offsetLeft}, ${leaving?.offsetTop})`,
+    );
+    await closed(page);
+  }
+  await page.locator("a.icon-card-link").nth(0).click();
+  await shown(page, first);
+  const backCalls = await page
+    .locator(`${PANEL} .sheet-title-row button:last-child`)
+    .evaluate((button: HTMLButtonElement) => {
+      const back = window.history.back;
+      let calls = 0;
+      window.history.back = () => {
+        calls += 1;
+      };
+      try {
+        button.click();
+        button.click();
+      } finally {
+        window.history.back = back;
+      }
+      return calls;
+    });
+  no(
+    backCalls === 1,
+    `два нажатия на крестик вызвали «назад» ${backCalls} раз`,
+  );
   await page.goBack();
   f = await closed(page);
   no(!f.open, "«назад» не закрыл шторку");
@@ -1700,7 +1862,7 @@ export async function checkSheet(
   await context.close();
   return problems.length === 0
     ? pass(
-        "375 px: шторка снизу во всю ширину, ручка раскрывает и сворачивает, затемнение и «назад» закрывают",
+        "375 и 834 px: высота как у заполненной сумки и равные боковые отступы; свайп, затемнение и «назад» закрывают; повторный крестик не уводит со страницы",
       )
     : fail(problems.slice(0, 4).join("; "));
 }
