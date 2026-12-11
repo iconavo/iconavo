@@ -1,28 +1,26 @@
 "use client";
 
 import { Icon } from "@iconavo-ui/react";
+import { createPortal } from "react-dom";
+import { countOf, ICON_FORMS } from "../../lib/format";
 import { DICTIONARIES, type Lang } from "../../lib/i18n";
 import { type SearchStatus as Status, statusSpeech } from "../../lib/search";
 import { Button } from "../ui/button";
 
 /**
- * Строка статуса выдачи поиска (ADR-0040; макета нет — варианты прототипом, выбор владельца 9 декабря
- * 2026: «Шаги» и «Пометка ≈»). Поиск идёт в два шага — по словам сразу, по смыслу следом:
- * - пока ищем по смыслу — метки «✓ По словам · 6» и лаймовая «По смыслу…» с кружком;
- * - полная выдача пришла после ожидания — вторая метка с галочкой и числом новых, через 2 с строка гаснет
- *   (app/globals.css);
- * - не успели или поиск по смыслу недоступен — вторая метка серая, у «не успели» — «Повторить»;
- * - по словам ничего — лаймовая пометка «≈ По смыслу», объяснение и «Изменить запрос» (курсор в поле
- *   поиска, текст выделен — как Ctrl K).
- * Метки экранный диктор не читает: ему — одна фраза (statusSpeech). Строка — внутри role="status".
+ * Временные индикаторы поиска — в поле общей раскладки (ADR-0040). Сообщения о сбоях и объяснение
+ * похожей выдачи остаются перед результатами, вместе с действиями «Повторить» и «Изменить запрос».
+ * Экранному диктору — отдельная фраза в строке role="status".
  */
 export function SearchStatus({
   lang,
+  fieldSlot,
   status,
   onRetry,
   onEdit,
 }: {
   lang: Lang;
+  fieldSlot?: HTMLElement | null;
   status: Status;
   onRetry: () => void;
   onEdit: () => void;
@@ -44,14 +42,15 @@ export function SearchStatus({
     );
   }
   const { words, meaning, added } = status;
+  const inField =
+    fieldSlot != null && (meaning === "pending" || meaning === "done");
   const check = (
     <Icon icon="material-symbols:check" className="search-step-icon" />
   );
-  return (
+  const steps = (
     <span className="search-steps" data-meaning={meaning}>
-      <span className="sr-only">{statusSpeech(status, t)}</span>
       <span
-        className="search-step"
+        className="search-step search-step-words"
         data-found={words > 0 ? "" : undefined}
         aria-hidden="true"
       >
@@ -66,16 +65,26 @@ export function SearchStatus({
       >
         {meaning === "pending" ? <span className="search-step-ring" /> : null}
         {meaning === "done" ? check : null}
-        {meaning === "pending"
-          ? t.searchStepMeaningPending
-          : meaning === "done"
-            ? t.searchStepMeaning
-            : meaning === "slow"
-              ? t.searchStepMeaningSlow
-              : t.searchStepMeaningOff}
         {meaning === "done" && added > 0 ? (
-          <span className="search-step-count">· +{added}</span>
-        ) : null}
+          <>
+            <span className="search-step-wide">
+              {t.searchStepMeaning}
+              <span className="search-step-count">· +{added}</span>
+            </span>
+            {inField ? (
+              <span className="search-step-compact">
+                +{countOf(lang, added, ICON_FORMS[lang])}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          {
+            pending: t.searchStepMeaningPending,
+            done: t.searchStepMeaning,
+            slow: t.searchStepMeaningSlow,
+            off: t.searchStepMeaningOff,
+          }[meaning]
+        )}
       </span>
       {meaning === "slow" ? (
         <Button variant="outline" onClick={onRetry}>
@@ -83,5 +92,11 @@ export function SearchStatus({
         </Button>
       ) : null}
     </span>
+  );
+  return (
+    <>
+      <span className="sr-only">{statusSpeech(status, t)}</span>
+      {inField ? createPortal(steps, fieldSlot) : steps}
+    </>
   );
 }

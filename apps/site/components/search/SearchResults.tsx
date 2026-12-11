@@ -39,6 +39,7 @@ import {
   REPEAT_DELAYS_MS,
   readSearchState,
   retryAfterSeconds,
+  SEARCH_FIELD_STATUS_ID,
   SEARCH_PAGE_SIZE,
   type SearchAnswer,
   type SearchCard,
@@ -142,8 +143,12 @@ export function SearchResults({
   const panel = usePanel(query, navigate);
   // Панель — во всю высоту страницы (lib/panel-layout.ts): её место справа от всей страницы поиска.
   const [panelSlot, setPanelSlot] = useState<HTMLElement | null>(null);
+  const [fieldStatusSlot, setFieldStatusSlot] = useState<HTMLElement | null>(
+    null,
+  );
   useEffect(() => {
     setPanelSlot(document.getElementById(PAGE_PANEL_ID));
+    setFieldStatusSlot(document.getElementById(SEARCH_FIELD_STATUS_ID));
   }, []);
   const selection = useSelection();
   const known = useMemo(
@@ -531,6 +536,7 @@ export function SearchResults({
       status = (
         <SearchStatus
           lang={lang}
+          fieldSlot={fieldStatusSlot}
           status={searchStatus({
             repeating: phase.repeating,
             slow: phase.slow,
@@ -687,8 +693,7 @@ export function SearchResults({
             {t.searchResults}
           </h2>
           {bar(true)}
-          {/* Строка статуса — в зазоре между строкой номеров и сеткой: место под неё есть всегда, и
-              сообщение не сдвигает выдачу (ADR-0040). */}
+          {/* Над выдачей — сообщения и действия. Временные индикаторы видны в поле поиска (ADR-0040). */}
           <p className="search-status" role="status">
             {status}
             {query.get("timing") === "1" && timing !== undefined ? (

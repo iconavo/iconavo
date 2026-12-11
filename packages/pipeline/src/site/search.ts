@@ -67,6 +67,12 @@ function searchFacts() {
   );
   const box = grid?.getBoundingClientRect();
   const shown = section?.getAttribute("data-query") ?? "";
+  const steps = document.querySelector(".search-steps");
+  const words = steps?.querySelector<HTMLElement>(".search-step-words");
+  const meaning = steps?.querySelector<HTMLElement>(".search-step-meaning");
+  const clear = document
+    .querySelector(".search-field-clear")
+    ?.getBoundingClientRect();
   return {
     state: section?.getAttribute("data-search") ?? "",
     semantic: section?.getAttribute("data-semantic") ?? "",
@@ -84,18 +90,11 @@ function searchFacts() {
     // Метки шагов поиска (ADR-0040, 9 декабря 2026): «По словам · N» и «По смыслу» с состоянием; пометка
     // «≈ По смыслу», когда по словам ничего.
     steps: {
-      words:
-        document
-          .querySelector(".search-steps .search-step:not(.search-step-meaning)")
-          ?.textContent?.trim() ?? "",
-      meaning:
-        document
-          .querySelector(".search-steps .search-step-meaning")
-          ?.getAttribute("data-state") ?? "",
-      meaningText:
-        document
-          .querySelector(".search-steps .search-step-meaning")
-          ?.textContent?.trim() ?? "",
+      inField: steps?.closest(".search-field") != null,
+      left: steps?.getBoundingClientRect().left,
+      words: words?.offsetWidth ? words.innerText.trim() : "",
+      meaning: meaning?.dataset.state ?? "",
+      meaningText: meaning?.innerText.trim() ?? "",
     },
     badge: document.querySelector(".search-status .search-badge") !== null,
     // Сообщения выдачи: «ничего не нашлось», «с фильтрами пусто», «дальше ничего» — в месте выдачи.
@@ -111,6 +110,7 @@ function searchFacts() {
     rendered: shown === "" ? "" : `?${shown}`,
     mark: (window as { __iconavoMark?: number }).__iconavoMark ?? 0,
     grid: box === undefined ? undefined : { top: box.top, height: box.height },
+    clear: clear === undefined ? undefined : { x: clear.x, y: clear.y },
   };
 }
 
@@ -393,9 +393,12 @@ async function pageProblems(
 async function pendingProblems(
   browser: Browser,
   o: SearchCheckContext,
-  options: { pendingForever?: boolean } = {},
+  options: { pendingForever?: boolean; phone?: boolean } = {},
 ): Promise<string[]> {
-  const context = await browser.newContext({ viewport: DESKTOP });
+  const context = await browser.newContext({
+    viewport: options.phone ? PHONE : DESKTOP,
+    hasTouch: options.phone === true,
+  });
   // Сдвиги — со временем кадра: браузер сообщает о них не сразу, и сдвиг ещё от открытия страницы мог
   // прийти уже после появления неполной выдачи (так было в Chrome на машине CI).
   await context.addInitScript(() => {
@@ -465,13 +468,16 @@ async function pendingProblems(
       `неполная выдача: клеток ${partial.facts.icons.length}, скелетонов ${partial.facts.skeletons}`,
     );
   }
-  // Метки шагов (ADR-0040, 9 декабря 2026): по словам — три, по смыслу — ищем.
+  // В поле — оба шага на компьютере, только поиск по смыслу на телефоне.
   if (
-    !/·\s*3$/.test(partial.facts.steps.words) ||
+    !partial.facts.steps.inField ||
+    (options.phone
+      ? partial.facts.steps.words !== ""
+      : !/·\s*3$/.test(partial.facts.steps.words)) ||
     partial.facts.steps.meaning !== "pending"
   ) {
     problems.push(
-      `неполная выдача: метки шагов «${partial.facts.steps.words}» и «${partial.facts.steps.meaning}», а не «· 3» и pending`,
+      `неполная выдача (${options.phone ? "телефон" : "компьютер"}): в поле метки «${partial.facts.steps.words}» и «${partial.facts.steps.meaning}»`,
     );
   }
   // Полная — или повторы кончились, и выдача так и осталась по словам.
@@ -487,14 +493,23 @@ async function pendingProblems(
     ).length;
     const plus = added > 0 ? `+${added}` : "";
     if (
+      !full.facts.steps.inField ||
       full.facts.steps.meaning !== "done" ||
-      !full.facts.steps.meaningText.endsWith(plus)
+      !(options.phone
+        ? full.facts.steps.meaningText.startsWith(plus)
+        : full.facts.steps.meaningText.endsWith(plus))
     ) {
       problems.push(
         `полная после ожидания: метка «по смыслу» — «${full.facts.steps.meaning}», «${full.facts.steps.meaningText}», а не готово ${plus}`,
       );
     }
-    const quiet = await waitFor(page, (f) => f.status === "");
+    if (full.facts.steps.left !== partial.facts.steps.left) {
+      problems.push("индикаторы сдвинулись при появлении числа новых иконок");
+    }
+    const quiet = await waitFor(
+      page,
+      (f) => f.status === "" && f.steps.meaning === "",
+    );
     if (!quiet.ok) {
       problems.push(
         `метки «готово» не погасли: строка статуса «${quiet.facts.status}»`,
@@ -506,11 +521,21 @@ async function pendingProblems(
       before === undefined ||
       after === undefined ||
       Math.abs(before.top - after.top) > 1 ||
-      Math.abs(before.height - after.height) > 1
+      Math.abs(before.height - after.height) > 1 ||
+      quiet.facts.grid === undefined ||
+      Math.abs(before.top - quiet.facts.grid.top) > 1
     ) {
       problems.push(
         `сетка сдвинулась: было ${JSON.stringify(before)}, стало ${JSON.stringify(after)}`,
       );
+    }
+    if (
+      partial.facts.clear === undefined ||
+      JSON.stringify(partial.facts.clear) !==
+        JSON.stringify(full.facts.clear) ||
+      JSON.stringify(partial.facts.clear) !== JSON.stringify(quiet.facts.clear)
+    ) {
+      problems.push("кнопка очистки сдвинулась при смене индикатора");
     }
     // Наблюдатель сообщает о кадре не сразу — подождать два кадра.
     await page.evaluate(
@@ -1006,6 +1031,7 @@ export async function checkSearchPage(
 
   problems.push(...(await sheetProblems(browser, o, shots)));
   problems.push(...(await pendingProblems(browser, o)));
+  problems.push(...(await pendingProblems(browser, o, { phone: true })));
   problems.push(...(await emptyProblems(browser, o)));
   problems.push(...(await idleProblems(browser, o)));
   return problems.length === 0

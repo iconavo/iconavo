@@ -36,6 +36,9 @@ export const SEARCH_MAX_PAGE = maxPage(SEARCH_MIN_PAGE_SIZE);
 /** Пауза в наборе перед запросом (ADR-0040). */
 export const TYPING_PAUSE_MS = 150;
 
+/** Место временных индикаторов в поле поиска общей раскладки. */
+export const SEARCH_FIELD_STATUS_ID = "search-field-status";
+
 /**
  * Повторы неполной выдачи (semantic: pending): полная досчитывается в фоне за 1–2 с и ложится в кэш
  * дата-центра. Повторов не больше трёх: каждый, пока полной нет, считается в лимит 60 в минуту.
