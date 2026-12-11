@@ -2,6 +2,17 @@
   "prefix": "lucide",
   "releases": [
     {
+      "changed": [
+        "mountain",
+        "mountain-snow"
+      ],
+      "date": "2026-12-11T19:32:48Z",
+      "previous": "f8f53b29",
+      "revision": "a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0",
+      "total": 2181,
+      "version": "9202d74a"
+    },
+    {
       "added": [
         "calendar-rss",
         "camcorder",

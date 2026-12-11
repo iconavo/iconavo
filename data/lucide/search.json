@@ -68255,79 +68255,55 @@
       ]
     },
     "mountain": {
-      "en": {
-        "description": "Outline of a two-peaked mountain range on a flat base, usually representing mountains, nature, or hiking terrain.",
-        "synonyms": [
-          "mountains",
-          "peak",
-          "summit",
-          "landscape",
-          "nature",
-          "hiking",
-          "outdoors",
-          "alpine",
-          "hill",
-          "terrain"
-        ]
-      },
-      "fingerprint": "fbbd8067415a",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Контур горного массива с двумя вершинами на плоском основании; обычно обозначает горы, природу или поход.",
-        "synonyms": [
-          "горы",
-          "гора",
-          "вершина",
-          "пейзаж",
-          "природа",
-          "поход",
-          "альпинизм",
-          "скалы",
-          "восхождение",
-          "походы"
-        ]
-      },
+      "fingerprint": "386b83c318d7",
       "tags": [
         "climb",
         "hike",
-        "rock"
+        "rock",
+        "peak",
+        "summit",
+        "terrain",
+        "elevation",
+        "altitude",
+        "landscape",
+        "outdoors",
+        "wilderness",
+        "hiking",
+        "trekking",
+        "mountaineering",
+        "alpine",
+        "ridge",
+        "cliff"
       ]
     },
     "mountain-snow": {
-      "en": {
-        "description": "A mountain peak with a wavy line below it, usually meaning mountains, landscape or nature, often used for image or scenery.",
-        "synonyms": [
-          "mountain",
-          "peak",
-          "alpine",
-          "snow",
-          "landscape",
-          "nature",
-          "climb",
-          "hill",
-          "summit"
-        ]
-      },
-      "fingerprint": "bf83dbe06385",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены горы с волнистой линией внизу, это значит пейзаж, горы или природа, в интерфейсе часто означает изображение или фон.",
-        "synonyms": [
-          "горы",
-          "вершина",
-          "альпы",
-          "снег",
-          "пейзаж",
-          "природа",
-          "восхождение",
-          "холм",
-          "гора"
-        ]
-      },
+      "fingerprint": "ec7250eb1fc6",
       "tags": [
-        "alpine",
         "climb",
-        "snow"
+        "hike",
+        "rock",
+        "peak",
+        "summit",
+        "terrain",
+        "elevation",
+        "altitude",
+        "landscape",
+        "outdoors",
+        "wilderness",
+        "hiking",
+        "trekking",
+        "mountaineering",
+        "alpine",
+        "ridge",
+        "cliff",
+        "winter",
+        "ice",
+        "glacier",
+        "ski",
+        "skiing",
+        "snowboarding",
+        "resort",
+        "cold"
       ]
     },
     "mouse": {
