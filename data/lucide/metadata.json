@@ -459,6 +459,7 @@
       "house-arrow-left",
       "house-arrow-right",
       "house-cog",
+      "house-crack-ground",
       "house-heart",
       "house-plug",
       "house-plus",
@@ -2742,6 +2743,7 @@
       "waves-horizontal"
     ],
     "Nature": [
+      "big-wave",
       "binoculars",
       "birdhouse",
       "cannabis",
@@ -2753,6 +2755,7 @@
       "flower",
       "flower-2",
       "hiking-stick",
+      "house-crack-ground",
       "leaf",
       "mound-shovel",
       "mountain",
@@ -2770,7 +2773,8 @@
       "tree-deciduous",
       "tree-palm",
       "tree-pine",
-      "trees"
+      "trees",
+      "volcano"
     ],
     "Navigation & places": [
       "binoculars",
@@ -4112,10 +4116,12 @@
       "tube-lotion",
       "utensils",
       "utensils-crossed",
+      "volcano",
       "volleyball",
       "washing-machine"
     ],
     "Weather": [
+      "big-wave",
       "cloud",
       "cloud-drizzle",
       "cloud-exclamation-point",
@@ -4153,6 +4159,7 @@
       "tornado",
       "umbrella",
       "umbrella-off",
+      "volcano",
       "waves-arrow-down",
       "waves-arrow-up",
       "waves-horizontal",
