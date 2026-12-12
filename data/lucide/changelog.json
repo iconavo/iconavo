@@ -2,6 +2,18 @@
   "prefix": "lucide",
   "releases": [
     {
+      "added": [
+        "big-wave",
+        "house-crack-ground",
+        "volcano"
+      ],
+      "date": "2026-12-12T18:11:59Z",
+      "previous": "9202d74a",
+      "revision": "bc3f40176b3c9a1a1a926652a1c4de414d8d6356",
+      "total": 2184,
+      "version": "7f345297"
+    },
+    {
       "changed": [
         "mountain",
         "mountain-snow"

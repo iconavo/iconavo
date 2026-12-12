@@ -10292,6 +10292,22 @@
         "curled"
       ]
     },
+    "big-wave": {
+      "fingerprint": "2ea3bbd57322",
+      "tags": [
+        "tsunami",
+        "water",
+        "sea",
+        "ocean",
+        "surf",
+        "swell",
+        "tide",
+        "coast",
+        "flood",
+        "disaster",
+        "hazard"
+      ]
+    },
     "binary": {
       "en": {
         "description": "Shows the digits 0 and 1 arranged in a two-by-two grid, usually representing binary code, bits, or raw data.",
@@ -52857,6 +52873,26 @@
         "tools",
         "property",
         "automation"
+      ]
+    },
+    "house-crack-ground": {
+      "fingerprint": "3b3ac3eb3e5b",
+      "tags": [
+        "home",
+        "living",
+        "building",
+        "residence",
+        "architecture",
+        "homepage",
+        "earthquake",
+        "quake",
+        "seismic",
+        "tremor",
+        "disaster",
+        "hazard",
+        "damage",
+        "fracture",
+        "insurance"
       ]
     },
     "house-heart": {
@@ -109770,6 +109806,21 @@
         "reel",
         "recording",
         "audio"
+      ]
+    },
+    "volcano": {
+      "fingerprint": "72e988a9ea89",
+      "tags": [
+        "eruption",
+        "lava",
+        "magma",
+        "ash",
+        "crater",
+        "mountain",
+        "geology",
+        "disaster",
+        "hazard",
+        "nature"
       ]
     },
     "volleyball": {
