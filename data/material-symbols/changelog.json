@@ -3,6 +3,36 @@
   "releases": [
     {
       "added": [
+        "beam-high",
+        "beam-high-outline",
+        "beam-high-outline-rounded",
+        "beam-high-rounded",
+        "beam-low",
+        "beam-low-outline",
+        "beam-low-outline-rounded",
+        "beam-low-rounded",
+        "beam-mid",
+        "beam-mid-outline",
+        "beam-mid-outline-rounded",
+        "beam-mid-rounded"
+      ],
+      "date": "2026-12-11T19:32:55Z",
+      "previous": "1a136c1e",
+      "renamed": {
+        "eyeglasses-2": "ai-glasses",
+        "eyeglasses-2-outline-sharp": "ai-glasses-outline-sharp",
+        "eyeglasses-2-sharp": "ai-glasses-sharp",
+        "eyeglasses-2-sound": "ai-glasses-sound",
+        "eyeglasses-2-sound-outline-sharp": "ai-glasses-sound-outline-sharp",
+        "eyeglasses-2-sound-rounded": "ai-glasses-sound-rounded",
+        "eyeglasses-2-sound-sharp": "ai-glasses-sound-sharp"
+      },
+      "revision": "0.51.0",
+      "total": 15851,
+      "version": "ba95d657"
+    },
+    {
+      "added": [
         "chess-queen-off",
         "chess-queen-off-outline",
         "chess-queen-off-outline-rounded",
