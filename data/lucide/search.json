@@ -24948,6 +24948,76 @@
         "marketing"
       ]
     },
+    "circle-dollar-sign-off": {
+      "fingerprint": "5b577466a053",
+      "tags": [
+        "currency",
+        "money",
+        "cash",
+        "banknote",
+        "funds",
+        "finance",
+        "payment",
+        "balance",
+        "transaction",
+        "bill",
+        "invoice",
+        "receipt",
+        "fee",
+        "subscription",
+        "price",
+        "cost",
+        "amount",
+        "revenue",
+        "income",
+        "expense",
+        "banking",
+        "exchange",
+        "financial",
+        "economy",
+        "pricing",
+        "prices",
+        "monetization",
+        "marketing",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "remove",
+        "exit",
+        "symbol",
+        "zero",
+        "record",
+        "shape",
+        "wallet",
+        "frozen",
+        "withdrawal",
+        "limit",
+        "premium",
+        "free",
+        "no cost"
+      ]
+    },
     "circle-dot": {
       "en": {
         "description": "A circle with a solid dot in the center, usually meaning a radio option, pending status, or recording.",
@@ -27692,6 +27762,46 @@
         "genderless"
       ]
     },
+    "circle-small-off": {
+      "fingerprint": "f403e58d68f2",
+      "tags": [
+        "shape",
+        "bullet",
+        "gender",
+        "genderless",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "dot",
+        "point",
+        "node",
+        "breakpoint",
+        "toggle",
+        "mute",
+        "diameter"
+      ]
+    },
     "circle-speed-lines": {
       "en": {
         "description": "Draws a circle with three horizontal speed lines on its left, indicating fast motion, velocity, or acceleration.",
@@ -28017,6 +28127,30 @@
         "linter",
         "multiply",
         "multiplication"
+      ]
+    },
+    "circles-small": {
+      "fingerprint": "2abcea3bd703",
+      "tags": [
+        "shape",
+        "coins",
+        "cash",
+        "money",
+        "bullet",
+        "dot",
+        "point",
+        "node",
+        "breakpoint",
+        "collection",
+        "composition",
+        "tokens",
+        "merge",
+        "group",
+        "overlap",
+        "intersection",
+        "venn",
+        "diagram",
+        "multiple"
       ]
     },
     "circuit-board": {
@@ -30078,6 +30212,62 @@
         "insert",
         "addition",
         "added"
+      ]
+    },
+    "clock-x": {
+      "fingerprint": "becd0f09b373",
+      "tags": [
+        "clock",
+        "time",
+        "hour",
+        "minute",
+        "second",
+        "timestamp",
+        "timer",
+        "duration",
+        "interval",
+        "frequency",
+        "schedule",
+        "deadline",
+        "pending",
+        "delayed",
+        "watch",
+        "history",
+        "alarm",
+        "x",
+        "remove",
+        "delete",
+        "cancel",
+        "clear",
+        "close",
+        "discard",
+        "dismiss",
+        "erase",
+        "abort",
+        "reject",
+        "canceled",
+        "cancelled",
+        "cancellation",
+        "cross",
+        "times",
+        "ex",
+        "×",
+        "deny",
+        "decline",
+        "refuse",
+        "disabled",
+        "failed",
+        "unavailable",
+        "error",
+        "expire",
+        "expired",
+        "expiry",
+        "expiration",
+        "timeout",
+        "timed out",
+        "invalid",
+        "session",
+        "reservation"
       ]
     },
     "closed-caption": {
@@ -37507,6 +37697,25 @@
         "meat"
       ]
     },
+    "duck": {
+      "fingerprint": "279803e453d2",
+      "tags": [
+        "waterfowl",
+        "quack",
+        "feather",
+        "swan",
+        "mallard",
+        "duvet",
+        "nature",
+        "ducky",
+        "rubber duck",
+        "wildlife",
+        "animal",
+        "bird",
+        "fowl",
+        "avian"
+      ]
+    },
     "dumbbell": {
       "en": {
         "description": "A dumbbell with two weighted plates on each end of a bar; the icon represents exercise, workouts, or gym fitness.",
@@ -37968,6 +38177,38 @@
         "brunch",
         "morning",
         "easter"
+      ]
+    },
+    "egg-crack": {
+      "fingerprint": "dace454e7123",
+      "tags": [
+        "bird",
+        "chicken",
+        "nest",
+        "hatch",
+        "shell",
+        "incubate",
+        "soft boiled",
+        "hard",
+        "breakfast",
+        "brunch",
+        "morning",
+        "easter",
+        "life",
+        "chick",
+        "poultry",
+        "oval",
+        "break",
+        "fragile",
+        "damaged",
+        "broken",
+        "cooking",
+        "recipe",
+        "baking",
+        "farm",
+        "surprise",
+        "reveal",
+        "reward"
       ]
     },
     "egg-fried": {
@@ -43984,6 +44225,22 @@
         "favourite",
         "save",
         "read later"
+      ]
+    },
+    "folder-box": {
+      "fingerprint": "646e294ec2e5",
+      "tags": [
+        "directory",
+        "cube",
+        "3d",
+        "model",
+        "asset",
+        "object",
+        "package",
+        "archive",
+        "isometric",
+        "cad",
+        "blueprint"
       ]
     },
     "folder-check": {
@@ -50076,6 +50333,19 @@
         "toolbox",
         "build",
         "construction"
+      ]
+    },
+    "hammer-ball-peen": {
+      "fingerprint": "92b93afdf1e7",
+      "tags": [
+        "hammer",
+        "mallet",
+        "bumping",
+        "bodywork",
+        "auto",
+        "repair",
+        "machinist",
+        "metalwork"
       ]
     },
     "hand": {
@@ -56837,6 +57107,26 @@
         "chard",
         "cabbage",
         "bok choy"
+      ]
+    },
+    "leather": {
+      "fingerprint": "a7ccdcf27472",
+      "tags": [
+        "animal hide",
+        "rawhide",
+        "suede",
+        "tanning",
+        "tannery",
+        "material",
+        "fabric",
+        "upholstery",
+        "crafting",
+        "offcut",
+        "repair",
+        "restoration",
+        "conditioning",
+        "armor",
+        "armour"
       ]
     },
     "lectern": {
@@ -85491,6 +85781,43 @@
         "scout"
       ]
     },
+    "shield-arrow-right-enter": {
+      "fingerprint": "86f370751925",
+      "tags": [
+        "shield",
+        "privacy",
+        "safeguard",
+        "security",
+        "cybersecurity",
+        "secure",
+        "safety",
+        "protection",
+        "protected",
+        "guard",
+        "guardian",
+        "defense",
+        "defence",
+        "defender",
+        "prevention",
+        "in",
+        "inside",
+        "inwards",
+        "input",
+        "incoming",
+        "import",
+        "insert",
+        "entry",
+        "entrance",
+        "ingress",
+        "private endpoint",
+        "private link",
+        "secure access",
+        "zero trust",
+        "inbound",
+        "firewall",
+        "sign in"
+      ]
+    },
     "shield-ban": {
       "en": {
         "description": "A shield with a diagonal line through it, usually meaning blocked, unprotected, or security disabled.",
@@ -100597,6 +100924,24 @@
         "segment"
       ]
     },
+    "table-dictionary": {
+      "fingerprint": "1796c524c369",
+      "tags": [
+        "spreadsheet",
+        "grid",
+        "csv",
+        "xls",
+        "xlsx",
+        "excel",
+        "lookup",
+        "key-value",
+        "vocabulary",
+        "taxonomy",
+        "glossary",
+        "lexicon",
+        "mapping"
+      ]
+    },
     "table-of-contents": {
       "en": {
         "description": "Three horizontal lines with dots on the right, representing a table of contents or document outline navigation.",
@@ -105457,6 +105802,25 @@
         "result"
       ]
     },
+    "trowel": {
+      "fingerprint": "15185fba4753",
+      "tags": [
+        "masonry",
+        "mortar",
+        "bricklaying",
+        "builder",
+        "construction",
+        "tool",
+        "hand tool",
+        "bricklayer",
+        "brick",
+        "cement",
+        "plaster",
+        "plastering",
+        "pointing",
+        "concrete"
+      ]
+    },
     "truck": {
       "en": {
         "description": "Outlined delivery truck with a cargo box, cab and two wheels, meaning shipping, delivery or transport of goods.",
@@ -107199,6 +107563,57 @@
         "invitation"
       ]
     },
+    "user-question-mark": {
+      "fingerprint": "1cec1b41df1e",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "help",
+        "assistance",
+        "support",
+        "guide",
+        "tutorial",
+        "manual",
+        "faq",
+        "hint",
+        "query",
+        "unknown",
+        "unidentified",
+        "unspecified",
+        "uncertain",
+        "unsure",
+        "doubt",
+        "undetermined",
+        "missing",
+        "to be determined",
+        "mystery",
+        "question",
+        "question mark",
+        "?",
+        "quiz",
+        "inquiry",
+        "enquiry",
+        "ask",
+        "punctuation",
+        "symbol",
+        "anonymous",
+        "unverified",
+        "verification"
+      ]
+    },
     "user-round": {
       "en": {
         "description": "A simple person silhouette with a round head and shoulders, commonly representing a user, profile, or account.",
@@ -107934,6 +108349,57 @@
         "subscribe",
         "invite",
         "invitation"
+      ]
+    },
+    "user-round-question-mark": {
+      "fingerprint": "27f44c765a67",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "help",
+        "assistance",
+        "support",
+        "guide",
+        "tutorial",
+        "manual",
+        "faq",
+        "hint",
+        "query",
+        "unknown",
+        "unidentified",
+        "unspecified",
+        "uncertain",
+        "unsure",
+        "doubt",
+        "undetermined",
+        "missing",
+        "to be determined",
+        "mystery",
+        "question",
+        "question mark",
+        "?",
+        "quiz",
+        "inquiry",
+        "enquiry",
+        "ask",
+        "punctuation",
+        "symbol",
+        "anonymous",
+        "unverified",
+        "verification"
       ]
     },
     "user-round-search": {
@@ -110420,6 +110886,24 @@
         "wizard",
         "magician",
         "selection"
+      ]
+    },
+    "wardrobe": {
+      "fingerprint": "12dfdd83d230",
+      "tags": [
+        "armoire",
+        "bedroom",
+        "cabinet",
+        "closet",
+        "clothes",
+        "clothing",
+        "apparel",
+        "cupboard",
+        "dresser",
+        "drawer",
+        "shelves",
+        "furniture",
+        "storage"
       ]
     },
     "warehouse": {
