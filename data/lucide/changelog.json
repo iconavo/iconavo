@@ -3,6 +3,30 @@
   "releases": [
     {
       "added": [
+        "circle-dollar-sign-off",
+        "circle-small-off",
+        "circles-small",
+        "clock-x",
+        "duck",
+        "egg-crack",
+        "folder-box",
+        "hammer-ball-peen",
+        "leather",
+        "shield-arrow-right-enter",
+        "table-dictionary",
+        "trowel",
+        "user-question-mark",
+        "user-round-question-mark",
+        "wardrobe"
+      ],
+      "date": "2026-12-17T09:49:29Z",
+      "previous": "7f345297",
+      "revision": "4efd7845f98665cbc764c055fa90f3ac526ffc90",
+      "total": 2199,
+      "version": "1f738e39"
+    },
+    {
+      "added": [
         "big-wave",
         "house-crack-ground",
         "volcano"
