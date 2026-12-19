@@ -1,5 +1,68 @@
 {
   "icons": {
+    "12-hours": {
+      "fingerprint": "4d6bad2461e4",
+      "tags": [
+        "12",
+        "hours"
+      ]
+    },
+    "123": {
+      "fingerprint": "d805de1be7a9",
+      "tags": [
+        "123"
+      ]
+    },
+    "24-hours": {
+      "fingerprint": "b48f3fb2dfa9",
+      "tags": [
+        "24",
+        "hours"
+      ]
+    },
+    "2fa": {
+      "fingerprint": "17225499915c",
+      "tags": [
+        "2fa"
+      ]
+    },
+    "360": {
+      "fingerprint": "ae03b3423ca3",
+      "tags": [
+        "360"
+      ]
+    },
+    "360-view": {
+      "fingerprint": "88aa29a2ec5c",
+      "tags": [
+        "360",
+        "view"
+      ]
+    },
+    "3d-cube-sphere": {
+      "fingerprint": "4118eaf766c8",
+      "tags": [
+        "3d",
+        "cube",
+        "sphere"
+      ]
+    },
+    "3d-cube-sphere-off": {
+      "fingerprint": "a742db3d4870",
+      "tags": [
+        "3d",
+        "cube",
+        "sphere",
+        "off"
+      ]
+    },
+    "3d-rotate": {
+      "fingerprint": "cd212e8fca79",
+      "tags": [
+        "3d",
+        "rotate"
+      ]
+    },
     "a-b": {
       "en": {
         "description": "Shows letters A and B separated by a vertical divider, usually meaning an A/B test or comparison of two variants.",
@@ -5366,6 +5429,13 @@
         "last-line-center",
         "center",
         "centered"
+      ]
+    },
+    "align-justified": {
+      "fingerprint": "4cf9ceaf0249",
+      "tags": [
+        "align",
+        "justified"
       ]
     },
     "align-left": {
@@ -21603,6 +21673,23 @@
         "barcode"
       ]
     },
+    "barcode-bars": {
+      "fingerprint": "645f27263a0d",
+      "tags": [
+        "barcode",
+        "bars",
+        "code",
+        "product",
+        "upc",
+        "ean",
+        "gtin",
+        "isbn",
+        "label",
+        "price",
+        "shop",
+        "inventory"
+      ]
+    },
     "barcode-off": {
       "en": {
         "description": "A barcode inside scan corners crossed out by a diagonal line, meaning barcode scanning is disabled or unavailable.",
@@ -28451,6 +28538,26 @@
         "book"
       ]
     },
+    "book-ai": {
+      "fingerprint": "e658919bdd1a",
+      "tags": [
+        "read",
+        "reading",
+        "library",
+        "education",
+        "study",
+        "literature",
+        "novel",
+        "ebook",
+        "book",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
+      ]
+    },
     "book-clone": {
       "en": {
         "description": "Draws two overlapping books with text lines, meaning copying or duplicating a book or reading material.",
@@ -33063,6 +33170,13 @@
         "whitespace"
       ]
     },
+    "box-seam": {
+      "fingerprint": "ae710de4b498",
+      "tags": [
+        "box",
+        "seam"
+      ]
+    },
     "box-shapes": {
       "fingerprint": "823d68c988ca",
       "tags": [
@@ -33835,6 +33949,15 @@
         "adobe"
       ]
     },
+    "brand-adobe-after-effect": {
+      "fingerprint": "4f408a2d1129",
+      "tags": [
+        "brand",
+        "adobe",
+        "after",
+        "effect"
+      ]
+    },
     "brand-adobe-after-effects": {
       "en": {
         "description": "Shows the letters \"Ae\" inside a rounded square, representing the Adobe After Effects logo for motion graphics and video effects.",
@@ -34006,6 +34129,14 @@
         "graphics",
         "design",
         "logo"
+      ]
+    },
+    "brand-adobe-premier": {
+      "fingerprint": "9cef8fc03387",
+      "tags": [
+        "brand",
+        "adobe",
+        "premier"
       ]
     },
     "brand-adobe-premiere": {
@@ -35146,6 +35277,21 @@
         "brand"
       ]
     },
+    "brand-arch-linux": {
+      "fingerprint": "1d9b93a0c361",
+      "tags": [
+        "arch-linux",
+        "archlinux",
+        "linux",
+        "os",
+        "operating-system",
+        "distro",
+        "pacman",
+        "logo",
+        "brand",
+        "arch"
+      ]
+    },
     "brand-asana": {
       "en": {
         "description": "Three rings arranged in a triangle form the Asana logo, representing project management and team task tracking.",
@@ -35622,6 +35768,23 @@
         "studio",
         "creation",
         "social",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-bash": {
+      "fingerprint": "5c140f6d52df",
+      "tags": [
+        "bash",
+        "gnu",
+        "shell",
+        "terminal",
+        "console",
+        "command-line",
+        "cli",
+        "script",
+        "unix",
+        "linux",
         "logo",
         "brand"
       ]
@@ -39036,6 +39199,20 @@
         "brand"
       ]
     },
+    "brand-fedora": {
+      "fingerprint": "a694146a447b",
+      "tags": [
+        "fedora",
+        "linux",
+        "os",
+        "operating-system",
+        "distro",
+        "red-hat",
+        "open-source",
+        "logo",
+        "brand"
+      ]
+    },
     "brand-feedly": {
       "en": {
         "description": "Rounded diamond outline with three diagonal bars of decreasing length, the Feedly logo for reading news feeds.",
@@ -41580,6 +41757,29 @@
         "talk"
       ]
     },
+    "brand-kako-talk": {
+      "fingerprint": "c0f2106c013a",
+      "tags": [
+        "brand",
+        "kako",
+        "talk"
+      ]
+    },
+    "brand-kali-linux": {
+      "fingerprint": "3404ca03724e",
+      "tags": [
+        "kali-linux",
+        "linux",
+        "os",
+        "operating-system",
+        "distro",
+        "security",
+        "pentest",
+        "logo",
+        "brand",
+        "kali"
+      ]
+    },
     "brand-kbin": {
       "en": {
         "description": "Outlined icon of a slanted rectangle with a checkmark-like shape on the left, the logo of the kbin fediverse forum platform.",
@@ -42111,6 +42311,34 @@
         "ide",
         "logo",
         "brand"
+      ]
+    },
+    "brand-linux": {
+      "fingerprint": "fdd69e74db72",
+      "tags": [
+        "linux",
+        "tux",
+        "penguin",
+        "kernel",
+        "os",
+        "operating-system",
+        "open-source",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-linux-mint": {
+      "fingerprint": "90fa3a4a50e8",
+      "tags": [
+        "linux-mint",
+        "linux",
+        "os",
+        "operating-system",
+        "distro",
+        "cinnamon",
+        "logo",
+        "brand",
+        "mint"
       ]
     },
     "brand-livewire": {
@@ -43437,6 +43665,22 @@
         "ssr",
         "web",
         "javascript",
+        "logo",
+        "brand"
+      ]
+    },
+    "brand-nginx": {
+      "fingerprint": "4b3e823f4a3a",
+      "tags": [
+        "nginx",
+        "web-server",
+        "server",
+        "reverse-proxy",
+        "proxy",
+        "load-balancer",
+        "http",
+        "hosting",
+        "devops",
         "logo",
         "brand"
       ]
@@ -56191,6 +56435,27 @@
         "agenda",
         "appointment",
         "calender"
+      ]
+    },
+    "calendar-ai": {
+      "fingerprint": "451ab0673e80",
+      "tags": [
+        "calendar",
+        "date",
+        "schedule",
+        "event",
+        "day",
+        "month",
+        "planner",
+        "agenda",
+        "appointment",
+        "calender",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "calendar-bolt": {
@@ -69811,6 +70076,76 @@
         "circle"
       ]
     },
+    "circle-0": {
+      "fingerprint": "cd008f9a1b65",
+      "tags": [
+        "circle",
+        "0"
+      ]
+    },
+    "circle-1": {
+      "fingerprint": "30e7f7210a6a",
+      "tags": [
+        "circle",
+        "1"
+      ]
+    },
+    "circle-2": {
+      "fingerprint": "65e34ea7e714",
+      "tags": [
+        "circle",
+        "2"
+      ]
+    },
+    "circle-3": {
+      "fingerprint": "47587b46036c",
+      "tags": [
+        "circle",
+        "3"
+      ]
+    },
+    "circle-4": {
+      "fingerprint": "733343f92415",
+      "tags": [
+        "circle",
+        "4"
+      ]
+    },
+    "circle-5": {
+      "fingerprint": "5412d4e03728",
+      "tags": [
+        "circle",
+        "5"
+      ]
+    },
+    "circle-6": {
+      "fingerprint": "06345c316b24",
+      "tags": [
+        "circle",
+        "6"
+      ]
+    },
+    "circle-7": {
+      "fingerprint": "fd263e3e4bde",
+      "tags": [
+        "circle",
+        "7"
+      ]
+    },
+    "circle-8": {
+      "fingerprint": "2c17ba959d26",
+      "tags": [
+        "circle",
+        "8"
+      ]
+    },
+    "circle-9": {
+      "fingerprint": "b7b55c426d24",
+      "tags": [
+        "circle",
+        "9"
+      ]
+    },
     "circle-arrow-down": {
       "en": {
         "description": "A downward arrow inside a circle, usually meaning download, scroll down, or move down.",
@@ -71821,6 +72156,15 @@
         "circle",
         "dashed",
         "badge"
+      ]
+    },
+    "circle-dashed-letter-letter-v": {
+      "fingerprint": "2ce7d4f65844",
+      "tags": [
+        "circle",
+        "dashed",
+        "letter",
+        "v"
       ]
     },
     "circle-dashed-letter-m": {
@@ -78100,6 +78444,24 @@
         "component"
       ]
     },
+    "circuit-antenna": {
+      "fingerprint": "c4d54edaa346",
+      "tags": [
+        "antenna",
+        "aerial",
+        "radio",
+        "signal",
+        "wireless",
+        "rf",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-battery": {
       "en": {
         "description": "Shows alternating long and short vertical lines with horizontal leads, the schematic symbol for a battery or DC voltage source.",
@@ -78149,6 +78511,24 @@
         "component"
       ]
     },
+    "circuit-breaker": {
+      "fingerprint": "9bbc6d78241a",
+      "tags": [
+        "breaker",
+        "circuit-breaker",
+        "switch",
+        "protection",
+        "overcurrent",
+        "safety",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-bulb": {
       "en": {
         "description": "A circle with an X inside and leads on both sides, the schematic symbol for a lamp or light bulb in circuit diagrams.",
@@ -78186,6 +78566,24 @@
         "lamp",
         "light",
         "lightbulb",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-buzzer": {
+      "fingerprint": "f38b99acb15d",
+      "tags": [
+        "buzzer",
+        "beeper",
+        "sound",
+        "alarm",
+        "piezo",
+        "audio",
         "circuit",
         "electronics",
         "electrical",
@@ -78277,6 +78675,24 @@
         "polarized",
         "electrolytic",
         "charge",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-capacitor-variable": {
+      "fingerprint": "f84c79bff8f9",
+      "tags": [
+        "variable",
+        "capacitor",
+        "trimmer",
+        "tuning",
+        "adjustable",
+        "condenser",
         "circuit",
         "electronics",
         "electrical",
@@ -78429,6 +78845,24 @@
         "component"
       ]
     },
+    "circuit-crystal": {
+      "fingerprint": "3d9d61545736",
+      "tags": [
+        "crystal",
+        "quartz",
+        "oscillator",
+        "resonator",
+        "clock",
+        "frequency",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-diode": {
       "en": {
         "description": "A diode symbol drawn as a triangle pointing into a bar on a wire line, representing a semiconductor component in circuit diagrams.",
@@ -78465,6 +78899,23 @@
         "semiconductor",
         "led",
         "rectifier",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-diode-schottky": {
+      "fingerprint": "114876cfeb00",
+      "tags": [
+        "schottky",
+        "diode",
+        "semiconductor",
+        "rectifier",
+        "barrier",
         "circuit",
         "electronics",
         "electrical",
@@ -78519,6 +78970,58 @@
         "component"
       ]
     },
+    "circuit-fuse": {
+      "fingerprint": "fd770f219449",
+      "tags": [
+        "fuse",
+        "protection",
+        "overcurrent",
+        "safety",
+        "breaker",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-galvanometer": {
+      "fingerprint": "5f78dcb92760",
+      "tags": [
+        "galvanometer",
+        "meter",
+        "current",
+        "needle",
+        "measurement",
+        "instrument",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-generator": {
+      "fingerprint": "6e1b2d30d4cb",
+      "tags": [
+        "generator",
+        "alternator",
+        "dynamo",
+        "power",
+        "source",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-ground": {
       "en": {
         "description": "Shows a vertical line ending in three decreasing horizontal bars, the standard ground symbol in electrical circuit schematics.",
@@ -78555,6 +79058,24 @@
         "ground",
         "earth",
         "gnd",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-ground-chassis": {
+      "fingerprint": "0084a82d0812",
+      "tags": [
+        "ground",
+        "chassis",
+        "frame",
+        "earth",
+        "gnd",
+        "reference",
         "circuit",
         "electronics",
         "electrical",
@@ -78611,6 +79132,24 @@
         "component"
       ]
     },
+    "circuit-heater": {
+      "fingerprint": "37a139695f49",
+      "tags": [
+        "heater",
+        "heating",
+        "element",
+        "thermal",
+        "resistor",
+        "load",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-inductor": {
       "en": {
         "description": "Shows a row of connected semicircular loops on a line, representing an inductor component in electrical circuit diagrams.",
@@ -78648,6 +79187,114 @@
         "inductor",
         "coil",
         "inductance",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-inductor-core": {
+      "fingerprint": "e7ed9cb18a63",
+      "tags": [
+        "inductor",
+        "coil",
+        "core",
+        "iron",
+        "choke",
+        "inductance",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-junction": {
+      "fingerprint": "9a6690ca7c8d",
+      "tags": [
+        "junction",
+        "node",
+        "connection",
+        "wire",
+        "cross",
+        "joint",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-led": {
+      "fingerprint": "ae0f139f92a2",
+      "tags": [
+        "led",
+        "light-emitting",
+        "diode",
+        "light",
+        "semiconductor",
+        "indicator",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-microphone": {
+      "fingerprint": "72daba19a53b",
+      "tags": [
+        "microphone",
+        "mic",
+        "audio",
+        "sound",
+        "input",
+        "transducer",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-mosfet-n": {
+      "fingerprint": "edeb384a8bdd",
+      "tags": [
+        "mosfet",
+        "nmos",
+        "n-channel",
+        "fet",
+        "transistor",
+        "semiconductor",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-mosfet-p": {
+      "fingerprint": "657ba6723c54",
+      "tags": [
+        "mosfet",
+        "pmos",
+        "p-channel",
+        "fet",
+        "transistor",
+        "semiconductor",
         "circuit",
         "electronics",
         "electrical",
@@ -78703,6 +79350,114 @@
         "component"
       ]
     },
+    "circuit-ohmmeter": {
+      "fingerprint": "2e56a0602f88",
+      "tags": [
+        "ohmmeter",
+        "ohm",
+        "resistance",
+        "meter",
+        "measurement",
+        "instrument",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-opamp": {
+      "fingerprint": "b723c0dea135",
+      "tags": [
+        "opamp",
+        "operational",
+        "amplifier",
+        "comparator",
+        "gain",
+        "analog",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-oscilloscope": {
+      "fingerprint": "494e4dc3cf47",
+      "tags": [
+        "oscilloscope",
+        "scope",
+        "waveform",
+        "signal",
+        "measurement",
+        "instrument",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-photodiode": {
+      "fingerprint": "373e51023cb5",
+      "tags": [
+        "photodiode",
+        "diode",
+        "light",
+        "sensor",
+        "detector",
+        "semiconductor",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-photoresistor": {
+      "fingerprint": "351d0ebde5a4",
+      "tags": [
+        "photoresistor",
+        "ldr",
+        "light",
+        "sensor",
+        "resistor",
+        "photocell",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-potentiometer": {
+      "fingerprint": "d79ef9b7809c",
+      "tags": [
+        "potentiometer",
+        "pot",
+        "variable",
+        "resistor",
+        "trimmer",
+        "wiper",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-pushbutton": {
       "en": {
         "description": "Shows a schematic symbol of a momentary push button with terminals and actuator, representing a switch component in circuit diagrams.",
@@ -78742,6 +79497,42 @@
         "switch",
         "push",
         "momentary",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-pushbutton-nc": {
+      "fingerprint": "f99397a873f0",
+      "tags": [
+        "pushbutton",
+        "button",
+        "switch",
+        "normally-closed",
+        "nc",
+        "momentary",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-relay": {
+      "fingerprint": "f935cd78aff0",
+      "tags": [
+        "relay",
+        "switch",
+        "coil",
+        "contact",
+        "electromagnetic",
+        "control",
         "circuit",
         "electronics",
         "electrical",
@@ -78839,6 +79630,98 @@
         "iec"
       ]
     },
+    "circuit-resistor-variable": {
+      "fingerprint": "65685c739de1",
+      "tags": [
+        "variable",
+        "resistor",
+        "rheostat",
+        "adjustable",
+        "resistance",
+        "ohm",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-source-ac": {
+      "fingerprint": "28b60433ff5c",
+      "tags": [
+        "source",
+        "ac",
+        "alternating",
+        "current",
+        "voltage",
+        "generator",
+        "sine",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-source-current": {
+      "fingerprint": "31039dc7618d",
+      "tags": [
+        "source",
+        "current",
+        "constant",
+        "ampere",
+        "supply",
+        "power",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-source-dc": {
+      "fingerprint": "75b627ee478e",
+      "tags": [
+        "source",
+        "dc",
+        "direct",
+        "current",
+        "voltage",
+        "supply",
+        "power",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-speaker": {
+      "fingerprint": "a1495e5b1da5",
+      "tags": [
+        "speaker",
+        "loudspeaker",
+        "audio",
+        "sound",
+        "output",
+        "transducer",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-switch-closed": {
       "en": {
         "description": "Two circular contacts joined by a horizontal line with leads on each end, representing a closed electrical switch in a circuit diagram.",
@@ -78877,6 +79760,24 @@
         "closed",
         "on",
         "connected",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-switch-dpst": {
+      "fingerprint": "3583de929a02",
+      "tags": [
+        "switch",
+        "dpst",
+        "double",
+        "pole",
+        "open",
+        "contact",
         "circuit",
         "electronics",
         "electrical",
@@ -78933,6 +79834,132 @@
         "component"
       ]
     },
+    "circuit-terminal": {
+      "fingerprint": "076d9b9ae31f",
+      "tags": [
+        "terminal",
+        "connector",
+        "pin",
+        "port",
+        "endpoint",
+        "contact",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-thermistor": {
+      "fingerprint": "907d80f939c5",
+      "tags": [
+        "thermistor",
+        "temperature",
+        "sensor",
+        "resistor",
+        "ntc",
+        "ptc",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-thyristor": {
+      "fingerprint": "05640cf49213",
+      "tags": [
+        "thyristor",
+        "scr",
+        "rectifier",
+        "gate",
+        "semiconductor",
+        "power",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-transformer": {
+      "fingerprint": "37405eb648be",
+      "tags": [
+        "transformer",
+        "coil",
+        "winding",
+        "voltage",
+        "inductor",
+        "power",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-transistor-npn": {
+      "fingerprint": "1ed5b9e0cdd2",
+      "tags": [
+        "transistor",
+        "npn",
+        "bjt",
+        "bipolar",
+        "semiconductor",
+        "amplifier",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-transistor-pnp": {
+      "fingerprint": "a074ec932cfa",
+      "tags": [
+        "transistor",
+        "pnp",
+        "bjt",
+        "bipolar",
+        "semiconductor",
+        "amplifier",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-triac": {
+      "fingerprint": "7723c9bfe620",
+      "tags": [
+        "triac",
+        "thyristor",
+        "bidirectional",
+        "gate",
+        "semiconductor",
+        "dimmer",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
     "circuit-voltmeter": {
       "en": {
         "description": "A circle with leads on both sides and a V inside, representing a voltmeter in an electrical circuit diagram.",
@@ -78970,6 +79997,42 @@
         "volts",
         "meter",
         "measure",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-wattmeter": {
+      "fingerprint": "19e4e487f05a",
+      "tags": [
+        "wattmeter",
+        "watt",
+        "power",
+        "meter",
+        "measurement",
+        "instrument",
+        "circuit",
+        "electronics",
+        "electrical",
+        "schematic",
+        "diagram",
+        "electricity",
+        "component"
+      ]
+    },
+    "circuit-wire-crossing": {
+      "fingerprint": "9bf878aa543d",
+      "tags": [
+        "wire",
+        "crossing",
+        "bridge",
+        "jumper",
+        "unconnected",
+        "hop",
         "circuit",
         "electronics",
         "electrical",
@@ -84186,6 +85249,13 @@
         "code"
       ]
     },
+    "code-asterix": {
+      "fingerprint": "b7d8151fe704",
+      "tags": [
+        "code",
+        "asterix"
+      ]
+    },
     "code-circle": {
       "en": {
         "description": "A circle badge containing angle brackets \"<>\", representing code, programming, or source code view.",
@@ -86918,6 +87988,16 @@
         "symbol",
         "operator",
         "geometry"
+      ]
+    },
+    "conjunction": {
+      "fingerprint": "236248673469",
+      "tags": [
+        "conjunction",
+        "aspect",
+        "astrology",
+        "horoscope",
+        "chart"
       ]
     },
     "connection": {
@@ -93589,6 +94669,13 @@
         "payment"
       ]
     },
+    "currency-rubel": {
+      "fingerprint": "79c3da527ebf",
+      "tags": [
+        "currency",
+        "rubel"
+      ]
+    },
     "currency-ruble": {
       "en": {
         "description": "A bold ruble sign with a capital P and two horizontal strokes, representing Russian currency and money.",
@@ -94914,6 +96001,27 @@
         "table",
         "backend",
         "disk"
+      ]
+    },
+    "database-ai": {
+      "fingerprint": "8911fa2d8431",
+      "tags": [
+        "database",
+        "db",
+        "data",
+        "storage",
+        "sql",
+        "server",
+        "records",
+        "table",
+        "backend",
+        "disk",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "database-bolt": {
@@ -110101,6 +111209,35 @@
         "reduction"
       ]
     },
+    "discount-2": {
+      "fingerprint": "4cc311ab03bd",
+      "tags": [
+        "discount",
+        "2"
+      ]
+    },
+    "discount-2-off": {
+      "fingerprint": "c9a681449b07",
+      "tags": [
+        "discount",
+        "2",
+        "off"
+      ]
+    },
+    "discount-check": {
+      "fingerprint": "6f2fc8082a01",
+      "tags": [
+        "discount",
+        "check"
+      ]
+    },
+    "discount-check-filled": {
+      "fingerprint": "7b0c11a63309",
+      "tags": [
+        "discount",
+        "check"
+      ]
+    },
     "discount-filled": {
       "fingerprint": "1d586b612863",
       "tags": [
@@ -116542,6 +117679,22 @@
         "caution"
       ]
     },
+    "eye-file": {
+      "fingerprint": "3070f75f5a86",
+      "tags": [
+        "eye",
+        "file",
+        "view",
+        "visibility",
+        "show",
+        "see",
+        "vision",
+        "preview",
+        "watch",
+        "document",
+        "inspect"
+      ]
+    },
     "eye-filled": {
       "fingerprint": "40901e2b3a85",
       "tags": [
@@ -117754,6 +118907,21 @@
         "elderly",
         "fall-detection",
         "safety"
+      ]
+    },
+    "faucet": {
+      "fingerprint": "0591dbebee28",
+      "tags": [
+        "faucet",
+        "tap",
+        "water",
+        "sink",
+        "plumbing",
+        "bathroom",
+        "kitchen",
+        "valve",
+        "pipe",
+        "drip"
       ]
     },
     "favicon": {
@@ -119698,6 +120866,21 @@
         "file",
         "output",
         "extract"
+      ]
+    },
+    "file-eye": {
+      "fingerprint": "2d1122257460",
+      "tags": [
+        "file",
+        "eye",
+        "document",
+        "view",
+        "viewed",
+        "visible",
+        "preview",
+        "read-only",
+        "seen",
+        "watch"
       ]
     },
     "file-filled": {
@@ -131732,6 +132915,12 @@
         "off"
       ]
     },
+    "foodsteps": {
+      "fingerprint": "cb9c62821097",
+      "tags": [
+        "foodsteps"
+      ]
+    },
     "footsteps": {
       "en": {
         "description": "Two footprints one after another, representing steps, walking, or a trail to follow.",
@@ -134081,6 +135270,13 @@
         "lgbtq",
         "pride",
         "symbol"
+      ]
+    },
+    "gender-trasvesti": {
+      "fingerprint": "b7c880112897",
+      "tags": [
+        "gender",
+        "trasvesti"
       ]
     },
     "gender-travesti": {
@@ -138386,6 +139582,13 @@
         "ring"
       ]
     },
+    "hand-rock": {
+      "fingerprint": "fa3a0c6dd419",
+      "tags": [
+        "hand",
+        "rock"
+      ]
+    },
     "hand-sanitizer": {
       "en": {
         "description": "A pump bottle with a cross on its label, usually meaning hand sanitizer or disinfectant gel.",
@@ -141516,6 +142719,34 @@
         "figure"
       ]
     },
+    "hexagon-0": {
+      "fingerprint": "2117746be457",
+      "tags": [
+        "hexagon",
+        "0"
+      ]
+    },
+    "hexagon-1": {
+      "fingerprint": "52469fff5f52",
+      "tags": [
+        "hexagon",
+        "1"
+      ]
+    },
+    "hexagon-2": {
+      "fingerprint": "5793cfc55644",
+      "tags": [
+        "hexagon",
+        "2"
+      ]
+    },
+    "hexagon-3": {
+      "fingerprint": "44dd0d5ba792",
+      "tags": [
+        "hexagon",
+        "3"
+      ]
+    },
     "hexagon-3d": {
       "en": {
         "description": "An outlined hexagon containing a three-dimensional cube made of lines, representing a 3D object, shape or geometry.",
@@ -141556,6 +142787,48 @@
         "geometry",
         "isometric",
         "polygon"
+      ]
+    },
+    "hexagon-4": {
+      "fingerprint": "dab60162f6ef",
+      "tags": [
+        "hexagon",
+        "4"
+      ]
+    },
+    "hexagon-5": {
+      "fingerprint": "77af63006453",
+      "tags": [
+        "hexagon",
+        "5"
+      ]
+    },
+    "hexagon-6": {
+      "fingerprint": "bb489f1c8392",
+      "tags": [
+        "hexagon",
+        "6"
+      ]
+    },
+    "hexagon-7": {
+      "fingerprint": "ac7aa091a3c0",
+      "tags": [
+        "hexagon",
+        "7"
+      ]
+    },
+    "hexagon-8": {
+      "fingerprint": "34cffba97f81",
+      "tags": [
+        "hexagon",
+        "8"
+      ]
+    },
+    "hexagon-9": {
+      "fingerprint": "a7a09c7d9811",
+      "tags": [
+        "hexagon",
+        "9"
       ]
     },
     "hexagon-asterisk": {
@@ -148881,6 +150154,12 @@
         "off"
       ]
     },
+    "ikosaedr": {
+      "fingerprint": "e9223cfd0f8d",
+      "tags": [
+        "ikosaedr"
+      ]
+    },
     "image-generation": {
       "en": {
         "description": "A paintbrush with sparkles around it, usually meaning AI image generation or creating artwork.",
@@ -151650,6 +152929,16 @@
         "rope"
       ]
     },
+    "jupiter": {
+      "fingerprint": "3126ecd971fe",
+      "tags": [
+        "jupiter",
+        "planet",
+        "astrology",
+        "astronomy",
+        "symbol"
+      ]
+    },
     "karate": {
       "en": {
         "description": "A stick figure performing a high kick with one leg extended; the icon represents karate and martial arts.",
@@ -151737,6 +153026,12 @@
         "river",
         "rowing",
         "outdoor"
+      ]
+    },
+    "kering": {
+      "fingerprint": "c5239b12caef",
+      "tags": [
+        "kering"
       ]
     },
     "kerning": {
@@ -160792,6 +162087,24 @@
         "text-editor"
       ]
     },
+    "list-ai": {
+      "fingerprint": "644ae4cc620e",
+      "tags": [
+        "list",
+        "bullet-list",
+        "unordered-list",
+        "bullets",
+        "items",
+        "menu",
+        "text-editor",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
+      ]
+    },
     "list-check": {
       "en": {
         "description": "Three checkmarks beside horizontal lines depict a checklist or a list of completed tasks.",
@@ -165159,6 +166472,17 @@
         "off-state",
         "unavailable",
         "off"
+      ]
+    },
+    "lunar-node": {
+      "fingerprint": "0e07802ff871",
+      "tags": [
+        "lunar-node",
+        "north-node",
+        "dragon-head",
+        "moon",
+        "astrology",
+        "horoscope"
       ]
     },
     "lungs": {
@@ -173234,6 +174558,18 @@
         "menu"
       ]
     },
+    "mercury": {
+      "fingerprint": "df0f82141efd",
+      "tags": [
+        "mercury",
+        "planet",
+        "astrology",
+        "astronomy",
+        "alchemy",
+        "quicksilver",
+        "symbol"
+      ]
+    },
     "mesh": {
       "en": {
         "description": "A rounded rectangle crossed by horizontal and curved grid lines, representing a 3D mesh or wireframe model.",
@@ -174981,6 +176317,22 @@
         "whatsapp",
         "message",
         "circle"
+      ]
+    },
+    "message-circle-2": {
+      "fingerprint": "09f99e9b1ad9",
+      "tags": [
+        "message",
+        "circle",
+        "2"
+      ]
+    },
+    "message-circle-2-filled": {
+      "fingerprint": "b78d0ab691bf",
+      "tags": [
+        "message",
+        "circle",
+        "2"
       ]
     },
     "message-circle-bolt": {
@@ -180055,6 +181407,13 @@
         "mood"
       ]
     },
+    "mood-confuzed": {
+      "fingerprint": "41eb76975f3d",
+      "tags": [
+        "mood",
+        "confuzed"
+      ]
+    },
     "mood-crazy-happy": {
       "en": {
         "description": "A round smiley face with X-shaped eyes and a smile, usually representing excitement or wild happiness in an interface.",
@@ -181969,6 +183328,13 @@
         "reaction"
       ]
     },
+    "mood-suprised": {
+      "fingerprint": "82e0404ba67d",
+      "tags": [
+        "mood",
+        "suprised"
+      ]
+    },
     "mood-surprised": {
       "en": {
         "description": "Round face with two eyes and an open mouth, usually meaning surprise or astonishment.",
@@ -183690,6 +185056,22 @@
         "fast"
       ]
     },
+    "muscle-bicep": {
+      "fingerprint": "b569840244cf",
+      "tags": [
+        "bicep",
+        "biceps",
+        "muscle",
+        "arm",
+        "flex",
+        "strength",
+        "strong",
+        "power",
+        "workout",
+        "gym",
+        "fitness"
+      ]
+    },
     "mushroom": {
       "en": {
         "description": "Outlined mushroom with a domed cap and stem, representing fungi, food ingredients, or foraging in interfaces.",
@@ -183834,6 +185216,30 @@
         "media",
         "spotify",
         "music"
+      ]
+    },
+    "music-ai": {
+      "fingerprint": "bdee025fef57",
+      "tags": [
+        "song",
+        "audio",
+        "sound",
+        "note",
+        "melody",
+        "track",
+        "mp3",
+        "playlist",
+        "player",
+        "tune",
+        "media",
+        "spotify",
+        "music",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "music-bolt": {
@@ -186622,6 +188028,17 @@
         "needle"
       ]
     },
+    "neptune": {
+      "fingerprint": "a5a2b7e36013",
+      "tags": [
+        "neptune",
+        "planet",
+        "astrology",
+        "astronomy",
+        "trident",
+        "symbol"
+      ]
+    },
     "network": {
       "en": {
         "description": "A globe connected by a line to a node on a horizontal bus, usually representing a network or internet connection.",
@@ -187488,6 +188905,26 @@
         "writing",
         "page",
         "notes"
+      ]
+    },
+    "notes-ai": {
+      "fingerprint": "4e2d0da4a3c5",
+      "tags": [
+        "notepad",
+        "memo",
+        "document",
+        "list",
+        "text",
+        "to-do",
+        "writing",
+        "page",
+        "notes",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "notes-filled": {
@@ -193635,6 +195072,16 @@
         "blend"
       ]
     },
+    "opposition": {
+      "fingerprint": "7541f01cf6d3",
+      "tags": [
+        "opposition",
+        "aspect",
+        "astrology",
+        "horoscope",
+        "chart"
+      ]
+    },
     "option": {
       "en": {
         "description": "Draws the Option key symbol from a Mac keyboard, showing a horizontal stroke, a diagonal, and a bottom stroke, meaning the Option modifier key.",
@@ -196849,52 +198296,10 @@
       ]
     },
     "pencil-ruler": {
-      "en": {
-        "description": "Shows a pencil crossed with a ruler, typically representing drafting, design, drawing, or editing tools.",
-        "synonyms": [
-          "pencil",
-          "ruler",
-          "drafting",
-          "drawing",
-          "sketch",
-          "measure",
-          "edit",
-          "design tools",
-          "draft",
-          "write"
-        ]
-      },
-      "fingerprint": "56b0fdabc21f",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены карандаш и линейка, перекрещивающиеся под углом; значок обозначает черчение, рисование или редактирование.",
-        "synonyms": [
-          "карандаш",
-          "линейка",
-          "черчение",
-          "рисование",
-          "чертеж",
-          "измерить",
-          "редактировать",
-          "инструменты",
-          "эскиз",
-          "создать"
-        ]
-      },
+      "fingerprint": "7f46b016e218",
       "tags": [
         "pencil",
-        "ruler",
-        "design",
-        "draw",
-        "sketch",
-        "draft",
-        "measure",
-        "edit",
-        "write",
-        "compose",
-        "create",
-        "tools",
-        "drafting"
+        "ruler"
       ]
     },
     "pencil-search": {
@@ -202042,6 +203447,12 @@
         "physio"
       ]
     },
+    "physotherapist": {
+      "fingerprint": "dcbadf638af6",
+      "tags": [
+        "physotherapist"
+      ]
+    },
     "piano": {
       "en": {
         "description": "A rounded rectangle with piano keys inside, representing a piano, keyboard instrument or music playing.",
@@ -206777,6 +208188,16 @@
         "minus"
       ]
     },
+    "pluto": {
+      "fingerprint": "d4aa26304a50",
+      "tags": [
+        "pluto",
+        "planet",
+        "dwarf-planet",
+        "astrology",
+        "symbol"
+      ]
+    },
     "png": {
       "en": {
         "description": "Shows the bold letters «PNG», indicating a PNG image file format or picture file type.",
@@ -210261,6 +211682,22 @@
         "egypt",
         "pyramid",
         "plus"
+      ]
+    },
+    "qr-code-frame": {
+      "fingerprint": "b9d7d7d9af57",
+      "tags": [
+        "qr-code",
+        "qr",
+        "qrcode",
+        "scan",
+        "scanner",
+        "frame",
+        "code",
+        "payment",
+        "ticket",
+        "check-in",
+        "pairing"
       ]
     },
     "qrcode": {
@@ -215520,6 +216957,24 @@
         "robot"
       ]
     },
+    "robot-ai": {
+      "fingerprint": "5bdc051cea21",
+      "tags": [
+        "bot",
+        "ai",
+        "android",
+        "automation",
+        "machine",
+        "assistant",
+        "chatbot",
+        "droid",
+        "robot",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "generative"
+      ]
+    },
     "robot-face": {
       "en": {
         "description": "A square head with two antennas, eyes, and a smile, usually representing a robot or AI chatbot assistant.",
@@ -219086,6 +220541,17 @@
         "off"
       ]
     },
+    "saturn": {
+      "fingerprint": "b42f96be329c",
+      "tags": [
+        "saturn",
+        "planet",
+        "astrology",
+        "astronomy",
+        "symbol",
+        "lead"
+      ]
+    },
     "sausage": {
       "en": {
         "description": "A curved sausage with tied ends, representing sausage or meat food items in menus and cooking contexts.",
@@ -221003,6 +222469,25 @@
         "section"
       ]
     },
+    "seeding": {
+      "fingerprint": "af5caeaa883e",
+      "tags": [
+        "seeding"
+      ]
+    },
+    "seeding-filled": {
+      "fingerprint": "1d6fcda6ef71",
+      "tags": [
+        "seeding"
+      ]
+    },
+    "seeding-off": {
+      "fingerprint": "e103595b6f6e",
+      "tags": [
+        "seeding",
+        "off"
+      ]
+    },
     "seedling": {
       "en": {
         "description": "Draws a sprout with two leaves on a stem, usually meaning growth, nature, eco-friendliness or planting.",
@@ -221282,6 +222767,33 @@
         "input",
         "form",
         "selector"
+      ]
+    },
+    "selector-off": {
+      "fingerprint": "dbcf7ed6c940",
+      "tags": [
+        "selector",
+        "select-box",
+        "dropdown",
+        "combobox",
+        "picker",
+        "chevrons",
+        "sort",
+        "unsorted",
+        "off",
+        "disabled",
+        "locked"
+      ]
+    },
+    "self-hosting": {
+      "fingerprint": "a58550820915",
+      "tags": [
+        "self-hosting",
+        "hosting",
+        "server",
+        "home",
+        "homelab",
+        "infrastructure"
       ]
     },
     "semi-trailer": {
@@ -223825,6 +225337,13 @@
         "share",
         "apple",
         "sync"
+      ]
+    },
+    "shi-jumping": {
+      "fingerprint": "128447f8bc1f",
+      "tags": [
+        "shi",
+        "jumping"
       ]
     },
     "shield": {
@@ -230795,6 +232314,15 @@
         "arrange"
       ]
     },
+    "sort-deacending-small-big": {
+      "fingerprint": "c1e142719d3f",
+      "tags": [
+        "sort",
+        "deacending",
+        "small",
+        "big"
+      ]
+    },
     "sort-descending": {
       "en": {
         "description": "Three horizontal lines of decreasing length beside a downward arrow, meaning sort in descending order.",
@@ -232392,6 +233920,13 @@
         "off"
       ]
     },
+    "sport-billard": {
+      "fingerprint": "425852cc3923",
+      "tags": [
+        "sport",
+        "billard"
+      ]
+    },
     "sport-billiard": {
       "en": {
         "description": "A circle containing a bold number 8, representing an eight-ball billiard ball for pool or billiards games.",
@@ -232651,6 +234186,76 @@
         "stop",
         "checkbox",
         "square"
+      ]
+    },
+    "square-0": {
+      "fingerprint": "f06390ff437f",
+      "tags": [
+        "square",
+        "0"
+      ]
+    },
+    "square-1": {
+      "fingerprint": "83a0972aa871",
+      "tags": [
+        "square",
+        "1"
+      ]
+    },
+    "square-2": {
+      "fingerprint": "279773368229",
+      "tags": [
+        "square",
+        "2"
+      ]
+    },
+    "square-3": {
+      "fingerprint": "b9d69406e40c",
+      "tags": [
+        "square",
+        "3"
+      ]
+    },
+    "square-4": {
+      "fingerprint": "be533ec90f9a",
+      "tags": [
+        "square",
+        "4"
+      ]
+    },
+    "square-5": {
+      "fingerprint": "97a978129e38",
+      "tags": [
+        "square",
+        "5"
+      ]
+    },
+    "square-6": {
+      "fingerprint": "11f51b77e473",
+      "tags": [
+        "square",
+        "6"
+      ]
+    },
+    "square-7": {
+      "fingerprint": "c753ee6df8a6",
+      "tags": [
+        "square",
+        "7"
+      ]
+    },
+    "square-8": {
+      "fingerprint": "911f7e59aa49",
+      "tags": [
+        "square",
+        "8"
+      ]
+    },
+    "square-9": {
+      "fingerprint": "680842ebd4b2",
+      "tags": [
+        "square",
+        "9"
       ]
     },
     "square-arrow-down": {
@@ -244655,6 +246260,27 @@
         "table"
       ]
     },
+    "table-ai": {
+      "fingerprint": "54ade7052c00",
+      "tags": [
+        "spreadsheet",
+        "grid",
+        "data",
+        "rows",
+        "columns",
+        "sheet",
+        "excel",
+        "cells",
+        "database",
+        "table",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
+      ]
+    },
     "table-alias": {
       "en": {
         "description": "A table grid with a small square below it, representing a table alias or renaming a table in a database.",
@@ -249138,6 +250764,27 @@
         "terminal"
       ]
     },
+    "terminal-ai": {
+      "fingerprint": "00b23ca7e625",
+      "tags": [
+        "console",
+        "command-line",
+        "cli",
+        "shell",
+        "prompt",
+        "bash",
+        "cmd",
+        "command",
+        "code",
+        "terminal",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
+      ]
+    },
     "test-pipe": {
       "en": {
         "description": "Shows a diagonal test tube with a droplet beside it, usually representing lab testing, samples or experiments.",
@@ -252530,13 +254177,18 @@
       },
       "tags": [
         "tools",
-        "wrench",
-        "screwdriver",
-        "repair",
-        "fix",
-        "settings",
-        "maintenance",
-        "toolbox"
+        "pencil",
+        "ruler",
+        "design",
+        "draw",
+        "sketch",
+        "draft",
+        "drafting",
+        "measure",
+        "edit",
+        "write",
+        "compose",
+        "create"
       ]
     },
     "tools-kitchen": {
@@ -252854,13 +254506,16 @@
       },
       "tags": [
         "tools",
-        "wrench",
-        "screwdriver",
-        "repair",
-        "settings",
+        "pencil",
+        "ruler",
+        "design",
+        "draw",
+        "sketch",
+        "draft",
+        "drafting",
+        "measure",
         "disabled",
         "inactive",
-        "toolbox",
         "off"
       ]
     },
@@ -257737,6 +259392,15 @@
         "arrow"
       ]
     },
+    "uranus": {
+      "fingerprint": "7a40a70befa4",
+      "tags": [
+        "uranus",
+        "planet",
+        "astrology",
+        "symbol"
+      ]
+    },
     "urgent": {
       "en": {
         "description": "A siren or beacon light with rays emitting from it, usually signaling urgency, an alarm, or an emergency alert.",
@@ -257869,6 +259533,27 @@
         "login",
         "identity",
         "user"
+      ]
+    },
+    "user-ai": {
+      "fingerprint": "af22d5b61f65",
+      "tags": [
+        "person",
+        "account",
+        "profile",
+        "avatar",
+        "member",
+        "people",
+        "human",
+        "login",
+        "identity",
+        "user",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "user-bitcoin": {
@@ -259472,6 +261157,26 @@
         "community",
         "user",
         "users"
+      ]
+    },
+    "users-ai": {
+      "fingerprint": "24c70d6075b3",
+      "tags": [
+        "people",
+        "group",
+        "team",
+        "persons",
+        "accounts",
+        "members",
+        "community",
+        "user",
+        "users",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "users-bolt": {
@@ -266766,6 +268471,26 @@
         "international",
         "language",
         "planet"
+      ]
+    },
+    "world-ai": {
+      "fingerprint": "695133c4e652",
+      "tags": [
+        "globe",
+        "earth",
+        "world",
+        "internet",
+        "global",
+        "web",
+        "international",
+        "language",
+        "planet",
+        "ai",
+        "artificial-intelligence",
+        "smart",
+        "llm",
+        "assistant",
+        "generative"
       ]
     },
     "world-bolt": {

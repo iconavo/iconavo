@@ -4,6 +4,16 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 19 декабря 2026 · версия fb84c1fb
+
+Прошлая версия: 79b1560d · источник: 3.60.0 · иконок: 7 077.
+
+**Изменения**
+
+- Добавлены (142): `12-hours`, `123`, `24-hours`, `2fa`, `360`, `360-view`, `3d-cube-sphere`, `3d-cube-sphere-off`, `3d-rotate`, `barcode-bars`, `book-ai`, `box-seam`, `brand-adobe-after-effect`, `brand-adobe-premier`, `brand-arch-linux`, `brand-bash`, `brand-fedora`, `brand-kako-talk`, `brand-kali-linux`, `brand-linux`, `brand-linux-mint`, `brand-nginx`, `calendar-ai`, `circle-0`, `circle-1`, `circle-2`, `circle-3`, `circle-4`, `circle-5`, `circle-6`, `circle-7`, `circle-8`, `circle-9`, `circle-dashed-letter-letter-v`, `circuit-antenna`, `circuit-breaker`, `circuit-buzzer`, `circuit-capacitor-variable`, `circuit-crystal`, `circuit-diode-schottky`, `circuit-fuse`, `circuit-galvanometer`, `circuit-generator`, `circuit-ground-chassis`, `circuit-heater`, `circuit-inductor-core`, `circuit-junction`, `circuit-led`, `circuit-microphone`, `circuit-mosfet-n` … и ещё 92 — полный список в changelog.json
+- Изменены (1): `pencil-ruler`
+- Вернулись (1): `align-justified`
+
 ## 10 декабря 2026 · версия 79b1560d
 
 Прошлая версия: 8b8e4f8c · источник: 3.57.0 · иконок: 6 934.
