@@ -4,6 +4,15 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 23 декабря 2026 · версия b2b5e7af
+
+Прошлая версия: 7f345297 · источник: 92e9f31 · иконок: 2 212.
+
+**Изменения**
+
+- Добавлены (28): `badge-off`, `calendar-day-first`, `calendar-day-last`, `calendar-dot`, `car-plug`, `car-zap`, `circle-dollar-sign-off`, `circle-small-off`, `circles-small`, `clock-x`, `duck`, `egg-crack`, `folder-box`, `hammer-ball-peen`, `laptop-minimal-off`, `laptop-minimal-x`, `leather`, `leather-off`, `parallelogram`, `search-plus`, `shield-arrow-right-enter`, `table-dictionary`, `tag-cog`, `trowel`, `user-clock`, `user-question-mark`, `user-round-question-mark`, `wardrobe`
+- Изменены (6): `bitcoin`, `git-branch-plus`, `joystick`, `lasso-select`, `mail-search`, `regex`
+
 ## 12 декабря 2026 · версия 7f345297
 
 Прошлая версия: 9202d74a · источник: bc3f401 · иконок: 2 184.

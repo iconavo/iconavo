@@ -3,6 +3,51 @@
   "releases": [
     {
       "added": [
+        "badge-off",
+        "calendar-day-first",
+        "calendar-day-last",
+        "calendar-dot",
+        "car-plug",
+        "car-zap",
+        "circle-dollar-sign-off",
+        "circle-small-off",
+        "circles-small",
+        "clock-x",
+        "duck",
+        "egg-crack",
+        "folder-box",
+        "hammer-ball-peen",
+        "laptop-minimal-off",
+        "laptop-minimal-x",
+        "leather",
+        "leather-off",
+        "parallelogram",
+        "search-plus",
+        "shield-arrow-right-enter",
+        "table-dictionary",
+        "tag-cog",
+        "trowel",
+        "user-clock",
+        "user-question-mark",
+        "user-round-question-mark",
+        "wardrobe"
+      ],
+      "changed": [
+        "bitcoin",
+        "git-branch-plus",
+        "joystick",
+        "lasso-select",
+        "mail-search",
+        "regex"
+      ],
+      "date": "2026-12-23T09:58:53Z",
+      "previous": "7f345297",
+      "revision": "92e9f3192b35c5ef10375626234e68bf29afde52",
+      "total": 2212,
+      "version": "b2b5e7af"
+    },
+    {
+      "added": [
         "big-wave",
         "house-crack-ground",
         "volcano"
