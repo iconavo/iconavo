@@ -5492,6 +5492,49 @@
         "unfold"
       ]
     },
+    "arrows-out-vertical-in-horizontal": {
+      "fingerprint": "17a6d160e14d",
+      "tags": [
+        "collapse",
+        "fold",
+        "expand",
+        "unfold",
+        "in",
+        "inside",
+        "inwards",
+        "input",
+        "incoming",
+        "import",
+        "insert",
+        "entry",
+        "entrance",
+        "ingress",
+        "out",
+        "outside",
+        "outwards",
+        "output",
+        "outgoing",
+        "export",
+        "leave",
+        "egress",
+        "exit",
+        "router",
+        "routing",
+        "network",
+        "traffic",
+        "gateway",
+        "inbound",
+        "outbound",
+        "redirect",
+        "forwarding",
+        "junction",
+        "switch",
+        "resize",
+        "column",
+        "row",
+        "panel"
+      ]
+    },
     "arrows-to-axis-dashed-horizontal": {
       "en": {
         "description": "Two arrows point inward toward a dashed horizontal line in the center, usually meaning collapse or align to axis.",
@@ -7229,6 +7272,53 @@
         "-"
       ]
     },
+    "badge-off": {
+      "fingerprint": "30c643e9e40e",
+      "tags": [
+        "seal",
+        "emblem",
+        "rosette",
+        "insignia",
+        "sticker",
+        "stamp",
+        "label",
+        "award",
+        "achievement",
+        "certification",
+        "official",
+        "status",
+        "starburst",
+        "scalloped",
+        "shape",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "unverified",
+        "revoked",
+        "removed"
+      ]
+    },
     "badge-percent": {
       "en": {
         "description": "Outline of a scalloped badge containing a percent sign, commonly used to indicate a discount or sale offer.",
@@ -8154,6 +8244,32 @@
         "transaction",
         "finance",
         "salary"
+      ]
+    },
+    "banknote-arrow-bend-up-left": {
+      "fingerprint": "90df4c899735",
+      "tags": [
+        "currency",
+        "money",
+        "payment",
+        "bill",
+        "cash",
+        "funds",
+        "transaction",
+        "finance",
+        "salary",
+        "direction",
+        "movement",
+        "diagonal",
+        "northwest",
+        "north-west",
+        "north west",
+        "refund",
+        "cashback",
+        "transfer",
+        "reimbursement",
+        "reversal",
+        "money back"
       ]
     },
     "banknote-arrow-down": {
@@ -10530,37 +10646,7 @@
       ]
     },
     "bitcoin": {
-      "en": {
-        "description": "Drawn is a bold B with vertical strokes, the Bitcoin symbol, representing cryptocurrency and digital payments.",
-        "synonyms": [
-          "crypto",
-          "cryptocurrency",
-          "coin",
-          "money",
-          "currency",
-          "payment",
-          "blockchain",
-          "finance",
-          "investment"
-        ]
-      },
-      "fingerprint": "cb1a9462d3d1",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена буква B с вертикальными штрихами, символ биткоина, обозначающий криптовалюту и цифровые платежи.",
-        "synonyms": [
-          "биткоин",
-          "криптовалюта",
-          "крипта",
-          "деньги",
-          "монета",
-          "валюта",
-          "платеж",
-          "финансы",
-          "блокчейн",
-          "инвестиции"
-        ]
-      },
+      "fingerprint": "f04602d28e84",
       "tags": [
         "currency",
         "money",
@@ -17408,6 +17494,54 @@
         "events"
       ]
     },
+    "calendar-day-first": {
+      "fingerprint": "24dcb9a8b6c5",
+      "tags": [
+        "day",
+        "date",
+        "month",
+        "year",
+        "timestamp",
+        "event",
+        "birthday",
+        "birthdate",
+        "start",
+        "beginning",
+        "week",
+        "weekday",
+        "monday",
+        "sunday",
+        "schedule",
+        "range",
+        "period"
+      ]
+    },
+    "calendar-day-last": {
+      "fingerprint": "e1bdefe74e34",
+      "tags": [
+        "day",
+        "date",
+        "month",
+        "year",
+        "timestamp",
+        "event",
+        "birthday",
+        "birthdate",
+        "end",
+        "final",
+        "week",
+        "weekday",
+        "saturday",
+        "sunday",
+        "deadline",
+        "schedule",
+        "range",
+        "period",
+        "last day",
+        "month end",
+        "billing cycle"
+      ]
+    },
     "calendar-days": {
       "en": {
         "description": "A calendar outline with two binding rings and a grid of six dots representing days; it means dates, schedules, or events.",
@@ -17450,6 +17584,38 @@
         "birthdate",
         "week",
         "weekly"
+      ]
+    },
+    "calendar-dot": {
+      "fingerprint": "bfcd642f35b4",
+      "tags": [
+        "day",
+        "date",
+        "month",
+        "year",
+        "timestamp",
+        "event",
+        "birthday",
+        "birthdate",
+        "notification",
+        "indicator",
+        "badge",
+        "pill",
+        "bullet",
+        "spot",
+        "marker",
+        "new",
+        "status",
+        "online",
+        "active",
+        "unread",
+        "current",
+        "reminder",
+        "upcoming",
+        "appointment",
+        "invitation",
+        "schedule",
+        "agenda"
       ]
     },
     "calendar-fold": {
@@ -19109,6 +19275,26 @@
         "journey"
       ]
     },
+    "car-plug": {
+      "fingerprint": "0b6e54e9f685",
+      "tags": [
+        "vehicle",
+        "drive",
+        "trip",
+        "journey",
+        "electric",
+        "ev",
+        "hybrid",
+        "charging",
+        "charge",
+        "charger",
+        "cable",
+        "connector",
+        "power",
+        "electricity",
+        "energy"
+      ]
+    },
     "car-taxi-front": {
       "en": {
         "description": "Front view of a car with two headlights and a roof sign; it usually means a taxi or ride service.",
@@ -19146,6 +19332,25 @@
         "trip",
         "journey",
         "cab"
+      ]
+    },
+    "car-zap": {
+      "fingerprint": "b7155645cc60",
+      "tags": [
+        "vehicle",
+        "drive",
+        "trip",
+        "journey",
+        "electric",
+        "ev",
+        "hybrid",
+        "charging",
+        "charge",
+        "battery",
+        "power",
+        "electricity",
+        "energy",
+        "sustainability"
       ]
     },
     "caravan": {
@@ -24948,6 +25153,76 @@
         "marketing"
       ]
     },
+    "circle-dollar-sign-off": {
+      "fingerprint": "5b577466a053",
+      "tags": [
+        "currency",
+        "money",
+        "cash",
+        "banknote",
+        "funds",
+        "finance",
+        "payment",
+        "balance",
+        "transaction",
+        "bill",
+        "invoice",
+        "receipt",
+        "fee",
+        "subscription",
+        "price",
+        "cost",
+        "amount",
+        "revenue",
+        "income",
+        "expense",
+        "banking",
+        "exchange",
+        "financial",
+        "economy",
+        "pricing",
+        "prices",
+        "monetization",
+        "marketing",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "remove",
+        "exit",
+        "symbol",
+        "zero",
+        "record",
+        "shape",
+        "wallet",
+        "frozen",
+        "withdrawal",
+        "limit",
+        "premium",
+        "free",
+        "no cost"
+      ]
+    },
     "circle-dot": {
       "en": {
         "description": "A circle with a solid dot in the center, usually meaning a radio option, pending status, or recording.",
@@ -25430,7 +25705,11 @@
         "teaser",
         "clip",
         "short form",
-        "vertical video"
+        "vertical video",
+        "live photo",
+        "motion photo",
+        "moving photo",
+        "photo"
       ]
     },
     "circle-fading-plus": {
@@ -27692,6 +27971,46 @@
         "genderless"
       ]
     },
+    "circle-small-off": {
+      "fingerprint": "f403e58d68f2",
+      "tags": [
+        "shape",
+        "bullet",
+        "gender",
+        "genderless",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "dot",
+        "point",
+        "node",
+        "breakpoint",
+        "toggle",
+        "mute",
+        "diameter"
+      ]
+    },
     "circle-speed-lines": {
       "en": {
         "description": "Draws a circle with three horizontal speed lines on its left, indicating fast motion, velocity, or acceleration.",
@@ -28017,6 +28336,30 @@
         "linter",
         "multiply",
         "multiplication"
+      ]
+    },
+    "circles-small": {
+      "fingerprint": "2abcea3bd703",
+      "tags": [
+        "shape",
+        "coins",
+        "cash",
+        "money",
+        "bullet",
+        "dot",
+        "point",
+        "node",
+        "breakpoint",
+        "collection",
+        "composition",
+        "tokens",
+        "merge",
+        "group",
+        "overlap",
+        "intersection",
+        "venn",
+        "diagram",
+        "multiple"
       ]
     },
     "circuit-board": {
@@ -30080,6 +30423,62 @@
         "added"
       ]
     },
+    "clock-x": {
+      "fingerprint": "becd0f09b373",
+      "tags": [
+        "clock",
+        "time",
+        "hour",
+        "minute",
+        "second",
+        "timestamp",
+        "timer",
+        "duration",
+        "interval",
+        "frequency",
+        "schedule",
+        "deadline",
+        "pending",
+        "delayed",
+        "watch",
+        "history",
+        "alarm",
+        "x",
+        "remove",
+        "delete",
+        "cancel",
+        "clear",
+        "close",
+        "discard",
+        "dismiss",
+        "erase",
+        "abort",
+        "reject",
+        "canceled",
+        "cancelled",
+        "cancellation",
+        "cross",
+        "times",
+        "ex",
+        "×",
+        "deny",
+        "decline",
+        "refuse",
+        "disabled",
+        "failed",
+        "unavailable",
+        "error",
+        "expire",
+        "expired",
+        "expiry",
+        "expiration",
+        "timeout",
+        "timed out",
+        "invalid",
+        "session",
+        "reservation"
+      ]
+    },
     "closed-caption": {
       "en": {
         "description": "A rounded rectangle containing two large C letters, representing closed captions or subtitles for video content.",
@@ -30129,6 +30528,23 @@
         "transcribe",
         "dialogue",
         "accessibility"
+      ]
+    },
+    "clothes-iron": {
+      "fingerprint": "8d431af09a9d",
+      "tags": [
+        "ironing",
+        "flat iron",
+        "laundry",
+        "press",
+        "wrinkles",
+        "hotel",
+        "hospitality",
+        "housekeeping",
+        "room service",
+        "amenities",
+        "accommodation",
+        "dry cleaning"
       ]
     },
     "cloud": {
@@ -37507,6 +37923,25 @@
         "meat"
       ]
     },
+    "duck": {
+      "fingerprint": "279803e453d2",
+      "tags": [
+        "waterfowl",
+        "quack",
+        "feather",
+        "swan",
+        "mallard",
+        "duvet",
+        "nature",
+        "ducky",
+        "rubber duck",
+        "wildlife",
+        "animal",
+        "bird",
+        "fowl",
+        "avian"
+      ]
+    },
     "dumbbell": {
       "en": {
         "description": "A dumbbell with two weighted plates on each end of a bar; the icon represents exercise, workouts, or gym fitness.",
@@ -37968,6 +38403,38 @@
         "brunch",
         "morning",
         "easter"
+      ]
+    },
+    "egg-crack": {
+      "fingerprint": "dace454e7123",
+      "tags": [
+        "bird",
+        "chicken",
+        "nest",
+        "hatch",
+        "shell",
+        "incubate",
+        "soft boiled",
+        "hard",
+        "breakfast",
+        "brunch",
+        "morning",
+        "easter",
+        "life",
+        "chick",
+        "poultry",
+        "oval",
+        "break",
+        "fragile",
+        "damaged",
+        "broken",
+        "cooking",
+        "recipe",
+        "baking",
+        "farm",
+        "surprise",
+        "reveal",
+        "reward"
       ]
     },
     "egg-fried": {
@@ -40027,9 +40494,9 @@
       },
       "tags": [
         "document",
+        "archive",
         "zip",
-        "package",
-        "archive"
+        "package"
       ]
     },
     "file-axis-3d": {
@@ -40678,7 +41145,8 @@
         "html",
         "xml",
         "property list",
-        "plist"
+        "plist",
+        "source"
       ]
     },
     "file-code-corner": {
@@ -41188,7 +41656,17 @@
         ]
       },
       "tags": [
-        "document"
+        "document",
+        "in",
+        "inside",
+        "inwards",
+        "input",
+        "incoming",
+        "import",
+        "insert",
+        "entry",
+        "entrance",
+        "ingress"
       ]
     },
     "file-key": {
@@ -41481,7 +41959,16 @@
         ]
       },
       "tags": [
-        "document"
+        "document",
+        "out",
+        "outside",
+        "outwards",
+        "output",
+        "outgoing",
+        "export",
+        "leave",
+        "egress",
+        "exit"
       ]
     },
     "file-pen": {
@@ -42071,16 +42558,11 @@
         "settings",
         "filters",
         "controls",
-        "cogged",
-        "gear",
-        "mechanical",
-        "machinery",
         "configuration",
         "preferences",
         "system",
         "admin",
-        "edit",
-        "executable"
+        "edit"
       ]
     },
     "file-spreadsheet": {
@@ -43986,6 +44468,22 @@
         "read later"
       ]
     },
+    "folder-box": {
+      "fingerprint": "646e294ec2e5",
+      "tags": [
+        "directory",
+        "cube",
+        "3d",
+        "model",
+        "asset",
+        "object",
+        "package",
+        "archive",
+        "isometric",
+        "cad",
+        "blueprint"
+      ]
+    },
     "folder-check": {
       "en": {
         "description": "Outlined folder with a checkmark inside, indicating a completed task or verified directory.",
@@ -44489,8 +44987,16 @@
       },
       "tags": [
         "directory",
+        "in",
+        "inside",
+        "inwards",
+        "input",
+        "incoming",
         "import",
-        "export"
+        "insert",
+        "entry",
+        "entrance",
+        "ingress"
       ]
     },
     "folder-kanban": {
@@ -44754,6 +45260,41 @@
         "nfs"
       ]
     },
+    "folder-off": {
+      "fingerprint": "4bc5c015d697",
+      "tags": [
+        "directory",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "exclude",
+        "ignore",
+        "ungrouped",
+        "unassigned",
+        "unfiled"
+      ]
+    },
     "folder-open": {
       "en": {
         "description": "An open folder shape with a tilted front flap, usually meaning open directory or browse files.",
@@ -44875,8 +45416,15 @@
       },
       "tags": [
         "directory",
-        "import",
-        "export"
+        "out",
+        "outside",
+        "outwards",
+        "output",
+        "outgoing",
+        "export",
+        "leave",
+        "egress",
+        "exit"
       ]
     },
     "folder-pen": {
@@ -47151,36 +47699,7 @@
       ]
     },
     "git-branch-plus": {
-      "en": {
-        "description": "Shows a git branch with two nodes and a plus sign, meaning create a new branch in version control.",
-        "synonyms": [
-          "branch",
-          "new branch",
-          "create branch",
-          "git",
-          "version control",
-          "repository",
-          "fork",
-          "add branch",
-          "merge"
-        ]
-      },
-      "fingerprint": "26a899a7ba00",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена git-ветка с двумя узлами и плюсом справа, означает создание новой ветки в системе контроля версий.",
-        "synonyms": [
-          "ветка",
-          "новая ветка",
-          "создать ветку",
-          "git",
-          "коммит",
-          "репозиторий",
-          "версия",
-          "добавить ветку",
-          "разветвление"
-        ]
-      },
+      "fingerprint": "ea43a5d8dca0",
       "tags": [
         "code",
         "version control",
@@ -50076,6 +50595,19 @@
         "toolbox",
         "build",
         "construction"
+      ]
+    },
+    "hammer-ball-peen": {
+      "fingerprint": "92b93afdf1e7",
+      "tags": [
+        "hammer",
+        "mallet",
+        "bumping",
+        "bodywork",
+        "auto",
+        "repair",
+        "machinist",
+        "metalwork"
       ]
     },
     "hand": {
@@ -54503,38 +55035,7 @@
       ]
     },
     "joystick": {
-      "en": {
-        "description": "A round control stick on a shaft above a rectangular base with a small button, representing a joystick or game controller.",
-        "synonyms": [
-          "gamepad",
-          "game controller",
-          "video game",
-          "console",
-          "control stick",
-          "arcade",
-          "play",
-          "gaming",
-          "lever",
-          "controller"
-        ]
-      },
-      "fingerprint": "55cc39080147",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена игровая ручка управления: круглый стик на стержне над прямоугольной базой с кнопкой, означает джойстик или управление играми.",
-        "synonyms": [
-          "джойстик",
-          "геймпад",
-          "игровой контроллер",
-          "игра",
-          "консоль",
-          "управление",
-          "ручка управления",
-          "рычаг",
-          "стик",
-          "приставка"
-        ]
-      },
+      "fingerprint": "56e7a84f9fbb",
       "tags": [
         "game",
         "console",
@@ -55633,6 +56134,82 @@
         "enabled"
       ]
     },
+    "laptop-minimal-off": {
+      "fingerprint": "43d253e84926",
+      "tags": [
+        "computer",
+        "screen",
+        "remote",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "share",
+        "offline",
+        "disconnected",
+        "stop sharing",
+        "sign out",
+        "revoke"
+      ]
+    },
+    "laptop-minimal-x": {
+      "fingerprint": "2b70b28540da",
+      "tags": [
+        "computer",
+        "screen",
+        "remote",
+        "x",
+        "remove",
+        "delete",
+        "cancel",
+        "clear",
+        "close",
+        "discard",
+        "dismiss",
+        "erase",
+        "abort",
+        "reject",
+        "canceled",
+        "cancelled",
+        "cancellation",
+        "cross",
+        "times",
+        "ex",
+        "×",
+        "deny",
+        "decline",
+        "refuse",
+        "disabled",
+        "failed",
+        "unavailable",
+        "error",
+        "stop",
+        "disconnected",
+        "unsupported",
+        "end session",
+        "crash"
+      ]
+    },
     "laser": {
       "en": {
         "description": "A central dot with radiating beams, one extended longer, representing a laser pointer or beam highlight.",
@@ -55716,36 +56293,7 @@
       ]
     },
     "lasso-select": {
-      "en": {
-        "description": "An open lasso loop around a cursor arrow; it usually means selecting objects by drawing an area.",
-        "synonyms": [
-          "lasso",
-          "selection",
-          "select area",
-          "select tool",
-          "cursor",
-          "pointer",
-          "draw selection",
-          "marquee",
-          "choose objects"
-        ]
-      },
-      "fingerprint": "b5f457170795",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Незамкнутая петля лассо с курсором-стрелкой внутри; означает выделение объектов обводкой области.",
-        "synonyms": [
-          "лассо",
-          "выделение",
-          "выбор области",
-          "обвести",
-          "курсор",
-          "указатель",
-          "выделить объекты",
-          "инструмент выделения",
-          "мышка"
-        ]
-      },
+      "fingerprint": "f26b137afc4d",
       "tags": [
         "select",
         "cursor"
@@ -56837,6 +57385,77 @@
         "chard",
         "cabbage",
         "bok choy"
+      ]
+    },
+    "leather": {
+      "fingerprint": "a7ccdcf27472",
+      "tags": [
+        "animal hide",
+        "rawhide",
+        "suede",
+        "tanning",
+        "tannery",
+        "material",
+        "fabric",
+        "upholstery",
+        "crafting",
+        "offcut",
+        "repair",
+        "restoration",
+        "conditioning",
+        "armor",
+        "armour"
+      ]
+    },
+    "leather-off": {
+      "fingerprint": "0e5bd1a508bb",
+      "tags": [
+        "animal hide",
+        "rawhide",
+        "suede",
+        "tanning",
+        "tannery",
+        "material",
+        "fabric",
+        "upholstery",
+        "crafting",
+        "offcut",
+        "repair",
+        "restoration",
+        "conditioning",
+        "armor",
+        "armour",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "animal-free",
+        "cruelty-free",
+        "vegan",
+        "vegan leather",
+        "faux leather",
+        "synthetic leather",
+        "imitation leather"
       ]
     },
     "lectern": {
@@ -61301,9 +61920,15 @@
       },
       "tags": [
         "sign in",
+        "sign-in",
+        "signin",
+        "login",
         "arrow",
         "enter",
-        "auth"
+        "auth",
+        "authentication",
+        "authenticate",
+        "credentials"
       ]
     },
     "log-out": {
@@ -61338,6 +61963,9 @@
       },
       "tags": [
         "sign out",
+        "sign-out",
+        "signout",
+        "logout",
         "arrow",
         "exit",
         "auth",
@@ -62107,36 +62735,7 @@
       ]
     },
     "mail-search": {
-      "en": {
-        "description": "Shows an envelope with a magnifying glass at the bottom right, meaning searching emails or messages.",
-        "synonyms": [
-          "email search",
-          "find email",
-          "envelope",
-          "letter",
-          "message search",
-          "inbox search",
-          "mail",
-          "lens",
-          "look up mail"
-        ]
-      },
-      "fingerprint": "455d244a7999",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображён конверт с магнифющим стеклом в правом нижнем углу; значит поиск или просмотр писем.",
-        "synonyms": [
-          "поиск почты",
-          "письмо",
-          "конверт",
-          "найти письмо",
-          "поиск email",
-          "сообщение",
-          "почта",
-          "лупа",
-          "поиск сообщений"
-        ]
-      },
+      "fingerprint": "aa6ae08efa11",
       "tags": [
         "email",
         "message",
@@ -63857,6 +64456,82 @@
         "party",
         "celebration",
         "mixer"
+      ]
+    },
+    "material-roll": {
+      "fingerprint": "609154b52cc7",
+      "tags": [
+        "fabric",
+        "textile",
+        "textiles",
+        "cloth",
+        "bolt",
+        "yardage",
+        "sewing",
+        "tailoring",
+        "upholstery",
+        "drapery",
+        "inventory",
+        "stock",
+        "supply",
+        "vinyl",
+        "carpet",
+        "flooring",
+        "wallpaper",
+        "leather",
+        "foil",
+        "media"
+      ]
+    },
+    "material-roll-off": {
+      "fingerprint": "7ccd87d56bbf",
+      "tags": [
+        "fabric",
+        "textile",
+        "textiles",
+        "cloth",
+        "bolt",
+        "yardage",
+        "sewing",
+        "tailoring",
+        "upholstery",
+        "drapery",
+        "inventory",
+        "stock",
+        "supply",
+        "vinyl",
+        "carpet",
+        "flooring",
+        "wallpaper",
+        "leather",
+        "foil",
+        "media",
+        "off",
+        "disable",
+        "hide",
+        "restricted",
+        "turn off",
+        "block",
+        "/",
+        "cancel",
+        "cancelled",
+        "disabled",
+        "inactive",
+        "unavailable",
+        "deactivated",
+        "slash",
+        "blocked",
+        "ban",
+        "prohibited",
+        "forbidden",
+        "disallowed",
+        "hidden",
+        "invisible",
+        "strikethrough",
+        "crossed out",
+        "diagonal line",
+        "non-textile",
+        "fiber-free"
       ]
     },
     "maximize": {
@@ -73379,6 +74054,24 @@
         "file"
       ]
     },
+    "parallelogram": {
+      "fingerprint": "8d28dc04eb77",
+      "tags": [
+        "shape",
+        "quadrilateral",
+        "math",
+        "skew",
+        "shear",
+        "slant",
+        "oblique",
+        "transform",
+        "geometry",
+        "flowchart",
+        "diagram",
+        "input",
+        "output"
+      ]
+    },
     "parasol": {
       "en": {
         "description": "Shows a parasol canopy on a single pole over a flat base, usually meaning shade, beach or summer relaxation.",
@@ -75396,7 +76089,8 @@
         ]
       },
       "tags": [
-        "call"
+        "call",
+        "telephone"
       ]
     },
     "phone-call": {
@@ -75464,7 +76158,8 @@
         ]
       },
       "tags": [
-        "call"
+        "call",
+        "telephone"
       ]
     },
     "phone-incoming": {
@@ -75497,7 +76192,8 @@
         ]
       },
       "tags": [
-        "call"
+        "call",
+        "telephone"
       ]
     },
     "phone-log": {
@@ -75574,7 +76270,8 @@
         ]
       },
       "tags": [
-        "call"
+        "call",
+        "telephone"
       ]
     },
     "phone-off": {
@@ -75610,6 +76307,7 @@
       },
       "tags": [
         "call",
+        "telephone",
         "off",
         "disable",
         "hide",
@@ -75667,7 +76365,8 @@
         ]
       },
       "tags": [
-        "call"
+        "call",
+        "telephone"
       ]
     },
     "pi": {
@@ -77193,7 +77892,16 @@
         ]
       },
       "tags": [
-        "mouse"
+        "mouse",
+        "hand",
+        "finger",
+        "point",
+        "pointing",
+        "index finger",
+        "tap",
+        "touch",
+        "click",
+        "select"
       ]
     },
     "pointer-off": {
@@ -77230,6 +77938,15 @@
       },
       "tags": [
         "mouse",
+        "hand",
+        "finger",
+        "point",
+        "pointing",
+        "index finger",
+        "tap",
+        "touch",
+        "click",
+        "select",
         "off",
         "disable",
         "hide",
@@ -79947,38 +80664,7 @@
       ]
     },
     "regex": {
-      "en": {
-        "description": "Shows an asterisk and a rounded square, symbols of regular expressions, meaning pattern-based text matching and search.",
-        "synonyms": [
-          "regular expression",
-          "pattern",
-          "text search",
-          "wildcard",
-          "asterisk",
-          "regexp",
-          "find pattern",
-          "match text",
-          "code",
-          "search"
-        ]
-      },
-      "fingerprint": "aaddce60ce82",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены звёздочка и квадратная рамка, символы регулярных выражений; значит работу с шаблонами текста и поиском.",
-        "synonyms": [
-          "регулярка",
-          "регулярные выражения",
-          "шаблон текста",
-          "поиск по шаблону",
-          "звёздочка",
-          "символы поиска",
-          "регэксп",
-          "маска поиска",
-          "код",
-          "текст"
-        ]
-      },
+      "fingerprint": "81f6aa6f7d15",
       "tags": [
         "search",
         "text",
@@ -84270,6 +84956,48 @@
         "anomaly"
       ]
     },
+    "search-plus": {
+      "fingerprint": "62953db6fbfe",
+      "tags": [
+        "search",
+        "magnifier",
+        "scan",
+        "scanning",
+        "browsing",
+        "finding",
+        "find",
+        "lookup",
+        "query",
+        "locate",
+        "explore",
+        "discover",
+        "browse",
+        "inspect",
+        "examine",
+        "investigate",
+        "magnifying glass",
+        "lens",
+        "zoom",
+        "inspection",
+        "visual search",
+        "loupe",
+        "enlarge",
+        "plus",
+        "add",
+        "new",
+        "create",
+        "+",
+        "increase",
+        "increment",
+        "extra",
+        "insert",
+        "addition",
+        "added",
+        "quick add",
+        "duplicate",
+        "upsert"
+      ]
+    },
     "search-slash": {
       "en": {
         "description": "A magnifying glass with a diagonal slash through its lens, usually meaning search is disabled or unavailable.",
@@ -85489,6 +86217,43 @@
         "army",
         "cadet",
         "scout"
+      ]
+    },
+    "shield-arrow-right-enter": {
+      "fingerprint": "86f370751925",
+      "tags": [
+        "shield",
+        "privacy",
+        "safeguard",
+        "security",
+        "cybersecurity",
+        "secure",
+        "safety",
+        "protection",
+        "protected",
+        "guard",
+        "guardian",
+        "defense",
+        "defence",
+        "defender",
+        "prevention",
+        "in",
+        "inside",
+        "inwards",
+        "input",
+        "incoming",
+        "import",
+        "insert",
+        "entry",
+        "entrance",
+        "ingress",
+        "private endpoint",
+        "private link",
+        "secure access",
+        "zero trust",
+        "inbound",
+        "firewall",
+        "sign in"
       ]
     },
     "shield-ban": {
@@ -89094,6 +89859,35 @@
         "portable",
         "responsive",
         "power"
+      ]
+    },
+    "smartphone-music": {
+      "fingerprint": "2f3207237dcf",
+      "tags": [
+        "phone",
+        "cellphone",
+        "device",
+        "mobile",
+        "screen",
+        "display",
+        "touchscreen",
+        "portable",
+        "responsive",
+        "music",
+        "audio",
+        "sound",
+        "track",
+        "song",
+        "player",
+        "playback",
+        "streaming",
+        "media",
+        "playlist",
+        "ringtone",
+        "melody",
+        "audio player",
+        "listening",
+        "music app"
       ]
     },
     "smartphone-nfc": {
@@ -99674,35 +100468,7 @@
       ]
     },
     "subscript": {
-      "en": {
-        "description": "Draws a letter X with a smaller 2 lowered at its bottom right; represents subscript formatting in a text editor.",
-        "synonyms": [
-          "lower index",
-          "subscript text",
-          "x2",
-          "formula text",
-          "chemical formula",
-          "text formatting",
-          "lowered text",
-          "small number below"
-        ]
-      },
-      "fingerprint": "701e10db1bee",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображает букву X с цифрой 2 в правом нижнем углу; обозначает нижний индекс в текстовом редакторе.",
-        "synonyms": [
-          "нижний индекс",
-          "подстрочный знак",
-          "индекс",
-          "подпись внизу",
-          "формула",
-          "химическая формула",
-          "степень вниз",
-          "форматирование текста",
-          "текст"
-        ]
-      },
+      "fingerprint": "2febf54d4d4c",
       "tags": [
         "alphabet",
         "character",
@@ -100044,38 +100810,7 @@
       ]
     },
     "superscript": {
-      "en": {
-        "description": "Shows a letter x with a small 2 raised at its upper right, meaning superscript text such as exponents.",
-        "synonyms": [
-          "superscript text",
-          "exponent",
-          "power",
-          "raised text",
-          "square",
-          "math",
-          "formula",
-          "upper index",
-          "x squared",
-          "text format"
-        ]
-      },
-      "fingerprint": "aced7d44f5c5",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображена буква x с небольшой цифрой 2 справа вверху, это значит надстрочный текст, например степень числа.",
-        "synonyms": [
-          "надстрочный",
-          "степень",
-          "верхний индекс",
-          "показатель степени",
-          "возведение в степень",
-          "экспонента",
-          "квадрат",
-          "математика",
-          "формула",
-          "текст"
-        ]
-      },
+      "fingerprint": "a64855efc26c",
       "tags": [
         "alphabet",
         "character",
@@ -100597,6 +101332,24 @@
         "segment"
       ]
     },
+    "table-dictionary": {
+      "fingerprint": "1796c524c369",
+      "tags": [
+        "spreadsheet",
+        "grid",
+        "csv",
+        "xls",
+        "xlsx",
+        "excel",
+        "lookup",
+        "key-value",
+        "vocabulary",
+        "taxonomy",
+        "glossary",
+        "lexicon",
+        "mapping"
+      ]
+    },
     "table-of-contents": {
       "en": {
         "description": "Three horizontal lines with dots on the right, representing a table of contents or document outline navigation.",
@@ -100952,6 +101705,36 @@
         "selling",
         "promotion",
         "promo"
+      ]
+    },
+    "tag-cog": {
+      "fingerprint": "e5300ecf2e2a",
+      "tags": [
+        "label",
+        "badge",
+        "ticket",
+        "mark",
+        "sell",
+        "selling",
+        "promotion",
+        "promo",
+        "cog",
+        "cogwheel",
+        "gear",
+        "pinion",
+        "sprocket",
+        "settings",
+        "configuration",
+        "preferences",
+        "options",
+        "customization",
+        "controls",
+        "control panel",
+        "edit",
+        "tools",
+        "pricing",
+        "taxonomy",
+        "automation"
       ]
     },
     "tag-plus": {
@@ -102280,6 +103063,25 @@
         "format",
         "letter",
         "font size"
+      ]
+    },
+    "text-margins": {
+      "fingerprint": "8f61aa4ba2e0",
+      "tags": [
+        "text",
+        "margins",
+        "margin",
+        "column",
+        "width",
+        "bounds",
+        "gutter",
+        "indent",
+        "paragraph",
+        "measure",
+        "readable",
+        "typography",
+        "guides",
+        "layout"
       ]
     },
     "text-pen": {
@@ -104869,6 +105671,36 @@
         "protected"
       ]
     },
+    "trash-rotate-ccw": {
+      "fingerprint": "db4539f29fea",
+      "tags": [
+        "minus",
+        "remove",
+        "delete",
+        "cancel",
+        "erase",
+        "subtract",
+        "reduce",
+        "clear",
+        "exclude",
+        "-",
+        "empty",
+        "deletion",
+        "cleanup",
+        "junk",
+        "garbage",
+        "bin",
+        "waste",
+        "recycle",
+        "discard",
+        "rubbish",
+        "restore",
+        "undelete",
+        "recover",
+        "retrieve",
+        "undo"
+      ]
+    },
     "tree-deciduous": {
       "en": {
         "description": "Outline of a round-crowned deciduous tree with a trunk, usually representing forests, parks, or nature.",
@@ -105455,6 +106287,25 @@
         "first",
         "gold",
         "result"
+      ]
+    },
+    "trowel": {
+      "fingerprint": "15185fba4753",
+      "tags": [
+        "masonry",
+        "mortar",
+        "bricklaying",
+        "builder",
+        "construction",
+        "tool",
+        "hand tool",
+        "bricklayer",
+        "brick",
+        "cement",
+        "plaster",
+        "plastering",
+        "pointing",
+        "concrete"
       ]
     },
     "truck": {
@@ -106668,6 +107519,50 @@
         "subscribed"
       ]
     },
+    "user-clock": {
+      "fingerprint": "a39203191288",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "clock",
+        "time",
+        "hour",
+        "minute",
+        "second",
+        "timestamp",
+        "timer",
+        "duration",
+        "interval",
+        "frequency",
+        "schedule",
+        "deadline",
+        "pending",
+        "delayed",
+        "watch",
+        "history",
+        "log",
+        "recent",
+        "activity",
+        "session",
+        "avatar",
+        "badge",
+        "reminder",
+        "audit"
+      ]
+    },
     "user-cog": {
       "en": {
         "description": "A user silhouette with a gear beside it, meaning user settings or account configuration.",
@@ -107197,6 +108092,57 @@
         "subscribe",
         "invite",
         "invitation"
+      ]
+    },
+    "user-question-mark": {
+      "fingerprint": "1cec1b41df1e",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "help",
+        "assistance",
+        "support",
+        "guide",
+        "tutorial",
+        "manual",
+        "faq",
+        "hint",
+        "query",
+        "unknown",
+        "unidentified",
+        "unspecified",
+        "uncertain",
+        "unsure",
+        "doubt",
+        "undetermined",
+        "missing",
+        "to be determined",
+        "mystery",
+        "question",
+        "question mark",
+        "?",
+        "quiz",
+        "inquiry",
+        "enquiry",
+        "ask",
+        "punctuation",
+        "symbol",
+        "anonymous",
+        "unverified",
+        "verification"
       ]
     },
     "user-round": {
@@ -107936,6 +108882,57 @@
         "invitation"
       ]
     },
+    "user-round-question-mark": {
+      "fingerprint": "27f44c765a67",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "help",
+        "assistance",
+        "support",
+        "guide",
+        "tutorial",
+        "manual",
+        "faq",
+        "hint",
+        "query",
+        "unknown",
+        "unidentified",
+        "unspecified",
+        "uncertain",
+        "unsure",
+        "doubt",
+        "undetermined",
+        "missing",
+        "to be determined",
+        "mystery",
+        "question",
+        "question mark",
+        "?",
+        "quiz",
+        "inquiry",
+        "enquiry",
+        "ask",
+        "punctuation",
+        "symbol",
+        "anonymous",
+        "unverified",
+        "verification"
+      ]
+    },
     "user-round-search": {
       "en": {
         "description": "Shows a person silhouette with a magnifying glass at the bottom right, meaning search for a user or contact.",
@@ -108043,16 +109040,39 @@
         ]
       },
       "tags": [
-        "security",
-        "protection",
-        "admin",
-        "guard",
-        "privacy",
-        "account",
-        "role",
-        "permissions",
-        "profile",
+        "user",
+        "people",
         "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "shield",
+        "privacy",
+        "safeguard",
+        "security",
+        "cybersecurity",
+        "secure",
+        "safety",
+        "protection",
+        "protected",
+        "guard",
+        "guardian",
+        "defense",
+        "defence",
+        "defender",
+        "prevention",
+        "permissions",
+        "role",
+        "admin",
         "trusted"
       ]
     },
@@ -108124,11 +109144,11 @@
         "excellence",
         "like",
         "admin",
-        "avatar",
         "moderator",
         "verified",
         "badge",
-        "champion"
+        "champion",
+        "avatar"
       ]
     },
     "user-round-stethoscope": {
@@ -108408,7 +109428,9 @@
         "defender",
         "prevention",
         "permissions",
-        "role"
+        "role",
+        "admin",
+        "trusted"
       ]
     },
     "user-star": {
@@ -108476,7 +109498,12 @@
         "achievement",
         "excellence",
         "like",
-        "admin"
+        "admin",
+        "moderator",
+        "verified",
+        "badge",
+        "champion",
+        "avatar"
       ]
     },
     "user-x": {
@@ -108558,36 +109585,7 @@
       ]
     },
     "users": {
-      "en": {
-        "description": "Two overlapping person silhouettes drawn as heads and shoulders, usually meaning a group, team, or users.",
-        "synonyms": [
-          "people",
-          "group",
-          "team",
-          "members",
-          "community",
-          "contacts",
-          "friends",
-          "audience",
-          "customers"
-        ]
-      },
-      "fingerprint": "9768c2491f0d",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Два силуэта людей, один впереди и один сзади, обозначают группу пользователей или команду.",
-        "synonyms": [
-          "люди",
-          "группа",
-          "команда",
-          "пользователи",
-          "участники",
-          "сообщество",
-          "коллеги",
-          "аудитория",
-          "контакты"
-        ]
-      },
+      "fingerprint": "1fa7ea25733d",
       "tags": [
         "user",
         "people",
@@ -108604,7 +109602,12 @@
         "guest",
         "customer",
         "username",
-        "group"
+        "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection"
       ]
     },
     "users-collaboration": {
@@ -108657,6 +109660,11 @@
         "customer",
         "username",
         "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection",
         "collaboration",
         "team",
         "communication",
@@ -108670,38 +109678,8 @@
         "coauthor"
       ]
     },
-    "users-round": {
-      "en": {
-        "description": "Two overlapping person silhouettes representing a group of users, a team, or a members list in an interface.",
-        "synonyms": [
-          "people",
-          "group",
-          "users",
-          "team",
-          "members",
-          "friends",
-          "contacts",
-          "community",
-          "accounts",
-          "personas"
-        ]
-      },
-      "fingerprint": "855159db9732",
-      "promptVersion": 1,
-      "ru": {
-        "description": "Изображены два силуэта людей, означающие группу пользователей, команду или раздел со списком участников.",
-        "synonyms": [
-          "люди",
-          "группа",
-          "пользователи",
-          "команда",
-          "участники",
-          "друзья",
-          "контакты",
-          "сообщество",
-          "аккаунты"
-        ]
-      },
+    "users-plus": {
+      "fingerprint": "704a5771532a",
       "tags": [
         "user",
         "people",
@@ -108718,7 +109696,54 @@
         "guest",
         "customer",
         "username",
-        "group"
+        "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection",
+        "plus",
+        "add",
+        "new",
+        "create",
+        "+",
+        "increase",
+        "increment",
+        "extra",
+        "insert",
+        "addition",
+        "added",
+        "follow",
+        "subscribe",
+        "invite",
+        "invitation",
+        "team"
+      ]
+    },
+    "users-round": {
+      "fingerprint": "4c25789d5bdd",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection"
       ]
     },
     "users-round-collaboration": {
@@ -108770,6 +109795,11 @@
         "customer",
         "username",
         "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection",
         "collaboration",
         "team",
         "communication",
@@ -108781,6 +109811,48 @@
         "delegation",
         "handoff",
         "coauthor"
+      ]
+    },
+    "users-round-plus": {
+      "fingerprint": "a7d8378b6fe6",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person",
+        "account",
+        "contact",
+        "profile",
+        "member",
+        "client",
+        "participant",
+        "guest",
+        "customer",
+        "username",
+        "group",
+        "members",
+        "membership",
+        "community",
+        "audience",
+        "collection",
+        "plus",
+        "add",
+        "new",
+        "create",
+        "+",
+        "increase",
+        "increment",
+        "extra",
+        "insert",
+        "addition",
+        "added",
+        "follow",
+        "subscribe",
+        "invite",
+        "invitation",
+        "team"
       ]
     },
     "utensils": {
@@ -110422,6 +111494,24 @@
         "selection"
       ]
     },
+    "wardrobe": {
+      "fingerprint": "12dfdd83d230",
+      "tags": [
+        "armoire",
+        "bedroom",
+        "cabinet",
+        "closet",
+        "clothes",
+        "clothing",
+        "apparel",
+        "cupboard",
+        "dresser",
+        "drawer",
+        "shelves",
+        "furniture",
+        "storage"
+      ]
+    },
     "warehouse": {
       "en": {
         "description": "Drawing shows a pitched-roof building with a roll-up shutter door, meaning a warehouse or storage facility.",
@@ -110461,6 +111551,145 @@
         "stockroom",
         "logistics",
         "building"
+      ]
+    },
+    "warehouse-arrow-down": {
+      "fingerprint": "b4f769521344",
+      "tags": [
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository",
+        "stockroom",
+        "logistics",
+        "building",
+        "direction",
+        "movement",
+        "vertical",
+        "downward",
+        "downwards",
+        "south",
+        "descend",
+        "page down",
+        "close",
+        "lower",
+        "download",
+        "garage door",
+        "loading dock",
+        "inbound",
+        "receiving",
+        "inventory"
+      ]
+    },
+    "warehouse-arrow-up": {
+      "fingerprint": "7d1948a78d5d",
+      "tags": [
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository",
+        "stockroom",
+        "logistics",
+        "building",
+        "direction",
+        "movement",
+        "vertical",
+        "upward",
+        "upwards",
+        "north",
+        "ascend",
+        "page up",
+        "open",
+        "raise",
+        "upload",
+        "garage door",
+        "loading dock",
+        "data ingestion",
+        "ingest",
+        "shutter door",
+        "roll-up door"
+      ]
+    },
+    "warehouse-lock": {
+      "fingerprint": "74ef83038039",
+      "tags": [
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository",
+        "stockroom",
+        "logistics",
+        "building",
+        "lock",
+        "padlock",
+        "private",
+        "privacy",
+        "protection",
+        "password",
+        "secure",
+        "security",
+        "safety",
+        "protected",
+        "restricted",
+        "encrypted",
+        "authorization",
+        "read-only",
+        "blocked",
+        "locked",
+        "garage door",
+        "access control",
+        "inventory",
+        "secure storage"
+      ]
+    },
+    "warehouse-opened": {
+      "fingerprint": "2bd4e3948cdf",
+      "tags": [
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository",
+        "stockroom",
+        "logistics",
+        "building",
+        "open",
+        "garage door",
+        "loading dock",
+        "entrance",
+        "accessible",
+        "loading bay",
+        "bay door",
+        "roll-up door"
+      ]
+    },
+    "warehouse-plug": {
+      "fingerprint": "c3fca64c7e4f",
+      "tags": [
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository",
+        "stockroom",
+        "logistics",
+        "building",
+        "autarky",
+        "energy",
+        "electricity",
+        "power",
+        "charger",
+        "garage",
+        "integration",
+        "data warehouse",
+        "socket",
+        "outlet",
+        "electrical",
+        "charging",
+        "electric vehicle"
       ]
     },
     "warehouse-waves": {

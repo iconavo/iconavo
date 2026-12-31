@@ -4,6 +4,15 @@
 Имена не пропадают: иконка, которую удалил автор, скрыта, но работает по имени, а старое имя переименованной ведёт на новое (ADR-0005).
 Скрытия и переименования вы одобряете лично в pull request (ADR-0019). Полные списки — в `changelog.json`.
 
+## 31 декабря 2026 · версия d8894b9a
+
+Прошлая версия: 7f345297 · источник: 6f86565 · иконок: 2 228.
+
+**Изменения**
+
+- Добавлены (44): `arrows-out-vertical-in-horizontal`, `badge-off`, `banknote-arrow-bend-up-left`, `calendar-day-first`, `calendar-day-last`, `calendar-dot`, `car-plug`, `car-zap`, `circle-dollar-sign-off`, `circle-small-off`, `circles-small`, `clock-x`, `clothes-iron`, `duck`, `egg-crack`, `folder-box`, `folder-off`, `hammer-ball-peen`, `laptop-minimal-off`, `laptop-minimal-x`, `leather`, `leather-off`, `material-roll`, `material-roll-off`, `parallelogram`, `search-plus`, `shield-arrow-right-enter`, `smartphone-music`, `table-dictionary`, `tag-cog`, `text-margins`, `trash-rotate-ccw`, `trowel`, `user-clock`, `user-question-mark`, `user-round-question-mark`, `users-plus`, `users-round-plus`, `wardrobe`, `warehouse-arrow-down`, `warehouse-arrow-up`, `warehouse-lock`, `warehouse-opened`, `warehouse-plug`
+- Изменены (10): `bitcoin`, `git-branch-plus`, `joystick`, `lasso-select`, `mail-search`, `regex`, `subscript`, `superscript`, `users`, `users-round`
+
 ## 12 декабря 2026 · версия 7f345297
 
 Прошлая версия: 9202d74a · источник: bc3f401 · иконок: 2 184.
